@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, 'out')
 
 ONBOARDING_STEPS = ['welcome', 'units', 'days', 'where', 'experience', 'goal', 'building', 'reveal', 'saving']
 
-# 2021-2023 organic baseline and Roadmap targets (Funnel baseline and Roadmap pages in Notion)
+# 2021-2023 organic baseline and targets (Funnel baseline and Strategy pages in Notion)
 HEADLINES = [
     {'id': 'finished_w1', 'label': 'Finished a workout in week one', 'baseline': 0.21, 'target': 0.30,
      'note': 'The verdict for onboarding v1', 'read_at': '7 days after install'},
@@ -167,6 +167,29 @@ def weekly_cohorts(users):
     return list(weeks.values())
 
 
+def north_star(rows):
+    """Weekly active lifters per week, with the weeks nobody qualified filled in as zero. The running
+    week is marked, and the 4-week rolling average only covers finished weeks."""
+    if not rows:
+        return {'weeks': [], 'latest': None}
+    counts = {r['week']: (int(r['core']), int(r['new_since_v1'])) for r in rows}
+    current = monday(date.today().isoformat())
+    weeks = []
+    d = date.fromisoformat(min(counts))
+    while d.isoformat() <= current:
+        core, new = counts.get(d.isoformat(), (0, 0))
+        weeks.append({'week': d.isoformat(), 'core': core, 'new': new, 'running': d.isoformat() == current})
+        d += timedelta(days=7)
+    finished = [w for w in weeks if not w['running']]
+    latest = None
+    for i in range(3, len(finished)):
+        window = finished[i - 3:i + 1]
+        core, new = (sum(x[k] for x in window) / 4 for k in ('core', 'new'))
+        finished[i]['avg4'] = core + new
+        latest = {'week': finished[i]['week'], 'avg4': core + new, 'core_avg4': core, 'new_avg4': new}
+    return {'weeks': weeks, 'latest': latest}
+
+
 def releases():
     try:
         out = subprocess.run(['git', 'for-each-ref', '--sort=creatordate', '--format=%(refname:short) %(creatordate:short)', 'refs/tags'],
@@ -198,6 +221,7 @@ def main():
         'funnel': funnel(since),
         'paid': paid(users, config),
         'cohorts': weekly_cohorts(users),
+        'north_star': north_star(read_csv('north_star')),
         'core_weekly': [{'week': r['start'], 'workouts': int(r['workouts_completed']), 'lifters': int(r['lifters'])}
                         for r in core if r['period'] == 'week'],
         'core_monthly': [{'month': r['start'][:7], 'lifters': int(r['lifters']), 'workouts': int(r['workouts_completed'])}

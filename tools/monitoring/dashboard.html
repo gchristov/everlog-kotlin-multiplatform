@@ -151,6 +151,10 @@
   .chart { padding: 16px 16px 10px; display: grid; gap: 10px; position: relative; }
   .chart h3 { margin: 0; font: 600 15px/1.3 var(--body); }
   .chart .sub { color: var(--muted); font-size: 13px; }
+  .ns { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: 16px 28px; padding: 18px 20px 12px; align-items: start; }
+  .ns-figure { display: grid; gap: 6px; }
+  .ns-value { font: 600 56px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .ns-split { color: var(--text-2); font-size: 13px; }
   .chart svg { display: block; width: 100%; overflow: visible; }
   .chart svg text { fill: var(--muted); font: 11px var(--mono); }
   .chart .grid { stroke: var(--line); stroke-width: 1; }
@@ -180,6 +184,8 @@
     .metric .desc, .metric .gauge { grid-column: 1 / -1; }
     .metric .phone-label { display: block; }
     .metric .value { font-size: 26px; }
+    .ns { grid-template-columns: 1fr; padding: 14px 16px 10px; }
+    .ns-value { font-size: 44px; }
     .funnel { padding: 8px 16px 14px; }
     .checks { padding: 0 16px 14px; }
     .frow { grid-template-columns: 1fr auto; gap: 4px 12px; padding-block: 4px; }
@@ -204,7 +210,7 @@
     <div class="title">
       <span class="eyebrow">Everlog · Android · real users only</span>
       <h1>KPI Board</h1>
-      <p class="lede">The Roadmap's numbers for real new users, from the Analytics export. Baselines are 2021–2023 organic users.</p>
+      <p class="lede">The Strategy page's numbers for real users, from the Analytics export. Baselines are 2021–2023 organic users.</p>
     </div>
     <div class="stamp">
       <span>Data as of</span>
@@ -212,6 +218,20 @@
       <span>To refresh, ask Claude to “refresh the KPI dashboard”.</span>
     </div>
   </header>
+
+  <section id="north-star">
+    <div class="section-head">
+      <h2>North Star: weekly active lifters</h2>
+      <p class="lede">People with 2+ real workouts in a week (finished, 10+ minutes, 3+ sets), counted rather than a rate. Read as a 4-week rolling average of finished weeks.</p>
+    </div>
+    <div class="panel ns">
+      <div class="ns-figure" id="ns-figure"></div>
+      <div>
+        <div class="legend"><span><i style="background:var(--bar)"></i>Loyal core</span><span><i style="background:var(--series-paid)"></i>New since onboarding v1</span></div>
+        <div id="chart-north-star"></div>
+      </div>
+    </div>
+  </section>
 
   <section id="headlines">
     <div class="section-head">
@@ -352,6 +372,24 @@ function gauge(h) {
   if (h.before.rate != null) parts.push(`<circle cx="${x(h.before.rate)}" cy="22" r="5" fill="var(--text-2)" fill-opacity="0.5" stroke="var(--surface)" stroke-width="2"/>`);
   if (h.since.rate != null) parts.push(`<circle cx="${x(h.since.rate)}" cy="22" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`);
   return `<svg viewBox="0 0 ${W} 46" preserveAspectRatio="none" role="img" aria-label="${esc(h.label)}: baseline ${pct(h.baseline)}${h.target != null ? ', target ' + pct(h.target) : ''}">${parts.join('')}</svg>`;
+}
+
+function renderNorthStar() {
+  const ns = DATA.north_star;
+  const l = ns.latest;
+  $('ns-figure').innerHTML = l
+    ? `<span class="eyebrow">4 weeks to ${fmtDay(l.week)}</span><div class="ns-value">${l.avg4.toFixed(1)}</div>` +
+      `<div class="ns-split">Loyal core ${l.core_avg4.toFixed(1)} · new ${l.new_avg4.toFixed(1)}</div>` +
+      `<div class="ns-split">Counted since the week of ${fmtDay(ns.weeks[0].week)}, when set events began. The export runs about two days behind.</div>`
+    : '<p class="sub">Not enough finished weeks yet.</p>';
+  if (!ns.weeks.length) return;
+  barChart($('chart-north-star'), {
+    rows: ns.weeks, xKey: 'week', aria: 'Weekly active lifters per week, loyal core and new users', height: 180,
+    stacks: [{ key: 'core', color: 'var(--bar)' }, { key: 'new', color: 'var(--series-paid)' }],
+    xLabel: fmtDay,
+    tipHtml: (r) => `Week of <b>${fmtDay(r.week)}</b>${r.running ? ' (still running)' : ''}<br>Loyal core <b>${r.core}</b> · New <b>${r.new}</b>` +
+      (r.avg4 != null ? `<br>4-week average <b>${r.avg4.toFixed(1)}</b>` : ''),
+  });
 }
 
 function renderHeadlines() {
@@ -562,6 +600,7 @@ if (!DATA) {
   document.querySelector('.page').insertAdjacentHTML('afterbegin', '<p class="empty panel">No data. Run tools/monitoring/refresh.sh and publish out/dashboard.html.</p>');
 } else {
   renderHeader();
+  renderNorthStar();
   renderHeadlines();
   renderFunnel();
   renderPaid();
