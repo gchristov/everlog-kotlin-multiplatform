@@ -3,6 +3,7 @@
 -- A real workout is finished, lasted 10+ minutes and had 3+ sets completed. Analytics don't send a
 -- workout's length or sets, so both are worked out on the device: from its last workout_started
 -- to the workout_completed, counting the set_completed and set_group_completed events in between.
+-- App versions that never send set events (before 2.15.0) only need the 10 minutes.
 -- Real users only, with the same filters as core.sql.
 WITH excluded AS (
   SELECT DISTINCT user_pseudo_id AS device FROM `everlog-prod.analytics_173607556.events_*`
@@ -13,13 +14,16 @@ WITH excluded AS (
 ),
 ev AS (
   SELECT user_pseudo_id AS device, COALESCE(user_id, user_pseudo_id) AS lifter, event_name,
-    TIMESTAMP_MICROS(event_timestamp) AS ts, geo.country AS country,
+    TIMESTAMP_MICROS(event_timestamp) AS ts, geo.country AS country, app_info.version AS version,
     IF(event_name IN ('set_completed', 'set_group_completed'), 1, 0) AS is_set
   FROM `everlog-prod.analytics_173607556.events_*`
   WHERE platform = 'ANDROID' AND _TABLE_SUFFIX >= '20261005' AND _TABLE_SUFFIX NOT LIKE 'intraday%'
     AND event_name IN ('workout_started', 'set_completed', 'set_group_completed',
                        'workout_completed', 'workout_service_workout_completed')
     AND user_pseudo_id NOT IN (SELECT device FROM excluded)
+),
+versions_with_sets AS (
+  SELECT DISTINCT version FROM ev WHERE is_set = 1
 ),
 counted AS (
   SELECT *, SUM(is_set) OVER (PARTITION BY device ORDER BY ts ROWS UNBOUNDED PRECEDING) AS sets_so_far
@@ -39,7 +43,7 @@ real_workouts AS (
   WHERE event_name IN ('workout_completed', 'workout_service_workout_completed')
     AND IFNULL(country, '') != ''
     AND TIMESTAMP_DIFF(ts, started, SECOND) >= 600
-    AND sets_so_far - sets_at_start >= 3
+    AND (sets_so_far - sets_at_start >= 3 OR version NOT IN (SELECT version FROM versions_with_sets))
 ),
 -- New users since onboarding v1: an account registered since then, or a device with no account
 -- installed since then
