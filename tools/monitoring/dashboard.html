@@ -17,6 +17,10 @@
     --series-organic: #4b7a1d;
     --series-paid: #2a78d6;
     --bar: #6f9a43;
+    --mark-baseline: #6f7a68;
+    --mark-target: #4b7a1d;
+    --mark-before: #a2559e;
+    --mark-since: #2a78d6;
     --good: #1e7f4f;
     --warn: #9a6200;
     --crit: #b3332e;
@@ -43,6 +47,10 @@
       --series-organic: #87c252;
       --series-paid: #3987e5;
       --bar: #6f9f45;
+      --mark-baseline: #a3ad9c;
+      --mark-target: #87c252;
+      --mark-before: #d58bd0;
+      --mark-since: #4f9bf0;
       --good: #5cc28a;
       --warn: #e0a83a;
       --crit: #ec746d;
@@ -66,6 +74,10 @@
     --series-organic: #87c252;
     --series-paid: #3987e5;
     --bar: #6f9f45;
+    --mark-baseline: #a3ad9c;
+    --mark-target: #87c252;
+    --mark-before: #d58bd0;
+    --mark-since: #4f9bf0;
     --good: #5cc28a;
     --warn: #e0a83a;
     --crit: #ec746d;
@@ -111,7 +123,6 @@
   .metrics-head { display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(220px, 1.6fr) minmax(120px, 0.8fr) minmax(150px, 1fr); gap: 24px; padding: 12px 20px 0; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-2); font-size: 12px; align-items: center; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-  .legend i.tick { width: 2px; height: 12px; border-radius: 1px; }
 
   .pill { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--body); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
   .pill svg { width: 12px; height: 12px; flex: none; }
@@ -155,11 +166,11 @@
   .ns-figure { display: grid; gap: 6px; }
   .ns-value { font: 600 56px/1 var(--display); font-variant-numeric: tabular-nums; }
   .ns-split { color: var(--text-2); font-size: 13px; }
-  .chart svg { display: block; width: 100%; overflow: visible; }
-  .chart svg text { fill: var(--muted); font: 11px var(--mono); }
-  .chart .grid { stroke: var(--line); stroke-width: 1; }
-  .chart .marker { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-  .chart .marker-label { fill: var(--text-2); font-size: 10px; }
+  svg.bars { display: block; width: 100%; overflow: visible; }
+  svg.bars text { fill: var(--muted); font: 11px var(--mono); }
+  .bars .grid { stroke: var(--line); stroke-width: 1; }
+  .bars .marker { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+  .bars .marker-label { fill: var(--text-2); font-size: 10px; }
   .hit { fill: transparent; cursor: default; }
   .hit:hover + .hover-band, .hover-band.on { opacity: 1; }
   .hover-band { fill: var(--surface-2); opacity: 0; pointer-events: none; }
@@ -236,16 +247,15 @@
   <section id="headlines">
     <div class="section-head">
       <h2>Headline metrics</h2>
-      <p class="lede" id="headlines-lede"></p>
     </div>
     <div class="panel">
       <div class="metrics-head">
         <span class="eyebrow">Metric</span>
         <div class="legend" aria-label="Gauge legend">
-          <span><i class="tick" style="background:var(--muted)"></i>Baseline</span>
-          <span><i class="tick" style="background:var(--accent)"></i>Target</span>
-          <span><i style="background:var(--text-2);opacity:.5"></i>2026 before v1</span>
-          <span><i style="background:var(--accent)"></i>Since v1</span>
+          <span><i style="background:var(--mark-baseline)"></i>Baseline</span>
+          <span><i style="background:var(--mark-target)"></i>Target</span>
+          <span><i style="background:var(--mark-before)"></i>2026 before v1</span>
+          <span><i style="background:var(--mark-since)"></i>Since v1</span>
         </div>
         <span class="eyebrow">2026 before v1</span>
         <span class="eyebrow">Since onboarding v1</span>
@@ -363,14 +373,15 @@ function gauge(h) {
   const W = 300, x = (v) => 4 + (v / max) * (W - 8);
   const parts = [];
   parts.push(`<rect x="4" y="19" width="${W - 8}" height="6" rx="3" fill="var(--surface-2)"/>`);
-  parts.push(`<line x1="${x(h.baseline)}" x2="${x(h.baseline)}" y1="12" y2="32" stroke="var(--muted)" stroke-width="2"/>`);
-  parts.push(`<text x="${x(h.baseline)}" y="44" text-anchor="middle" fill="var(--muted)" style="font:10px var(--mono)">${pct(h.baseline)}</text>`);
+  const dot = (v, color) => `<circle cx="${x(v)}" cy="22" r="5.5" fill="${color}" stroke="var(--surface)" stroke-width="2"/>`;
+  parts.push(`<text x="${x(h.baseline)}" y="44" text-anchor="middle" fill="var(--mark-baseline)" style="font:10px var(--mono)">${pct(h.baseline)}</text>`);
+  parts.push(dot(h.baseline, 'var(--mark-baseline)'));
   if (h.target != null) {
-    parts.push(`<line x1="${x(h.target)}" x2="${x(h.target)}" y1="12" y2="32" stroke="var(--accent)" stroke-width="2"/>`);
-    parts.push(`<text x="${x(h.target)}" y="9" text-anchor="middle" fill="var(--accent)" style="font:10px var(--mono)">${pct(h.target)}</text>`);
+    parts.push(`<text x="${x(h.target)}" y="9" text-anchor="middle" fill="var(--mark-target)" style="font:10px var(--mono)">${pct(h.target)}</text>`);
+    parts.push(dot(h.target, 'var(--mark-target)'));
   }
-  if (h.before.rate != null) parts.push(`<circle cx="${x(h.before.rate)}" cy="22" r="5" fill="var(--text-2)" fill-opacity="0.5" stroke="var(--surface)" stroke-width="2"/>`);
-  if (h.since.rate != null) parts.push(`<circle cx="${x(h.since.rate)}" cy="22" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`);
+  if (h.before.rate != null) parts.push(dot(h.before.rate, 'var(--mark-before)'));
+  if (h.since.rate != null) parts.push(dot(h.since.rate, 'var(--mark-since)'));
   return `<svg viewBox="0 0 ${W} 46" preserveAspectRatio="none" role="img" aria-label="${esc(h.label)}: baseline ${pct(h.baseline)}${h.target != null ? ', target ' + pct(h.target) : ''}">${parts.join('')}</svg>`;
 }
 
@@ -393,18 +404,14 @@ function renderNorthStar() {
 }
 
 function renderHeadlines() {
-  const c = DATA.counts;
-  $('headlines-lede').textContent =
-    `${c.since_v1} real new user${c.since_v1 === 1 ? '' : 's'} since onboarding v1 shipped on ${fmtDay(DATA.onboarding_v1_date)}, ` +
-    `against ${c.before_v1} in 2026 before it. Rates need ${MIN_N}+ users before they say much; until then, read the counts.`;
   $('metrics').innerHTML = DATA.headlines.map((h) => {
     const [kind, text] = status(h, h.since);
     const target = h.target != null ? `${pct(h.baseline)} → ${pct(h.target)}` : `${pct(h.baseline)} baseline`;
     return `<div class="metric">
       <div class="desc"><div class="name">${esc(h.label)}</div><div class="note">${esc(h.note)} · read ${esc(h.read_at)} · ${target}</div></div>
       <div class="gauge">${gauge(h)}</div>
-      <div><div class="cell-label phone-label">2026 before v1</div><div class="value dim num">${pct(h.before.rate)}</div><div class="count">${h.before.hit} of ${h.before.n}</div></div>
-      <div><div class="cell-label phone-label">Since v1</div><div class="value num">${pct(h.since.rate)}</div><div class="count">${h.since.hit} of ${h.since.n}</div><div style="margin-top:6px">${pill(kind, text)}</div></div>
+      <div><div class="cell-label phone-label">2026 before v1</div><div class="value dim num" style="color:var(--mark-before)">${pct(h.before.rate)}</div><div class="count">${h.before.hit} of ${h.before.n}</div></div>
+      <div><div class="cell-label phone-label">Since v1</div><div class="value num" style="color:var(--mark-since)">${pct(h.since.rate)}</div><div class="count">${h.since.hit} of ${h.since.n}</div><div style="margin-top:6px">${pill(kind, text)}</div></div>
     </div>`;
   }).join('');
 }
@@ -515,7 +522,7 @@ function barChart(el, opts) {
     const ticks = xTicks(rows.length, Math.floor(iw / 70));
     ticks.forEach((i) => out.push(`<text x="${m.l + i * band + band / 2}" y="${H - 8}" text-anchor="middle">${esc(xLabel(rows[i][xKey]))}</text>`));
     rows.forEach((r, i) => out.push(`<rect class="hit" data-i="${i}" x="${m.l + i * band}" y="${m.t}" width="${band}" height="${ih}"/>`));
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opts.aria)}">${out.join('')}</svg>`;
+    el.innerHTML = `<svg class="bars" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opts.aria)}">${out.join('')}</svg>`;
     const svg = el.firstChild;
     svg.querySelectorAll('.hit').forEach((h) => {
       const i = +h.dataset.i;
