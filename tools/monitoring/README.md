@@ -1,10 +1,10 @@
 # Monitoring
 
-The KPI dashboard shows the Roadmap's metrics for real new users, the onboarding v1 funnel, the paid test read and the loyal core. It's built from the Firebase Analytics export in BigQuery (`everlog-prod.analytics_173607556`) and published as a private claude.ai artifact:
+The KPI dashboard shows the Strategy page's North Star and metrics for real users, the onboarding v1 funnel, the paid test read and the loyal core. It's built from the Firebase Analytics export in BigQuery (`everlog-prod.analytics_173607556`) and published as a private claude.ai artifact:
 
 **https://claude.ai/artifact/TzSQGc6sBGScDHQToKyfdz**
 
-GA4's own reports count Play's test robots, sideloaded builds, reinstalls and the owner's account, so they don't show what real people do. This tool counts real users only, with the same definitions as the Funnel baseline in Notion, so its numbers can be compared against the 2021–2023 baseline. The SQL here is the only copy of these queries. The Notion pages (Funnel baseline, Roadmap, the paid test ticket) link here rather than keeping their own.
+GA4's own reports count Play's test robots, sideloaded builds, reinstalls and the owner's account, so they don't show what real people do. This tool counts real users only, with the same definitions as the Funnel baseline in Notion, so its numbers can be compared against the 2021–2023 baseline. The SQL here is the only copy of these queries. The Notion pages (Funnel baseline, Strategy, the paid test ticket) link here rather than keeping their own.
 
 ## How it works
 
@@ -86,7 +86,9 @@ Both look back 7 days: change the `INTERVAL` to look further. For one person's t
 
 ## The page, section by section
 
-**Headline metrics:** the Roadmap's metrics, comparing new users who installed in 2026 before onboarding v1 (`onboarding_v1_date` in `config.json`) with those who installed since. The status pill only judges the "since" column: on target, above baseline (between baseline and target) or below baseline.
+**North Star:** weekly active lifters, people with 2+ real workouts in a Monday-to-Sunday week, counted rather than a rate, as a 4-week rolling average of finished weeks, split into the loyal core and new users since onboarding v1 (an account registered since then, or a device with no account installed since then). A real workout is finished, lasted 10+ minutes and had 3+ sets. Analytics don't send a workout's length or sets, so both are worked out per device, from the last `workout_started` to the `workout_completed`, counting `set_completed` and `set_group_completed` in between. Set events began on 4 Oct 2026, so the series starts the week of 5 Oct.
+
+**Headline metrics:** the Strategy page's metrics, comparing new users who installed in 2026 before onboarding v1 (`onboarding_v1_date` in `config.json`) with those who installed since. The status pill only judges the "since" column: on target, above baseline (between baseline and target) or below baseline.
 
 | Metric | Counted over | Baseline → target |
 |---|---|---|
@@ -111,6 +113,7 @@ Both look back 7 days: change the `INTERVAL` to look further. For one person's t
 | File | What it does |
 |---|---|
 | `sql/new_users.sql` | One row per real new user since 2026-01-01, with the flags every new-user metric is built from |
+| `sql/north_star.sql` | Weekly active lifters per week since 5 Oct 2026, loyal core and new users |
 | `sql/core.sql` | Workouts finished and people who lifted, per week and per month since 2025 (all real users) |
 | `checks/robots.sql` | Not on the dashboard: installs per month and what each filter removes |
 | `checks/release_crashes.sql` | Not on the dashboard: crashes in the last 7 days by day, version and issue (Crashlytics) |
