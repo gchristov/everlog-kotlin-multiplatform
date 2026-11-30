@@ -44,7 +44,7 @@ place whose link is missing or empty shows no feedback link.
 - **Theme colour is set by hand.** No Google API can set a form's theme, so when a form is created, open it and set
   its colour under Customize theme (the palette icon). Syncing never changes it.
 
-Copy follows the tone of voice guide in the "Tone of voice" section of the Product market fit page in Notion.
+Copy follows the tone of voice guide in the "Tone of voice" section of the Strategy page in Notion.
 
 ## Setting it up
 
