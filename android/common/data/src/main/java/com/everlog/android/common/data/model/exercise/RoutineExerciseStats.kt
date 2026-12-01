@@ -13,8 +13,6 @@ fun RoutineExerciseDto.getName(): String? = exercise!!.name
 
 fun RoutineExerciseDto.getCategory(): String? = exercise!!.category
 
-fun RoutineExerciseDto.isLowerBody(): Boolean = exercise!!.isLowerBody()
-
 // The sets with reps or a time done, leaving out the ones saved as skipped
 fun RoutineExerciseDto.getSetsWithData(): List<SetDto> = sets.filter { !it.isWithoutData() }
 

@@ -2,6 +2,7 @@ package com.everlog.android.plan.ui
 
 import android.content.Context
 import com.everlog.android.auth.data.UserSession
+import com.everlog.android.auth.data.isPro
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.ProBuy
 

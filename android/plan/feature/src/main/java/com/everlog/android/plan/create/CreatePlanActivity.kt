@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.everlog.android.auth.data.isPro
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.R as MvpR

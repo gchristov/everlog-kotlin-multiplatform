@@ -1,5 +1,6 @@
 package com.everlog.data.datastores
 
+import com.everlog.android.auth.data.isPro
 import com.everlog.application.EverlogApplication
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager

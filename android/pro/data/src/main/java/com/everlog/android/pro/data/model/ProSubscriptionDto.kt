@@ -1,11 +1,8 @@
 package com.everlog.android.pro.data.model
 
-import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.Purchase.PurchaseState
 import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.firebase.FirestoreFields
-import com.everlog.android.common.kotlin.calendarDaysDifference
-import com.everlog.android.common.kotlin.timestampWithAddedDays
 import java.io.Serializable
 import java.util.*
 
@@ -62,54 +59,5 @@ data class ProSubscriptionDto (
         map["acknowledged"] = acknowledged
         map["autoRenewing"] = autoRenewing
         return map
-    }
-
-    fun makeActive(purchase: Purchase, skuDetails: ProSkuDetails?) {
-        if (freeTrialEndDate <= 0 && (skuDetails?.freeTrialDays() ?: 0) > 0) {
-            // Only set free trial once per user
-            freeTrialEndDate = Date().timestampWithAddedDays(skuDetails?.freeTrialDays() ?: 0)
-        }
-        active = true
-        orderId = purchase.orderId
-        purchaseTime = purchase.purchaseTime
-        purchaseToken = purchase.purchaseToken
-        purchaseState = purchase.purchaseState
-        signature = purchase.signature
-        sku = /*purchase.sku*/ ""
-        acknowledged = purchase.isAcknowledged
-        autoRenewing = purchase.isAutoRenewing
-    }
-
-    fun makeInactive() {
-        active = false
-        orderId = null
-        purchaseTime = 0L
-        purchaseToken = null
-        purchaseState = PurchaseState.UNSPECIFIED_STATE
-        signature = null
-        sku = null
-        acknowledged = false
-        autoRenewing = false
-    }
-
-    fun isPro(): Boolean {
-        return isProWithinFreeTrial() || isProPurchased()
-    }
-
-    fun isProWithinFreeTrial(): Boolean {
-        return proFreeTrialDaysRemaining() >= 0
-    }
-
-    fun proFreeTrialDaysRemaining(): Int {
-        return Date().calendarDaysDifference(Date(freeTrialEndDate))
-    }
-
-    private fun isProPurchased(): Boolean {
-        return active
-                && orderId != null
-                && purchaseTime > 0
-                && purchaseToken != null
-                && signature != null
-                && sku != null
     }
 }
