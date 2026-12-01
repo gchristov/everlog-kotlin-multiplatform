@@ -6,8 +6,8 @@ import com.everlog.android.template.data.getExerciseUuids
 import com.everlog.android.template.data.resolveExercises
 
 /**
- * Shows a routine's exercises (a workout's are in its routine) as they are now, e.g. renamed or with a new image, rather than the copies
- * saved in it. One the lookup doesn't have keeps its saved copy.
+ * Shows a routine's exercises as they are now, e.g. renamed or with a new image, rather than the copies saved in it.
+ * One the lookup doesn't have keeps its saved copy. A workout's exercises are in its routine.
  */
 class RoutineDecorator(private val lookup: ExerciseLookup = exerciseLookup.value) {
 
