@@ -14,7 +14,7 @@ import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.mvp.util.KeyboardUtils
 import com.everlog.android.common.navigation.Navigator
-import com.everlog.android.common.navigation.TemplatePicker
+import com.everlog.android.template.data.navigation.TemplatePicker
 import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.plan.data.addNewWeek
 import com.everlog.android.plan.duplicatePreviousWeek

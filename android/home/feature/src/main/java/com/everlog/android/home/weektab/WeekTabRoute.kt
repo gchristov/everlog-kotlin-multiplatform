@@ -21,13 +21,13 @@ import com.everlog.android.common.navigation.PlanCongratulations
 import com.everlog.android.common.navigation.PlanDetails
 import com.everlog.android.common.navigation.PlayStoreListing
 import com.everlog.android.common.navigation.SetSuggestions
-import com.everlog.android.common.navigation.StartWorkoutConfirmation
-import com.everlog.android.common.navigation.TemplateDetails
 import com.everlog.android.common.navigation.WebLink
 import com.everlog.android.home.HomeGraph
 import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.model.HomeNotification
+import com.everlog.android.template.data.navigation.TemplateDetails
+import com.everlog.android.workout.data.navigation.StartWorkoutConfirmation
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
 

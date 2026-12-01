@@ -1,8 +1,8 @@
 package com.everlog.android.common.navigation
 
-data object ProBuy : Destination
+data object ProBuy : CommonDestination
 
-data object ProBuyOrManage : Destination
+data object ProBuyOrManage : CommonDestination
 
 // The congratulations screen after buying Pro
-data object ProCongratulations : Destination
+data object ProCongratulations : CommonDestination

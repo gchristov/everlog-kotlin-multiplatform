@@ -11,6 +11,8 @@ android {
 
 dependencies {
     implementation(projects.android.plan.data)
+    // Picks and shows templates for the plan's days
+    implementation(projects.android.template.data)
     implementation(projects.android.plan.ui)
     implementation(projects.android.auth.data)
     implementation(projects.android.common.mvp)

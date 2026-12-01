@@ -61,7 +61,9 @@ import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.formatWeight
 import com.everlog.android.common.kotlin.format.unitLabel
 import com.everlog.android.common.kotlin.format.unitName
-import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.exercise.data.navigation.ExerciseTab
+import com.everlog.android.workout.R
+import com.everlog.android.workout.setsuggestions.SetSuggestion
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
@@ -78,11 +80,9 @@ import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableActions
 import com.everlog.android.workoutbuilder.ui.exercisetable.TableView
 import com.everlog.android.workoutbuilder.ui.exercisetable.exerciseName
 import com.everlog.android.workoutbuilder.ui.exercisetable.focusLabel
-import com.everlog.android.workout.R
-import com.everlog.android.workout.setsuggestions.SetSuggestion
-import kotlin.math.roundToInt
 import kotlinx.coroutines.android.awaitFrame
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
  * Renders the view-model's state and forwards what's tapped and typed to it.

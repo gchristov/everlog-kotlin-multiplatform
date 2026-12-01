@@ -7,6 +7,5 @@ android {
 }
 
 dependencies {
-    // Destinations carry the shared models screens are opened with
-    api(projects.android.common.data)
+    implementation(libs.androidx.annotation)
 }

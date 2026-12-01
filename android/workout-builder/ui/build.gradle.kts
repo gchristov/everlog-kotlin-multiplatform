@@ -14,7 +14,7 @@ dependencies {
     // design system elements, so screens using it see all three
     api(projects.android.workoutBuilder.data)
     api(projects.android.common.compose)
-    api(projects.android.common.navigation)
+    api(projects.android.exercise.data)
     // The old routine and workout details screens' exercise summary
     implementation(projects.android.common.mvp)
     implementation(projects.android.workout.data)

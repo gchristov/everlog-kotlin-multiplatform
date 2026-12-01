@@ -13,13 +13,13 @@ import com.everlog.android.common.mvp.CommonMvp
 import com.everlog.android.common.mvp.activity.SignedInComposeActivity
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.NewPlan
-import com.everlog.android.common.navigation.ResumeWorkout
 import com.everlog.android.common.navigation.StartEmptyWorkout
-import com.everlog.android.common.navigation.StartWorkoutConfirmation
-import com.everlog.android.common.navigation.TemplateEditor
-import com.everlog.android.common.navigation.TemplatePicker
 import com.everlog.android.home.HomeGraph
 import com.everlog.android.home.HomeScreenNames
+import com.everlog.android.template.data.navigation.TemplateEditor
+import com.everlog.android.template.data.navigation.TemplatePicker
+import com.everlog.android.workout.data.navigation.ResumeWorkout
+import com.everlog.android.workout.data.navigation.StartWorkoutConfirmation
 import kotlinx.coroutines.Dispatchers
 
 // Home (HomeScreen), which the navigator opens for Home

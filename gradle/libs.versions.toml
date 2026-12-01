@@ -12,6 +12,7 @@ firebasePerfPlugin = "2.0.2"
 
 # Libraries
 junit = "4.13.2"
+androidxAnnotation = "1.7.0"
 androidxTestRunner = "1.7.0"
 espresso = "3.7.0"
 androidxTestExtJunit = "1.2.1"
@@ -97,6 +98,7 @@ metro-gradlePlugin = { group = "dev.zacsweers.metro", name = "gradle-plugin", ve
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 kotlin-test-junit = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit", version.ref = "kotlin" }
+androidx-annotation = { group = "androidx.annotation", name = "annotation", version.ref = "androidxAnnotation" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }
 androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "androidxTestRules" }

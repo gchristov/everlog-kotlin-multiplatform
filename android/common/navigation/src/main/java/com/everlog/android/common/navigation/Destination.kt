@@ -3,11 +3,16 @@ package com.everlog.android.common.navigation
 import android.app.Activity
 import android.content.Intent
 
-// A screen another feature or the app opens. A screen opened only from inside its own feature isn't one.
-sealed interface Destination
+// A screen another feature or the app opens. A screen opened only from inside its own feature isn't one. Each
+// module's destinations are a sealed family of their own (CommonDestination, TemplateDestination and so on), as a
+// sealed type can't be extended from another module, so RealNavigator handles every destination of each family.
+interface Destination
+
+// The destinations of screens that carry only common things
+sealed interface CommonDestination : Destination
 
 // A screen that hands something back, read with its [screenResult]
-sealed interface ResultDestination<R : Any> : Destination {
+interface ResultDestination<R : Any> : Destination {
     val screenResult: ScreenResult<R>
 }
 
@@ -31,4 +36,4 @@ object NavigationExtras {
 }
 
 @Suppress("DEPRECATION", "UNCHECKED_CAST")
-internal fun <T> Intent?.serializable(key: String): T? = this?.getSerializableExtra(key) as? T
+fun <T> Intent?.serializable(key: String): T? = this?.getSerializableExtra(key) as? T

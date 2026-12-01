@@ -16,10 +16,10 @@ import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.CommonMvp
 import com.everlog.android.common.mvp.MvpBroadcasts
-import com.everlog.android.common.navigation.WorkoutDetails
 import com.everlog.android.history.ui.HistoryGraph
 import com.everlog.android.history.ui.HistoryScreenNames
 import com.everlog.android.history.ui.R
+import com.everlog.android.workout.data.navigation.WorkoutDetails
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
 

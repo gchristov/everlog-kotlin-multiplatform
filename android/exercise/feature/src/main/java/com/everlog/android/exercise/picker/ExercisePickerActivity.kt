@@ -12,7 +12,6 @@ import com.everlog.android.common.compose.CommonComposeActivity
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
-import com.everlog.android.common.navigation.SetTypePicker
 import com.everlog.android.common.navigation.launcher
 import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.exercise.ExerciseExtras
@@ -20,8 +19,9 @@ import com.everlog.android.exercise.ExerciseGraph
 import com.everlog.android.exercise.R
 import com.everlog.android.exercise.create.CreateExerciseActivity
 import com.everlog.android.exercise.data.model.library.toELExercise
-import com.everlog.android.exercise.page.ExercisePageTab
 import com.everlog.android.exercise.page.ExercisePageActivity
+import com.everlog.android.exercise.page.ExercisePageTab
+import com.everlog.android.workoutbuilder.data.navigation.SetTypePicker
 import kotlinx.coroutines.Dispatchers
 
 /**

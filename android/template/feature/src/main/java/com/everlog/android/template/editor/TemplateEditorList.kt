@@ -29,7 +29,7 @@ import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.formatClock
-import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.R
 
 /**

@@ -2,10 +2,10 @@ package com.everlog.android.workout.details;
 
 import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
-import com.everlog.android.common.navigation.ExerciseDetails;
-import com.everlog.android.common.navigation.ShareWorkout;
-import com.everlog.android.common.navigation.RatePrompt;
-import com.everlog.android.common.navigation.ExerciseGroupsEditor;
+import com.everlog.android.exercise.data.navigation.ExerciseDetails;
+import com.everlog.android.workout.data.navigation.ShareWorkout;
+import com.everlog.android.workout.data.navigation.RatePrompt;
+import com.everlog.android.workoutbuilder.data.navigation.ExerciseGroupsEditor;
 import com.everlog.android.common.navigation.NavigatorKt;
 import com.everlog.android.common.navigation.Navigator;
 import com.everlog.android.template.data.session.OngoingPlanRepository;
@@ -28,7 +28,7 @@ import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.common.kotlin.Utils;
 import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter;
-import com.everlog.android.common.navigation.ExerciseTab;
+import com.everlog.android.exercise.data.navigation.ExerciseTab;
 import com.google.firebase.firestore.SetOptions;
 
 import org.apache.commons.lang3.SerializationUtils;
