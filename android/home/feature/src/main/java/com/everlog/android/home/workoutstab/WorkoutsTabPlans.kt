@@ -4,6 +4,8 @@ import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.PlanWithRoutines
 import com.everlog.android.plan.data.currentWeek
+import com.everlog.android.plan.data.getProgress
+import com.everlog.android.plan.data.getRoutinesToResolve
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.nextStep
 
