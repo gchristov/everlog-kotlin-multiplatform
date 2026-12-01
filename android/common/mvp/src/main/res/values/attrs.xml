@@ -16,8 +16,4 @@
         <attr name="evActionText" format="string"/>
         <attr name="evActionSecondaryText" format="string"/>
     </declare-styleable>
-    <declare-styleable name="FooterView">
-        <attr name="fvTitle" format="string"/>
-        <attr name="fvLink" format="string"/>
-    </declare-styleable>
 </resources>
