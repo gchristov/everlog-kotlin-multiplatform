@@ -89,10 +89,10 @@ interface ExerciseRepository {
 
     /**
      * Saves one of the user's own exercises, merged into the stored one. It doesn't wait for the server: Firestore
-     * puts it in the cache straight away and saves it on the server once online, and the screens saving exercises
-     * don't wait for it. Nothing is saved during a Firebase Test Lab run.
+     * puts it in the cache straight away and saves it on the server once online, so it fails only when the save
+     * can't start, e.g. with no user. Nothing is saved during a Firebase Test Lab run.
      */
-    fun saveOwnExercise(exercise: ELExercise)
+    fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit>
 
     companion object {
         const val ServerTimeout = 5_000L
@@ -180,10 +180,10 @@ class RealExerciseRepository(
         }
     }
 
-    override fun saveOwnExercise(exercise: ELExercise) {
+    override fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit> = Either.catch {
         if (CommonData.dependencies.isTestLabRun()) {
             Timber.tag(TAG).w("Not saving an exercise in a Firebase Test Lab run")
-            return
+            return@catch
         }
         FirestorePaths.exercises(session.requireUserId()).document(exercise.documentId())
             .set(exercise.asMap(), SetOptions.merge())

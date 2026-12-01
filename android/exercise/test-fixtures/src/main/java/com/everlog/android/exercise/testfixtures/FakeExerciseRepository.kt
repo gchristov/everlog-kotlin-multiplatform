@@ -66,9 +66,12 @@ class FakeExerciseRepository(
         return deleteResult
     }
 
+    var saveResult: Either<Throwable, Unit> = Either.Right(Unit)
+
     val savedExercises = mutableListOf<ELExercise>()
 
-    override fun saveOwnExercise(exercise: ELExercise) {
+    override fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit> {
         savedExercises += exercise
+        return saveResult
     }
 }
