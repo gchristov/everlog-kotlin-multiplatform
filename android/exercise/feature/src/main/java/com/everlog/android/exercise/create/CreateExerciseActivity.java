@@ -146,7 +146,7 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
 
     @Override
     public void setExerciseImage(ExerciseDto exercise) {
-        binding.exerciseImg.setExercise(exercise);
+        binding.exerciseImg.setExercise(exercise.getName(), exercise.getImageUrl());
         binding.photoPrompt.setVisibility(exercise.getImageUrl() != null ? View.GONE : View.VISIBLE);
     }
 

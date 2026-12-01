@@ -12,8 +12,6 @@ import android.widget.LinearLayout;
 import com.amulyakhare.textdrawable.TextDrawable;
 import com.christophesmet.android.views.maskableframelayout.MaskableFrameLayout;
 import com.everlog.android.common.mvp.R;
-import com.everlog.android.common.data.model.exercise.ExerciseDto;
-import com.everlog.android.common.data.model.exercise.ExerciseSuggestion;
 import com.everlog.android.common.mvp.util.GlideImages;
 
 import androidx.annotation.Nullable;
@@ -60,30 +58,19 @@ public class ExerciseImageView extends LinearLayout {
         setupLayout(attrs, defStyle);
     }
 
-    public void setExercise(ExerciseDto exercise) {
-        if (TextUtils.isEmpty(exercise.getImageUrl())) {
+    // The exercise's image, or the first letter of its name when it has none
+    public void setExercise(@Nullable String name, @Nullable String imageUrl) {
+        if (TextUtils.isEmpty(imageUrl)) {
             mImageView.setImageDrawable(null);
-            if (!TextUtils.isEmpty(exercise.getName()) && mShowLetter) {
+            if (!TextUtils.isEmpty(name) && mShowLetter) {
                 mImageView.setImageDrawable(TextDrawable.builder()
                         .beginConfig()
                         .textColor(ContextCompat.getColor(getContext(), com.everlog.android.common.design.R.color.background_base))
                         .endConfig()
-                        .buildRect(exercise.getFirstChar(), Color.WHITE));
+                        .buildRect(name.substring(0, 1), Color.WHITE));
             }
         } else {
-            GlideImages.loadImage(exercise.getImageUrl(), mImageView);
-        }
-        setVisibility(View.VISIBLE);
-    }
-
-    public void setExercise(ExerciseSuggestion exercise) {
-        mImageView.setImageDrawable(null);
-        if (!TextUtils.isEmpty(exercise.getName()) && mShowLetter) {
-            mImageView.setImageDrawable(TextDrawable.builder()
-                    .beginConfig()
-                    .textColor(ContextCompat.getColor(getContext(), com.everlog.android.common.design.R.color.background_base))
-                    .endConfig()
-                    .buildRect(exercise.getFirstChar(), Color.WHITE));
+            GlideImages.loadImage(imageUrl, mImageView);
         }
         setVisibility(View.VISIBLE);
     }

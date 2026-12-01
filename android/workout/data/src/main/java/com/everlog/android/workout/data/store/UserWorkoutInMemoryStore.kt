@@ -19,7 +19,7 @@ class UserWorkoutInMemoryStore : InMemoryDocumentStore<WorkoutDto>() {
     }
 
     override fun decorateItem(item: WorkoutDto) {
-        RoutineDecorator().decorate(item)
+        item.routine?.let { RoutineDecorator().decorate(it) }
     }
 
     override fun getDocumentStoreItemLoadedEvent(item: WorkoutDto?,

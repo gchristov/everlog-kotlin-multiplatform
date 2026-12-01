@@ -662,7 +662,7 @@ class ExerciseGroupCreateAdapter {
 
         private fun renderExercise() {
             binding.exerciseName.text = item.getName()
-            binding.exerciseImg.setExercise(item.exercise)
+            binding.exerciseImg.setExercise(item.exercise?.name, item.exercise?.imageUrl)
             binding.exerciseImg.applyMask(DesignR.drawable.mask_circle)
         }
 

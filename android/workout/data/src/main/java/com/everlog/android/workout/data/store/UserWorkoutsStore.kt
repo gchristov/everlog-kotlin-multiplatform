@@ -29,7 +29,7 @@ class UserWorkoutsStore(private val session: UserSession) : FirestoreCollectionS
     }
 
     override fun decorateItem(item: WorkoutDto) {
-        RoutineDecorator().decorate(item)
+        item.routine?.let { RoutineDecorator().decorate(it) }
     }
 
     // Events
