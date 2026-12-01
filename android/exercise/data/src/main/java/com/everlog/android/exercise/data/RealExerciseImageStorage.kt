@@ -3,9 +3,7 @@ package com.everlog.android.exercise.data
 import android.net.Uri
 import com.everlog.android.common.data.model.exercise.ELExercise
 import com.everlog.android.common.persistence.PreferencesManager
-import com.everlog.android.exercise.data.store.ExerciseStores
 import com.google.android.gms.tasks.Task
-import com.google.firebase.firestore.SetOptions
 import com.google.firebase.storage.FirebaseStorage
 import com.google.firebase.storage.StorageReference
 import com.google.firebase.storage.UploadTask
@@ -21,7 +19,10 @@ import timber.log.Timber
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<ExerciseImageStorage>())
 @Inject
-class RealExerciseImageStorage(private val copies: ExerciseCopies) : PreferencesManager(), ExerciseImageStorage {
+class RealExerciseImageStorage(
+    private val repository: ExerciseRepository,
+    private val copies: ExerciseCopies,
+) : PreferencesManager(), ExerciseImageStorage {
 
     private companion object {
         const val TAG = "ExerciseImageStorage"
@@ -98,7 +99,7 @@ class RealExerciseImageStorage(private val copies: ExerciseCopies) : Preferences
                 .addOnSuccessListener { uri: Uri ->
                     // Set the image url to the exercise and refresh Firestore.
                     exercise.imageUrl = uri.toString()
-                    ExerciseStores.exerciseStore().create(exercise, SetOptions.merge())
+                    repository.saveOwnExercise(exercise)
                     Timber.tag(TAG).i("Updated exercise image in Firestore")
                     copies.update(exercise)
                 }

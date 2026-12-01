@@ -6,8 +6,8 @@ import com.everlog.android.common.data.CommonData
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.kotlin.di.GraphOwner
 import com.everlog.android.common.mvp.CommonMvp
-import com.everlog.android.exercise.data.store.ExerciseStores
 import com.everlog.android.plan.data.store.PlanStores
+import com.everlog.android.template.data.store.ELRoutineDecorator
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.workout.data.store.WorkoutStores
 import com.everlog.application.features.AppCommonDataDependencies
@@ -34,8 +34,7 @@ class ELApplication : Application(), GraphOwner {
         graph = createGraphFactory<AppGraph.Factory>().create(this)
         CommonData.dependencies = AppCommonDataDependencies()
         AuthStores.session = graph.userSession
-        ExerciseStores.session = graph.userSession
-        ExerciseStores.lookup = lazy {
+        ELRoutineDecorator.exerciseLookup = lazy {
             graph.exerciseLookup.apply {
                 onLateArrival {
                     TemplateStores.redecorate()

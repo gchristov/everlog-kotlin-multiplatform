@@ -65,4 +65,10 @@ class FakeExerciseRepository(
         deletedExercises += uuid
         return deleteResult
     }
+
+    val savedExercises = mutableListOf<ELExercise>()
+
+    override fun saveOwnExercise(exercise: ELExercise) {
+        savedExercises += exercise
+    }
 }
