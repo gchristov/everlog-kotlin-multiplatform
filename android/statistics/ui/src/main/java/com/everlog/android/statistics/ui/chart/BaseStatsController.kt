@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.chart
+package com.everlog.android.statistics.ui.chart
 
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.RangeType

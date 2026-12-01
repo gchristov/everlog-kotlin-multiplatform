@@ -5,7 +5,7 @@ import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.set.isComplete
+import com.everlog.android.workoutbuilder.data.isComplete
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

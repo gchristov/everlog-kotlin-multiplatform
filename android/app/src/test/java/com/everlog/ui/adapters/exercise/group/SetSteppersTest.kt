@@ -1,10 +1,10 @@
 package com.everlog.ui.adapters.exercise.group
 
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.getWeight
-import com.everlog.android.common.data.model.set.isWeightEntered
-import com.everlog.android.common.data.model.set.updateWeight
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workoutbuilder.data.getWeight
+import com.everlog.android.workoutbuilder.data.isWeightEntered
+import com.everlog.android.workoutbuilder.data.updateWeight
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

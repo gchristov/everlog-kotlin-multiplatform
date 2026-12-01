@@ -6,7 +6,7 @@ import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.common.mvp.list.ExerciseGroupSummaryAdapter
+import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter
 import com.everlog.android.common.navigation.ExerciseDetails
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.StartWorkout

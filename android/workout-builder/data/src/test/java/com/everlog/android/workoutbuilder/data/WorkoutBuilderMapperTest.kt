@@ -5,7 +5,6 @@ import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.isRepBased
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
@@ -14,6 +13,7 @@ import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
+import com.everlog.android.workoutbuilder.data.isRepBased
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import org.junit.Test

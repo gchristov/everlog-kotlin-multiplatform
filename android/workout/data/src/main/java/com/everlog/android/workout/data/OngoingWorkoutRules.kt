@@ -1,13 +1,13 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.exercise.getExercisesForSetIndex
-import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.isComplete
-import com.everlog.android.common.data.model.set.isRepsEntered
-import com.everlog.android.common.data.model.set.isRequiredRepsEntered
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
+import com.everlog.android.workoutbuilder.data.getTotalSetsCount
+import com.everlog.android.workoutbuilder.data.isComplete
+import com.everlog.android.workoutbuilder.data.isRepsEntered
+import com.everlog.android.workoutbuilder.data.isRequiredRepsEntered
 
 /**
  * The next set to perform: the first incomplete one after the most recently completed set, so

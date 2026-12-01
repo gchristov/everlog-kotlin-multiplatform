@@ -1,18 +1,18 @@
 package com.everlog.ui.adapters.exercise.group
 
-import com.everlog.android.common.data.model.exercise.getExercisesForSetIndex
-import com.everlog.android.common.data.model.exercise.getName
-import com.everlog.android.common.data.model.exercise.getSetType
-import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.getWeight
-import com.everlog.android.common.data.model.set.isComplete
-import com.everlog.android.common.data.model.set.isRepsEntered
-import com.everlog.android.common.data.model.set.isRequiredRepsEntered
-import com.everlog.android.common.data.model.set.isTimeBased
-import com.everlog.android.common.data.model.set.isWeightEntered
 import com.everlog.android.common.navigation.ExerciseDetails
 import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
+import com.everlog.android.workoutbuilder.data.getName
+import com.everlog.android.workoutbuilder.data.getSetType
+import com.everlog.android.workoutbuilder.data.getTotalSetsCount
+import com.everlog.android.workoutbuilder.data.getWeight
+import com.everlog.android.workoutbuilder.data.isComplete
+import com.everlog.android.workoutbuilder.data.isRepsEntered
+import com.everlog.android.workoutbuilder.data.isRequiredRepsEntered
+import com.everlog.android.workoutbuilder.data.isTimeBased
+import com.everlog.android.workoutbuilder.data.isWeightEntered
 import com.everlog.application.EverlogApplication
 import android.text.Editable
 import android.text.TextUtils
@@ -53,7 +53,7 @@ import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.utils.Throttler
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.mvp.util.ViewUtils
-import com.everlog.android.common.mvp.view.renderCompleteSetSummary
+import com.everlog.android.workoutbuilder.ui.summary.renderCompleteSetSummary
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import rx.Observable
 import com.everlog.android.common.design.R as DesignR

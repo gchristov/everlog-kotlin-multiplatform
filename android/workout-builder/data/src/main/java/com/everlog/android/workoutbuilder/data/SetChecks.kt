@@ -1,4 +1,6 @@
-package com.everlog.android.common.data.model.set
+package com.everlog.android.workoutbuilder.data
+
+import com.everlog.android.common.data.model.set.SetDto
 
 fun SetDto.isRequiredRepsEntered(): Boolean = getRequiredReps() > 0
 

@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.list
+package com.everlog.android.workoutbuilder.ui.summary
 
 import android.content.Context
 import android.graphics.Typeface
@@ -13,24 +13,24 @@ import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.getName
-import com.everlog.android.common.data.model.exercise.getSetType
-import com.everlog.android.common.data.model.exercise.getTotalReps
-import com.everlog.android.common.data.model.exercise.getTotalTimeSeconds
-import com.everlog.android.common.data.model.exercise.getTotalWeight
 import com.everlog.android.common.mvp.R
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.set.summaryValues
-import com.everlog.android.common.mvp.databinding.RowExerciseGroupSummaryBinding
-import com.everlog.android.common.mvp.databinding.RowExerciseWithinSetSummaryBinding
-import com.everlog.android.common.mvp.databinding.RowSetSummaryBinding
+import com.everlog.android.workout.data.getTotalReps
+import com.everlog.android.workout.data.getTotalTimeSeconds
+import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workout.data.summaryValues
+import com.everlog.android.workoutbuilder.data.getName
+import com.everlog.android.workoutbuilder.data.getSetType
+import com.everlog.android.workoutbuilder.ui.databinding.RowExerciseGroupSummaryBinding
+import com.everlog.android.workoutbuilder.ui.databinding.RowExerciseWithinSetSummaryBinding
+import com.everlog.android.workoutbuilder.ui.databinding.RowSetSummaryBinding
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.common.kotlin.format.exerciseSummary
 import com.everlog.android.common.kotlin.format.setSummary
-import com.everlog.android.common.mvp.view.renderCompleteSetSummary
+import com.everlog.android.workoutbuilder.ui.summary.renderCompleteSetSummary
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.design.R as DesignR
@@ -70,7 +70,7 @@ class ExerciseGroupSummaryAdapter {
     inner class GroupBinder : ItemBinder<ExerciseGroupDto, GroupViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): GroupViewHolder {
-            return GroupViewHolder(inflater.inflate(R.layout.row_exercise_group_summary, parent, false))
+            return GroupViewHolder(inflater.inflate(com.everlog.android.workoutbuilder.ui.R.layout.row_exercise_group_summary, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
@@ -121,7 +121,7 @@ class ExerciseGroupSummaryAdapter {
     inner class ExerciseBinder : ItemBinder<RoutineExerciseDto, ExerciseViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): ExerciseViewHolder {
-            return ExerciseViewHolder(inflater.inflate(R.layout.row_exercise_within_set_summary, parent, false))
+            return ExerciseViewHolder(inflater.inflate(com.everlog.android.workoutbuilder.ui.R.layout.row_exercise_within_set_summary, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
@@ -192,7 +192,7 @@ class ExerciseGroupSummaryAdapter {
     inner class SetBinder : ItemBinder<SetDto, SetViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): SetViewHolder {
-            return SetViewHolder(inflater.inflate(MvpR.layout.row_set_summary, parent, false))
+            return SetViewHolder(inflater.inflate(com.everlog.android.workoutbuilder.ui.R.layout.row_set_summary, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {

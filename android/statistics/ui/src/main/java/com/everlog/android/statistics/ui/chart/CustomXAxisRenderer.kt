@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.chart.axis
+package com.everlog.android.statistics.ui.chart
 
 import android.graphics.Canvas
 import com.github.mikephil.charting.components.XAxis

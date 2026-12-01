@@ -1,5 +1,7 @@
-package com.everlog.android.common.data.model.exercise
+package com.everlog.android.workout.data
 
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.kotlin.WeightUnit

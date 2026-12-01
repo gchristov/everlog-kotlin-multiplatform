@@ -2,11 +2,11 @@ package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.set.isRepsEntered
 import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workoutbuilder.data.getTotalSetsCount
+import com.everlog.android.workoutbuilder.data.isRepsEntered
 import org.apache.commons.lang3.SerializationUtils
 
 // Maps the ongoing workout between WorkoutDto and the builder's blocks. A round is the sets at the same index

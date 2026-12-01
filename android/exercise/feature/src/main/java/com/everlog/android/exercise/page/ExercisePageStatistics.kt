@@ -40,7 +40,6 @@ import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.set.getWeight
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.StatsFormatUtils
@@ -55,6 +54,7 @@ import com.everlog.android.statistics.ui.chart.StatisticsChartSizes
 import com.everlog.android.statistics.ui.chart.StatisticsLineChart
 import com.everlog.android.workout.data.exercisehistory.ExerciseStats
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
+import com.everlog.android.workoutbuilder.data.getWeight
 import org.threeten.bp.LocalDate
 
 // The range's numbers and charts, as the Activity tab's statistics page shows them, with a faded example while the

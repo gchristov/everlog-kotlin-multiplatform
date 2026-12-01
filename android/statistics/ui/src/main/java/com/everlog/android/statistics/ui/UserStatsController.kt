@@ -3,7 +3,7 @@ package com.everlog.android.statistics.ui
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.mvp.chart.BaseStatsController
+import com.everlog.android.statistics.ui.chart.BaseStatsController
 import com.everlog.android.workout.data.getCategoryCounts
 import com.everlog.android.workout.data.getDay
 import com.everlog.android.workout.data.getDurationMillis

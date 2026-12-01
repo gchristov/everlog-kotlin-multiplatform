@@ -4,6 +4,9 @@ plugins {
 
 android {
     namespace = "com.everlog.android.workoutbuilder.ui"
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -12,4 +15,7 @@ dependencies {
     api(projects.android.workoutBuilder.data)
     api(projects.android.common.compose)
     api(projects.android.common.navigation)
+    // The old routine and workout details screens' exercise summary
+    implementation(projects.android.common.mvp)
+    implementation(projects.android.workout.data)
 }

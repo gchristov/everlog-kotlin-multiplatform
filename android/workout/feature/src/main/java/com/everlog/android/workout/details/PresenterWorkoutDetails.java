@@ -28,7 +28,7 @@ import com.everlog.android.common.data.model.exercise.ExerciseGroupDto;
 import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.common.kotlin.Utils;
-import com.everlog.android.common.mvp.list.ExerciseGroupSummaryAdapter;
+import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter;
 import com.everlog.android.common.navigation.ExerciseTab;
 import com.google.firebase.firestore.SetOptions;
 

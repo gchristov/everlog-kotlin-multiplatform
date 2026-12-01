@@ -18,7 +18,7 @@ import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import com.everlog.android.common.kotlin.makeSingleLine
-import com.everlog.android.common.mvp.chart.ChartRenderer
+import com.everlog.android.statistics.ui.chart.ChartRenderer
 import com.everlog.android.statistics.data.StatsPeriod
 import com.everlog.android.statistics.ui.R
 import com.everlog.android.statistics.ui.chart.ChartLine

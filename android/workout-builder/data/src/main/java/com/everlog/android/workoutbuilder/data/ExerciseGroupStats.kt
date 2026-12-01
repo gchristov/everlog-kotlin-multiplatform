@@ -1,5 +1,8 @@
-package com.everlog.android.common.data.model.exercise
+package com.everlog.android.workoutbuilder.data
 
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetType
 
 fun ExerciseGroupDto.getSetType(): SetType = SetType.valueOf(type!!)

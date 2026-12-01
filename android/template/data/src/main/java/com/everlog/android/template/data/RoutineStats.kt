@@ -1,8 +1,8 @@
 package com.everlog.android.template.data
 
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.exercise.getExerciseUuids
-import com.everlog.android.common.data.model.exercise.getTotalSetsCount
+import com.everlog.android.workoutbuilder.data.getExerciseUuids
+import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 
 fun RoutineDto.getTotalExercises(): Int = exerciseGroups.sumOf { it.exercises.size }
 
