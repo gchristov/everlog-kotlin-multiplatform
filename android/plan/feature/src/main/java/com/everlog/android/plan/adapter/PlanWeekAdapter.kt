@@ -10,6 +10,8 @@ import androidx.core.content.ContextCompat
 import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.everlog.android.plan.R
+import com.everlog.android.plan.data.getTotalWorkouts
+import com.everlog.android.plan.data.isValid
 import com.everlog.android.plan.data.model.PlanWeekDto
 import com.everlog.android.plan.databinding.RowPlanWeekBinding
 import com.everlog.android.plan.ui.R as PlanUiR

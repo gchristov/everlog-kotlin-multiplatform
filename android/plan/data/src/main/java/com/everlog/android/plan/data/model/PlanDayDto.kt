@@ -78,13 +78,8 @@ data class PlanDayDto (
                 // If we cannot resolve the routine, clear this day
                 reset()
             }
-//            return routine != null;
         }
         return true
-    }
-
-    fun isEmpty(): Boolean {
-        return routine == null && !rest
     }
 
     private fun reset() {
