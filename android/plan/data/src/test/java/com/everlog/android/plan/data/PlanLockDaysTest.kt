@@ -1,9 +1,10 @@
-package com.everlog.android.plan.data.model
+package com.everlog.android.plan.data
 
+import com.everlog.android.plan.data.model.PlanWeekDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
-class PlanWeekDtoTest {
+class PlanLockDaysTest {
 
     @Test
     fun `days past the free ones are locked for users without Pro`() {

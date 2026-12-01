@@ -16,6 +16,11 @@ import com.everlog.android.common.mvp.util.KeyboardUtils
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.TemplatePicker
 import com.everlog.android.common.navigation.openForResult
+import com.everlog.android.plan.data.addNewWeek
+import com.everlog.android.plan.duplicatePreviousWeek
+import com.everlog.android.plan.duplicateWeek
+import com.everlog.android.plan.hasWeeksWithWorkouts
+import com.everlog.android.plan.removeWeek
 import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.plan.PlanExtras
 import com.everlog.android.plan.PlanRequestCodes

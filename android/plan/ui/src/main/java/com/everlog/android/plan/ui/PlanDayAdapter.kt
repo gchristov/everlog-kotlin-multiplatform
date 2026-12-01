@@ -13,6 +13,7 @@ import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.list.OnListItemListener
 import com.everlog.android.common.mvp.view.showPopupMenu
 import com.everlog.android.common.navigation.Navigator
+import com.everlog.android.plan.data.isEmpty
 import com.everlog.android.plan.data.model.PlanDayDto
 import com.everlog.android.plan.ui.databinding.RowPlanDayBinding
 

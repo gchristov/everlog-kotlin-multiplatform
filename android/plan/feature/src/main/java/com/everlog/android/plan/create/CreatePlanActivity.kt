@@ -30,6 +30,7 @@ import com.everlog.android.plan.R
 import com.everlog.android.plan.create.WarningNotificationView
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.databinding.ActivityPlanCreateBinding
+import com.everlog.android.plan.hasWeeksWithWorkouts
 import com.everlog.android.plan.ui.R as PlanUiR
 import com.facebook.shimmer.ShimmerFrameLayout
 import com.jakewharton.rxbinding.view.RxView

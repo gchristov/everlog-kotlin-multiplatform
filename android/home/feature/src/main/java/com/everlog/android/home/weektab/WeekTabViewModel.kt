@@ -14,6 +14,7 @@ import com.everlog.android.home.data.week.weekStats
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.plan.data.currentWeek
+import com.everlog.android.plan.data.getProgress
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.nextStep
 import com.everlog.android.plan.data.withNextDaySkipped

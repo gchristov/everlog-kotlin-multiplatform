@@ -22,6 +22,8 @@ import com.everlog.android.plan.PlanExtras
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.PlanScreenNames
 import com.everlog.android.plan.R
+import com.everlog.android.plan.data.getDaysCount
+import com.everlog.android.plan.data.isEditable
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.databinding.ActivityPlanDetailsBinding
 import com.everlog.android.plan.details.WeekDaysFragment

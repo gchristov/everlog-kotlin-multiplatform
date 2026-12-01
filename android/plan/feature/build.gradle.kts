@@ -14,6 +14,7 @@ dependencies {
     implementation(projects.android.plan.ui)
     implementation(projects.android.auth.data)
     implementation(projects.android.common.mvp)
+    implementation(libs.commons.lang3)
     implementation(libs.rxbinding)
     implementation(libs.timber)
     implementation(libs.aspect)
