@@ -1,5 +1,6 @@
 package com.everlog.android.onboarding
 
+import com.everlog.android.template.data.toDto
 import arrow.core.Either
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -268,7 +269,7 @@ class OnboardingViewModelTest {
 
         viewModel.onLooksGood()
         assertThat(viewModel.current.step).isEqualTo(OnboardingStep.Saving)
-        assertThat(routineRepository.saved).containsExactly(routines)
+        assertThat(routineRepository.saved).containsExactly(routines.map { it.toDto() })
         assertThat(viewModel.current.finished).isFalse()
 
         viewModel.onSaveShown()

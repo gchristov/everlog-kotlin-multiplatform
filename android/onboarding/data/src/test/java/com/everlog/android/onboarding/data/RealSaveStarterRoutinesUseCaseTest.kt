@@ -1,5 +1,7 @@
 package com.everlog.android.onboarding.data
 
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import arrow.core.Either
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -15,7 +17,8 @@ import java.io.IOException
 
 class RealSaveStarterRoutinesUseCaseTest {
 
-    private val routines = listOf(RoutineDto(uuid = "upper", name = "Upper"), RoutineDto(uuid = "lower", name = "Lower"))
+    private val dtos = listOf(RoutineDto(uuid = "upper", name = "Upper"), RoutineDto(uuid = "lower", name = "Lower"))
+    private val routines = dtos.map { it.toRoutine(WorkoutBuilderIds()) }
     private val repository = FakeRoutineRepository()
 
     @Test
@@ -23,7 +26,7 @@ class RealSaveStarterRoutinesUseCaseTest {
         val result = useCase(SaveStarterRoutinesUseCase.Dto(routines))
 
         assertThat(result).isEqualTo(Either.Right(Unit))
-        assertThat(repository.saved).containsExactly(routines)
+        assertThat(repository.saved).containsExactly(dtos)
     }
 
     @Test

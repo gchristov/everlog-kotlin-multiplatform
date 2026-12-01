@@ -1,5 +1,8 @@
 package com.everlog.android.onboarding
 
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.template.data.Routine
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -11,7 +14,6 @@ import arrow.core.Either
 import arrow.core.left
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.onboarding.OnboardingAnalytics
@@ -35,7 +37,7 @@ import org.junit.Test
 class OnboardingFeatureTest : FeatureTest() {
 
     private val settings = RecordingSettings()
-    private val saved = mutableListOf<List<RoutineDto>>()
+    private val saved = mutableListOf<List<Routine>>()
     private var buildFailures = 0
     private var saveFailures = 0
     private var closed = false
@@ -141,7 +143,7 @@ class OnboardingFeatureTest : FeatureTest() {
                     if (buildFailures-- > 0) return IOException("Offline").left()
                     val week = StarterRoutineGenerator.generate(dto.profile)
                     val library = week.routines.flatMap { it.exercises }.map { ExerciseDto(uuid = it.exerciseId, name = it.exerciseId) }
-                    return week.toRoutines(library, dto.createdDate).map { BuildStarterRoutinesUseCase.Result(week, it) }
+                    return week.toRoutines(library, dto.createdDate).map { routines -> BuildStarterRoutinesUseCase.Result(week, routines.map { it.toRoutine(WorkoutBuilderIds()) }) }
                 }
             },
             saveStarterRoutinesUseCase = object : SaveStarterRoutinesUseCase {

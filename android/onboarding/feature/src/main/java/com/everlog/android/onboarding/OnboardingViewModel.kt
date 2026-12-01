@@ -1,6 +1,6 @@
 package com.everlog.android.onboarding
 
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.Routine
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
@@ -258,7 +258,7 @@ class OnboardingViewModel(
         }
     }
 
-    private fun save(routines: List<RoutineDto>) {
+    private fun save(routines: List<Routine>) {
         launchCoroutine {
             saveStarterRoutinesUseCase(SaveStarterRoutinesUseCase.Dto(routines)).fold(
                 // Reported as a non-fatal. The screen offers to try again or skip.

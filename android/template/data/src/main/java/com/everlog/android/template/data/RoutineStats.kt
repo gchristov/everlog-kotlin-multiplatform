@@ -6,6 +6,8 @@ import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 
 fun RoutineDto.getTotalExercises(): Int = exerciseGroups.sumOf { it.exercises.size }
 
+fun Routine.getTotalExercises(): Int = blocks.sumOf { it.exercises.size }
+
 // Rounds: a superset's sets count once
 fun RoutineDto.getTotalSets(): Int = exerciseGroups.sumOf { it.getTotalSetsCount() }
 
