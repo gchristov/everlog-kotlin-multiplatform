@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.view
+package com.everlog.android.workoutbuilder.ui.summary
 
 import android.content.Context
 import android.graphics.Typeface

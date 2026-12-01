@@ -4,11 +4,6 @@ import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.firebase.FirestoreFields
-import com.everlog.android.common.kotlin.toDayOfMonthWithMonthOnlyTimestamp
-import com.everlog.android.common.kotlin.toDayOfMonthWithNoHourTimestamp
-import com.everlog.android.common.kotlin.toDayOfMonthWithYearOnlyTimestamp
-import org.threeten.bp.Instant
-import org.threeten.bp.ZoneId
 import java.io.Serializable
 import java.util.*
 import kotlin.collections.ArrayList
@@ -67,27 +62,5 @@ data class WorkoutDto(
 
     fun setExerciseGroups(groups: MutableList<ExerciseGroupDto>) {
         routine?.exerciseGroups = groups
-    }
-
-    // The chart's buckets, read by common:mvp's BaseStatsController until it moves to statistics:ui
-
-    fun getMonth(): Int {
-        return Instant.ofEpochMilli(completedDate).atZone(ZoneId.systemDefault()).toLocalDate().monthValue
-    }
-
-    fun getYear(): Int {
-        return Instant.ofEpochMilli(completedDate).atZone(ZoneId.systemDefault()).toLocalDate().year
-    }
-
-    fun getCompletedDateWithNoHourTimestamp(): Long {
-        return getCompletedDateAsDate().toDayOfMonthWithNoHourTimestamp()
-    }
-
-    fun getCompletedDateWithMonthOnlyTimestamp(): Long {
-        return getCompletedDateAsDate().toDayOfMonthWithMonthOnlyTimestamp()
-    }
-
-    fun getCompletedDateWithYearOnlyTimestamp(): Long {
-        return getCompletedDateAsDate().toDayOfMonthWithYearOnlyTimestamp()
     }
 }

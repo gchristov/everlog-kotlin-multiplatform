@@ -53,7 +53,7 @@ import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.utils.Throttler
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.mvp.util.ViewUtils
-import com.everlog.android.common.mvp.view.renderCompleteSetSummary
+import com.everlog.android.workoutbuilder.ui.summary.renderCompleteSetSummary
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import rx.Observable
 import com.everlog.android.common.design.R as DesignR

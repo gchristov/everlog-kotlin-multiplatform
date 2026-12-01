@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.everlog.android.common.design.R as DesignR
-import com.everlog.android.common.mvp.chart.ChartRenderer
+import com.everlog.android.statistics.ui.chart.ChartRenderer
 import com.everlog.android.statistics.ui.R
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.YAxis

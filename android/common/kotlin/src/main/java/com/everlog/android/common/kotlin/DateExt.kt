@@ -23,24 +23,6 @@ fun Date.toLocalDateTime(): LocalDateTime {
     return Instant.ofEpochMilli(this.time).atZone(ZoneId.systemDefault()).toLocalDateTime()
 }
 
-fun Date.toDayOfMonthWithNoHourTimestamp(): Long {
-    val then = this.toLocalDate()
-    return then.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-}
-
-fun Date.toDayOfMonthWithMonthOnlyTimestamp(): Long {
-    var then = this.toLocalDate()
-    then = then.withDayOfMonth(1)
-    return then.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-}
-
-fun Date.toDayOfMonthWithYearOnlyTimestamp(): Long {
-    var then = this.toLocalDate()
-    then = then.withDayOfMonth(1)
-    then = then.withMonth(1)
-    return then.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-}
-
 fun Date.isFuture(): Boolean {
     val now = this.toLocalDate()
     val then = Date().toLocalDate()

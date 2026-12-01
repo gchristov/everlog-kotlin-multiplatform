@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.chart
+package com.everlog.android.statistics.ui.chart
 
 import android.content.Context
 import android.graphics.Color
@@ -9,7 +9,7 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import android.view.View
-import com.everlog.android.common.mvp.chart.axis.CustomXAxisRenderer
+import com.everlog.android.statistics.ui.chart.CustomXAxisRenderer
 import com.github.mikephil.charting.charts.BarChart
 import com.github.mikephil.charting.charts.BarLineChartBase
 import com.github.mikephil.charting.charts.LineChart
