@@ -40,6 +40,7 @@ import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
+import com.everlog.android.common.data.model.set.getWeight
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.StatsFormatUtils

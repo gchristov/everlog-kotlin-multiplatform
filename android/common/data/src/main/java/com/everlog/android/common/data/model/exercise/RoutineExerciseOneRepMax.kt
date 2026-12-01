@@ -1,5 +1,7 @@
 package com.everlog.android.common.data.model.exercise
 
+import com.everlog.android.common.data.model.set.getWeight
+import com.everlog.android.common.data.model.set.isWeightEntered
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.estimate1RM
 

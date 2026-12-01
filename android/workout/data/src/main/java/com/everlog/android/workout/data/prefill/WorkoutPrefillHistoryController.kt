@@ -1,6 +1,12 @@
 package com.everlog.android.workout.data.prefill
 
 import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.getWeight
+import com.everlog.android.common.data.model.set.isRepsEntered
+import com.everlog.android.common.data.model.set.isRequiredRepsEntered
+import com.everlog.android.common.data.model.set.isWeightEntered
+import com.everlog.android.common.data.model.set.isWithoutData
+import com.everlog.android.common.data.model.set.updateWeight
 import timber.log.Timber
 
 class WorkoutPrefillHistoryController: BaseWorkoutPrefillController() {

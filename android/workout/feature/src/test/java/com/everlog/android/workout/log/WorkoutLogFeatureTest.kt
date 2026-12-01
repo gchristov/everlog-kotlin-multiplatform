@@ -336,7 +336,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         val finished = store.finished!!
         val bench = finished.getExerciseGroups()[1].exercises[0].sets
         assertThat(bench[0].getReps()).isEqualTo(10)
-        assertThat(bench[0].getWeightKg()).isWithin(0.01f).of(61.23f)
+        assertThat(bench[0].weight).isWithin(0.01f).of(61.23f)
         assertThat(bench[0].getCompletedDate()).isEqualTo(now)
         assertThat(bench[1].getTimeSeconds()).isEqualTo(110)
         assertThat(finished.getExerciseGroups().map { it.exercises.first().exercise?.name }).containsExactly("Cable fly", "Bench press").inOrder()

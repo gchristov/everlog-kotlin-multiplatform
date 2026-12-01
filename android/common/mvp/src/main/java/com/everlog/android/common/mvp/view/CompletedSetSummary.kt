@@ -9,6 +9,7 @@ import android.text.style.StyleSpan
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.isWithoutData
 import com.everlog.android.common.data.model.set.summaryValues
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.setSummary

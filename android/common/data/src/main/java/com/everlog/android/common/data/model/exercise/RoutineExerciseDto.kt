@@ -2,6 +2,15 @@ package com.everlog.android.common.data.model.exercise
 
 import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.clearPerformedStats
+import com.everlog.android.common.data.model.set.convertPerformedStats
+import com.everlog.android.common.data.model.set.getWeight
+import com.everlog.android.common.data.model.set.isBetterThan
+import com.everlog.android.common.data.model.set.isRepBased
+import com.everlog.android.common.data.model.set.isRepsEntered
+import com.everlog.android.common.data.model.set.isTimeBased
+import com.everlog.android.common.data.model.set.isWeightEntered
+import com.everlog.android.common.data.model.set.isWithoutData
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.kotlin.WeightUnit
 import org.apache.commons.lang3.SerializationUtils
@@ -40,32 +49,6 @@ data class RoutineExerciseDto(
         map["exercise"] = exercise?.asMap()
         map["sets"] = FirestoreDto.asMappedList(sets)
         return map
-    }
-
-    fun modifyWeight(offset: Float, setIndex: Int, unit: WeightUnit) {
-        val set: SetDto = sets[setIndex]
-        if (set.getWeight(unit) + offset <= 0) {
-            if (!set.isWeightEntered() && offset > 0) {
-                set.updateWeight(1f, unit)
-            } else {
-                set.clearWeight()
-            }
-        } else {
-            set.updateWeight(set.getWeight(unit) + offset, unit)
-        }
-    }
-
-    fun modifyReps(offset: Int, setIndex: Int) {
-        val set: SetDto = sets[setIndex]
-        if (set.getReps() + offset <= 0) {
-            if (!set.isRepsEntered() && offset > 0) {
-                set.updateReps(1)
-            } else {
-                set.clearReps()
-            }
-        } else {
-            set.updateReps(set.getReps() + offset)
-        }
     }
 
     fun duplicateSet(set: SetDto): SetDto {

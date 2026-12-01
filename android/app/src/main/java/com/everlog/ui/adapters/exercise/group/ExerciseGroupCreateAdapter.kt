@@ -1,5 +1,12 @@
 package com.everlog.ui.adapters.exercise.group
 
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.getWeight
+import com.everlog.android.common.data.model.set.isComplete
+import com.everlog.android.common.data.model.set.isRepsEntered
+import com.everlog.android.common.data.model.set.isRequiredRepsEntered
+import com.everlog.android.common.data.model.set.isTimeBased
+import com.everlog.android.common.data.model.set.isWeightEntered
 import com.everlog.android.common.navigation.ExerciseDetails
 import com.everlog.android.common.navigation.ExerciseTab
 import com.everlog.application.EverlogApplication
@@ -24,7 +31,6 @@ import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.R
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.NumberUtils
 import com.everlog.android.common.kotlin.format.FormatUtils.Companion.formatDurationShort

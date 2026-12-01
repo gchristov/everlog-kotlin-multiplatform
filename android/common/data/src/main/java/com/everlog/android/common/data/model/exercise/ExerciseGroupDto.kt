@@ -3,6 +3,9 @@ package com.everlog.android.common.data.model.exercise
 import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.set.clearWeight
+import com.everlog.android.common.data.model.set.isComplete
+import com.everlog.android.common.data.model.set.updateWeight
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.kotlin.NumberUtils
 import com.everlog.android.common.kotlin.WeightUnit

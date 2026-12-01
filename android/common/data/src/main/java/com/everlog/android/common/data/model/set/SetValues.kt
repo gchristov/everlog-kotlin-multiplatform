@@ -7,7 +7,7 @@ import com.everlog.android.common.kotlin.format.SetValues
  * not entered yet shows the template's target instead.
  */
 fun SetDto.summaryValues(useTemplate: Boolean): SetValues {
-    val weightKg = getWeightKg()?.takeIf { isWeightEntered() }
+    val weightKg = weight?.takeIf { isWeightEntered() }
     return when {
         isRepBased() -> SetValues(reps = if (isRepsEntered() || !useTemplate) getReps() else getRequiredReps(), weightKg = weightKg)
         isTimeBased() -> SetValues(timeSeconds = if (isTimeEntered() || !useTemplate) getTimeSeconds() else getRequiredTimeSeconds(), weightKg = weightKg)

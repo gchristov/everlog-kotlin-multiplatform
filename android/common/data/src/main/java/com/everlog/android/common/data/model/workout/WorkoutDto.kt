@@ -6,6 +6,10 @@ import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.getWeight
+import com.everlog.android.common.data.model.set.isComplete
+import com.everlog.android.common.data.model.set.isRepsEntered
+import com.everlog.android.common.data.model.set.isRequiredRepsEntered
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.isSameDay
