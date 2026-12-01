@@ -47,7 +47,7 @@ Common modules:
 | `common:mvvm` | `CommonViewModel`, `ViewModelFactory` |
 | `common:mvp` | The XML/MVP bases: presenters, base activities, fragments, bottom sheets and views, the generic prompts, EventBus and the broadcasts every presenter listens to, the vendored adapter |
 | `common:firebase` | Firebase, the field names and `FirestorePaths` (each user's collections take the user id) |
-| `common:navigation` | The `Navigator` every feature opens other features' and the app's screens through, and the destinations: one per screen opened from outside its feature, with what it's opened with and, for screens that hand something back, how to read their result. The app's `AppNavigator` implements it |
+| `common:navigation` | The `Navigator` every feature opens other features' and the app's screens through, and the destinations: one per screen opened from outside its feature, with what it's opened with and, for screens that hand something back, how to read their result. The app's `RealNavigator` implements it |
 | `common:persistence` | `PreferencesManager`, the app's key-value storage. The user's settings (`UserSettings`) go to `settings:data` |
 | `common:data` | The models every feature shares (sets, exercises, routines, workouts), with their R8 keep rule, and the store base classes with their EventBus events, until they're split into the features' `data` modules. Feature-only models live in their feature's `data` module, each with its own keep rule |
 | `common:data-test` | Fixtures for building the shared models in tests |

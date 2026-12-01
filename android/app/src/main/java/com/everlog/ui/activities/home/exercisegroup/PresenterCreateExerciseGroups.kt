@@ -13,19 +13,24 @@ import com.everlog.android.common.data.model.exercise.ELRoutineExercise
 import com.everlog.android.common.data.model.set.ELSet
 import com.everlog.android.common.data.model.set.ELSetType
 import com.everlog.config.AppConfig
-import com.everlog.constants.ELActivityRequestCodes
 import com.everlog.constants.ELConstants
 import com.everlog.managers.analytics.AnalyticsManager
 // import icepick.State
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.exercise.page.ExercisePageTab
+import com.everlog.android.common.navigation.ExerciseDetails
+import com.everlog.android.common.navigation.ExercisePicker
+import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.common.navigation.Navigator
+import com.everlog.android.common.navigation.SetTypePicker
+import com.everlog.android.common.navigation.openForResult
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateAdapter
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateHeaderAdapter
 import com.everlog.ui.adapters.items.ExerciseGroupCreateHeader
 import com.everlog.ui.dialog.AppDialogs
-import com.everlog.ui.navigator.navigator
 
-abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : BaseActivityPresenter<T>() {
+abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
+    private val navigator: Navigator,
+) : BaseActivityPresenter<T>() {
 
     // @State
     @JvmField
@@ -89,15 +94,8 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == ELActivityRequestCodes.REQUEST_PICK_EXERCISES) {
-            if (resultCode == Activity.RESULT_OK) {
-                handleExerciseGroupsSelected(data?.getSerializableExtra(ELConstants.EXTRA_EXERCISE_GROUPS) as ArrayList<ELExerciseGroup>)
-            }
-        } else if (requestCode == ELActivityRequestCodes.REQUEST_PICK_SET_TYPE) {
-            if (resultCode == Activity.RESULT_OK) {
-                handleEditSetType(data?.getSerializableExtra(ELConstants.EXTRA_SET_TYPE) as ELSetType)
-            }
-        }
+        ExercisePicker.result(requestCode, resultCode, data)?.let { handleExerciseGroupsSelected(it) }
+        SetTypePicker.result(requestCode, resultCode, data)?.let { handleEditSetType(it) }
         mSelectedGroup = null
     }
 
@@ -134,7 +132,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
     private fun observeAddClick() {
         subscriptions.add(mvpView.onClickAdd()
                 .compose(applyUISchedulers())
-                .subscribe { navigator.openExercisePicker() })
+                .subscribe { mvpView.getActivity()?.let { navigator.openForResult(it, ExercisePicker) } })
     }
 
     private fun observeRestTimeConfirm() {
@@ -176,7 +174,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
                 .compose(applyUISchedulers())
                 .subscribe {
                     if (mSelectedExercises.isNotEmpty()) {
-                        navigator.openExerciseDetails(mSelectedExercises.values.first().exercise.exercise!!, ExercisePageTab.Info)
+                        context?.let { navigator.open(it, ExerciseDetails(mSelectedExercises.values.first().exercise.exercise!!, ExerciseTab.Info)) }
                     }
                 })
     }
@@ -185,7 +183,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
         subscriptions.add(mvpView.onClickSelectionLink()
                 .compose(applyUISchedulers())
                 .subscribe {
-                    navigator.openSetTypePicker(mSelectedExercises.size)
+                    mvpView.getActivity()?.let { navigator.openForResult(it, SetTypePicker(mSelectedExercises.size)) }
                 })
     }
 
@@ -478,7 +476,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
     }
 }
 
-class DefaultPresenterCreateExerciseGroups : PresenterCreateExerciseGroups<MvpViewCreateExerciseGroups>() {
+class DefaultPresenterCreateExerciseGroups(navigator: Navigator) : PresenterCreateExerciseGroups<MvpViewCreateExerciseGroups>(navigator) {
     override fun allowWorkoutOptions(): Boolean {
         return false
     }

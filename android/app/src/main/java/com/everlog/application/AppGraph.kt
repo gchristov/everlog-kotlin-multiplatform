@@ -2,6 +2,7 @@ package com.everlog.application
 
 import android.content.Context
 import com.everlog.android.auth.data.UserSession
+import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.exercise.data.ExerciseLookup
 import com.everlog.android.home.data.HomeNotifications
@@ -29,6 +30,8 @@ interface AppGraph {
     val exerciseImageStorage: ExerciseImageStorage
 
     val exerciseLookup: ExerciseLookup
+
+    val navigator: Navigator
 
     @DependencyGraph.Factory
     fun interface Factory {

@@ -11,6 +11,7 @@ import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.everlog.R
+import com.everlog.application.ELApplication
 import com.everlog.android.common.data.model.exercise.ELExerciseGroup
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
@@ -213,7 +214,7 @@ class DefaultCreateExerciseGroupsActivity : CreateExerciseGroupsActivity() {
     // Setup
     
     override fun setupPresenter() {
-        mPresenter = DefaultPresenterCreateExerciseGroups()
+        mPresenter = DefaultPresenterCreateExerciseGroups(ELApplication.graph.navigator)
     }
 
     override fun setupTopBar() {

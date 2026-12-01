@@ -11,10 +11,9 @@ import com.everlog.android.workout.log.KeypadShownFrom
 import com.everlog.android.workout.log.WorkoutLogAlerts
 import com.everlog.android.workout.log.WorkoutLogAnalytics
 import com.everlog.android.workout.log.WorkoutLogNotification
+import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
-import com.everlog.ui.navigator.ELNavigator
-import com.everlog.ui.navigator.Navigator
 import com.everlog.utils.SoundUtils
 import com.everlog.utils.VibrationUtils
 import dev.zacsweers.metro.AppScope
@@ -23,17 +22,15 @@ import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 @Inject
-class AppWorkoutLogNotification(context: Context) : WorkoutLogNotification {
-    private val navigator = ELNavigator(context)
+class AppWorkoutLogNotification(private val context: Context) : WorkoutLogNotification {
+    override fun start(workout: ELWorkout, shown: ShownSet?) = WorkoutService.start(context, workout, shown)
 
-    override fun start(workout: ELWorkout, shown: ShownSet?) = navigator.startWorkoutService(workout, shown)
+    override fun stop() = WorkoutService.stop(context)
 
-    override fun stop() = navigator.stopWorkoutService()
-
-    override fun update(workout: ELWorkout, shown: ShownSet?) = navigator.notifyWorkoutServiceSetUpdated(workout, shown)
+    override fun update(workout: ELWorkout, shown: ShownSet?) = WorkoutService.update(context, workout, shown)
 
     override fun showRest(remainingPercent: Int, remainingSeconds: Int) =
-        navigator.notifyWorkoutServiceShowRestTimer(remainingPercent, remainingSeconds)
+        WorkoutService.showRest(context, remainingPercent, remainingSeconds)
 }
 
 @ContributesBinding(AppScope::class)

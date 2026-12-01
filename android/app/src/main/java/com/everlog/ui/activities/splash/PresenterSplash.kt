@@ -8,11 +8,15 @@ import com.everlog.android.auth.data.model.ELUser
 import com.everlog.constants.ELActivityRequestCodes
 import com.everlog.managers.auth.AuthManager
 import com.everlog.android.auth.data.AuthActionListener
-import com.everlog.ui.navigator.navigator
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
+import com.everlog.android.common.navigation.Destination
+import com.everlog.android.common.navigation.Home
+import com.everlog.android.common.navigation.Login
+import com.everlog.android.common.navigation.Navigator
+import com.everlog.android.common.navigation.Onboarding
 import com.everlog.android.common.kotlin.Utils
 
-class PresenterSplash : BaseActivityPresenter<MvpViewSplash>() {
+class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<MvpViewSplash>() {
 
     var isReady = false
         private set
@@ -53,11 +57,11 @@ class PresenterSplash : BaseActivityPresenter<MvpViewSplash>() {
             // without finishing, e.g. the system removed it after the app died, so it's still to do,
             // unless it was finished from another screen in the meantime (see PresenterLogin).
             if (resultCode != Activity.RESULT_OK && ELApplication.graph.realUserSettings.onboardingPending()) {
-                navigator.openOnboarding()
+                open(Onboarding)
             } else {
                 openedOnboarding = false
                 ELApplication.graph.realUserSettings.setOnboardingPending(false)
-                navigator.openHome()
+                open(Home)
             }
         }
     }
@@ -93,13 +97,13 @@ class PresenterSplash : BaseActivityPresenter<MvpViewSplash>() {
 
     private fun checkLoginStatus() {
         when {
-            !AuthManager.isLoggedIn -> navigator.openLogin()
+            !AuthManager.isLoggedIn -> open(Login)
             // A new account whose onboarding was interrupted, e.g. by closing the app, picks it up again
             ELApplication.graph.realUserSettings.onboardingPending() -> {
                 openedOnboarding = true
-                navigator.openOnboarding()
+                open(Onboarding)
             }
-            else -> navigator.openHome()
+            else -> open(Home)
         }
     }
 
@@ -109,6 +113,10 @@ class PresenterSplash : BaseActivityPresenter<MvpViewSplash>() {
         } else {
             // TODO: Apply actions needed for non-logged in users
         }
+    }
+
+    private fun open(destination: Destination) {
+        context?.let { navigator.open(it, destination) }
     }
 
     private companion object {
