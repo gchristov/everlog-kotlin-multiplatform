@@ -4,7 +4,7 @@ import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.design.R as DesignR
-import com.everlog.android.common.mvp.fragment.BaseFragmentPresenter
+import com.everlog.android.plan.mvp.BaseFragmentPresenter
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.TemplateDetails
 import com.everlog.android.plan.ui.PlanAnalytics

@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.view
+package com.everlog.android.auth.login
 
 import com.everlog.android.common.design.R as DesignR
 import android.content.Context

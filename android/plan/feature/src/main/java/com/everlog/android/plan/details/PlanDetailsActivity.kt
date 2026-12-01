@@ -17,7 +17,7 @@ import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.mvp.util.GlideImages
-import com.everlog.android.common.mvp.view.tab.AppFragmentPagerAdapter
+import com.everlog.android.plan.details.AppFragmentPagerAdapter
 import com.everlog.android.plan.PlanExtras
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.PlanScreenNames

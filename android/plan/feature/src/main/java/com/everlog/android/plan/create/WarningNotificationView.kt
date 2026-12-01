@@ -9,9 +9,9 @@ import androidx.core.widget.ImageViewCompat
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.util.ViewUtils
-import com.everlog.android.common.mvp.view.BaseView
-import com.everlog.android.common.mvp.view.BaseViewMvpView
-import com.everlog.android.common.mvp.view.BaseViewPresenter
+import com.everlog.android.plan.mvp.BaseView
+import com.everlog.android.plan.mvp.BaseViewMvpView
+import com.everlog.android.plan.mvp.BaseViewPresenter
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.R
 import com.everlog.android.plan.ui.MAX_FREE_WEEK_DAYS

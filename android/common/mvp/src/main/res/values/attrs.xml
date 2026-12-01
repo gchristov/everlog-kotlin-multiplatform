@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <declare-styleable name="SummaryCardStatistics">
-        <attr name="scsLayout" format="reference"/>
-    </declare-styleable>
     <declare-styleable name="ExerciseImageView">
         <attr name="eivSquareHeight" format="boolean"/>
         <attr name="eivSquareWidth" format="boolean"/>
@@ -15,9 +12,5 @@
         <attr name="evSubtitle" format="string"/>
         <attr name="evActionText" format="string"/>
         <attr name="evActionSecondaryText" format="string"/>
-    </declare-styleable>
-    <declare-styleable name="FooterView">
-        <attr name="fvTitle" format="string"/>
-        <attr name="fvLink" format="string"/>
     </declare-styleable>
 </resources>

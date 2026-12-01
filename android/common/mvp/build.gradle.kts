@@ -25,7 +25,6 @@ dependencies {
     api(libs.shimmer)
     api(libs.mpandroidchart)
     api(libs.glide)
-    api(libs.taptargetview)
     // ExerciseImageView shows ExerciseDto
     api(projects.android.common.data)
     implementation(libs.textDrawable)

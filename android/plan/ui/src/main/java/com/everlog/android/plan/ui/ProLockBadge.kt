@@ -1,10 +1,10 @@
-package com.everlog.android.common.mvp.view
+package com.everlog.android.plan.ui
 
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.LinearLayout
-import com.everlog.android.common.mvp.databinding.ViewBadgeProLockBinding
+import com.everlog.android.plan.ui.databinding.ViewBadgeProLockBinding
 
 class ProLockBadge : LinearLayout {
 
