@@ -15,6 +15,8 @@ import com.everlog.android.common.kotlin.isSameDay
 import com.everlog.android.common.kotlin.isSameMonth
 import com.everlog.android.common.kotlin.isSameWeek
 import com.everlog.android.common.kotlin.isSameYear
+import com.everlog.android.template.data.getExerciseUuids
+import com.everlog.android.template.data.getTotalExercises
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.ZoneId

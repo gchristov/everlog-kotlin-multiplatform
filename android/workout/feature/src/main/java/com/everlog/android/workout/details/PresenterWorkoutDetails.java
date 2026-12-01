@@ -1,5 +1,6 @@
 package com.everlog.android.workout.details;
 
+import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.android.common.navigation.ExerciseDetails;
 import com.everlog.android.common.navigation.ShareWorkout;
@@ -266,7 +267,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
         analytics.savedAsTemplate();
         // Save routine
         RoutineDto toSave = SerializationUtils.clone(toEdit).getRoutine();
-        toSave.convertPerformedStats();
+        RoutineChangesKt.convertPerformedStats(toSave);
         TemplateStores.routineStore().create(toSave, SetOptions.merge());
         // Replace routine for ongoing plan
         ongoingPlan.replaceRoutine(toSave);

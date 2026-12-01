@@ -15,6 +15,7 @@ import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateAnalytics
+import com.everlog.android.template.data.canBePerformed
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.store.DocStoreRoutineLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores

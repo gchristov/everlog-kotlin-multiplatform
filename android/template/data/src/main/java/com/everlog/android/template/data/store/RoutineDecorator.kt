@@ -3,6 +3,8 @@ package com.everlog.android.template.data.store
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.exercise.data.ExerciseLookup
+import com.everlog.android.template.data.getExerciseUuids
+import com.everlog.android.template.data.resolveExercises
 
 /**
  * Shows a routine's or workout's exercises as they are now, e.g. renamed or with a new image, rather than the copies
