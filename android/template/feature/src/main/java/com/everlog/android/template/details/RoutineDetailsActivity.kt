@@ -21,6 +21,9 @@ import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateGraph
 import com.everlog.android.template.TemplateScreenNames
+import com.everlog.android.template.data.getRestTimeSeconds
+import com.everlog.android.template.data.getTotalExercises
+import com.everlog.android.template.data.getTotalSets
 import com.everlog.android.template.databinding.ActivityRoutineDetailsBinding
 import com.everlog.android.template.details.SummaryCardCollapsing
 import com.google.android.material.appbar.AppBarLayout

@@ -72,6 +72,7 @@ import com.everlog.android.template.perform.PerformRoutineActivity
 import com.everlog.android.template.picker.RoutinePickerActivity
 import com.everlog.android.template.settype.SetTypePickerActivity
 import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.data.newEmptyWorkoutRoutine
 import com.everlog.android.workout.data.newWorkoutFromRoutine
 import com.everlog.android.workout.details.WorkoutDetailsActivity
 import com.everlog.android.workout.log.WorkoutLogActivity
@@ -136,7 +137,7 @@ class RealNavigator(
             )
             is TemplateDetails -> context.startActivity(RoutineDetailsActivity.launchIntent(context, destination.routine, destination.viewOnly))
             is StartWorkout -> startWorkout(context, destination.routine, fromRoutine = true, fromPlan = destination.fromPlan)
-            StartEmptyWorkout -> startWorkout(context, RoutineDto.buildEmptyWorkout(), fromRoutine = false, fromPlan = false)
+            StartEmptyWorkout -> startWorkout(context, newEmptyWorkoutRoutine(), fromRoutine = false, fromPlan = false)
             is ResumeWorkout -> openWorkout(context, destination.workout, fromPlan = null)
             is StartWorkoutConfirmation -> context.startActivity(
                 Intent(context, PerformRoutineActivity::class.java)

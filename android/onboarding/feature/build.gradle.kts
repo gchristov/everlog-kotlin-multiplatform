@@ -9,6 +9,7 @@ android {
 dependencies {
     implementation(projects.android.onboarding.data)
     implementation(projects.android.settings.data)
+    implementation(projects.android.template.data)
     implementation(libs.lottie.compose)
     implementation(libs.coil.compose)
     implementation(libs.timber)

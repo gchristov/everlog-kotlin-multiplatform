@@ -12,6 +12,7 @@ import com.everlog.android.plan.data.PlanRepository
 import com.everlog.android.plan.data.PlanWithRoutines
 import com.everlog.android.plan.data.withRoutines
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.resolveExercises
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject

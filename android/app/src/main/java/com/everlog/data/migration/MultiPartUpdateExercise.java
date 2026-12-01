@@ -1,5 +1,6 @@
 package com.everlog.data.migration;
 
+import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.data.datastores.AppDatastore;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
@@ -71,7 +72,7 @@ public class MultiPartUpdateExercise implements Migration {
                             Timber.tag(TAG).i("Cancelled");
                             return;
                         }
-                        if (routine.updateExercise(changedExercise)) {
+                        if (RoutineChangesKt.updateExercise(routine, changedExercise)) {
                             Timber.tag(TAG).d("Found matching routine, saving");
                             AppDatastore.routineStore().create(routine, SetOptions.merge());
                         }

@@ -1,5 +1,6 @@
 package com.everlog.android.template.picker;
 
+import com.everlog.android.template.data.RoutineStatsKt;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -62,7 +63,7 @@ public class RoutinePickerAdapter {
 
         private void renderSummary(RoutineDto item) {
             binding.routineName.setText(item.getName());
-            binding.routineSummary.setText(SummaryFormatKt.routineSummary(binding.getRoot().getContext(), item.getTotalExercises(), item.getTotalSets()));
+            binding.routineSummary.setText(SummaryFormatKt.routineSummary(binding.getRoot().getContext(), RoutineStatsKt.getTotalExercises(item), RoutineStatsKt.getTotalSets(item)));
         }
     }
 }

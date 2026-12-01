@@ -13,6 +13,7 @@ import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateRequestCodes
+import com.everlog.android.template.data.canBePerformed
 import com.everlog.android.template.data.store.ColStoreRoutinesLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.template.picker.RoutinePickerAdapter

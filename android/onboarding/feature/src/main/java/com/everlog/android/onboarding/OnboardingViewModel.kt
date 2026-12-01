@@ -5,6 +5,7 @@ import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
+import com.everlog.android.template.data.getTotalExercises
 import kotlinx.coroutines.CoroutineDispatcher
 import org.threeten.bp.DayOfWeek
 import timber.log.Timber
