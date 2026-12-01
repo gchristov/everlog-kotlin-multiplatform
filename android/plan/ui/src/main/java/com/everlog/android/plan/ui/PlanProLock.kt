@@ -1,5 +1,6 @@
 package com.everlog.android.plan.ui
 
+import com.everlog.android.auth.data.isPro
 import com.everlog.android.plan.data.model.PlanWeekDto
 import com.everlog.android.auth.data.model.UserDto
 

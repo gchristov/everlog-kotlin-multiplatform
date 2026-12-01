@@ -1,6 +1,8 @@
 package com.everlog.android.settings.ui.tab
 
 import com.everlog.android.auth.data.UserSession
+import com.everlog.android.auth.data.getFirstName
+import com.everlog.android.auth.data.isAnonymous
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.settings.data.UserSettings

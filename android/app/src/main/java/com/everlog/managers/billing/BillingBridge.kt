@@ -1,5 +1,8 @@
 package com.everlog.managers.billing
 
+import com.everlog.android.pro.data.isPro
+import com.everlog.android.pro.data.makeActive
+import com.everlog.android.pro.data.makeInactive
 import com.everlog.application.EverlogApplication
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingResult

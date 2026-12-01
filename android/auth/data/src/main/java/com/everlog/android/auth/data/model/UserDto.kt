@@ -53,34 +53,4 @@ data class UserDto (
         }
         return map
     }
-
-    fun getFirstName(): String? {
-        if (!displayName.isNullOrEmpty()) {
-            val split = displayName!!.split(" ").toTypedArray()
-            return split[0]
-        }
-        return null
-    }
-
-    fun isPro(): Boolean {
-        return true
-        // Todo: Edited as per #181
-//        return subscription?.isPro() == true
-    }
-
-    fun isProWithinFreeTrial(): Boolean {
-        return false
-        // Todo: Edited as per #181
-//        return subscription?.isProWithinFreeTrial() == true
-    }
-
-    fun proFreeTrialDaysRemaining(): Int {
-        return -1
-        // Todo: Edited as per #181
-//        return subscription?.proFreeTrialDaysRemaining() ?: -1
-    }
-
-    fun isAnonymous(): Boolean {
-        return email.isNullOrEmpty()
-    }
 }
