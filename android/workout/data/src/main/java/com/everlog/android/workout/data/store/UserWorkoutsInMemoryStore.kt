@@ -23,7 +23,7 @@ class UserWorkoutsInMemoryStore : InMemoryCollectionStore<WorkoutDto>() {
     }
 
     override fun decorateItem(item: WorkoutDto) {
-        RoutineDecorator().decorate(item)
+        item.routine?.let { RoutineDecorator().decorate(it) }
     }
 
     override fun getCollectionStoreItemLoadedEvent(items: List<WorkoutDto>?,

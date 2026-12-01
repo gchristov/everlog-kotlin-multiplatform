@@ -4,7 +4,6 @@ import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.exercise.data.ExerciseLookup
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -35,14 +34,14 @@ class RoutineDecoratorTest {
     }
 
     @Test
-    fun `an exercise the lookup doesn't have keeps the copy saved with the workout`() {
-        val workout = WorkoutDto(routine = routineWith("bench", "row"))
-        val saved = workout.routine!!.exercise("row")
+    fun `an exercise the lookup doesn't have keeps its saved copy`() {
+        val routine = routineWith("bench", "row")
+        val saved = routine.exercise("row")
 
-        decorator.decorate(workout)
+        decorator.decorate(routine)
 
-        assertThat(workout.routine!!.exercise("bench")).isSameInstanceAs(renamed)
-        assertThat(workout.routine!!.exercise("row")).isSameInstanceAs(saved)
+        assertThat(routine.exercise("bench")).isSameInstanceAs(renamed)
+        assertThat(routine.exercise("row")).isSameInstanceAs(saved)
     }
 
     private fun routineWith(vararg uuids: String) = RoutineDto(

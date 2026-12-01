@@ -30,18 +30,6 @@ data class ExerciseDto (
             return exercise
         }
 
-        fun newExercise(userId: String,
-                        suggestion: ExerciseSuggestion,
-                        category: String): ExerciseDto {
-            val exercise = ExerciseDto()
-            exercise.setCreatedDateAsDate(Date())
-            exercise.uuid = UUID.randomUUID().toString()
-            exercise.createdByUserId = userId
-            exercise.privateToUser = true
-            exercise.name = suggestion.name
-            exercise.category = category
-            return exercise
-        }
     }
 
     override fun documentId(): String {
@@ -67,9 +55,5 @@ data class ExerciseDto (
 
     private fun setCreatedDateAsDate(date: Date) {
         createdDate = date.time
-    }
-
-    fun getFirstChar(): String {
-        return name?.get(0).toString()
     }
 }
