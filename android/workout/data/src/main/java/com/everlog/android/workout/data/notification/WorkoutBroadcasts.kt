@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.notification
 
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.workout.WorkoutState
 import java.io.Serializable
 
 /**
@@ -34,4 +34,4 @@ object WorkoutBroadcasts {
  * The set the workout screen has selected, which the notification shows, and whether its main button starts the
  * set's timer rather than completing it.
  */
-data class ShownSet(val position: ELWorkoutState, val startsTimer: Boolean) : Serializable
+data class ShownSet(val position: WorkoutState, val startsTimer: Boolean) : Serializable

@@ -8,12 +8,12 @@ import android.os.Bundle
 import androidx.recyclerview.widget.RecyclerView
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.config.AppConfig
-import com.everlog.constants.ELConstants
+import com.everlog.constants.AppConstants
 import com.everlog.managers.analytics.AnalyticsManager
 // import icepick.State
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -37,10 +37,10 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
     var mChangesMade = false
     // @State
     @JvmField
-    var mSelectedGroups = ArrayList<ELExerciseGroup>()
+    var mSelectedGroups = ArrayList<ExerciseGroupDto>()
     // @State
     @JvmField
-    var mSelectedGroup: ELExerciseGroup? = null
+    var mSelectedGroup: ExerciseGroupDto? = null
     // @State
     @JvmField
     var mSelectedCommonRestTimeSeconds = AppConfig.configuration.defaultRestTimeSeconds
@@ -53,7 +53,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
 
     internal val mAdapter = RecyclerAdapter()
     private val mGroupSettingsDataListManager = DataListManager<ExerciseGroupCreateHeader>(mAdapter)
-    internal val mGroupsDataListManager = DataListManager<ELExerciseGroup>(mAdapter)
+    internal val mGroupsDataListManager = DataListManager<ExerciseGroupDto>(mAdapter)
 
     override fun init() {
         super.init()
@@ -208,7 +208,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
 
     // Loading
 
-    protected fun loadExistingGroupsData(items: List<ELExerciseGroup>) {
+    protected fun loadExistingGroupsData(items: List<ExerciseGroupDto>) {
         mGroupsDataListManager.clear()
         mGroupsDataListManager.addAll(items)
         mSelectedGroups.clear()
@@ -251,14 +251,14 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
         performSave(mSelectedGroups)
     }
 
-    protected open fun performSave(exerciseGroups: ArrayList<ELExerciseGroup>) {
+    protected open fun performSave(exerciseGroups: ArrayList<ExerciseGroupDto>) {
         val intent = Intent()
-        intent.putExtra(ELConstants.EXTRA_EXERCISE_GROUPS, exerciseGroups)
+        intent.putExtra(AppConstants.EXTRA_EXERCISE_GROUPS, exerciseGroups)
         mvpView.setViewResult(Activity.RESULT_OK, intent)
         mvpView.closeScreen()
     }
 
-    protected open fun handleExerciseGroupsSelected(groups: List<ELExerciseGroup>) {
+    protected open fun handleExerciseGroupsSelected(groups: List<ExerciseGroupDto>) {
         groups.forEach { group ->
             // Add common group settings
             group.exercises.forEach { routineExercise ->
@@ -276,7 +276,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
         changesMade(true)
     }
 
-    private fun handleEditSetType(type: ELSetType) {
+    private fun handleEditSetType(type: SetType) {
         if (mSelectedGroup == null) {
             mergeSelection(type)
         } else {
@@ -299,7 +299,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
                 group.exercises.remove(exercise)
                 if (group.isWithOnlyOneExercise()) {
                     // Make sure sets with one exercise have appropriate type
-                    group.changeSetType(ELSetType.SINGLE)
+                    group.changeSetType(SetType.SINGLE)
                 }
             }
         }
@@ -341,9 +341,9 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
 
     // Selection
 
-    private fun mergeSelection(type: ELSetType) {
-        val newGroup = ELExerciseGroup.buildDefault(type)
-        var first: ELExerciseGroup? = null
+    private fun mergeSelection(type: SetType) {
+        val newGroup = ExerciseGroupDto.buildDefault(type)
+        var first: ExerciseGroupDto? = null
         mSelectedExercises.values.forEach { (exercise, group) ->
             if (first == null) {
                 // Keep track of first item
@@ -369,7 +369,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
         changesMade(false)
     }
 
-    private fun toggleSelectedExercise(exercise: ELRoutineExercise, group: ELExerciseGroup) {
+    private fun toggleSelectedExercise(exercise: RoutineExerciseDto, group: ExerciseGroupDto) {
         if (mSelectedExercises.containsKey(exercise.uuid)) {
             mSelectedExercises.remove(exercise.uuid)
         } else {
@@ -386,21 +386,21 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
 
     // Timer
 
-    internal open fun setTimerStarted(exercise: ELRoutineExercise, set: ELSet) {
+    internal open fun setTimerStarted(exercise: RoutineExerciseDto, set: SetDto) {
         // No-op
     }
 
-    internal open fun setTimerChanged(exercise: ELRoutineExercise, set: ELSet) {
+    internal open fun setTimerChanged(exercise: RoutineExerciseDto, set: SetDto) {
         // No-op
     }
 
     // Set changes
 
-    internal open fun setCompleted(group: ELExerciseGroup?) {
+    internal open fun setCompleted(group: ExerciseGroupDto?) {
         // No-op
     }
 
-    internal open fun setAdded(group: ELExerciseGroup) {
+    internal open fun setAdded(group: ExerciseGroupDto) {
         // No-op
     }
 
@@ -437,12 +437,12 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
                         loadWorkoutSettings()
                     }
 
-                    override fun onGroupDeleted(group: ELExerciseGroup) {
+                    override fun onGroupDeleted(group: ExerciseGroupDto) {
                         mGroupsDataListManager.remove(group)
                         loadWorkoutSettings()
                     }
 
-                    override fun onClickExercise(group: ELExerciseGroup, exercise: ELRoutineExercise) {
+                    override fun onClickExercise(group: ExerciseGroupDto, exercise: RoutineExerciseDto) {
                         val wasNotInSelectMode = !hasSelections()
                         toggleSelectedExercise(exercise, group)
                         val isNotInSelectMode = !hasSelections()
@@ -453,23 +453,23 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
                         return mSelectedExercises.isNotEmpty()
                     }
 
-                    override fun isSelected(exercise: ELRoutineExercise): Boolean {
+                    override fun isSelected(exercise: RoutineExerciseDto): Boolean {
                         return mSelectedExercises.containsKey(exercise.uuid)
                     }
 
-                    override fun onStartTimer(exercise: ELRoutineExercise, set: ELSet) {
+                    override fun onStartTimer(exercise: RoutineExerciseDto, set: SetDto) {
                         setTimerStarted(exercise, set)
                     }
 
-                    override fun onTimeChanged(exercise: ELRoutineExercise, set: ELSet) {
+                    override fun onTimeChanged(exercise: RoutineExerciseDto, set: SetDto) {
                         setTimerChanged(exercise, set)
                     }
 
-                    override fun onSetCompleted(group: ELExerciseGroup) {
+                    override fun onSetCompleted(group: ExerciseGroupDto) {
                         setCompleted(group)
                     }
 
-                    override fun onSetAdded(group: ELExerciseGroup) {
+                    override fun onSetAdded(group: ExerciseGroupDto) {
                         setAdded(group)
                     }
                 })))
@@ -486,4 +486,4 @@ class DefaultPresenterCreateExerciseGroups(navigator: Navigator) : PresenterCrea
     }
 }
 
-internal data class Selected(val exercise: ELRoutineExercise, val group: ELExerciseGroup)
+internal data class Selected(val exercise: RoutineExerciseDto, val group: ExerciseGroupDto)

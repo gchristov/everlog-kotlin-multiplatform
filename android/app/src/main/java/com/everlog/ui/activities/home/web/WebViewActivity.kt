@@ -8,7 +8,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ProgressBar
 import com.everlog.R
-import com.everlog.constants.ELConstants
+import com.everlog.constants.AppConstants
 import com.everlog.databinding.ActivityWebviewBinding
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.android.common.mvp.activity.BaseActivity
@@ -42,7 +42,7 @@ class WebViewActivity : BaseActivity(), MvpViewWeb {
     }
 
     override fun getRequiredExtras(): List<String> {
-        return listOf(ELConstants.EXTRA_WEB_URL, ELConstants.EXTRA_WEB_TITLE)
+        return listOf(AppConstants.EXTRA_WEB_URL, AppConstants.EXTRA_WEB_TITLE)
     }
 
     override fun getAnalyticsScreenName(): String {
@@ -63,11 +63,11 @@ class WebViewActivity : BaseActivity(), MvpViewWeb {
     }
 
     override fun getWebUrl(): String {
-        return intent.getStringExtra(ELConstants.EXTRA_WEB_URL)!!
+        return intent.getStringExtra(AppConstants.EXTRA_WEB_URL)!!
     }
 
     override fun getWebTitle(): String {
-        return intent.getStringExtra(ELConstants.EXTRA_WEB_TITLE)!!
+        return intent.getStringExtra(AppConstants.EXTRA_WEB_TITLE)!!
     }
 
     override fun loadWebsite(url: String) {

@@ -1,6 +1,6 @@
 package com.everlog.android.auth.data
 
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.common.test.InMemorySharedPreferences
 import com.everlog.android.common.test.install
 import com.everlog.android.common.test.uninstall
@@ -12,7 +12,7 @@ import org.junit.Test
 
 class RealUserSessionTest {
 
-    private val user = ELUser(id = "user", displayName = "Sam Lee")
+    private val user = UserDto(id = "user", displayName = "Sam Lee")
 
     @Before
     fun setUp() {

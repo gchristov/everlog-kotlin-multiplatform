@@ -1,15 +1,15 @@
 package com.everlog.managers.apprate
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import java.util.concurrent.TimeUnit
 
 class WorkoutCompletedRateTriggerTest {
 
-    private fun workoutLasting(minutes: Long, seconds: Long = 0, uuid: String = "abc"): ELWorkout {
+    private fun workoutLasting(minutes: Long, seconds: Long = 0, uuid: String = "abc"): WorkoutDto {
         val createdDate = 1_000_000L
-        return ELWorkout(uuid = uuid, createdDate = createdDate, completedDate = createdDate + TimeUnit.MINUTES.toMillis(minutes) + TimeUnit.SECONDS.toMillis(seconds))
+        return WorkoutDto(uuid = uuid, createdDate = createdDate, completedDate = createdDate + TimeUnit.MINUTES.toMillis(minutes) + TimeUnit.SECONDS.toMillis(seconds))
     }
 
     @Test

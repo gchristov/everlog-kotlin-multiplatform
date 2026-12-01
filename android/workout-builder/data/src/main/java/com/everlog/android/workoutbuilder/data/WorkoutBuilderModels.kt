@@ -1,10 +1,10 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.set.SetType
 
 // A workout being built, as the workout screen and the template editor hold it: immutable, so a view-model's state
-// can hold it, and mapped to and from ELWorkout (WorkoutBuilderMapper), which stays what's saved, sent to the
+// can hold it, and mapped to and from WorkoutDto (WorkoutBuilderMapper), which stays what's saved, sent to the
 // notification and stored in Firestore. The rules that change it are in WorkoutBuilderRules.
 
 enum class SetMode {
@@ -21,7 +21,7 @@ enum class ValueField {
 /**
  * One exercise's set. It records weight plus either reps or time, whichever [mode] says. Both are kept while the
  * workout is open, so switching back and forth doesn't lose a value, but only [mode]'s is saved. The other fields
- * are ELSet's, carried as they are.
+ * are SetDto's, carried as they are.
  */
 data class WorkoutSet(
     val mode: SetMode = SetMode.Reps,
@@ -59,7 +59,7 @@ data class WorkoutSet(
  */
 data class WorkoutExercise(
     val uuid: String?,
-    val exercise: ELExercise?,
+    val exercise: ExerciseDto?,
 )
 
 /**
@@ -79,15 +79,15 @@ data class WorkoutRound(
 data class WorkoutBlock(
     val id: Long,
     val uuid: String?,
-    // ELSetType's name, e.g. "SUPER"
+    // SetType's name, e.g. "SUPER"
     val type: String?,
     val restSeconds: Int,
     val exercises: List<WorkoutExercise>,
     val rounds: List<WorkoutRound>,
 ) {
     // Null for a type this version doesn't know
-    val setType: ELSetType?
-        get() = type?.let { name -> ELSetType.entries.firstOrNull { it.name == name } }
+    val setType: SetType?
+        get() = type?.let { name -> SetType.entries.firstOrNull { it.name == name } }
 }
 
 /**

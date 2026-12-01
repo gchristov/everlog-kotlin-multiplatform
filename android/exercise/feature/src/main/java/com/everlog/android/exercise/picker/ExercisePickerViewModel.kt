@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.picker
 
 import androidx.lifecycle.SavedStateHandle
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.ExerciseLibraryEmptyException
@@ -58,7 +58,7 @@ internal sealed interface PickerMessage {
 }
 
 // SINGLE adds each exercise on its own; any other type links them
-internal data class PickerResult(val exercises: List<LibraryExercise>, val setType: ELSetType)
+internal data class PickerResult(val exercises: List<LibraryExercise>, val setType: SetType)
 
 internal class ExercisePickerViewModel(
     dispatcher: CoroutineDispatcher,
@@ -80,7 +80,7 @@ internal class ExercisePickerViewModel(
     private var lastSearchLogged: String? = null
     private var lastNoResultsLogged: Pair<List<FilterToken>, String>? = null
     // A set type back from the set type picker before the library has loaded, e.g. after process death
-    private var pendingAdd: ELSetType? = null
+    private var pendingAdd: SetType? = null
 
     init {
         // Back from process death: the search and the picks carry on
@@ -176,7 +176,7 @@ internal class ExercisePickerViewModel(
     // source: menu (Create in the app bar's ⋮) or search (Create "…" when nothing matches)
     fun onCreateTapped(source: String) = analytics.createTapped(source)
 
-    fun onAdd(setType: ELSetType) {
+    fun onAdd(setType: SetType) {
         val current = state.value
         val index = current.index ?: run {
             pendingAdd = setType

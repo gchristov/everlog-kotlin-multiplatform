@@ -1,6 +1,6 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.template.data.session.templateRestSeconds
 import com.everlog.android.template.data.session.toTemplateBlocks
 import com.everlog.android.template.data.session.withTemplateBlocks
@@ -15,7 +15,7 @@ import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.everlog.android.workoutbuilder.ui.exercisetable.countField
 
-internal fun TemplateEditorState.opened(routine: ELRoutine, ids: WorkoutBuilderIds, defaultName: String): TemplateEditorState {
+internal fun TemplateEditorState.opened(routine: RoutineDto, ids: WorkoutBuilderIds, defaultName: String): TemplateEditorState {
     val opened = copy(
         load = TemplateLoad.Ready,
         routine = routine,
@@ -27,7 +27,7 @@ internal fun TemplateEditorState.opened(routine: ELRoutine, ids: WorkoutBuilderI
 }
 
 // The template as saving would write it
-internal fun TemplateEditorState.edited(): ELRoutine? =
+internal fun TemplateEditorState.edited(): RoutineDto? =
     routine?.withTemplateBlocks(blocks, restSeconds)?.also { it.name = name }
 
 internal fun TemplateEditorState.content(): TemplateContent? = edited()?.let { routine ->

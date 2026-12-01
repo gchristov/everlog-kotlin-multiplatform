@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.data.model.library
 
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 
 /**
- * An exercise as the library describes it, with the fields `ELExercise` doesn't read: its family,
+ * An exercise as the library describes it, with the fields `ExerciseDto` doesn't read: its family,
  * equipment, set-up, grip, muscles and so on. Ids point at the [ExerciseRegistry].
  * `tools/exercises/README.md` is the reference for what each field means.
  *
@@ -36,14 +36,14 @@ data class LibraryExercise(
     val tips: List<String> = emptyList(),
     val category: String? = null,
     val own: Boolean = false,
-    // As stored, so the exercise can be handed to the rest of the app as an ELExercise
+    // As stored, so the exercise can be handed to the rest of the app as an ExerciseDto
     val splitSides: Boolean = false,
     val createdByUserId: String? = null,
     val createdDate: Long = 0,
 )
 
 // The exercise as the rest of the app knows it
-fun LibraryExercise.toELExercise() = ELExercise(
+fun LibraryExercise.toELExercise() = ExerciseDto(
     uuid = uuid,
     name = name,
     category = category,

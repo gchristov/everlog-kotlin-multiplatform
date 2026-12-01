@@ -59,7 +59,7 @@ import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.elements.list.items
 import com.everlog.android.common.compose.elements.search.AppSearchBar
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.R
 import com.everlog.android.common.design.R as DesignR
@@ -140,7 +140,7 @@ internal fun ExercisePickerScreen(
                     actions = listOf(
                         AppFooterAction(
                             text = pluralStringResource(R.plurals.exercise_picker_add, shownCount, shownCount),
-                            onClick = { viewModel.onAdd(ELSetType.SINGLE) },
+                            onClick = { viewModel.onAdd(SetType.SINGLE) },
                         ),
                         AppFooterAction(
                             text = stringResource(R.string.exercise_picker_add_superset),

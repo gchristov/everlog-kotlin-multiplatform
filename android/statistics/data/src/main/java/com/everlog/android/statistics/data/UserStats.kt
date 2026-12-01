@@ -1,6 +1,6 @@
 package com.everlog.android.statistics.data
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -45,7 +45,7 @@ data class UserStats(
 data class StatsPoint(val start: LocalDate, val value: Float)
 
 fun userStats(
-    workouts: List<ELWorkout>,
+    workouts: List<WorkoutDto>,
     period: StatsPeriod,
     today: LocalDate,
     firstDayOfWeek: DayOfWeek,
@@ -82,8 +82,8 @@ fun userStats(
 }
 
 // Exercises without a category, e.g. one whose exercise has gone, don't count, rather than fail the whole period as
-// ELWorkout.getCategoryCounts does
-private fun muscleCounts(workouts: List<ELWorkout>): Map<String, Int> = buildMap {
+// WorkoutDto.getCategoryCounts does
+private fun muscleCounts(workouts: List<WorkoutDto>): Map<String, Int> = buildMap {
     workouts.flatMap { it.getExerciseGroups() }.flatMap { it.exercises }.forEach { exercise ->
         exercise.exercise?.category?.let { put(it, (get(it) ?: 0) + 1) }
     }
@@ -106,4 +106,4 @@ private fun StatsPeriod.bucketOf(day: LocalDate): LocalDate = when (this) {
     StatsPeriod.Last12Months -> day.withDayOfMonth(1)
 }
 
-private fun ELWorkout.completedOn(zone: ZoneId): LocalDate = Instant.ofEpochMilli(completedDate).atZone(zone).toLocalDate()
+private fun WorkoutDto.completedOn(zone: ZoneId): LocalDate = Instant.ofEpochMilli(completedDate).atZone(zone).toLocalDate()

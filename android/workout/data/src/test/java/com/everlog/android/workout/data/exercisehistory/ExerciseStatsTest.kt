@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.exercisehistory
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.kotlin.WeightUnit
 import com.google.common.truth.Truth.assertThat
@@ -16,7 +16,7 @@ class ExerciseStatsTest {
     private val zone = ZoneId.of("UTC")
     // A Thursday
     private val today = LocalDate.of(2026, 11, 5)
-    private val squat = ELExercise(uuid = "squat", name = "Squat")
+    private val squat = ExerciseDto(uuid = "squat", name = "Squat")
 
     // Main journeys
 
@@ -131,7 +131,7 @@ class ExerciseStatsTest {
 
     @Test
     fun `bodyweight sets have reps but no heaviest set, weight or 1RM`() {
-        val stats = stats(listOf(session("a", today, ELSet(reps = 12))), ExerciseStatsRange.Week)
+        val stats = stats(listOf(session("a", today, SetDto(reps = 12))), ExerciseStatsRange.Week)
 
         assertThat(stats.totalReps).isEqualTo(12)
         assertThat(stats.heaviestSet).isNull()
@@ -146,10 +146,10 @@ class ExerciseStatsTest {
         firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
     ) = exerciseStats(sessions, range, today, firstDayOfWeek, unit, zone)
 
-    private fun session(workoutUuid: String, day: LocalDate, vararg sets: ELSet) = ExerciseSession(
+    private fun session(workoutUuid: String, day: LocalDate, vararg sets: SetDto) = ExerciseSession(
         workoutUuid = workoutUuid,
         workoutName = "Legs",
         completedDate = day.atTime(9, 0).atZone(zone).toInstant().toEpochMilli(),
-        exercise = ELRoutineExercise(squat.uuid, squat, sets.toMutableList()),
+        exercise = RoutineExerciseDto(squat.uuid, squat, sets.toMutableList()),
     )
 }

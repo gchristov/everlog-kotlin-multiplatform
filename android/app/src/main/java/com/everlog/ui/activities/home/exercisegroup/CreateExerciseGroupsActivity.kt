@@ -11,12 +11,12 @@ import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.everlog.R
-import com.everlog.application.ELApplication
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
+import com.everlog.application.EverlogApplication
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.constants.ELConstants
+import com.everlog.constants.AppConstants
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.ui.dialog.AppDialogs
 import com.everlog.ui.onboarding.ExerciseGroupsOnboardingController
@@ -109,8 +109,8 @@ abstract class CreateExerciseGroupsActivity : BaseActivity(), MvpViewCreateExerc
         return mOnboardingController
     }
 
-    override fun getItemsToEdit(): List<ELExerciseGroup>? {
-        return intent?.extras?.getSerializable(ELConstants.EXTRA_EXERCISE_GROUPS) as? List<ELExerciseGroup>
+    override fun getItemsToEdit(): List<ExerciseGroupDto>? {
+        return intent?.extras?.getSerializable(AppConstants.EXTRA_EXERCISE_GROUPS) as? List<ExerciseGroupDto>
     }
 
     override fun showPickerDuration(value: Int, type: AppDialogs.DurationPickerDialogType): Observable<Int> {
@@ -186,15 +186,15 @@ class DefaultCreateExerciseGroupsActivity : CreateExerciseGroupsActivity() {
     companion object {
 
         class Properties {
-            var groups: List<ELExerciseGroup>? = null
+            var groups: List<ExerciseGroupDto>? = null
                 private set
-            fun groups(groups: List<ELExerciseGroup>?) = apply { this.groups = groups }
+            fun groups(groups: List<ExerciseGroupDto>?) = apply { this.groups = groups }
         }
 
         @JvmStatic
         fun launchIntent(context: Context, properties: Properties): Intent {
             val intent = Intent(context, DefaultCreateExerciseGroupsActivity::class.java)
-            intent.putExtra(ELConstants.EXTRA_EXERCISE_GROUPS, properties.groups as Serializable)
+            intent.putExtra(AppConstants.EXTRA_EXERCISE_GROUPS, properties.groups as Serializable)
             return intent
         }
     }
@@ -214,7 +214,7 @@ class DefaultCreateExerciseGroupsActivity : CreateExerciseGroupsActivity() {
     // Setup
     
     override fun setupPresenter() {
-        mPresenter = DefaultPresenterCreateExerciseGroups(ELApplication.graph.navigator)
+        mPresenter = DefaultPresenterCreateExerciseGroups(EverlogApplication.graph.navigator)
     }
 
     override fun setupTopBar() {

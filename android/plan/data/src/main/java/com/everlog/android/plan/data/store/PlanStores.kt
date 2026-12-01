@@ -4,7 +4,7 @@ import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.data.CommonData
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 
 // The plan stores, one of each until destroy(). Test Lab runs keep plans in memory, so robots don't create data.
 object PlanStores {
@@ -12,18 +12,18 @@ object PlanStores {
     // Set by the app at startup, until the app's graph builds the stores
     lateinit var session: UserSession
 
-    private var plans: CollectionStore<ELPlan>? = null
-    private var plan: DocumentStore<ELPlan>? = null
+    private var plans: CollectionStore<PlanDto>? = null
+    private var plan: DocumentStore<PlanDto>? = null
 
     @JvmStatic
     @Synchronized
-    fun plansStore(): CollectionStore<ELPlan> =
-        plans ?: (if (inMemory()) ELUserPlansInMemoryStore() else ELUserPlansStore(session)).also { plans = it }
+    fun plansStore(): CollectionStore<PlanDto> =
+        plans ?: (if (inMemory()) UserPlansInMemoryStore() else UserPlansStore(session)).also { plans = it }
 
     @JvmStatic
     @Synchronized
-    fun planStore(): DocumentStore<ELPlan> =
-        plan ?: (if (inMemory()) ELUserPlanInMemoryStore() else ELUserPlanStore(session)).also { plan = it }
+    fun planStore(): DocumentStore<PlanDto> =
+        plan ?: (if (inMemory()) UserPlanInMemoryStore() else UserPlanStore(session)).also { plan = it }
 
     // The list it holds shows its exercises as they are now, e.g. once they've loaded late
     @Synchronized

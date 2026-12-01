@@ -12,13 +12,13 @@ import com.everlog.android.common.kotlin.format.StatsFormatUtils;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 import com.everlog.android.common.kotlin.WeightUnit;
 import com.everlog.android.workout.R;
-import com.everlog.android.common.data.model.workout.ELWorkout;
+import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.android.workout.databinding.RowHeaderWorkoutDetailsBinding;
 import com.everlog.android.common.kotlin.format.WeightFormatKt;
 
 public class WorkoutDetailsStatsAdapter {
 
-    public static class Binder extends ItemBinder<ELWorkout, ViewHolder> {
+    public static class Binder extends ItemBinder<WorkoutDto, ViewHolder> {
 
         private final WeightUnit mWeightUnit;
         private final OnWorkoutDetailsStatsListener mListener;
@@ -35,16 +35,16 @@ public class WorkoutDetailsStatsAdapter {
 
         @Override
         public boolean canBindData(Object item) {
-            return item instanceof ELWorkout;
+            return item instanceof WorkoutDto;
         }
 
         @Override
-        public void bind(ViewHolder holder, ELWorkout item) {
+        public void bind(ViewHolder holder, WorkoutDto item) {
             holder.setItem(item);
         }
     }
 
-    static class ViewHolder extends ItemViewHolder<ELWorkout> {
+    static class ViewHolder extends ItemViewHolder<WorkoutDto> {
 
         private final RowHeaderWorkoutDetailsBinding binding;
         private final WeightUnit mWeightUnit;
@@ -65,44 +65,44 @@ public class WorkoutDetailsStatsAdapter {
             binding.exercisesBtn.setOnClickListener(v -> onClickEditExercises(getItem()));
         }
 
-        void onClickEditName(ELWorkout item) {
+        void onClickEditName(WorkoutDto item) {
             if (mListener != null) {
                 mListener.onClickEditName(item);
             }
         }
 
-        void onClickEditDate(ELWorkout item) {
+        void onClickEditDate(WorkoutDto item) {
             if (mListener != null) {
                 mListener.onClickEditDate(item);
             }
         }
 
-        void onClickEditNotes(ELWorkout item) {
+        void onClickEditNotes(WorkoutDto item) {
             if (mListener != null) {
                 mListener.onClickEditNote(item);
             }
         }
 
-        void onClickEditExercises(ELWorkout item) {
+        void onClickEditExercises(WorkoutDto item) {
             if (mListener != null) {
                 mListener.onClickEditExercises(item);
             }
         }
 
-        public void setItem(ELWorkout item) {
+        public void setItem(WorkoutDto item) {
             renderStats(item);
             renderWorkout(item);
         }
 
         // Render
 
-        private void renderWorkout(ELWorkout item) {
+        private void renderWorkout(WorkoutDto item) {
             binding.workoutName.setText(item.getName());
             binding.dateLbl.setText(DateExtKt.workoutFormatted(item.getCompletedDateAsDate()));
             binding.noteLbl.setText(item.getNote());
         }
 
-        private void renderStats(ELWorkout item) {
+        private void renderStats(WorkoutDto item) {
             // Duration
             binding.totalTimeSummary.setSummary(StatsFormatUtils.Companion.formatTimeStatsLabel(item.getDurationMillis()), getContext().getString(com.everlog.android.common.kotlin.R.string.hour), getContext().getString(com.everlog.android.common.design.R.string.workout_details_duration));
             // Weight
@@ -123,14 +123,14 @@ public class WorkoutDetailsStatsAdapter {
         }
     }
 
-    public interface OnWorkoutDetailsStatsListener extends OnListItemListener<ELWorkout> {
+    public interface OnWorkoutDetailsStatsListener extends OnListItemListener<WorkoutDto> {
 
-        void onClickEditName(ELWorkout workout);
+        void onClickEditName(WorkoutDto workout);
 
-        void onClickEditDate(ELWorkout workout);
+        void onClickEditDate(WorkoutDto workout);
 
-        void onClickEditNote(ELWorkout workout);
+        void onClickEditNote(WorkoutDto workout);
 
-        void onClickEditExercises(ELWorkout workout);
+        void onClickEditExercises(WorkoutDto workout);
     }
 }

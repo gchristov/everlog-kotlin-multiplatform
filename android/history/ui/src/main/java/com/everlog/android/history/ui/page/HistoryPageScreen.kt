@@ -51,7 +51,7 @@ import com.everlog.android.common.compose.elements.AppSnackbarHost
 import com.everlog.android.common.compose.elements.AppSurface
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.history.data.HistoryView
 import com.everlog.android.history.ui.R
 import kotlinx.coroutines.delay
@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 
 @Composable
-internal fun HistoryPageScreen(viewModel: HistoryPageViewModel, onWorkout: (ELWorkout) -> Unit, bottomPadding: Dp) {
+internal fun HistoryPageScreen(viewModel: HistoryPageViewModel, onWorkout: (WorkoutDto) -> Unit, bottomPadding: Dp) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     HistoryPageContent(
         state = state,
@@ -85,7 +85,7 @@ internal fun HistoryPageContent(
     onEmptyDayShown: () -> Unit,
     onTryAgain: () -> Unit,
     onTryOlderAgain: () -> Unit,
-    onWorkout: (ELWorkout) -> Unit,
+    onWorkout: (WorkoutDto) -> Unit,
     // Room for the host's button below the content
     bottomPadding: Dp,
 ) {

@@ -1,7 +1,7 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.data.workouts.LoadTemplateHistoryUseCase
@@ -9,7 +9,7 @@ import com.everlog.android.home.data.workouts.LoadWorkoutsTabListsUseCase
 import com.everlog.android.home.data.workouts.TemplateHistory
 import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.home.data.workouts.templateHistory
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import kotlinx.coroutines.flow.MutableStateFlow
 
 internal class FakeLists : LoadWorkoutsTabListsUseCase {
@@ -58,15 +58,15 @@ internal class FakeAnalytics : HomeAnalytics {
     }
 }
 
-internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = ELRoutine(uuid = uuid, name = name, createdDate = createdDate)
+internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = RoutineDto(uuid = uuid, name = name, createdDate = createdDate)
 
 // A workout started from each template in turn, a day apart
 internal fun history(vararg templates: String): TemplateHistory = templateHistory(
-    templates.mapIndexed { day, uuid -> ELWorkout(uuid = "w$day", routine = template(uuid), createdDate = day * 86_400_000L, fromRoutine = true) },
+    templates.mapIndexed { day, uuid -> WorkoutDto(uuid = "w$day", routine = template(uuid), createdDate = day * 86_400_000L, fromRoutine = true) },
 )
 
 // One week: [first] on day one, [second] on day three, rest after; [done] days already done
-internal fun plan(uuid: String, first: ELRoutine, second: ELRoutine, done: Int = 0): ELPlan = ELPlan.newPlan("user").apply {
+internal fun plan(uuid: String, first: RoutineDto, second: RoutineDto, done: Int = 0): PlanDto = PlanDto.newPlan("user").apply {
     this.uuid = uuid
     name = "Strength block"
     weeks.single().getDays().forEachIndexed { index, day ->

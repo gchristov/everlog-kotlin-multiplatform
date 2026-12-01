@@ -13,9 +13,9 @@ import androidx.compose.ui.test.performScrollToNode
 import arrow.core.Either
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
 import com.everlog.android.exercise.data.LoadExerciseGuideUseCase
@@ -45,13 +45,13 @@ import org.threeten.bp.ZoneId
 class ExercisePageFeatureTest : FeatureTest() {
 
     private val today = LocalDate.now()
-    private val bench = ELExercise(uuid = "bench", name = "Bench press", category = "CHEST")
-    private val own = ELExercise(uuid = "own", name = "Landmine press", category = "SHOULDERS", createdByUserId = "user")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press", category = "CHEST")
+    private val own = ExerciseDto(uuid = "own", name = "Landmine press", category = "SHOULDERS", createdByUserId = "user")
     private val reads = mutableListOf<YearsBack>()
     private val ownExercises = MutableSharedFlow<List<LibraryExercise>>(replay = 1)
-    private val deleted = mutableListOf<ELExercise>()
+    private val deleted = mutableListOf<ExerciseDto>()
     private val ranges = mutableListOf<ExerciseStatsRange>()
-    private var edited: ELExercise? = null
+    private var edited: ExerciseDto? = null
     private var feedbackSent = 0
     private var closed = false
     private var deleteFails = false
@@ -158,7 +158,7 @@ class ExercisePageFeatureTest : FeatureTest() {
     }
 
     private fun show(
-        exercise: ELExercise,
+        exercise: ExerciseDto,
         tab: ExercisePageTab,
         recent: List<ExerciseSession>?,
         older: List<List<ExerciseSession>> = emptyList(),
@@ -179,7 +179,7 @@ class ExercisePageFeatureTest : FeatureTest() {
             },
             ownExerciseUpdates = { ownExercises },
             deleteExercise = object : DeleteExerciseUseCase {
-                override suspend fun invoke(exercise: ELExercise): Either<Throwable, Unit> {
+                override suspend fun invoke(exercise: ExerciseDto): Either<Throwable, Unit> {
                     if (deleteFails) return Either.Left(IOException("offline"))
                     deleted += exercise
                     return Either.Right(Unit)
@@ -250,7 +250,7 @@ class ExercisePageFeatureTest : FeatureTest() {
         workoutUuid = name,
         workoutName = name.replace('-', ' ').replaceFirstChar { it.uppercase() } + " workout",
         completedDate = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
-        exercise = ELRoutineExercise(bench.uuid, bench, mutableListOf(ELSet(reps = reps, weight = weight))),
+        exercise = RoutineExerciseDto(bench.uuid, bench, mutableListOf(SetDto(reps = reps, weight = weight))),
     )
 
     private companion object {

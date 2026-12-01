@@ -7,7 +7,7 @@ import androidx.core.app.NotificationCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.everlog.android.common.composetest.FeatureTestDevice
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workout.R
@@ -112,7 +112,7 @@ class WorkoutNotificationBuilderTest {
         assertThat(title(notification)).isEqualTo("Bench press")
     }
 
-    // The values match a completed set's row in the workout screen (ELSet.getExerciseSetSummary)
+    // The values match a completed set's row in the workout screen (SetDto.getExerciseSetSummary)
 
     @Test
     fun next_set_text_summarises_reps_and_weight() {
@@ -286,7 +286,7 @@ class WorkoutNotificationBuilderTest {
             timeSeconds = remainingSeconds ?: timeSeconds,
             weightKg = weight.takeIf { it > 0 },
             timerRunning = remainingSeconds != null,
-            set = ELSet(requiredReps = reps, reps = reps, weight = weight, requiredTimeSeconds = timeSeconds, timeSeconds = timeSeconds)
+            set = SetDto(requiredReps = reps, reps = reps, weight = weight, requiredTimeSeconds = timeSeconds, timeSeconds = timeSeconds)
                     .apply { remainingTimeSeconds = remainingSeconds })
 
     private fun rest(remainingSeconds: Int = 45, remainingPercent: Int = 75) =

@@ -3,15 +3,15 @@ package com.everlog.application.features
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.home.screen.HomeAppUpdates
 import com.everlog.android.home.screen.HomeServices
 import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.android.workout.data.WorkoutManager
-import com.everlog.application.ELApplication
-import com.everlog.data.datastores.ELDatastore
+import com.everlog.application.EverlogApplication
+import com.everlog.data.datastores.AppDatastore
 import com.everlog.managers.AppUsageReminderManager
 import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
@@ -27,7 +27,7 @@ import dev.zacsweers.metro.Inject
 @Inject
 class AppHomeServices : HomeServices {
 
-    override fun ongoingWorkout(): ELWorkout? = WorkoutManager.manager.ongoingWorkout()
+    override fun ongoingWorkout(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
 
     override fun discardOngoingWorkout() {
         WorkoutManager.manager.clearOngoingWorkout()
@@ -37,13 +37,13 @@ class AppHomeServices : HomeServices {
     }
 
     override fun onStarted() {
-        ELApplication.graph.userSession.user()?.id?.let { id ->
+        EverlogApplication.graph.userSession.user()?.id?.let { id ->
             AnalyticsManager.manager.userIdentify(id)
             ErrorManager.manager.userIdentify(id)
         }
         FCMUtils.refreshFCMToken()
         Utils.runInBackground {
-            ELApplication.graph.exerciseImageStorage.resumePendingUploads()
+            EverlogApplication.graph.exerciseImageStorage.resumePendingUploads()
             // Counts the launch, for the rating prompt
             AppLaunchManager.manager.launchApp()
         }
@@ -59,7 +59,7 @@ class AppHomeServices : HomeServices {
     }
 
     override fun onDestroyed() {
-        ELDatastore.destroy()
+        AppDatastore.destroy()
     }
 
     override fun appUpdates(context: Context, launcher: ActivityResultLauncher<IntentSenderRequest>, onReady: () -> Unit): HomeAppUpdates {

@@ -2,7 +2,7 @@ package com.everlog.android.template.data.store
 
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.data.CommonData
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
 
@@ -12,18 +12,18 @@ object TemplateStores {
     // Set by the app at startup, until the app's graph builds the stores
     lateinit var session: UserSession
 
-    private var routines: CollectionStore<ELRoutine>? = null
-    private var routine: DocumentStore<ELRoutine>? = null
+    private var routines: CollectionStore<RoutineDto>? = null
+    private var routine: DocumentStore<RoutineDto>? = null
 
     @JvmStatic
     @Synchronized
-    fun routinesStore(): CollectionStore<ELRoutine> =
-        routines ?: (if (inMemory()) ELUserRoutinesInMemoryStore() else ELUserRoutinesStore(session)).also { routines = it }
+    fun routinesStore(): CollectionStore<RoutineDto> =
+        routines ?: (if (inMemory()) UserRoutinesInMemoryStore() else UserRoutinesStore(session)).also { routines = it }
 
     @JvmStatic
     @Synchronized
-    fun routineStore(): DocumentStore<ELRoutine> =
-        routine ?: (if (inMemory()) ELUserRoutineInMemoryStore() else ELUserRoutineStore(session)).also { routine = it }
+    fun routineStore(): DocumentStore<RoutineDto> =
+        routine ?: (if (inMemory()) UserRoutineInMemoryStore() else UserRoutineStore(session)).also { routine = it }
 
     // The list it holds shows its exercises as they are now, e.g. once they've loaded late
     @Synchronized

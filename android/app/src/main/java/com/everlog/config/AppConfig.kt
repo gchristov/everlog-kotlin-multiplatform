@@ -3,7 +3,7 @@ package com.everlog.config
 import androidx.core.content.ContextCompat
 import com.everlog.BuildConfig
 import com.everlog.R
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
@@ -14,7 +14,7 @@ import com.google.firebase.firestore.persistentCacheSettings
 
 class AppConfig {
 
-    val defaultRestTimeSeconds = ELExerciseGroup.DEFAULT_REST_TIME_SECONDS
+    val defaultRestTimeSeconds = ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS
     val defaultExerciseTimeSeconds = WorkoutBuilderDefaults.EXERCISE_TIME_SECONDS
 
     val maxExerciseSets = WorkoutBuilderDefaults.MAX_EXERCISE_SETS

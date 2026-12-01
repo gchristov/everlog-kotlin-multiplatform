@@ -1,6 +1,6 @@
 package com.everlog.android.auth.data
 
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.common.persistence.PreferencesManager
 import com.google.gson.Gson
 import dev.zacsweers.metro.AppScope
@@ -19,19 +19,19 @@ class RealUserSession : PreferencesManager(), UserSession {
         USER,
     }
 
-    private var userAccountCache: ELUser? = null
+    private var userAccountCache: UserDto? = null
 
-    override fun user(): ELUser? {
+    override fun user(): UserDto? {
         if (userAccountCache == null) {
             val json = getPreference(PreferenceKeys.USER.name, "")
             if (!json.isNullOrEmpty()) {
-                userAccountCache = Gson().fromJson(json, ELUser::class.java)
+                userAccountCache = Gson().fromJson(json, UserDto::class.java)
             }
         }
         return userAccountCache
     }
 
-    override fun updateUser(user: ELUser) {
+    override fun updateUser(user: UserDto) {
         userAccountCache = user
         savePreference(Gson().toJson(user), PreferenceKeys.USER.name)
     }

@@ -1,7 +1,7 @@
 package com.everlog.android.statistics.ui.page
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.Load
@@ -22,7 +22,7 @@ import org.threeten.bp.ZoneId
 
 class StatisticsPageViewModelTest {
 
-    private val bench = ELExercise(uuid = "bench", category = "CHEST")
+    private val bench = ExerciseDto(uuid = "bench", category = "CHEST")
 
     // Wednesday
     private var today = LocalDate.of(2026, 11, 4)
@@ -36,7 +36,7 @@ class StatisticsPageViewModelTest {
 
     private fun viewModel() = StatisticsPageViewModel(FakeCoroutineDispatcher, workouts, settings, analytics, preferences, { feedback }) { today }
 
-    private fun finishedOn(day: LocalDate): ELWorkout {
+    private fun finishedOn(day: LocalDate): WorkoutDto {
         val completed = day.atTime(18, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         return workout(completed, bench to listOf(loggedSet(5, 100f))).apply { createdDate = completed - 3_600_000 }
     }
@@ -57,7 +57,7 @@ class StatisticsPageViewModelTest {
         assertThat(state.stats.workouts).isEqualTo(0)
     }
 
-    private val year = MutableStateFlow<Load<List<ELWorkout>>>(Load.Loading)
+    private val year = MutableStateFlow<Load<List<WorkoutDto>>>(Load.Loading)
 
     @Test
     fun `counts the week and month from the synced months`() {

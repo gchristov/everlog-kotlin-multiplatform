@@ -2,7 +2,7 @@ package com.everlog.ui.adapters.exercise.group
 
 import com.everlog.android.common.navigation.ExerciseDetails
 import com.everlog.android.common.navigation.ExerciseTab
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import android.text.Editable
 import android.text.TextUtils
 import android.text.TextWatcher
@@ -22,10 +22,10 @@ import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.R
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.NumberUtils
 import com.everlog.android.common.kotlin.format.FormatUtils.Companion.formatDurationShort
 import com.everlog.android.common.kotlin.format.FormatUtils.Companion.formatSetWeight
@@ -100,22 +100,22 @@ class ExerciseGroupCreateAdapter {
         }
     }
 
-    inner class GroupBinder : ItemBinder<ELExerciseGroup, GroupViewHolder>() {
+    inner class GroupBinder : ItemBinder<ExerciseGroupDto, GroupViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): GroupViewHolder {
             return GroupViewHolder(inflater.inflate(R.layout.row_exercise_group_create, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELExerciseGroup
+            return item is ExerciseGroupDto
         }
 
-        override fun bind(holder: GroupViewHolder, item: ELExerciseGroup) {
+        override fun bind(holder: GroupViewHolder, item: ExerciseGroupDto) {
             holder.render()
         }
     }
 
-    inner class GroupViewHolder internal constructor(itemView: View) : ItemViewHolder<ELExerciseGroup>(itemView) {
+    inner class GroupViewHolder internal constructor(itemView: View) : ItemViewHolder<ExerciseGroupDto>(itemView) {
 
         val binding = RowExerciseGroupCreateBinding.bind(itemView)
 
@@ -289,7 +289,7 @@ class ExerciseGroupCreateAdapter {
         }
 
         private fun renderSet(set: Int, myVH: SetViewHolder) {
-            myVH.binding.setNumber.text = String.format("%s %s", if (groupVH.item.getSetType() === ELSetType.SINGLE) "Set" else ArrayResourceTypeUtils.withSetTypes().getTitle(groupVH.item.type!!, groupVH.item.type?.lowercase(Locale.getDefault())?.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() } + " Set"), set + 1)
+            myVH.binding.setNumber.text = String.format("%s %s", if (groupVH.item.getSetType() === SetType.SINGLE) "Set" else ArrayResourceTypeUtils.withSetTypes().getTitle(groupVH.item.type!!, groupVH.item.type?.lowercase(Locale.getDefault())?.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() } + " Set"), set + 1)
             myVH.binding.setNumber.visibility = if (builder.hasSelections()) View.INVISIBLE else View.VISIBLE
             myVH.binding.menuBtn.visibility = if (!builder.hasSelections()) View.VISIBLE else View.INVISIBLE
         }
@@ -297,7 +297,7 @@ class ExerciseGroupCreateAdapter {
         private fun renderExercises(set: Int, myVH: SetViewHolder) {
             val binder = ExerciseBinder(groupVH, set, myVH, this)
             val adapter = RecyclerAdapter()
-            val dataListManager = DataListManager<ELRoutineExercise>(adapter)
+            val dataListManager = DataListManager<RoutineExerciseDto>(adapter)
             adapter.addDataManager(dataListManager)
             adapter.registerBinder(binder)
             dataListManager.set(groupVH.item.getExercisesForSetIndex(set))
@@ -409,23 +409,23 @@ class ExerciseGroupCreateAdapter {
             private val setVH: SetPagerAdapter.SetViewHolder,
             private val setAdapter: SetPagerAdapter
 
-    ) : ItemBinder<ELRoutineExercise, ExerciseViewHolder>() {
+    ) : ItemBinder<RoutineExerciseDto, ExerciseViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): ExerciseViewHolder {
             return ExerciseViewHolder(inflater.inflate(R.layout.row_exercise_within_set_create, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELRoutineExercise
+            return item is RoutineExerciseDto
         }
 
-        override fun bind(holder: ExerciseViewHolder, item: ELRoutineExercise) {
+        override fun bind(holder: ExerciseViewHolder, item: RoutineExerciseDto) {
             holder.setItems(groupVH, set, setVH, setAdapter)
             holder.render()
         }
     }
 
-    inner class ExerciseViewHolder(itemView: View) : ItemViewHolder<ELRoutineExercise>(itemView) {
+    inner class ExerciseViewHolder(itemView: View) : ItemViewHolder<RoutineExerciseDto>(itemView) {
 
         val binding = RowExerciseWithinSetCreateBinding.bind(itemView)
 
@@ -443,7 +443,7 @@ class ExerciseGroupCreateAdapter {
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
                 // TODO: Optimisation
                 val input = binding.weightField.text.toString()
-                groupVH.item.setUpdateWeightFromInput(item, set, input, ELApplication.graph.userSettings.weightUnit())
+                groupVH.item.setUpdateWeightFromInput(item, set, input, EverlogApplication.graph.userSettings.weightUnit())
                 AnalyticsManager.manager.setWeightModified(NumberUtils.parseFloat(input))
                 render()
                 if (prevVisibility != binding.weightPanel.visibility) {
@@ -519,12 +519,12 @@ class ExerciseGroupCreateAdapter {
         }
 
         fun onClickHistory() {
-            ELApplication.graph.navigator.open(itemView.context, ExerciseDetails(item.exercise!!, ExerciseTab.History))
+            EverlogApplication.graph.navigator.open(itemView.context, ExerciseDetails(item.exercise!!, ExerciseTab.History))
         }
 
         fun onClickWeightPanel(view: View) {
             Observable.just(AppDialogs.showInputNumberDialog(view.context,
-                    if (getSet().isWeightEntered()) formatSetWeight(getSet().getWeight(ELApplication.graph.userSettings.weightUnit())) else null,
+                    if (getSet().isWeightEntered()) formatSetWeight(getSet().getWeight(EverlogApplication.graph.userSettings.weightUnit())) else null,
                     AppDialogs.MetricDialogType.WEIGHT)
                     .subscribe { text: String? ->
                         binding.weightField.text = if (TextUtils.isEmpty(text)) "" else text
@@ -564,12 +564,12 @@ class ExerciseGroupCreateAdapter {
         }
 
         fun onClickReduceWeight() {
-            getSet().modifyWeight(-ELApplication.graph.userSettings.weightIncrease(), ELApplication.graph.userSettings.weightUnit())
+            getSet().modifyWeight(-EverlogApplication.graph.userSettings.weightIncrease(), EverlogApplication.graph.userSettings.weightUnit())
             renderWeight()
         }
 
         fun onClickIncreaceWeight() {
-            getSet().modifyWeight(ELApplication.graph.userSettings.weightIncrease(), ELApplication.graph.userSettings.weightUnit())
+            getSet().modifyWeight(EverlogApplication.graph.userSettings.weightIncrease(), EverlogApplication.graph.userSettings.weightUnit())
             renderWeight()
         }
 
@@ -666,13 +666,13 @@ class ExerciseGroupCreateAdapter {
             val selectMode = builder.hasSelections()
             binding.completeContainer.visibility = if (selectMode) View.GONE else View.VISIBLE
             binding.incompleteContainer.visibility = View.GONE
-            renderCompleteSetSummary(itemView.context, getSet(), ELApplication.graph.userSettings.weightUnit(), binding.completeContainer)
+            renderCompleteSetSummary(itemView.context, getSet(), EverlogApplication.graph.userSettings.weightUnit(), binding.completeContainer)
         }
 
         private fun renderWeight() {
-            binding.weightField.text = formatSetWeight(getSet().getWeight(ELApplication.graph.userSettings.weightUnit()))
+            binding.weightField.text = formatSetWeight(getSet().getWeight(EverlogApplication.graph.userSettings.weightUnit()))
             binding.weightPanel.visibility = if (!builder.allowSetTemplates && getSet().isWeightEntered()) View.VISIBLE else View.GONE
-            binding.weightUnit.text = String.format("(%s)", weightUnitAbbreviation(ELApplication.graph.userSettings.weightUnit()))
+            binding.weightUnit.text = String.format("(%s)", weightUnitAbbreviation(EverlogApplication.graph.userSettings.weightUnit()))
         }
 
         private fun renderReps() {
@@ -723,20 +723,20 @@ class ExerciseGroupCreateAdapter {
             binding.separator.visibility = if (binding.timePanel.visibility != View.VISIBLE && binding.repsPanel.visibility != View.VISIBLE && binding.weightPanel.visibility != View.VISIBLE) View.GONE else View.VISIBLE
         }
 
-        private fun getSet(): ELSet {
+        private fun getSet(): SetDto {
             return groupVH.item.setForExercise(item, set)
         }
     }
 
     interface OnExerciseGroupListener {
-        fun onClickExercise(group: ELExerciseGroup, exercise: ELRoutineExercise)
-        fun onGroupDeleted(group: ELExerciseGroup)
+        fun onClickExercise(group: ExerciseGroupDto, exercise: RoutineExerciseDto)
+        fun onGroupDeleted(group: ExerciseGroupDto)
         fun onGroupEdited()
         fun hasSelections(): Boolean
-        fun isSelected(exercise: ELRoutineExercise): Boolean
-        fun onStartTimer(exercise: ELRoutineExercise, set: ELSet)
-        fun onTimeChanged(exercise: ELRoutineExercise, set: ELSet)
-        fun onSetCompleted(group: ELExerciseGroup)
-        fun onSetAdded(group: ELExerciseGroup)
+        fun isSelected(exercise: RoutineExerciseDto): Boolean
+        fun onStartTimer(exercise: RoutineExerciseDto, set: SetDto)
+        fun onTimeChanged(exercise: RoutineExerciseDto, set: SetDto)
+        fun onSetCompleted(group: ExerciseGroupDto)
+        fun onSetAdded(group: ExerciseGroupDto)
     }
 }

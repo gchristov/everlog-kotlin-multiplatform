@@ -1,7 +1,7 @@
 package com.everlog.android.common.data
 
 /**
- * What the data layer needs from the app. The app implements it and registers it in `ELApplication.onCreate`,
+ * What the data layer needs from the app. The app implements it and registers it in `EverlogApplication.onCreate`,
  * as with the features' dependencies (see `android/README.md`).
  */
 interface CommonDataDependencies {

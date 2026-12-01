@@ -1,6 +1,6 @@
 package com.everlog.android.workout.details;
 
-import com.everlog.android.common.data.model.workout.ELWorkout;
+import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView;
 
 import java.util.Date;
@@ -15,7 +15,7 @@ public interface MvpViewWorkoutDetails extends BaseActivityMvpView {
 
     Observable<Void> onClickShare();
 
-    ELWorkout getItemToEdit();
+    WorkoutDto getItemToEdit();
 
     Observable<String> showStringPrompt(String name, WorkoutTextField type);
 
@@ -25,7 +25,7 @@ public interface MvpViewWorkoutDetails extends BaseActivityMvpView {
 
     boolean performingFromPlan();
 
-    void loadItemDetails(ELWorkout workout);
+    void loadItemDetails(WorkoutDto workout);
 
     void toggleEmptyViewVisible(boolean visible);
 

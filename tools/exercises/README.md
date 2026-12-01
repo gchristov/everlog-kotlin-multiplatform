@@ -82,7 +82,7 @@ weight and reps; hidden entries stay in history and routines but leave the libra
 `schemaVersion` or `registryVersion` still loads.
 
 Until the registry is loaded, show what the exercise itself has. Older app versions read exercises with
-`toObject(ELExercise)`, which skips the newer fields.
+`toObject(ExerciseDto)`, which skips the newer fields.
 
 ## Rules for the data
 

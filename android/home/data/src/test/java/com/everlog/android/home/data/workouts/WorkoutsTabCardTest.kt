@@ -1,6 +1,6 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
@@ -13,8 +13,8 @@ class WorkoutsTabCardTest {
     private val rotation = history("push", "pull", "legs", "push", "pull", "legs", "push", "pull", "legs", "push")
 
     // One week: push, a rest day, legs, then rest; [done] days already done
-    private fun plan(done: Int): ELPlan {
-        val plan = ELPlan.newPlan("user")
+    private fun plan(done: Int): PlanDto {
+        val plan = PlanDto.newPlan("user")
         plan.weeks.single().getDays().forEachIndexed { index, day ->
             when (index) {
                 0 -> day.setRoutine(push)

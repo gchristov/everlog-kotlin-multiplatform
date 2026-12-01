@@ -23,7 +23,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | `onboarding` | The onboarding: welcome, questions, building and the reveal |  | The starter routines |
 | `exercise` | The exercise picker, detail and create screens |  | `ExerciseRepository`, the exercise library and guide use cases, `ExerciseLookup`, `ExerciseImageStorage` |
 | `workout` | The workout screen, Set suggestions, workout details, `WorkoutService` and its notification |  | `WorkoutManager`, the ongoing workout, prefill, the workout stores, `WorkoutBroadcasts` |
-| `workout-builder` | No `feature` module | The exercise table and edit list the workout screen and the template editor show (`exercisetable`) | The workout being built (blocks, rounds, sets), its mapping to and from `ELWorkout` and the rules that edit it |
+| `workout-builder` | No `feature` module | The exercise table and edit list the workout screen and the template editor show (`exercisetable`) | The workout being built (blocks, rounds, sets), its mapping to and from `WorkoutDto` and the rules that edit it |
 | `home` | Home (`screen`: `HomeActivity`, `HomeViewModel`) and its tabs as routes it hosts: the Week tab with its banner (`weektab`), the Workouts tab (`workoutstab`), and the Activity tab, which shows the statistics and history pages | | The banner's Remote Config model and whether the user dismissed it (`HomeNotifications`), the Week tab's numbers (`weekStats`), the Workouts tab's lists and the card on top (`workouts`: the templates and plans, the templates of recent workouts, the next-template suggestion) |
 | `template` | The template editor, template details, the start-a-workout screen, the template and set type pickers |  | `RoutineRepository`, the template load and save use cases, the routine stores, `OngoingPlanRepository` |
 | `plan` | Plan create, details and week days, the cover picker, the congratulations screen | The plan day row (`PlanDayAdapter`) that plan details and the Week tab show, the Pro gate and lock it uses, `PlanAnalytics` | `PlanRepository` (the user's plans, through DataSync), `PlanProgress` (the ongoing plan) and its rules (`OngoingPlanRules`: the current week, the next step, skipping and completing days), the plan stores and models, the cover images API, `PlanBroadcasts` |
@@ -33,7 +33,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | `settings` | No `feature` module | Home's Settings tab (`tab`, `SettingsTabRoute`) and what it needs from the app (`SettingsGraph` and its interfaces) | The user's settings (`UserSettings`, `RealUserSettings`) |
 | `showcase` | The design system showcase (debug builds only) |  | No `data` module |
 
-Each `data` module gives its stores one entry point, e.g. `WorkoutStores` or `PlanStores`, which the app's `ELDatastore` hands out to the code still using it.
+Each `data` module gives its stores one entry point, e.g. `WorkoutStores` or `PlanStores`, which the app's `AppDatastore` hands out to the code still using it.
 
 Common modules:
 
@@ -63,7 +63,7 @@ The convention plugins enforce these: a module that declares a dependency breaki
 - **A feature never depends on another feature's screens.** Screens open each other through the app's `Navigator`, so a `feature` module never depends on another feature's `feature` module. What one feature shows inside another's screen comes from a `ui` module, which any `feature` module may depend on.
 - **A `ui` module depends on other features' `ui` and `data` modules and on common modules, UI ones too**, never on a `feature` module (its own included) or on `datasync`.
 - **Data may depend on other features' data**, and on their `test-fixtures` in tests.
-- **Each module declares the modules it uses**, as `implementation`. A module exposes another as `api` only when that module's types are part of its own public API (e.g. `auth:data` exposes `pro:data`, as `ELUser` holds the Pro subscription), never to hand another feature's data on to the modules using it. The plugins can't check this one, so check it in review.
+- **Each module declares the modules it uses**, as `implementation`. A module exposes another as `api` only when that module's types are part of its own public API (e.g. `auth:data` exposes `pro:data`, as `UserDto` holds the Pro subscription), never to hand another feature's data on to the modules using it. The plugins can't check this one, so check it in review.
 - **Data never depends on UI**: no `feature` or `ui` modules, `common:compose`, `common:compose-test`, `common:mvp` or `common:design`.
 - **Nothing depends on the app**, and **common modules never depend on a feature's modules.**
 - **Code moves with its tests**, never ahead of them. A feature's tests go to its `feature`, `ui` or `data` module when the code they test does, and common modules hold only common code and its tests.
@@ -83,13 +83,13 @@ A feature module can't see the app, but some of what it needs lives there: servi
 
 Services the app shares, like the user's settings, are an interface with a `Real…` implementation and a `Fake…` in the feature's `test-fixtures` (`UserSettings`, `RealUserSettings`, `FakeUserSettings`; `UserSession` for the signed-in user). The graph creates one instance of each. Code that only needs a value, like an adapter showing weights, takes the value; one that lives on while the setting changes, like a Home tab, takes the interface and reads it when it draws.
 
-`common:mvp` and `common:data` still get what their bases need (screen views, the signed-in user check, Test Lab runs) through holders the app registers in `ELApplication.onCreate`, `CommonMvpDependencies` and `CommonDataDependencies`, and the `…Stores` objects get the session the same way, until the graph builds them.
+`common:mvp` and `common:data` still get what their bases need (screen views, the signed-in user check, Test Lab runs) through holders the app registers in `EverlogApplication.onCreate`, `CommonMvpDependencies` and `CommonDataDependencies`, and the `…Stores` objects get the session the same way, until the graph builds them.
 
 ## Dependency injection
 
 [Metro](https://zacsweers.github.io/metro/) builds the app's dependencies at compile time, so a missing one fails the build rather than the app. The base convention plugin applies it to every module.
 
-- **The graph** is `AppGraph` in the app (`AppScope`), created first thing in `ELApplication.onCreate`. Code that can't have its dependencies passed in yet reads it through `ELApplication.graph`.
+- **The graph** is `AppGraph` in the app (`AppScope`), created first thing in `EverlogApplication.onCreate`. Code that can't have its dependencies passed in yet reads it through `EverlogApplication.graph`.
 - **Modules contribute their implementations**: a data module marks its `Real…` class `@Inject @SingleIn(AppScope::class) @ContributesBinding(AppScope::class, binding = binding<…>())`, and the graph binds the interface to it without any wiring in the app. `binding` names the interface when the class has other supertypes, like `PreferencesManager`.
 - **Metro only reads Kotlin**: a Java class gets into the graph through a Kotlin `@Provides` function, or by moving it to Kotlin.
 - **Activities and presenters** can't take constructor parameters (constructor injection for activities needs API 28, and the app supports 24), so they get what they need from the graph.
@@ -105,8 +105,8 @@ Services the app shares, like the user's settings, are an interface with a `Real
 
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
-- **The shell**: `ELApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
-- **Managers on the app's services**: `AuthManager`, `AnalyticsManager`, the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `ELUserStore` and `ELDatastore`.
+- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
+- **Managers on the app's services**: `AuthManager`, `AnalyticsManager`, the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
 - **Shared XML pieces only the app uses**: `AppDialogs` and the other pickers and inputs in `ui/dialog`, and the views and adapters the screens above use.
 - **The old exercise groups screen** (`CreateExerciseGroupsActivity` and its adapters), which workout details still opens to edit a past workout, until that has a replacement.
 

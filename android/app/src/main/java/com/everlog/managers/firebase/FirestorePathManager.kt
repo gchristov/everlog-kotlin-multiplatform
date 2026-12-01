@@ -1,7 +1,7 @@
 package com.everlog.managers.firebase
 
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import com.everlog.android.common.firebase.FirestorePaths
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
@@ -19,16 +19,16 @@ object FirestorePathManager {
         get() = FirestorePaths.users
 
     val exercisesCollection: CollectionReference
-        get() = FirestorePaths.exercises(ELApplication.graph.userSession.requireUserId())
+        get() = FirestorePaths.exercises(EverlogApplication.graph.userSession.requireUserId())
 
     val devicesCollection: CollectionReference
-        get() = FirestorePaths.devices(ELApplication.graph.userSession.requireUserId())
+        get() = FirestorePaths.devices(EverlogApplication.graph.userSession.requireUserId())
 
     val routinesCollection: CollectionReference
-        get() = FirestorePaths.routines(ELApplication.graph.userSession.requireUserId())
+        get() = FirestorePaths.routines(EverlogApplication.graph.userSession.requireUserId())
 
     val workoutsCollection: CollectionReference
-        get() = FirestorePaths.workouts(ELApplication.graph.userSession.requireUserId())
+        get() = FirestorePaths.workouts(EverlogApplication.graph.userSession.requireUserId())
 
     val plansCollection: CollectionReference
         get() = FirestorePaths.plans

@@ -40,7 +40,7 @@
         android:required="false" />
 
     <application
-        android:name=".application.ELApplication"
+        android:name=".application.EverlogApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -94,7 +94,7 @@
             android:exported="false"
             android:foregroundServiceType="health" />
         <service
-            android:name=".services.fcm.ELFirebaseMessagingService"
+            android:name=".services.fcm.AppMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

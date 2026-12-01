@@ -1,8 +1,8 @@
 package com.everlog.android.workout.notification
 
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.toBuilderSet
 import com.everlog.android.workout.data.notification.ShownSet
@@ -21,7 +21,7 @@ sealed class WorkoutNotificationState {
             // 1-based position of the exercise within a super/giant set, and how many exercises it has.
             val exercisePosition: Int,
             val exercisesInGroup: Int,
-            // Raw ELSetType name, e.g. "SUPER"
+            // Raw SetType name, e.g. "SUPER"
             val setType: String,
             // 1-based
             val setNumber: Int,
@@ -33,7 +33,7 @@ sealed class WorkoutNotificationState {
             val timeSeconds: Int?,
             val weightKg: Float?,
             val timerRunning: Boolean,
-            val set: ELSet,
+            val set: SetDto,
             // The main button starts the set's timer rather than completing it
             val startsTimer: Boolean = false
     ) : WorkoutNotificationState()
@@ -63,7 +63,7 @@ sealed class WorkoutNotificationState {
     companion object {
 
         // [shown] is the set to show, the next one not done if it's null
-        fun from(workout: ELWorkout?, restTimer: RestTimer?, shown: ShownSet? = null): WorkoutNotificationState {
+        fun from(workout: WorkoutDto?, restTimer: RestTimer?, shown: ShownSet? = null): WorkoutNotificationState {
             val nextSet = nextSet(workout, shown)
             return when {
                 restTimer != null -> Rest(restTimer.remainingSeconds, restTimer.remainingPercent, nextSet)
@@ -74,13 +74,13 @@ sealed class WorkoutNotificationState {
         }
 
         // A shown set that's no longer in the workout falls back to the next one not done
-        private fun nextSet(workout: ELWorkout?, shown: ShownSet?): NextSet? {
+        private fun nextSet(workout: WorkoutDto?, shown: ShownSet?): NextSet? {
             workout ?: return null
             return shown?.let { setAt(workout, it.position)?.copy(startsTimer = it.startsTimer) }
                     ?: workout.getNextIncompleteState()?.let { setAt(workout, it) }
         }
 
-        private fun setAt(workout: ELWorkout, state: ELWorkoutState): NextSet? {
+        private fun setAt(workout: WorkoutDto, state: WorkoutState): NextSet? {
             val group = workout.getExerciseGroups().getOrNull(state.groupIndex) ?: return null
             val exercise = group.getExercisesForSetIndex(state.setIndex).getOrNull(state.exerciseIndex) ?: return null
             val set = exercise.sets.getOrNull(state.setIndex) ?: return null

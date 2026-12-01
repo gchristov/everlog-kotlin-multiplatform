@@ -9,7 +9,7 @@ import com.ahamed.multiviewadapter.ItemViewHolder;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 import com.everlog.android.plan.databinding.RowCoverImageBinding;
 import com.everlog.android.plan.data.model.cover.CoverImage;
-import com.everlog.android.common.mvp.util.ELGlideModule;
+import com.everlog.android.common.mvp.util.GlideImages;
 import com.everlog.android.plan.R;
 
 public class CoverImageAdapter {
@@ -63,7 +63,7 @@ public class CoverImageAdapter {
         private void renderImage() {
             binding.imageView.setBackgroundColor(item.getBackgroundColor());
             binding.imageView.ratio(item.getAspectRatio());
-            ELGlideModule.loadImage(item.getUrl(), 0.1f, binding.imageView);
+            GlideImages.loadImage(item.getUrl(), 0.1f, binding.imageView);
         }
     }
 }

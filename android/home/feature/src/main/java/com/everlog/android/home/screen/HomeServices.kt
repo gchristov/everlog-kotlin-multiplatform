@@ -3,11 +3,11 @@ package com.everlog.android.home.screen
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 
 // What the Compose Home needs from the app, which the app binds
 interface HomeServices {
-    fun ongoingWorkout(): ELWorkout?
+    fun ongoingWorkout(): WorkoutDto?
 
     // Ends the ongoing workout without saving it, and its notification
     fun discardOngoingWorkout()

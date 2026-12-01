@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.content.DialogInterface;
 import android.net.Uri;
 
-import com.everlog.android.common.data.model.exercise.ELExercise;
+import com.everlog.android.common.data.model.exercise.ExerciseDto;
 import com.everlog.android.auth.data.UserSession;
 import com.everlog.android.auth.data.UserSessionKt;
 import com.everlog.android.exercise.data.ExerciseImageStorage;
@@ -37,7 +37,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
     private final ExerciseCopies copies;
     private final ExerciseAnalytics analytics;
     private final Navigator navigator;
-    private ELExercise toEdit;
+    private ExerciseDto toEdit;
     private boolean mInitialDataSet = false;
     private boolean mEditMode = false;
     private Uri mPickedImageUri;
@@ -136,7 +136,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
         } else {
             if (mChangesMade) {
                 // Save exercise.
-                ELExercise toSave = buildChangedItem();
+                ExerciseDto toSave = buildChangedItem();
                 repository.saveOwnExercise(toSave);
                 getMvpView().showToast(R.string.create_exercise_saved);
                 if (mEditMode) {
@@ -160,7 +160,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
         }
     }
 
-    private void handleMigrateRoutinesAndHistory(ELExercise changed) {
+    private void handleMigrateRoutinesAndHistory(ExerciseDto changed) {
         copies.update(changed);
     }
 
@@ -196,7 +196,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
 
     // Item changes
 
-    private ELExercise buildChangedItem() {
+    private ExerciseDto buildChangedItem() {
         toEdit.setName(getMvpView().getExerciseName());
         toEdit.setSplitSides(false);
         toEdit.setCategory(ArrayResourceTypeUtils.withExerciseCategories().getType(getMvpView().getSelectedCategoryIndex()));
@@ -209,7 +209,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
         toEdit = getMvpView().getItemToEdit();
         mEditMode = toEdit != null;
         if (toEdit == null) {
-            toEdit = ELExercise.newExercise(UserSessionKt.requireUserId(session));
+            toEdit = ExerciseDto.newExercise(UserSessionKt.requireUserId(session));
             toEdit.setName(getMvpView().getNameToCreate());
         }
     }

@@ -1,6 +1,6 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.common.kotlin.optional
@@ -26,7 +26,7 @@ import org.apache.commons.lang3.SerializationUtils
  * Unavailable with the routine's sync error, or [TemplateNotFoundException] once it's known not to exist.
  */
 interface LoadTemplateUseCase {
-    operator fun invoke(uuid: String): Flow<Load<ELRoutine>>
+    operator fun invoke(uuid: String): Flow<Load<RoutineDto>>
 }
 
 @ContributesBinding(AppScope::class)
@@ -37,16 +37,16 @@ class RealLoadTemplateUseCase(
     private val exerciseRepository: ExerciseRepository,
 ) : LoadTemplateUseCase {
 
-    override operator fun invoke(uuid: String): Flow<Load<ELRoutine>> =
+    override operator fun invoke(uuid: String): Flow<Load<RoutineDto>> =
         combine(routineRepository.routine(uuid), exerciseRepository.libraryExercises(), exerciseRepository.ownExercises(), ::templateOf)
             .flowOn(dispatcher)
 }
 
 internal fun templateOf(
-    routine: Load<ELRoutine?>,
+    routine: Load<RoutineDto?>,
     global: Load<List<LibraryExercise>>,
     own: Load<List<LibraryExercise>>,
-): Load<ELRoutine> {
+): Load<RoutineDto> {
     val exercises = global.optional().zip(own.optional()) { g, o -> g.orEmpty() + o.orEmpty() }
     return when (val joined = routine.zip(exercises) { r, current -> r?.withCurrentExercises(current) }) {
         is Load.Ready -> joined.value?.let { Load.Ready(it) } ?: Load.Unavailable(TemplateNotFoundException())
@@ -56,7 +56,7 @@ internal fun templateOf(
 }
 
 // A copy, so the cached routine isn't changed
-private fun ELRoutine.withCurrentExercises(current: List<LibraryExercise>): ELRoutine {
+private fun RoutineDto.withCurrentExercises(current: List<LibraryExercise>): RoutineDto {
     val byUuid = current.associate { it.uuid to it.toELExercise() }
     return SerializationUtils.clone(this).apply { resolveExercises(byUuid) }
 }

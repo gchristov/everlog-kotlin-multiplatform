@@ -12,9 +12,9 @@ import android.widget.LinearLayout;
 import com.amulyakhare.textdrawable.TextDrawable;
 import com.christophesmet.android.views.maskableframelayout.MaskableFrameLayout;
 import com.everlog.android.common.mvp.R;
-import com.everlog.android.common.data.model.exercise.ELExercise;
+import com.everlog.android.common.data.model.exercise.ExerciseDto;
 import com.everlog.android.common.data.model.exercise.ExerciseSuggestion;
-import com.everlog.android.common.mvp.util.ELGlideModule;
+import com.everlog.android.common.mvp.util.GlideImages;
 
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -60,7 +60,7 @@ public class ExerciseImageView extends LinearLayout {
         setupLayout(attrs, defStyle);
     }
 
-    public void setExercise(ELExercise exercise) {
+    public void setExercise(ExerciseDto exercise) {
         if (TextUtils.isEmpty(exercise.getImageUrl())) {
             mImageView.setImageDrawable(null);
             if (!TextUtils.isEmpty(exercise.getName()) && mShowLetter) {
@@ -71,7 +71,7 @@ public class ExerciseImageView extends LinearLayout {
                         .buildRect(exercise.getFirstChar(), Color.WHITE));
             }
         } else {
-            ELGlideModule.loadImage(exercise.getImageUrl(), mImageView);
+            GlideImages.loadImage(exercise.getImageUrl(), mImageView);
         }
         setVisibility(View.VISIBLE);
     }

@@ -1,6 +1,6 @@
 package com.everlog.ui.activities.home.exercisegroup
 
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.ui.dialog.AppDialogs.DurationPickerDialogType
 import com.everlog.ui.onboarding.ExerciseGroupsOnboardingController
@@ -22,7 +22,7 @@ interface MvpViewCreateExerciseGroups : BaseActivityMvpView {
 
     fun getOnboardingController(): ExerciseGroupsOnboardingController<*>?
 
-    fun getItemsToEdit(): List<ELExerciseGroup>?
+    fun getItemsToEdit(): List<ExerciseGroupDto>?
 
     fun showPickerDuration(value: Int, type: DurationPickerDialogType): Observable<Int>
 

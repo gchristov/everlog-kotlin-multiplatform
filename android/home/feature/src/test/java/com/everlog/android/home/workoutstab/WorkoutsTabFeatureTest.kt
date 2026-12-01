@@ -9,17 +9,17 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.home.data.workouts.TemplateHistory
 import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.plan.data.PlanWithRoutines
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +43,7 @@ class WorkoutsTabFeatureTest : FeatureTest() {
     private val push = routine(
         "push", "Push day", createdDate = 2,
         group(exercise("bench", "Bench press", reps = listOf(8, 8, 8))),
-        group(exercise("ohp", "Overhead press", reps = listOf(12, 10, 8)), exercise("raise", "Lateral raise", reps = listOf(15, 15, 15)), type = ELSetType.SUPER),
+        group(exercise("ohp", "Overhead press", reps = listOf(12, 10, 8)), exercise("raise", "Lateral raise", reps = listOf(15, 15, 15)), type = SetType.SUPER),
     )
     private val pull = routine("pull", "Pull day", createdDate = 1, group(exercise("row", "Barbell row", reps = listOf(6, 6, 6, 6))))
     private val legs = routine("legs", "Legs", createdDate = 3, group(exercise("plank", "Plank", seconds = listOf(30, 45))))
@@ -188,9 +188,9 @@ class WorkoutsTabFeatureTest : FeatureTest() {
     }
 
     private fun show(
-        templates: List<ELRoutine>?,
+        templates: List<RoutineDto>?,
         history: TemplateHistory?,
-        plans: List<ELPlan> = emptyList(),
+        plans: List<PlanDto> = emptyList(),
     ) {
         templates?.let { lists.lists.value = Load.Ready(WorkoutsTabLists(it, plans.map { plan -> PlanWithRoutines(plan, emptyMap()) }, exercises = 229)) }
         history?.let { recent.history.value = Load.Ready(it) }
@@ -218,16 +218,16 @@ class WorkoutsTabFeatureTest : FeatureTest() {
     private companion object {
         const val WaitMillis = 5_000L
 
-        fun exercise(uuid: String, name: String, reps: List<Int> = emptyList(), seconds: List<Int> = emptyList()) = ELRoutineExercise(
+        fun exercise(uuid: String, name: String, reps: List<Int> = emptyList(), seconds: List<Int> = emptyList()) = RoutineExerciseDto(
             uuid,
-            ELExercise(uuid = uuid, name = name),
-            (reps.map { ELSet().apply { updateRequiredReps(it) } } + seconds.map { ELSet().apply { updateRequiredTimeSeconds(it) } }).toMutableList(),
+            ExerciseDto(uuid = uuid, name = name),
+            (reps.map { SetDto().apply { updateRequiredReps(it) } } + seconds.map { SetDto().apply { updateRequiredTimeSeconds(it) } }).toMutableList(),
         )
 
-        fun group(vararg exercises: ELRoutineExercise, type: ELSetType = ELSetType.SINGLE) =
-            ELExerciseGroup(uuid = exercises.first().uuid, type = type.name, exercises = exercises.toMutableList())
+        fun group(vararg exercises: RoutineExerciseDto, type: SetType = SetType.SINGLE) =
+            ExerciseGroupDto(uuid = exercises.first().uuid, type = type.name, exercises = exercises.toMutableList())
 
-        fun routine(uuid: String, name: String, createdDate: Long, vararg groups: ELExerciseGroup) =
-            ELRoutine(uuid = uuid, name = name, exerciseGroups = groups.toMutableList(), createdDate = createdDate)
+        fun routine(uuid: String, name: String, createdDate: Long, vararg groups: ExerciseGroupDto) =
+            RoutineDto(uuid = uuid, name = name, exerciseGroups = groups.toMutableList(), createdDate = createdDate)
     }
 }

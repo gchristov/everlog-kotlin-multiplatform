@@ -17,7 +17,7 @@ import com.everlog.android.common.compose.elements.AppSheetAction
 import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.home.R
 import com.everlog.android.common.design.R as DesignR
 
@@ -27,7 +27,7 @@ class HomeSheetActions(
     val startEmpty: () -> Unit,
     val newTemplate: () -> Unit,
     val newPlan: () -> Unit,
-    val resume: (ELWorkout) -> Unit,
+    val resume: (WorkoutDto) -> Unit,
 )
 
 @Composable

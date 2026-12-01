@@ -10,9 +10,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.IBinder
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.workout.ELWorkoutState
-import com.everlog.android.common.kotlin.notification.ELNotificationManager
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.common.kotlin.notification.AppNotifications
 import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import com.everlog.android.workout.R
@@ -34,12 +34,12 @@ class WorkoutService : Service() {
     // Whether the workout screen has started the service and not stopped it since
     private var mStarted = false
 
-    private var mWorkout: ELWorkout? = null
+    private var mWorkout: WorkoutDto? = null
     // What the workout screen has selected, if it says
     private var mShown: ShownSet? = null
 
     // The set the notification shows, which its buttons act on
-    private var mNextState: ELWorkoutState? = null
+    private var mNextState: WorkoutState? = null
     private var mRestTimer: WorkoutNotificationState.RestTimer? = null
 
     private var mReceiver: BroadcastReceiver? = null
@@ -63,7 +63,7 @@ class WorkoutService : Service() {
         private const val ACTION_SERVICE_START = "ACTION_SERVICE_START"
         private const val ACTION_SERVICE_STOP = "ACTION_SERVICE_STOP"
 
-        fun start(context: Context, workout: ELWorkout, shown: ShownSet?) {
+        fun start(context: Context, workout: WorkoutDto, shown: ShownSet?) {
             context.startService(
                 Intent(context, WorkoutService::class.java)
                     .setAction(ACTION_SERVICE_START)
@@ -76,7 +76,7 @@ class WorkoutService : Service() {
             context.startService(Intent(context, WorkoutService::class.java).setAction(ACTION_SERVICE_STOP))
         }
 
-        fun update(context: Context, workout: ELWorkout, shown: ShownSet?) {
+        fun update(context: Context, workout: WorkoutDto, shown: ShownSet?) {
             LocalBroadcastManager.getInstance(context).sendBroadcast(
                 Intent(WorkoutBroadcasts.SERVICE_SET_UPDATED)
                     .putExtra(WorkoutExtras.WORKOUT, workout)
@@ -140,7 +140,7 @@ class WorkoutService : Service() {
     private fun handleStartService(intent: Intent?) {
         mStarted = true
         setupWorkoutState(intent)
-        ELNotificationManager.startForeground(this,
+        AppNotifications.startForeground(this,
                 NOTIFICATION_ID,
                 buildNotification(),
                 notificationChannelOptions())
@@ -214,7 +214,7 @@ class WorkoutService : Service() {
             // Stopped, an update arriving late would post a notification nothing removes
             return
         }
-        ELNotificationManager.notify(NOTIFICATION_ID,
+        AppNotifications.notify(NOTIFICATION_ID,
                 buildNotification(),
                 notificationChannelOptions())
     }
@@ -230,8 +230,8 @@ class WorkoutService : Service() {
         return getString(R.string.notification_channel_workout)
     }
 
-    private fun notificationChannelOptions(): ELNotificationManager.NotificationChannelOptions {
-        return ELNotificationManager.NotificationChannelOptions(notificationChannelId(),
+    private fun notificationChannelOptions(): AppNotifications.NotificationChannelOptions {
+        return AppNotifications.NotificationChannelOptions(notificationChannelId(),
                 "Ongoing Workouts",
                 "Keep track of your workout without unlocking your phone.",
                 important = true,
@@ -264,7 +264,7 @@ class WorkoutService : Service() {
                     remainingPercent = intent.getIntExtra(WorkoutBroadcasts.EXTRA_REST_TIMER_PROGRESS, 100))
         } else {
             mRestTimer = null
-            mWorkout = intent?.getSerializableExtra(WorkoutExtras.WORKOUT) as? ELWorkout
+            mWorkout = intent?.getSerializableExtra(WorkoutExtras.WORKOUT) as? WorkoutDto
             // The old workout screen doesn't say which set to show
             mShown = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_SHOWN_SET) as? ShownSet
             mNextState = mShown?.position ?: mWorkout?.getNextIncompleteState()

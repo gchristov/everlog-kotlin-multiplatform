@@ -1,6 +1,6 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
@@ -15,7 +15,7 @@ class TemplateHistoryTest {
 
     @Test
     fun `leaves out empty workouts`() {
-        val empty = ELWorkout(uuid = "empty", createdDate = 5 * DayMillis, fromRoutine = false)
+        val empty = WorkoutDto(uuid = "empty", createdDate = 5 * DayMillis, fromRoutine = false)
 
         assertThat(templateHistory(workoutsFrom("push") + empty).order).containsExactly("push")
     }

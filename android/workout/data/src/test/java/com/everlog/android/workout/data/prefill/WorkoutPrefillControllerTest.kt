@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.at
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.plannedSet
@@ -18,9 +18,9 @@ import java.util.concurrent.TimeUnit
 
 class WorkoutPrefillControllerTest {
 
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
-    private val squat = ELExercise(uuid = "squat", name = "Squat")
-    private val plank = ELExercise(uuid = "plank", name = "Plank")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
+    private val squat = ExerciseDto(uuid = "squat", name = "Squat")
+    private val plank = ExerciseDto(uuid = "plank", name = "Plank")
 
     // The first day of a month, which is when prefilling used to reset
     private val now = at(2026, 10, 1)
@@ -198,7 +198,7 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `1RM goal leaves sets empty when no set has weight`() {
         settings.setMuscleGoal(MuscleGoal.GROWTH)
-        val history = listOf(workout(at(2026, 9, 28), bench to listOf(ELSet(reps = 8))))
+        val history = listOf(workout(at(2026, 9, 28), bench to listOf(SetDto(reps = 8))))
         val ongoing = workout(now, bench to listOf(plannedSet()))
 
         prefill(ongoing, history)
@@ -246,7 +246,7 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `history prefills reps by set position and leaves extra sets empty`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), loggedSet(8, 65f))))
-        val ongoing = workout(now, bench to listOf(ELSet(), ELSet(), ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto(), SetDto(), SetDto()))
 
         prefill(ongoing, history)
 
@@ -256,7 +256,7 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `does not overwrite reps that are already entered`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f))))
-        val ongoing = workout(now, bench to listOf(ELSet(reps = 12)))
+        val ongoing = workout(now, bench to listOf(SetDto(reps = 12)))
 
         prefill(ongoing, history)
 
@@ -266,8 +266,8 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `keeps a template's reps and still prefills the weight`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f))))
-        // As started from a template, see ELWorkout.prefillRequiredMetrics
-        val ongoing = workout(now, bench to listOf(ELSet(requiredReps = 5, reps = 5)))
+        // As started from a template, see WorkoutDto.prefillRequiredMetrics
+        val ongoing = workout(now, bench to listOf(SetDto(requiredReps = 5, reps = 5)))
 
         prefill(ongoing, history)
 
@@ -277,8 +277,8 @@ class WorkoutPrefillControllerTest {
 
     @Test
     fun `history prefills time for timed sets by set position`() {
-        val history = listOf(workout(at(2026, 9, 28), plank to listOf(ELSet(timeSeconds = 45), ELSet(timeSeconds = 30))))
-        val ongoing = workout(now, plank to listOf(ELSet(), ELSet()))
+        val history = listOf(workout(at(2026, 9, 28), plank to listOf(SetDto(timeSeconds = 45), SetDto(timeSeconds = 30))))
+        val ongoing = workout(now, plank to listOf(SetDto(), SetDto()))
 
         prefill(ongoing, history)
 
@@ -289,7 +289,7 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `does not give reps to a timed set`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f))))
-        val ongoing = workout(now, bench to listOf(ELSet(timeSeconds = 30)))
+        val ongoing = workout(now, bench to listOf(SetDto(timeSeconds = 30)))
 
         prefill(ongoing, history)
 
@@ -299,8 +299,8 @@ class WorkoutPrefillControllerTest {
 
     @Test
     fun `does not give a time to a set with reps`() {
-        val history = listOf(workout(at(2026, 9, 28), plank to listOf(ELSet(timeSeconds = 45))))
-        val ongoing = workout(now, plank to listOf(ELSet(reps = 10)))
+        val history = listOf(workout(at(2026, 9, 28), plank to listOf(SetDto(timeSeconds = 45))))
+        val ongoing = workout(now, plank to listOf(SetDto(reps = 10)))
 
         prefill(ongoing, history)
 
@@ -311,7 +311,7 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `does not replace a template's time target with reps`() {
         val history = listOf(workout(at(2026, 9, 28), plank to listOf(loggedSet(10, 20f))))
-        val ongoing = workout(now, plank to listOf(ELSet(requiredTimeSeconds = 60)))
+        val ongoing = workout(now, plank to listOf(SetDto(requiredTimeSeconds = 60)))
 
         prefill(ongoing, history)
 
@@ -322,8 +322,8 @@ class WorkoutPrefillControllerTest {
 
     @Test
     fun `leaves reps empty when the historic set only has a weight`() {
-        val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), ELSet(weight = 65f))))
-        val ongoing = workout(now, bench to listOf(ELSet(), ELSet()))
+        val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), SetDto(weight = 65f))))
+        val ongoing = workout(now, bench to listOf(SetDto(), SetDto()))
 
         prefill(ongoing, history)
 
@@ -335,7 +335,7 @@ class WorkoutPrefillControllerTest {
     fun `1RM goal takes the weight from the 1RM and the reps from the last session`() {
         settings.setMuscleGoal(MuscleGoal.GROWTH)
         val history = listOf(workout(at(2026, 9, 29), bench to listOf(loggedSet(5, 90f))))
-        val ongoing = workout(now, bench to listOf(ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto()))
 
         prefill(ongoing, history)
 
@@ -349,7 +349,7 @@ class WorkoutPrefillControllerTest {
     fun `only prefills the exercises passed in`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f)), squat to listOf(loggedSet(5, 100f))))
         // The user cleared bench, then added squat
-        val ongoing = workout(now, bench to listOf(ELSet()), squat to listOf(ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto()), squat to listOf(SetDto()))
 
         WorkoutPrefillController.prefill(ongoing.findExercise(squat)!!, history, now, settings.prefillSettings())
 
@@ -362,7 +362,7 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `returns what each exercise was prefilled from`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f))))
-        val ongoing = workout(now, bench to listOf(ELSet()), squat to listOf(ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto()), squat to listOf(SetDto()))
 
         val sources = prefill(ongoing, history)
 
@@ -375,7 +375,7 @@ class WorkoutPrefillControllerTest {
     fun `building the sources doesn't change the sets`() {
         // As when resuming a workout, where the user may have cleared prefilled values
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f))))
-        val ongoing = workout(now, bench to listOf(ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto()))
 
         val sources = WorkoutPrefillController.buildPrefillSources(listOf(bench), history, now, settings.weightUnit())
 
@@ -387,10 +387,10 @@ class WorkoutPrefillControllerTest {
     @Test
     fun `applying fills sets added after the sources were built`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), loggedSet(8, 65f))))
-        val ongoing = workout(now, bench to listOf(ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto()))
         val sources = WorkoutPrefillController.buildPrefillSources(listOf(bench), history, now, settings.weightUnit())
         // The user added a set while history was loading
-        ongoing.findExercise(bench)!!.single().sets.add(ELSet())
+        ongoing.findExercise(bench)!!.single().sets.add(SetDto())
 
         WorkoutPrefillController.applyPrefill(ongoing.findExercise(bench)!!, sources, settings.prefillSettings())
 
@@ -399,7 +399,7 @@ class WorkoutPrefillControllerTest {
 
     @Test
     fun `applying skips exercises without a source`() {
-        val ongoing = workout(now, bench to listOf(ELSet()))
+        val ongoing = workout(now, bench to listOf(SetDto()))
 
         WorkoutPrefillController.applyPrefill(ongoing.findExercise(bench)!!, emptyMap(), settings.prefillSettings())
 
@@ -412,7 +412,7 @@ class WorkoutPrefillControllerTest {
     fun `an added set takes the same set of the last session instead of the copied one`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), loggedSet(8, 65f))))
         val source = WorkoutPrefillController.buildPrefillSource(bench, history, now, settings.weightUnit())
-        // A copy of set 1, as made by ELExerciseGroup.setAdd
+        // A copy of set 1, as made by ExerciseGroupDto.setAdd
         val added = loggedSet(10, 60f)
 
         assertThat(WorkoutPrefillController.prefillAddedSet(source, added, 1, settings.prefillSettings())).isTrue()
@@ -435,7 +435,7 @@ class WorkoutPrefillControllerTest {
 
     @Test
     fun `an added set keeps the copied values when the last session skipped that set`() {
-        val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), ELSet(weight = 65f))))
+        val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), SetDto(weight = 65f))))
         val source = WorkoutPrefillController.buildPrefillSource(bench, history, now, settings.weightUnit())
         val added = loggedSet(10, 60f)
 
@@ -446,9 +446,9 @@ class WorkoutPrefillControllerTest {
 
     @Test
     fun `an added set can switch from reps to time`() {
-        val history = listOf(workout(at(2026, 9, 28), plank to listOf(ELSet(reps = 10), ELSet(timeSeconds = 45))))
+        val history = listOf(workout(at(2026, 9, 28), plank to listOf(SetDto(reps = 10), SetDto(timeSeconds = 45))))
         val source = WorkoutPrefillController.buildPrefillSource(plank, history, now, settings.weightUnit())
-        val added = ELSet(reps = 10)
+        val added = SetDto(reps = 10)
 
         WorkoutPrefillController.prefillAddedSet(source, added, 1, settings.prefillSettings())
 
@@ -460,7 +460,7 @@ class WorkoutPrefillControllerTest {
     fun `an added set drops the template target copied from the previous set`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f), loggedSet(8, 65f))))
         val source = WorkoutPrefillController.buildPrefillSource(bench, history, now, settings.weightUnit())
-        val added = ELSet(requiredReps = 10, reps = 10)
+        val added = SetDto(requiredReps = 10, reps = 10)
 
         WorkoutPrefillController.prefillAddedSet(source, added, 1, settings.prefillSettings())
 
@@ -484,23 +484,23 @@ class WorkoutPrefillControllerTest {
 
     // Helpers
 
-    private fun prefill(workout: ELWorkout, history: List<ELWorkout>): Map<String, BaseWorkoutPrefillController.PrefillSource> {
+    private fun prefill(workout: WorkoutDto, history: List<WorkoutDto>): Map<String, BaseWorkoutPrefillController.PrefillSource> {
         return WorkoutPrefillController.prefill(workout.getExerciseGroups().flatMap { it.exercises }, history, now, settings.prefillSettings())
     }
 
-    private fun sets(workout: ELWorkout, exercise: ELExercise): List<ELSet> {
+    private fun sets(workout: WorkoutDto, exercise: ExerciseDto): List<SetDto> {
         return workout.findExercise(exercise)!!.single().sets
     }
 
-    private fun weights(workout: ELWorkout, exercise: ELExercise): List<Float> {
+    private fun weights(workout: WorkoutDto, exercise: ExerciseDto): List<Float> {
         return sets(workout, exercise).map { it.getWeight(settings.weightUnit()) }
     }
 
-    private fun reps(workout: ELWorkout, exercise: ELExercise): List<Int> {
+    private fun reps(workout: WorkoutDto, exercise: ExerciseDto): List<Int> {
         return sets(workout, exercise).map { it.getReps() }
     }
 
-    private fun times(workout: ELWorkout, exercise: ELExercise): List<Int> {
+    private fun times(workout: WorkoutDto, exercise: ExerciseDto): List<Int> {
         return sets(workout, exercise).map { it.getTimeSeconds() }
     }
 }

@@ -1,6 +1,6 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.home.data.week.WeekStats
 import org.threeten.bp.LocalDate
@@ -46,7 +46,7 @@ data class WeekTabPlanDay(
     // From 1, within the week
     val number: Int,
     // Null for a rest day, or a day with nothing set
-    val routine: ELRoutine?,
+    val routine: RoutineDto?,
     val complete: Boolean,
     val next: Boolean,
 )
@@ -58,7 +58,7 @@ enum class WeekTabPrompt {
 
 // What starting the plan's next day opens, if anything
 sealed interface WeekTabPlanStart {
-    data class Workout(val routine: ELRoutine) : WeekTabPlanStart
+    data class Workout(val routine: RoutineDto) : WeekTabPlanStart
 
     data object Finished : WeekTabPlanStart
 

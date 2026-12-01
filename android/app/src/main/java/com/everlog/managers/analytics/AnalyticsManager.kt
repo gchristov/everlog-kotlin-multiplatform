@@ -1,7 +1,7 @@
 package com.everlog.managers.analytics
 
 import com.everlog.BuildConfig
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.managers.appupdate.AppUpdateController
 import com.everlog.utils.device.DeviceUtils
@@ -208,7 +208,7 @@ class AnalyticsManager : Analytic {
         }
     }
 
-    override fun setTypeSelected(type: ELSetType?) {
+    override fun setTypeSelected(type: SetType?) {
         Timber.tag(TAG).i("Set type selected: type=%s", type?.name)
         mAnalytics?.forEach {
             it.setTypeSelected(type)
@@ -271,21 +271,21 @@ class AnalyticsManager : Analytic {
         }
     }
 
-    override fun setCompleted(source: String, type: ELSetType?, timed: Boolean) {
+    override fun setCompleted(source: String, type: SetType?, timed: Boolean) {
         Timber.tag(TAG).i("Set completed: source=%s type=%s timed=%s", source, type?.name, timed)
         mAnalytics?.forEach {
             it.setCompleted(source, type, timed)
         }
     }
 
-    override fun setGroupCompleted(source: String, type: ELSetType?, exercises: Int) {
+    override fun setGroupCompleted(source: String, type: SetType?, exercises: Int) {
         Timber.tag(TAG).i("Set group completed: source=%s type=%s exercises=%d", source, type?.name, exercises)
         mAnalytics?.forEach {
             it.setGroupCompleted(source, type, exercises)
         }
     }
 
-    override fun setEdited(type: ELSetType?, timed: Boolean) {
+    override fun setEdited(type: SetType?, timed: Boolean) {
         Timber.tag(TAG).i("Set edited: type=%s timed=%s", type?.name, timed)
         mAnalytics?.forEach {
             it.setEdited(type, timed)

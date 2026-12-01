@@ -3,7 +3,7 @@ package com.everlog.android.template.details
 import android.content.DialogInterface
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.mvp.list.ExerciseGroupSummaryAdapter
@@ -16,7 +16,7 @@ import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateAnalytics
 import com.everlog.android.template.data.session.OngoingPlanRepository
-import com.everlog.android.template.data.store.ELDocStoreRoutineLoadedEvent
+import com.everlog.android.template.data.store.DocStoreRoutineLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -28,7 +28,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     private val ongoingPlan: OngoingPlanRepository,
 ) : BaseActivityPresenter<T>() {
 
-    private var toEdit: ELRoutine? = null
+    private var toEdit: RoutineDto? = null
     private var loadedItemOnce = false
     @JvmField
     protected val mAdapter = RecyclerAdapter()
@@ -58,7 +58,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onRoutineLoaded(event: ELDocStoreRoutineLoadedEvent) {
+    fun onRoutineLoaded(event: DocStoreRoutineLoadedEvent) {
         if (isAttachedToView) {
             if (event.error != null) {
                 handleError(event.error)
@@ -96,7 +96,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
                 })
     }
 
-    private fun observeDeleteConfirm(routine: ELRoutine) {
+    private fun observeDeleteConfirm(routine: RoutineDto) {
         subscriptions.add(mvpView.showDestructivePrompt(DesignR.string.delete_title, DesignR.string.delete_prompt, DesignR.string.delete, DesignR.string.cancel)
                 .compose(applyUISchedulers())
                 .subscribe { action: Int ->
@@ -141,7 +141,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
         mvpView?.toggleEmptyViewVisible(mDataListManager.isEmpty)
     }
 
-    private fun handleDeleteRoutine(routine: ELRoutine) {
+    private fun handleDeleteRoutine(routine: RoutineDto) {
         TemplateStores.routineStore().delete(routine)
         analytics.routineDeleted()
         // Replace routine for ongoing plan

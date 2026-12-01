@@ -22,13 +22,13 @@ import com.everlog.android.common.mvp.R as MvpR
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.common.mvp.util.ELGlideModule
+import com.everlog.android.common.mvp.util.GlideImages
 import com.everlog.android.plan.PlanExtras
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.PlanScreenNames
 import com.everlog.android.plan.R
 import com.everlog.android.plan.create.WarningNotificationView
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.databinding.ActivityPlanCreateBinding
 import com.everlog.android.plan.ui.R as PlanUiR
 import com.facebook.shimmer.ShimmerFrameLayout
@@ -43,7 +43,7 @@ class CreatePlanActivity : BaseActivity(), MvpViewCreatePlan {
     companion object {
         // A new plan when [plan] is null
         @JvmStatic
-        fun launchIntent(context: Context, plan: ELPlan?): Intent =
+        fun launchIntent(context: Context, plan: PlanDto?): Intent =
             Intent(context, CreatePlanActivity::class.java).apply { plan?.let { putExtra(PlanExtras.PLAN_UUID, it.uuid) } }
     }
 
@@ -101,13 +101,13 @@ class CreatePlanActivity : BaseActivity(), MvpViewCreatePlan {
         return mPresenter as? BaseActivityPresenter<T>
     }
 
-    override fun loadPlanDetails(plan: ELPlan) {
+    override fun loadPlanDetails(plan: PlanDto) {
         // Name
         binding.root.findViewById<EditText>(R.id.nameField).setText(plan.name)
         // Photo
         binding.root.findViewById<ImageView>(R.id.photoPrompt).visibility = if (plan.imageUrl != null) View.GONE else View.VISIBLE
         if (plan.imageUrl != null) {
-            ELGlideModule.loadImage(plan.imageUrl, binding.root.findViewById(R.id.imageView))
+            GlideImages.loadImage(plan.imageUrl, binding.root.findViewById(R.id.imageView))
         } else {
             binding.root.findViewById<ImageView>(R.id.imageView).setImageDrawable(null)
         }

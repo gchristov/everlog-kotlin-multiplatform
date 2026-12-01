@@ -1,6 +1,6 @@
 package com.everlog.android.pro
 
-import com.everlog.android.pro.data.model.ELProSkuDetails
+import com.everlog.android.pro.data.model.ProSkuDetails
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import rx.Observable
 
@@ -12,11 +12,11 @@ interface MvpViewPro : BaseActivityMvpView {
 
     fun onClickPrivacy(): Observable<Void>
 
-    fun onClickSubMonth(): Observable<ELProSkuDetails>
+    fun onClickSubMonth(): Observable<ProSkuDetails>
 
-    fun onClickSubYear(): Observable<ELProSkuDetails>
+    fun onClickSubYear(): Observable<ProSkuDetails>
 
-    fun showPurchaseDetails(monthSku: ELProSkuDetails, yearSku: ELProSkuDetails)
+    fun showPurchaseDetails(monthSku: ProSkuDetails, yearSku: ProSkuDetails)
 
     fun showPurchaseDetailsError()
 

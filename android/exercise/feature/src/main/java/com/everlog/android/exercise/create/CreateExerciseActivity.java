@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.ArrayAdapter;
 
-import com.everlog.android.common.data.model.exercise.ELExercise;
+import com.everlog.android.common.data.model.exercise.ExerciseDto;
 import com.everlog.android.common.mvp.activity.BaseActivity;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.exercise.ExerciseExtras;
@@ -39,7 +39,7 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
     // Opened for a result: the saved exercise's uuid, in ExerciseExtras.EXERCISE_UUID
     public static final int REQUEST_CODE = 5;
 
-    public static Intent editIntent(Context context, @Nullable ELExercise exercise) {
+    public static Intent editIntent(Context context, @Nullable ExerciseDto exercise) {
         Intent intent = new Intent(context, CreateExerciseActivity.class);
         if (exercise != null) {
             intent.putExtra(ExerciseExtras.EXERCISE, exercise);
@@ -100,8 +100,8 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
     }
 
     @Override
-    public ELExercise getItemToEdit() {
-        return (ELExercise) getIntent().getSerializableExtra(ExerciseExtras.EXERCISE);
+    public ExerciseDto getItemToEdit() {
+        return (ExerciseDto) getIntent().getSerializableExtra(ExerciseExtras.EXERCISE);
     }
 
     @Override
@@ -135,7 +135,7 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
     }
 
     @Override
-    public void loadExerciseDetails(ELExercise exercise, int selectedCategoryIndex) {
+    public void loadExerciseDetails(ExerciseDto exercise, int selectedCategoryIndex) {
         // A new exercise can start with a name, so the title follows whether one was passed to edit
         getSupportActionBar().setTitle(getItemToEdit() == null ? R.string.create_exercise_title_new : R.string.create_exercise_title_edit);
         binding.exerciseName.setText(exercise.getName());
@@ -145,7 +145,7 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
     }
 
     @Override
-    public void setExerciseImage(ELExercise exercise) {
+    public void setExerciseImage(ExerciseDto exercise) {
         binding.exerciseImg.setExercise(exercise);
         binding.photoPrompt.setVisibility(exercise.getImageUrl() != null ? View.GONE : View.VISIBLE);
     }

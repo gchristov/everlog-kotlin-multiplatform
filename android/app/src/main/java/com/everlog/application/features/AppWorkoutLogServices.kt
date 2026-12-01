@@ -1,8 +1,8 @@
 package com.everlog.application.features
 
 import android.content.Context
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workout.WorkoutScreenNames
 import com.everlog.android.workout.data.notification.ShownSet
@@ -23,11 +23,11 @@ import dev.zacsweers.metro.Inject
 @ContributesBinding(AppScope::class)
 @Inject
 class AppWorkoutLogNotification(private val context: Context) : WorkoutLogNotification {
-    override fun start(workout: ELWorkout, shown: ShownSet?) = WorkoutService.start(context, workout, shown)
+    override fun start(workout: WorkoutDto, shown: ShownSet?) = WorkoutService.start(context, workout, shown)
 
     override fun stop() = WorkoutService.stop(context)
 
-    override fun update(workout: ELWorkout, shown: ShownSet?) = WorkoutService.update(context, workout, shown)
+    override fun update(workout: WorkoutDto, shown: ShownSet?) = WorkoutService.update(context, workout, shown)
 
     override fun showRest(remainingPercent: Int, remainingSeconds: Int) =
         WorkoutService.showRest(context, remainingPercent, remainingSeconds)
@@ -49,16 +49,16 @@ class AppWorkoutLogAnalytics : WorkoutLogAnalytics {
 
     override fun screenViewed() = analytics.screenName(WorkoutScreenNames.LOG)
 
-    override fun setCompleted(type: ELSetType?, timed: Boolean, fromNotification: Boolean) =
+    override fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean) =
         analytics.setCompleted(source(fromNotification), type, timed)
 
-    override fun setGroupCompleted(type: ELSetType?, exercises: Int, fromNotification: Boolean) =
+    override fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean) =
         analytics.setGroupCompleted(source(fromNotification), type, exercises)
 
     private fun source(fromNotification: Boolean) =
         if (fromNotification) AnalyticsConstants.SET_COMPLETED_SOURCE_NOTIFICATION else AnalyticsConstants.SET_COMPLETED_SOURCE_SCREEN
 
-    override fun setEdited(type: ELSetType?, timed: Boolean) = analytics.setEdited(type, timed)
+    override fun setEdited(type: SetType?, timed: Boolean) = analytics.setEdited(type, timed)
 
     override fun exercisesAdded() = analytics.routineExerciseGroupAdded()
 

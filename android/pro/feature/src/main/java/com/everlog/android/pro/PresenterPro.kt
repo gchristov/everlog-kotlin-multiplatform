@@ -18,7 +18,7 @@ import com.everlog.android.common.navigation.Terms
 import com.everlog.android.pro.ProUpgradeAdapter
 import com.everlog.android.pro.R
 import com.everlog.android.pro.billing.BillingManager
-import com.everlog.android.pro.data.model.ELProSkuDetails
+import com.everlog.android.pro.data.model.ProSkuDetails
 import timber.log.Timber
 
 class PresenterPro(
@@ -29,17 +29,17 @@ class PresenterPro(
 
     private val TAG = "PresenterPro"
 
-    private var mSelectedSku: ELProSkuDetails? = null
+    private var mSelectedSku: ProSkuDetails? = null
 
     // Features
 
     private lateinit var mFeaturesAdapter: RecyclerAdapter
-    private var mFeaturesDataListManager: DataListManager<ELProFeature>? = null
+    private var mFeaturesDataListManager: DataListManager<ProFeatureItem>? = null
 
     // Questions
 
     private lateinit var mQuestionsAdapter: RecyclerAdapter
-    private var mQuestionsDataListManager: DataListManager<ELProQuestion>? = null
+    private var mQuestionsDataListManager: DataListManager<ProQuestion>? = null
 
     override fun init() {
         super.init()
@@ -153,31 +153,31 @@ class PresenterPro(
     }
 
     private fun loadFeatures() {
-        val items = ArrayList<ELProFeature>()
-        var feature = ELProFeature(R.string.pro_feature_1, null, true)
+        val items = ArrayList<ProFeatureItem>()
+        var feature = ProFeatureItem(R.string.pro_feature_1, null, true)
         items.add(feature)
-        feature = ELProFeature(R.string.pro_feature_2, null, true)
+        feature = ProFeatureItem(R.string.pro_feature_2, null, true)
         items.add(feature)
-        feature = ELProFeature(R.string.pro_feature_3, null, true)
+        feature = ProFeatureItem(R.string.pro_feature_3, null, true)
         items.add(feature)
-        feature = ELProFeature(R.string.pro_feature_4, null, false)
+        feature = ProFeatureItem(R.string.pro_feature_4, null, false)
         items.add(feature)
-        feature = ELProFeature(R.string.pro_feature_5, null, false)
+        feature = ProFeatureItem(R.string.pro_feature_5, null, false)
         items.add(feature)
-        feature = ELProFeature(R.string.pro_feature_6, null, false)
+        feature = ProFeatureItem(R.string.pro_feature_6, null, false)
         items.add(feature)
         mFeaturesDataListManager?.addAll(items)
     }
 
     private fun loadQuestions() {
-        val items = ArrayList<ELProQuestion>()
-        var question = ELProQuestion(R.string.pro_question_1, R.string.pro_question_1_answer)
+        val items = ArrayList<ProQuestion>()
+        var question = ProQuestion(R.string.pro_question_1, R.string.pro_question_1_answer)
         items.add(question)
-        question = ELProQuestion(R.string.pro_question_2, R.string.pro_question_2_answer)
+        question = ProQuestion(R.string.pro_question_2, R.string.pro_question_2_answer)
         items.add(question)
-        question = ELProQuestion(R.string.pro_question_3, R.string.pro_question_3_answer)
+        question = ProQuestion(R.string.pro_question_3, R.string.pro_question_3_answer)
         items.add(question)
-        question = ELProQuestion(R.string.pro_question_4, R.string.pro_question_4_answer)
+        question = ProQuestion(R.string.pro_question_4, R.string.pro_question_4_answer)
         items.add(question)
         mQuestionsDataListManager?.addAll(items)
     }
@@ -233,7 +233,7 @@ class PresenterPro(
         }
     }
 
-    private fun showPurchaseInfo(monthSku: ELProSkuDetails?, yearSku: ELProSkuDetails?) {
+    private fun showPurchaseInfo(monthSku: ProSkuDetails?, yearSku: ProSkuDetails?) {
         if (monthSku == null || yearSku == null) {
             Timber.tag(TAG).e("Could not load purchase info. Missing either month or year subscription")
             mvpView?.showPurchaseDetailsError()
@@ -243,7 +243,7 @@ class PresenterPro(
         }
     }
 
-    private fun handleStartPurchaseFlow(sku : ELProSkuDetails) {
+    private fun handleStartPurchaseFlow(sku : ProSkuDetails) {
         mSelectedSku = sku
         BillingManager.manager.launchPurchaseFlow(mvpView.getActivity()!!, sku.skuDetails)
     }

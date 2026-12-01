@@ -8,15 +8,15 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.home.data.model.HomeNotification
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
@@ -151,19 +151,19 @@ class WeekTabFeatureTest : FeatureTest() {
         waitUntil(WaitMillis) { exists("Week") }
     }
 
-    private val legs = ELRoutine(uuid = "legs", name = "Legs")
+    private val legs = RoutineDto(uuid = "legs", name = "Legs")
 
     // One week with legs on its first day and rest on the others, and [done] days done
-    private fun plan(done: Int = 0): ELPlan {
-        val plan = ELPlan.newPlan("user").apply { name = "Strength" }
+    private fun plan(done: Int = 0): PlanDto {
+        val plan = PlanDto.newPlan("user").apply { name = "Strength" }
         plan.weeks.single().getDays().forEachIndexed { index, day -> if (index == 0) day.setRoutine(legs) else day.setRest(true) }
         plan.weeks.single().getDays().take(done).forEach { it.complete = true }
         return plan
     }
 
-    private fun finishedToday(): ELWorkout {
+    private fun finishedToday(): WorkoutDto {
         val completed = today.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return ELWorkout(completedDate = completed).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }
     }
 
     private fun show() {

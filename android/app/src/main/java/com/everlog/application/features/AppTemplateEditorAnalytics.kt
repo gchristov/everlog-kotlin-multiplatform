@@ -1,6 +1,6 @@
 package com.everlog.application.features
 
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.template.TemplateScreenNames
 import com.everlog.android.template.editor.TemplateEditorAnalytics
@@ -33,7 +33,7 @@ class AppTemplateEditorAnalytics : TemplateEditorAnalytics {
 
     override fun timeForAllSets(seconds: Int) = analytics.setRequiredTimeModified(seconds)
 
-    override fun setTypeChanged(type: ELSetType) = analytics.setTypeSelected(type)
+    override fun setTypeChanged(type: SetType) = analytics.setTypeSelected(type)
 
     override fun leavePromptShown() = analytics.routineLeavePromptShown()
 

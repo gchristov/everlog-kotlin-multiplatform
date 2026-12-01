@@ -1,19 +1,19 @@
 package com.everlog.android.plan.data
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.plan.data.model.PlanDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class PlanWithRoutinesTest {
 
-    private val legs = ELRoutine(uuid = "legs", name = "Legs")
-    private val push = ELRoutine(uuid = "push", name = "Push")
-    private val pull = ELRoutine(uuid = "pull", name = "Pull")
+    private val legs = RoutineDto(uuid = "legs", name = "Legs")
+    private val push = RoutineDto(uuid = "push", name = "Push")
+    private val pull = RoutineDto(uuid = "pull", name = "Pull")
 
     // One week: legs on the first day, push on the second, rest after
-    private fun plan(): ELPlan {
-        val plan = ELPlan.newPlan("user")
+    private fun plan(): PlanDto {
+        val plan = PlanDto.newPlan("user")
         plan.weeks.single().getDays().forEachIndexed { index, day ->
             when (index) {
                 0 -> day.setRoutine(legs)

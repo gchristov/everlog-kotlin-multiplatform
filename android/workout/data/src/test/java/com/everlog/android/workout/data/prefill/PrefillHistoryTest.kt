@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.prefill
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.at
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.plannedSet
@@ -23,11 +23,11 @@ class PrefillHistoryTest {
     private val recentFrom = now - 97 * day
     private val yearFrom = now - 372 * day
 
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
-    private val squat = ELExercise(uuid = "squat", name = "Squat")
-    private val row = ELExercise(uuid = "row", name = "Row")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
+    private val squat = ExerciseDto(uuid = "squat", name = "Squat")
+    private val row = ExerciseDto(uuid = "row", name = "Row")
 
-    private val history = mutableListOf<ELWorkout>()
+    private val history = mutableListOf<WorkoutDto>()
     private val reads = mutableListOf<Pair<Long, Long?>>()
 
     // Main journeys
@@ -112,7 +112,7 @@ class PrefillHistoryTest {
 
     @Test
     fun `fills in the same as from the whole history, for any history`() = runBlocking<Unit> {
-        val exercises = listOf(bench, squat, row, ELExercise(uuid = "press"))
+        val exercises = listOf(bench, squat, row, ExerciseDto(uuid = "press"))
         repeat(200) { seed ->
             val random = Random(seed)
             history.clear()
@@ -136,7 +136,7 @@ class PrefillHistoryTest {
         }
     }
 
-    private suspend fun scan(vararg exercises: ELExercise): List<ELWorkout> {
+    private suspend fun scan(vararg exercises: ExerciseDto): List<WorkoutDto> {
         reads.clear()
         return prefillHistory(exercises.toList(), now) { from, until ->
             reads += from to until
@@ -144,7 +144,7 @@ class PrefillHistoryTest {
         }.getOrNull()!!
     }
 
-    private fun done(completed: Long, vararg exercises: ELExercise): ELWorkout =
+    private fun done(completed: Long, vararg exercises: ExerciseDto): WorkoutDto =
         workout(completed, *exercises.map { it to listOf(loggedSet(8, 60f)) }.toTypedArray())
             .apply { createdDate = completed - hour }
             .also { history += it }

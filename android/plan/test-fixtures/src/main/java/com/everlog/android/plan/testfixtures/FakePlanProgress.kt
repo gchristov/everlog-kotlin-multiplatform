@@ -1,23 +1,23 @@
 package com.everlog.android.plan.testfixtures
 
 import android.content.Context
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.model.ELPlanState
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.model.PlanStateDto
 
 // The ongoing plan in memory: set [plan] to start one
-class FakePlanProgress(var plan: ELPlan? = null) : PlanProgress {
-    private var state: ELPlanState? = null
+class FakePlanProgress(var plan: PlanDto? = null) : PlanProgress {
+    private var state: PlanStateDto? = null
 
-    override fun checkCompletedWorkout(workout: ELWorkout, performingFromPlan: Boolean) = false
+    override fun checkCompletedWorkout(workout: WorkoutDto, performingFromPlan: Boolean) = false
 
-    override fun updateRoutineForPlan(context: Context, toSave: ELRoutine) = Unit
+    override fun updateRoutineForPlan(context: Context, toSave: RoutineDto) = Unit
 
-    override fun deleteRoutineForPlan(context: Context, toSave: ELRoutine) = Unit
+    override fun deleteRoutineForPlan(context: Context, toSave: RoutineDto) = Unit
 
-    override fun isOngoing(plan: ELPlan?) = plan != null && plan.uuid == this.plan?.uuid
+    override fun isOngoing(plan: PlanDto?) = plan != null && plan.uuid == this.plan?.uuid
 
     override fun hasOngoingPlan() = plan != null
 
@@ -28,13 +28,13 @@ class FakePlanProgress(var plan: ELPlan? = null) : PlanProgress {
 
     override fun ongoingPlan() = plan
 
-    override fun ongoingPlanState() = state ?: plan?.let { ELPlanState() }
+    override fun ongoingPlanState() = state ?: plan?.let { PlanStateDto() }
 
-    override fun setOngoingPlan(plan: ELPlan?) {
+    override fun setOngoingPlan(plan: PlanDto?) {
         this.plan = plan
     }
 
-    override fun setOngoingState(state: ELPlanState) {
+    override fun setOngoingState(state: PlanStateDto) {
         this.state = state
     }
 }

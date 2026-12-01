@@ -1,6 +1,6 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.ValueField
 
 interface TemplateEditorAnalytics {
@@ -24,7 +24,7 @@ interface TemplateEditorAnalytics {
     fun timeForAllSets(seconds: Int)
 
     // Exercises made a superset or circuit, or split (SINGLE)
-    fun setTypeChanged(type: ELSetType)
+    fun setTypeChanged(type: SetType)
 
     // Save your changes?, asked on leaving with unsaved changes, and what was picked
     fun leavePromptShown()

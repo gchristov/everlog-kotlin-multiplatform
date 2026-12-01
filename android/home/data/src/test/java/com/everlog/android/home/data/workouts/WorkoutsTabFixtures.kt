@@ -1,13 +1,13 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 
-internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = ELRoutine(uuid = uuid, name = name, createdDate = createdDate)
+internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = RoutineDto(uuid = uuid, name = name, createdDate = createdDate)
 
 // A workout started from each template in turn, a day apart
-internal fun workoutsFrom(vararg templates: String): List<ELWorkout> = templates.mapIndexed { day, uuid ->
-    ELWorkout(uuid = "w$day", routine = template(uuid), createdDate = day * DayMillis, fromRoutine = true)
+internal fun workoutsFrom(vararg templates: String): List<WorkoutDto> = templates.mapIndexed { day, uuid ->
+    WorkoutDto(uuid = "w$day", routine = template(uuid), createdDate = day * DayMillis, fromRoutine = true)
 }
 
 internal fun history(vararg templates: String) = templateHistory(workoutsFrom(*templates))

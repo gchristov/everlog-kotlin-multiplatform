@@ -3,10 +3,10 @@ package com.everlog.android.pro
 import com.everlog.android.common.design.R as DesignR
 import android.content.Context
 import com.everlog.android.pro.R
-import com.everlog.android.pro.data.model.ELProSkuDetails
+import com.everlog.android.pro.data.model.ProSkuDetails
 import org.threeten.bp.Period
 
-fun ELProSkuDetails.priceSummary(context: Context): String {
+fun ProSkuDetails.priceSummary(context: Context): String {
     return String.format("%s %s", durationSummary(context, duration), skuDetails.price)
 }
 

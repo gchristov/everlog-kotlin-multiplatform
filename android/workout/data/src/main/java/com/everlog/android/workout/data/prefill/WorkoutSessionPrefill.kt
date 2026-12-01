@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutSet
@@ -34,8 +34,8 @@ class RealWorkoutSetPrefill(private val settings: UserSettings) : WorkoutSetPref
     override fun fillAdded(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet =
         set.throughELSet { WorkoutPrefillController.prefillAddedSet(source, it, index, settings.prefillSettings()) }
 
-    // WorkoutPrefillController fills an ELSet in place
-    private fun WorkoutSet.throughELSet(fill: (ELSet) -> Unit): WorkoutSet {
+    // WorkoutPrefillController fills an SetDto in place
+    private fun WorkoutSet.throughELSet(fill: (SetDto) -> Unit): WorkoutSet {
         val set = toELSet()
         fill(set)
         return set.toBuilderSet()

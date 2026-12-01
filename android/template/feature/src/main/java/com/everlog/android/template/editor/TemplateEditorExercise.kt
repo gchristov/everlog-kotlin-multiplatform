@@ -42,7 +42,7 @@ import com.everlog.android.common.compose.components.reorder.ReorderGrip
 import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.compose.elements.AppThumbnail
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.setTypeTitle
@@ -91,7 +91,7 @@ internal fun TemplateExercise(
     lifted: Boolean,
     grip: Modifier,
     keepClear: Float,
-    onOpenExercise: (ELExercise, ExerciseTab) -> Unit,
+    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         ExerciseHeader(block, grip, collapsed, lifted, onOpenExercise)
@@ -136,7 +136,7 @@ private fun ExerciseHeader(
     grip: Modifier,
     collapsed: Boolean,
     lifted: Boolean,
-    onOpenExercise: (ELExercise, ExerciseTab) -> Unit,
+    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
 ) {
     val context = LocalContext.current
     val group = block.exercises.size > 1

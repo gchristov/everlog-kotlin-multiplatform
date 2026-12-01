@@ -20,12 +20,12 @@ import androidx.test.espresso.Espresso
 import com.everlog.android.common.compose.elements.AppButton
 import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.plan.data.PlanBroadcasts
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +45,7 @@ class HomeFeatureTest : FeatureTest() {
     private var restarts = 0
     private lateinit var viewModel: HomeViewModel
 
-    private val leftGoing: ELWorkout = workout(1_000L, ELExercise(uuid = "bench", name = "Bench press") to listOf(ELSet(reps = 8, completedDate = 1_000L)))
+    private val leftGoing: WorkoutDto = workout(1_000L, ExerciseDto(uuid = "bench", name = "Bench press") to listOf(SetDto(reps = 8, completedDate = 1_000L)))
 
     // Main journeys
 
@@ -124,7 +124,7 @@ class HomeFeatureTest : FeatureTest() {
     @Test
     fun aPlanStartedElsewhereShowsTheWeekTab() {
         show(startOn = HomeTab.Settings)
-        planProgress.plan = ELPlan.newPlan("user")
+        planProgress.plan = PlanDto.newPlan("user")
 
         LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(PlanBroadcasts.CURRENT_PLAN_STARTED))
         waitUntil(WaitMillis) { viewModel.state.value.tab == HomeTab.Week }

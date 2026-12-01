@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.data
 
 import android.os.Looper
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.IoDispatcher
 import com.everlog.android.exercise.data.model.library.toELExercise
@@ -32,7 +32,7 @@ interface ExerciseLookup {
      * The ones of [uuids] it has. The first call waits a few seconds for the exercises to load, except on the main
      * thread. Ones it doesn't have are fetched in the background, for later calls.
      */
-    fun find(uuids: Set<String>): Map<String, ELExercise>
+    fun find(uuids: Set<String>): Map<String, ExerciseDto>
 
     /**
      * [action] runs whenever the exercises arrive after finds had to go without them, e.g. after a slow first load
@@ -64,7 +64,7 @@ class RealExerciseLookup(
 
     private sealed interface Exercises {
         data object Loading : Exercises
-        data class Ready(val byUuid: Map<String, ELExercise>) : Exercises
+        data class Ready(val byUuid: Map<String, ExerciseDto>) : Exercises
         // Waited for long enough, or couldn't load: items keep the copies they were saved with
         data object Missing : Exercises
     }
@@ -81,7 +81,7 @@ class RealExerciseLookup(
     private var lateArrival: List<() -> Unit> = emptyList()
     private var wentWithout = false
 
-    override fun find(uuids: Set<String>): Map<String, ELExercise> {
+    override fun find(uuids: Set<String>): Map<String, ExerciseDto> {
         follow()
         val found = when (val current = exercises.value) {
             is Exercises.Ready -> current.byUuid
@@ -101,7 +101,7 @@ class RealExerciseLookup(
         lateArrival = lateArrival + action
     }
 
-    private fun awaitFirstLoad(): Map<String, ELExercise>? = runBlocking {
+    private fun awaitFirstLoad(): Map<String, ExerciseDto>? = runBlocking {
         val loaded = withTimeoutOrNull(firstLoadTimeoutMillis) { exercises.first { it != Exercises.Loading } }
         if (loaded == null) exercises.compareAndSet(Exercises.Loading, Exercises.Missing)
         (loaded as? Exercises.Ready)?.byUuid
@@ -130,7 +130,7 @@ class RealExerciseLookup(
         }
     }
 
-    private fun arrived(byUuid: Map<String, ELExercise>) {
+    private fun arrived(byUuid: Map<String, ExerciseDto>) {
         exercises.value = Exercises.Ready(byUuid)
         val late = synchronized(this) { lateArrival.takeIf { wentWithout }.orEmpty().also { wentWithout = false } }
         late.forEach { it() }

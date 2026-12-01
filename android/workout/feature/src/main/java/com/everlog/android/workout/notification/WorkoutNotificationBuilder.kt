@@ -9,8 +9,8 @@ import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.everlog.android.workout.R
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workoutbuilder.data.toBuilderSet
 import com.everlog.android.workout.log.WorkoutLogActivity
@@ -55,7 +55,7 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
                 WorkoutService.ACTION_INCREASE_TIME)
     }
 
-    fun build(channelId: String, state: WorkoutNotificationState, workout: ELWorkout?): Notification {
+    fun build(channelId: String, state: WorkoutNotificationState, workout: WorkoutDto?): Notification {
         val builder = NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(DesignR.drawable.ic_notification)
                 .setColor(ContextCompat.getColor(context, DesignR.color.main_accent))
@@ -175,7 +175,7 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
      * E.g. "Set 1/1", "Set 2/3" or "Super Set 3/4", naming sets the same way as the workout screen.
      */
     private fun setLabel(state: NextSet): String {
-        val type = if (state.setType == ELSetType.SINGLE.name) {
+        val type = if (state.setType == SetType.SINGLE.name) {
             context.getString(R.string.workout_notification_set)
         } else {
             ArrayResourceTypeUtils.withSetTypes().getTitle(state.setType, state.setType.lowercase().replaceFirstChar { it.uppercase() } + " Set") ?: ""
@@ -197,7 +197,7 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
 
     // Intents
 
-    private fun openWorkoutIntent(workout: ELWorkout?): PendingIntent {
+    private fun openWorkoutIntent(workout: WorkoutDto?): PendingIntent {
         val intent = Intent(context, WorkoutLogActivity::class.java)
         intent.putExtra(WorkoutExtras.WORKOUT, workout)
         intent.action = WorkoutService.ACTION_OPEN_WORKOUT

@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data.exercisehistory
 
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import kotlinx.coroutines.flow.Flow
 
@@ -13,7 +13,7 @@ data class ExerciseSession(
     val workoutUuid: String,
     val workoutName: String?,
     val completedDate: Long,
-    val exercise: ELRoutineExercise,
+    val exercise: RoutineExerciseDto,
 )
 
 /**
@@ -40,7 +40,7 @@ interface ExerciseHistoryRead {
 }
 
 // Each time the workout logged the exercise, leaving out the times it was in the workout but never done
-internal fun ELWorkout.sessionsOf(exerciseUuid: String): List<ExerciseSession> {
+internal fun WorkoutDto.sessionsOf(exerciseUuid: String): List<ExerciseSession> {
     val workoutUuid = uuid ?: return emptyList()
     if (completedDate <= 0) return emptyList()
     return getExerciseGroups()

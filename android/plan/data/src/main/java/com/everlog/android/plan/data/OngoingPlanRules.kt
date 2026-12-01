@@ -1,8 +1,8 @@
 package com.everlog.android.plan.data
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.model.ELPlanDay
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.model.PlanDayDto
 import org.apache.commons.lang3.SerializationUtils
 
 /**
@@ -14,13 +14,13 @@ import org.apache.commons.lang3.SerializationUtils
 data class CurrentPlanWeek(
     val index: Int,
     val weekCount: Int,
-    val days: List<ELPlanDay>,
+    val days: List<PlanDayDto>,
     val nextDay: Int?,
 )
 
 // What starting the plan's next day does
 sealed interface PlanNextStep {
-    data class Workout(val routine: ELRoutine) : PlanNextStep
+    data class Workout(val routine: RoutineDto) : PlanNextStep
 
     // A rest day, or one with nothing set, which starting simply marks done
     data object RestDay : PlanNextStep
@@ -29,7 +29,7 @@ sealed interface PlanNextStep {
     data object Finish : PlanNextStep
 }
 
-fun ELPlan.currentWeek(): CurrentPlanWeek? {
+fun PlanDto.currentWeek(): CurrentPlanWeek? {
     if (weeks.isEmpty()) return null
     val next = getDayIndex()
     val done = next >= getDaysCount()
@@ -37,24 +37,24 @@ fun ELPlan.currentWeek(): CurrentPlanWeek? {
     return CurrentPlanWeek(index, weeks.size, weeks[index].getDays(), if (done) null else next % DaysPerWeek)
 }
 
-fun ELPlan.nextStep(): PlanNextStep {
+fun PlanDto.nextStep(): PlanNextStep {
     val day = getNextDay() ?: return PlanNextStep.Finish
     return day.getRoutine()?.let { PlanNextStep.Workout(it) } ?: PlanNextStep.RestDay
 }
 
 // A copy with the next day turned into a rest day and done, or the plan itself when every day is done
-fun ELPlan.withNextDaySkipped(): ELPlan = withNextDay {
+fun PlanDto.withNextDaySkipped(): PlanDto = withNextDay {
     setRest(true)
     complete = true
 }
 
 // A copy with the next day, a rest day or one with nothing set, done
-fun ELPlan.withNextRestDayDone(): ELPlan = withNextDay {
+fun PlanDto.withNextRestDayDone(): PlanDto = withNextDay {
     complete = true
     next = false
 }
 
-private fun ELPlan.withNextDay(change: ELPlanDay.() -> Unit): ELPlan {
+private fun PlanDto.withNextDay(change: PlanDayDto.() -> Unit): PlanDto {
     if (getNextDay() == null) return this
     val copy = SerializationUtils.clone(this)
     copy.getNextDay()!!.change()

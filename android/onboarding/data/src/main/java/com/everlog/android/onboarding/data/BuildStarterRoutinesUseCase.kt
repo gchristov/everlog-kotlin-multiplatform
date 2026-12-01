@@ -3,7 +3,7 @@ package com.everlog.android.onboarding.data
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.exercise.data.ExerciseLibraryEmptyException
 import com.everlog.android.exercise.data.ExerciseRepository
@@ -28,7 +28,7 @@ interface BuildStarterRoutinesUseCase {
     data class Dto(val profile: StarterProfile, val createdDate: Long)
 
     // The routines are in the same order as the week's
-    data class Result(val week: StarterWeek, val routines: List<ELRoutine>)
+    data class Result(val week: StarterWeek, val routines: List<RoutineDto>)
 }
 
 @ContributesBinding(AppScope::class)

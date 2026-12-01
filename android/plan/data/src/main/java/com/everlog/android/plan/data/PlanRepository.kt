@@ -9,10 +9,10 @@ import com.everlog.android.datasync.CollectionSource
 import com.everlog.android.datasync.DataSync
 import com.everlog.android.datasync.FirestoreCollection
 import com.everlog.android.datasync.SyncPlan
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.zip
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.model.ELPlanDay
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.model.PlanDayDto
 import com.everlog.android.template.data.RoutineRepository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -28,7 +28,7 @@ interface PlanRepository {
      * once. Each plan's own fields only: its days hold routine uuids, which this doesn't resolve. Empty without a
      * signed-in user.
      */
-    fun plans(): Flow<Load<List<ELPlan>>>
+    fun plans(): Flow<Load<List<PlanDto>>>
 
     /**
      * [plans] with the routines their days point at, from the user's routines, as either changes. A day whose routine
@@ -41,8 +41,8 @@ interface PlanRepository {
  * A plan and the routines its days use, by uuid. The plan itself is left as read: its days keep only their routine's
  * uuid, so [routineFor] looks it up rather than the day holding it.
  */
-data class PlanWithRoutines(val plan: ELPlan, val routines: Map<String, ELRoutine>) {
-    fun routineFor(day: ELPlanDay): ELRoutine? = day.routineUuid?.let(routines::get)
+data class PlanWithRoutines(val plan: PlanDto, val routines: Map<String, RoutineDto>) {
+    fun routineFor(day: PlanDayDto): RoutineDto? = day.routineUuid?.let(routines::get)
 }
 
 @ContributesBinding(AppScope::class)
@@ -55,7 +55,7 @@ class RealPlanRepository(
 ) : PlanRepository {
 
     // Plans live in one collection for everyone, so the user's are a query on who made them
-    override fun plans(): Flow<Load<List<ELPlan>>> {
+    override fun plans(): Flow<Load<List<PlanDto>>> {
         val userId = session.user()?.id ?: return flowOf(Load.Ready(emptyList()))
         return dataSync.observe(
             CollectionSource(
@@ -65,19 +65,19 @@ class RealPlanRepository(
                 FirestoreCollection(
                     FirestorePaths.plans.whereEqualTo(FirestoreFields.CREATED_BY_USER_ID, userId),
                     dispatcher = dispatcher,
-                ) { it.toObject(ELPlan::class.java) },
-                // Plan details caches single plans (ELUserPlanStore), so the cache alone may hold only some of them
+                ) { it.toObject(PlanDto::class.java) },
+                // Plan details caches single plans (UserPlanStore), so the cache alone may hold only some of them
                 completeOnly = true,
             ),
         )
     }
 
-    // Replaces ELPlanDecorator: both are whole collections, so the join is a lookup rather than a read per routine
+    // Replaces PlanDecorator: both are whole collections, so the join is a lookup rather than a read per routine
     override fun plansWithRoutines(): Flow<Load<List<PlanWithRoutines>>> =
         combine(plans(), routineRepository.routines()) { plans, routines -> plans.zip(routines, ::withRoutines) }
 }
 
-fun withRoutines(plans: List<ELPlan>, routines: List<ELRoutine>): List<PlanWithRoutines> {
+fun withRoutines(plans: List<PlanDto>, routines: List<RoutineDto>): List<PlanWithRoutines> {
     val byUuid = routines.mapNotNull { routine -> routine.uuid?.let { it to routine } }.toMap()
     return plans.map { plan ->
         val used = plan.getRoutinesToResolve()

@@ -2,7 +2,7 @@ package com.everlog.android.workout.data.store
 
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.data.CommonData
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
 
@@ -12,18 +12,18 @@ object WorkoutStores {
     // Set by the app at startup, until the app's graph builds the stores
     lateinit var session: UserSession
 
-    private var workouts: CollectionStore<ELWorkout>? = null
-    private var workout: DocumentStore<ELWorkout>? = null
+    private var workouts: CollectionStore<WorkoutDto>? = null
+    private var workout: DocumentStore<WorkoutDto>? = null
 
     @JvmStatic
     @Synchronized
-    fun workoutsStore(): CollectionStore<ELWorkout> =
-        workouts ?: (if (inMemory()) ELUserWorkoutsInMemoryStore() else ELUserWorkoutsStore(session)).also { workouts = it }
+    fun workoutsStore(): CollectionStore<WorkoutDto> =
+        workouts ?: (if (inMemory()) UserWorkoutsInMemoryStore() else UserWorkoutsStore(session)).also { workouts = it }
 
     @JvmStatic
     @Synchronized
-    fun workoutStore(): DocumentStore<ELWorkout> =
-        workout ?: (if (inMemory()) ELUserWorkoutInMemoryStore() else ELUserWorkoutStore(session)).also { workout = it }
+    fun workoutStore(): DocumentStore<WorkoutDto> =
+        workout ?: (if (inMemory()) UserWorkoutInMemoryStore() else UserWorkoutStore(session)).also { workout = it }
 
     // The list it holds shows its exercises as they are now, e.g. once they've loaded late
     @Synchronized

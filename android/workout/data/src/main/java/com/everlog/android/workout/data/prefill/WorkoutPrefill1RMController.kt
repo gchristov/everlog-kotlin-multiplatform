@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.set.SetDto
 import timber.log.Timber
 
 class WorkoutPrefill1RMController: BaseWorkoutPrefillController() {
@@ -9,7 +9,7 @@ class WorkoutPrefill1RMController: BaseWorkoutPrefillController() {
         return "Prefill1RMController"
     }
 
-    override fun prefill(source: PrefillSource, setToPrefill: ELSet, setIndex: Int, settings: PrefillSettings) {
+    override fun prefill(source: PrefillSource, setToPrefill: SetDto, setIndex: Int, settings: PrefillSettings) {
         // Make sure muscle goal is 1RM-based
         if (!settings.muscleGoal.is1RMBased) {
             Timber.tag(tag()).d("Prefill not based on 1RM. Ignoring")

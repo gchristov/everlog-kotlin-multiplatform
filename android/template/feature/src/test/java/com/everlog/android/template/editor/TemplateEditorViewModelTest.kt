@@ -1,12 +1,12 @@
 package com.everlog.android.template.editor
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -41,29 +41,29 @@ import org.junit.Test
 
 class TemplateEditorViewModelTest {
 
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
-    private val plank = ELExercise(uuid = "plank", name = "Plank")
-    private val squat = ELExercise(uuid = "squat", name = "Squat")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
+    private val plank = ExerciseDto(uuid = "plank", name = "Plank")
+    private val squat = ExerciseDto(uuid = "squat", name = "Squat")
     private val load = FakeLoadTemplate()
     private val save = FakeSaveTemplate()
     private val analytics = FakeAnalytics()
     private val ownUpdates = MutableSharedFlow<List<LibraryExercise>>(extraBufferCapacity = 1)
 
     // Push: bench press 10, 8, 8 reps, then a plank 3 × 0:30, with 1:30 of rest
-    private fun push() = ELRoutine(
+    private fun push() = RoutineDto(
         uuid = "push",
         name = "Push",
         createdDate = 1L,
         exerciseGroups = mutableListOf(
-            group(bench, ELSet(requiredReps = 10), ELSet(requiredReps = 8), ELSet(requiredReps = 8)),
-            group(plank, ELSet(requiredTimeSeconds = 30), ELSet(requiredTimeSeconds = 30), ELSet(requiredTimeSeconds = 30)),
+            group(bench, SetDto(requiredReps = 10), SetDto(requiredReps = 8), SetDto(requiredReps = 8)),
+            group(plank, SetDto(requiredTimeSeconds = 30), SetDto(requiredTimeSeconds = 30), SetDto(requiredTimeSeconds = 30)),
         ),
     )
 
-    private fun group(exercise: ELExercise, vararg sets: ELSet) = ELExerciseGroup(
+    private fun group(exercise: ExerciseDto, vararg sets: SetDto) = ExerciseGroupDto(
         uuid = "${exercise.uuid}-group",
         type = "SINGLE",
-        exercises = mutableListOf(ELRoutineExercise("${exercise.uuid}-item", exercise, sets.toMutableList())),
+        exercises = mutableListOf(RoutineExerciseDto("${exercise.uuid}-item", exercise, sets.toMutableList())),
         restTimeSeconds = 90,
     )
 
@@ -103,7 +103,7 @@ class TemplateEditorViewModelTest {
 
     private val saved get() = save.saved.single()
 
-    private fun ELRoutine.targets(group: Int) = exerciseGroups[group].exercises.single().sets.map { it.getRequiredReps() to it.getRequiredTimeSeconds() }
+    private fun RoutineDto.targets(group: Int) = exerciseGroups[group].exercises.single().sets.map { it.getRequiredReps() to it.getRequiredTimeSeconds() }
 
     // Main journeys
 
@@ -115,7 +115,7 @@ class TemplateEditorViewModelTest {
         assertThat(state.load).isEqualTo(TemplateLoad.Ready)
         assertThat(state.isNew).isTrue()
         assertThat(state.name).isEqualTo("My template")
-        assertThat(state.restSeconds).isEqualTo(ELExerciseGroup.DEFAULT_REST_TIME_SECONDS)
+        assertThat(state.restSeconds).isEqualTo(ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS)
         assertThat(state.blocks).isEmpty()
         assertThat(load.requested).isEmpty()
     }
@@ -124,14 +124,14 @@ class TemplateEditorViewModelTest {
     fun `building a template, picked exercises start at 3 sets of 10, typed targets are saved, and it exits as new`() {
         val viewModel = viewModel(uuid = null)
 
-        viewModel.onExercisesPicked(listOf(ELExerciseGroup(uuid = "g", type = "SINGLE", exercises = mutableListOf(ELRoutineExercise.buildRoutineExercise(bench)))))
+        viewModel.onExercisesPicked(listOf(ExerciseGroupDto(uuid = "g", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(bench)))))
         viewModel.onCellTapped(CellFocus(viewModel.ref(0, 1), ValueField.Reps))
         viewModel.type("8")
         viewModel.onSave()
 
         assertThat(saved.name).isEqualTo("My template")
         assertThat(saved.targets(0)).containsExactly(10 to 0, 8 to 0, 10 to 0).inOrder()
-        assertThat(saved.exerciseGroups.single().restTimeSeconds).isEqualTo(ELExerciseGroup.DEFAULT_REST_TIME_SECONDS)
+        assertThat(saved.exerciseGroups.single().restTimeSeconds).isEqualTo(ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS)
         assertThat(viewModel.state.value.exit).isEqualTo(TemplateEditorExit.Saved(saved, isNew = true))
         assertThat(analytics.events).containsAtLeast("exercisesAdded", "saved:new").inOrder()
     }
@@ -307,7 +307,7 @@ class TemplateEditorViewModelTest {
         viewModel.onJoinWithNext(viewModel.blocks[0].id)
 
         val superset = viewModel.blocks.single()
-        assertThat(superset.setType).isEqualTo(ELSetType.SUPER)
+        assertThat(superset.setType).isEqualTo(SetType.SUPER)
         assertThat(superset.exercises.map { it.exercise }).containsExactly(bench, plank).inOrder()
         assertThat(superset.rounds.map { round -> round.sets.map { it.reps to it.timeSeconds } }).containsExactly(
             listOf(10 to null, null to 30), listOf(8 to null, null to 30), listOf(8 to null, null to 30),
@@ -320,7 +320,7 @@ class TemplateEditorViewModelTest {
     @Test
     fun `a superset joining a third exercise becomes a circuit, and the last exercise has nothing to join`() {
         val viewModel = loaded()
-        viewModel.onExercisesPicked(listOf(group(squat, ELSet(requiredReps = 5))))
+        viewModel.onExercisesPicked(listOf(group(squat, SetDto(requiredReps = 5))))
         val last = viewModel.blocks.last().id
 
         viewModel.onJoinWithNext(last)
@@ -329,7 +329,7 @@ class TemplateEditorViewModelTest {
         viewModel.onJoinWithNext(viewModel.blocks[0].id)
         viewModel.onJoinWithNext(viewModel.blocks[0].id)
         val circuit = viewModel.blocks.single()
-        assertThat(circuit.setType).isEqualTo(ELSetType.CIRCUIT)
+        assertThat(circuit.setType).isEqualTo(SetType.CIRCUIT)
         assertThat(circuit.exercises.map { it.exercise }).containsExactly(bench, plank, squat).inOrder()
     }
 
@@ -340,7 +340,7 @@ class TemplateEditorViewModelTest {
 
         viewModel.onSplitGroup(viewModel.blocks.single().id)
 
-        assertThat(viewModel.blocks.map { it.setType }).containsExactly(ELSetType.SINGLE, ELSetType.SINGLE)
+        assertThat(viewModel.blocks.map { it.setType }).containsExactly(SetType.SINGLE, SetType.SINGLE)
         assertThat(viewModel.blocks.map { it.exercises.single().exercise }).containsExactly(bench, plank).inOrder()
         assertThat(viewModel.blocks[0].rounds.map { it.sets.single().reps }).containsExactly(10, 8, 8).inOrder()
         assertThat(analytics.events).contains("setType:SINGLE")
@@ -587,10 +587,10 @@ class TemplateEditorViewModelTest {
     }
 
     private class FakeLoadTemplate : LoadTemplateUseCase {
-        val state = MutableStateFlow<Load<ELRoutine>>(Load.Loading)
+        val state = MutableStateFlow<Load<RoutineDto>>(Load.Loading)
         val requested = mutableListOf<String>()
 
-        override fun invoke(uuid: String): Flow<Load<ELRoutine>> {
+        override fun invoke(uuid: String): Flow<Load<RoutineDto>> {
             requested += uuid
             return state
         }
@@ -598,9 +598,9 @@ class TemplateEditorViewModelTest {
 
     private class FakeSaveTemplate : SaveTemplateUseCase {
         var result: Either<Throwable, Unit> = Either.Right(Unit)
-        val saved = mutableListOf<ELRoutine>()
+        val saved = mutableListOf<RoutineDto>()
 
-        override suspend fun invoke(routine: ELRoutine): Either<Throwable, Unit> = result.onRight { saved += routine }
+        override suspend fun invoke(routine: RoutineDto): Either<Throwable, Unit> = result.onRight { saved += routine }
     }
 
     private class FakeAnalytics : TemplateEditorAnalytics {
@@ -634,7 +634,7 @@ class TemplateEditorViewModelTest {
             events += "timeForAllSets:$seconds"
         }
 
-        override fun setTypeChanged(type: ELSetType) {
+        override fun setTypeChanged(type: SetType) {
             events += "setType:${type.name}"
         }
 

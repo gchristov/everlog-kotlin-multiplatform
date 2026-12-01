@@ -4,7 +4,7 @@ import arrow.core.Either
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.common.data.CommonData
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.datasync.CollectionSource
 import com.everlog.android.datasync.DataSync
 import com.everlog.android.datasync.DocumentSource
@@ -39,10 +39,10 @@ import timber.log.Timber
 
 interface ExerciseRepository {
     // The global exercise library, the exercises everyone has, as a one-off read
-    suspend fun globalExercises(): Either<Throwable, List<ELExercise>>
+    suspend fun globalExercises(): Either<Throwable, List<ExerciseDto>>
 
     /**
-     * The global library with the fields [ELExercise] doesn't read (family, equipment, muscles and
+     * The global library with the fields [ExerciseDto] doesn't read (family, equipment, muscles and
      * so on), without hidden exercises, which stay readable by history but leave the library.
      */
     fun libraryExercises(): Flow<Load<List<LibraryExercise>>>
@@ -92,7 +92,7 @@ interface ExerciseRepository {
      * puts it in the cache straight away and saves it on the server once online, so it fails only when the save
      * can't start, e.g. with no user. Nothing is saved during a Firebase Test Lab run.
      */
-    fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit>
+    fun saveOwnExercise(exercise: ExerciseDto): Either<Throwable, Unit>
 
     companion object {
         const val ServerTimeout = 5_000L
@@ -112,13 +112,13 @@ class RealExerciseRepository(
         userId = null,
         SyncPlan.Whole,
         FirestoreCollection(FirestorePaths.globalExercises, dispatcher = dispatcher) { it.toStoredExercise(own = false) },
-        // libraryExercise(uuid) and routines (ELRoutineDecorator) cache single exercises, and the picker searches the whole library
+        // libraryExercise(uuid) and routines (RoutineDecorator) cache single exercises, and the picker searches the whole library
         completeOnly = true,
     )
 
-    override suspend fun globalExercises(): Either<Throwable, List<ELExercise>> = withContext(dispatcher) {
+    override suspend fun globalExercises(): Either<Throwable, List<ExerciseDto>> = withContext(dispatcher) {
         Either.catch {
-            FirestorePaths.globalExercises.get().await().toObjects(ELExercise::class.java)
+            FirestorePaths.globalExercises.get().await().toObjects(ExerciseDto::class.java)
         }
     }
 
@@ -163,7 +163,7 @@ class RealExerciseRepository(
         userId,
         SyncPlan.Whole,
         FirestoreCollection(FirestorePaths.exercises(userId), dispatcher = dispatcher) { it.toStoredExercise(own = true) },
-        // Routines read single exercises (ELRoutineDecorator), and the picker searches them with the library
+        // Routines read single exercises (RoutineDecorator), and the picker searches them with the library
         completeOnly = true,
     )
 
@@ -180,7 +180,7 @@ class RealExerciseRepository(
         }
     }
 
-    override fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit> = Either.catch {
+    override fun saveOwnExercise(exercise: ExerciseDto): Either<Throwable, Unit> = Either.catch {
         if (CommonData.dependencies.isTestLabRun()) {
             Timber.tag(TAG).w("Not saving an exercise in a Firebase Test Lab run")
             return@catch

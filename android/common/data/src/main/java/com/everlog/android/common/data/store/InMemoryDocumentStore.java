@@ -1,7 +1,7 @@
 package com.everlog.android.common.data.store;
 
-import com.everlog.android.common.data.store.events.ELDocStoreItemLoadedEvent;
-import com.everlog.android.common.data.model.ELFirestoreModel;
+import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent;
+import com.everlog.android.common.data.model.FirestoreDto;
 import com.everlog.android.common.kotlin.Utils;
 import com.google.firebase.firestore.SetOptions;
 
@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
  * so robots don't create data. Subclasses post the same events as the Firestore store they stand
  * in for.
  */
-public abstract class InMemoryDocumentStore<T extends ELFirestoreModel> implements DocumentStore<T> {
+public abstract class InMemoryDocumentStore<T extends FirestoreDto> implements DocumentStore<T> {
 
     private InMemoryDatabase.Listener mListener;
     private volatile String mItemId;
@@ -23,7 +23,7 @@ public abstract class InMemoryDocumentStore<T extends ELFirestoreModel> implemen
     // Loads run one at a time and post in that order, so an older item can't replace a newer one
     private final Object mLoadLock = new Object();
 
-    protected abstract ELDocStoreItemLoadedEvent<T> getDocumentStoreItemLoadedEvent(@Nullable T item,
+    protected abstract DocStoreItemLoadedEvent<T> getDocumentStoreItemLoadedEvent(@Nullable T item,
                                                                                     boolean hasPendingWrites,
                                                                                     boolean fromCache,
                                                                                     @Nullable Throwable error);
@@ -97,7 +97,7 @@ public abstract class InMemoryDocumentStore<T extends ELFirestoreModel> implemen
                             listener.onItemLoaded(item, false);
                         }
                     } else {
-                        Throwable error = new ELDocumentStore.ItemNotFoundError(getType());
+                        Throwable error = new FirestoreDocumentStore.ItemNotFoundError(getType());
                         if (watched) {
                             EventBus.getDefault().post(getDocumentStoreItemLoadedEvent(null, false, false, error));
                         }

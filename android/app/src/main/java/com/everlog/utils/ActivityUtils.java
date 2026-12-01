@@ -11,7 +11,7 @@ import android.view.Window;
 import android.view.WindowManager.LayoutParams;
 import android.widget.ImageView;
 
-import com.everlog.android.common.mvp.util.ELGlideModule;
+import com.everlog.android.common.mvp.util.GlideImages;
 
 import androidx.appcompat.app.AppCompatActivity;
 

@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.persistence.PreferencesManager
 import com.google.gson.Gson
 
@@ -28,10 +28,10 @@ class WorkoutManager : PreferencesManager() {
         editor.apply()
     }
 
-    fun ongoingWorkout(): ELWorkout? {
+    fun ongoingWorkout(): WorkoutDto? {
         val json = getPreference(PreferenceKeys.ONGOING_WORKOUT.name, "")
         if (!json.isNullOrEmpty()) {
-            return Gson().fromJson(json, ELWorkout::class.java)
+            return Gson().fromJson(json, WorkoutDto::class.java)
         }
         return null
     }
@@ -39,18 +39,18 @@ class WorkoutManager : PreferencesManager() {
     /**
      * @return true if the given workout is the saved ongoing one, e.g. when it's being resumed
      */
-    fun isOngoingWorkout(workout: ELWorkout): Boolean {
+    fun isOngoingWorkout(workout: WorkoutDto): Boolean {
         return savedCopyOf(workout) != null
     }
 
     /**
      * @return the saved copy of the given workout if it's the ongoing one, with everything done since it started
      */
-    fun savedCopyOf(workout: ELWorkout): ELWorkout? {
+    fun savedCopyOf(workout: WorkoutDto): WorkoutDto? {
         return ongoingWorkout()?.takeIf { workout.uuid != null && it.uuid == workout.uuid }
     }
 
-    fun setOngoingWorkout(workout: ELWorkout) {
+    fun setOngoingWorkout(workout: WorkoutDto) {
         savePreference(Gson().toJson(workout), PreferenceKeys.ONGOING_WORKOUT.name)
     }
 }

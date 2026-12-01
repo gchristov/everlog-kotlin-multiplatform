@@ -1,18 +1,18 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.withBuilderBlocks
 
-// The notification works on ELWorkout, which WorkoutService shows and sends back positions in
+// The notification works on WorkoutDto, which WorkoutService shows and sends back positions in
 
 /**
  * The set at a position the notification sent: the exercise group, the round, and the exercise's place among those
  * with a set in that round, which skips removed ones.
  */
-internal fun ELWorkout.setAt(blocks: List<WorkoutBlock>, position: ELWorkoutState): SetRef? {
+internal fun WorkoutDto.setAt(blocks: List<WorkoutBlock>, position: WorkoutState): SetRef? {
     val block = blocks.getOrNull(position.groupIndex) ?: return null
     val round = block.rounds.getOrNull(position.setIndex) ?: return null
     val group = withBuilderBlocks(blocks).getExerciseGroups().getOrNull(position.groupIndex) ?: return null
@@ -24,7 +24,7 @@ internal fun ELWorkout.setAt(blocks: List<WorkoutBlock>, position: ELWorkoutStat
 /**
  * The position of a set as the notification takes it, the inverse of [setAt].
  */
-internal fun ELWorkout.positionOf(blocks: List<WorkoutBlock>, ref: SetRef): ELWorkoutState? {
+internal fun WorkoutDto.positionOf(blocks: List<WorkoutBlock>, ref: SetRef): WorkoutState? {
     val groupIndex = blocks.indexOfFirst { it.id == ref.blockId }
     val setIndex = blocks.getOrNull(groupIndex)?.rounds?.indexOfFirst { it.id == ref.roundId } ?: return null
     val group = withBuilderBlocks(blocks).getExerciseGroups().getOrNull(groupIndex) ?: return null
@@ -32,13 +32,13 @@ internal fun ELWorkout.positionOf(blocks: List<WorkoutBlock>, ref: SetRef): ELWo
     val inRound = group.getExercisesForSetIndex(setIndex)
     val exerciseIndex = inRound.indexOfFirst { it === exercise }
     if (setIndex < 0 || exerciseIndex < 0) return null
-    return ELWorkoutState(groupIndex, setIndex, exerciseIndex, inRound.size)
+    return WorkoutState(groupIndex, setIndex, exerciseIndex, inRound.size)
 }
 
 /**
  * The workout as the notification shows it, with a running set timer's seconds left on its set.
  */
-internal fun ELWorkout.forNotification(state: WorkoutLogState): ELWorkout {
+internal fun WorkoutDto.forNotification(state: WorkoutLogState): WorkoutDto {
     val workout = withBuilderBlocks(state.blocks)
     val timer = state.timer as? WorkoutTimer.SetTimer ?: return workout
     val blockIndex = state.blocks.indexOfFirst { it.id == timer.ref.blockId }

@@ -1,9 +1,9 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
@@ -207,8 +207,8 @@ class WorkoutBuilderRulesTest {
 
     @Test
     fun `picked exercises are added at the end`() {
-        val bench = ELExercise(uuid = "bench")
-        val group = ELExerciseGroup(uuid = "picked", type = "SINGLE", exercises = mutableListOf(ELRoutineExercise("bench", bench, mutableListOf(ELSet()))))
+        val bench = ExerciseDto(uuid = "bench")
+        val group = ExerciseGroupDto(uuid = "picked", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto("bench", bench, mutableListOf(SetDto()))))
 
         val added = blocks.addGroups(listOf(group), ids)
 
@@ -225,12 +225,12 @@ class WorkoutBuilderRulesTest {
 
     @Test
     fun `exercises as they are now replace the workout's copies with the same uuid, wherever they are`() {
-        val fly = ELExercise(uuid = "fly", name = "Fly")
-        val raise = ELExercise(uuid = "raise", name = "Raise")
+        val fly = ExerciseDto(uuid = "fly", name = "Fly")
+        val raise = ExerciseDto(uuid = "raise", name = "Raise")
         val superset = block(exercises = 2, rounds = 1).copy(exercises = listOf(WorkoutExercise("a", fly), WorkoutExercise("b", raise)))
         val workout = listOf(single, superset)
 
-        val updated = workout.withExercises(mapOf("fly" to ELExercise(uuid = "fly", name = "Cable fly")))
+        val updated = workout.withExercises(mapOf("fly" to ExerciseDto(uuid = "fly", name = "Cable fly")))
 
         assertThat(updated[1].exercises.map { it.exercise?.name }).containsExactly("Cable fly", "Raise").inOrder()
         assertThat(updated[0]).isEqualTo(single)
@@ -239,10 +239,10 @@ class WorkoutBuilderRulesTest {
 
     @Test
     fun `exercises that are the same as the workout's leave equal blocks`() {
-        val fly = ELExercise(uuid = "fly", name = "Fly")
+        val fly = ExerciseDto(uuid = "fly", name = "Fly")
         val workout = listOf(single.copy(exercises = listOf(WorkoutExercise("a", fly))))
 
-        assertThat(workout.withExercises(mapOf("fly" to fly.copy(), "other" to ELExercise(uuid = "other")))).isEqualTo(workout)
+        assertThat(workout.withExercises(mapOf("fly" to fly.copy(), "other" to ExerciseDto(uuid = "other")))).isEqualTo(workout)
     }
 
     private fun block(exercises: Int, rounds: Int) = WorkoutBlock(

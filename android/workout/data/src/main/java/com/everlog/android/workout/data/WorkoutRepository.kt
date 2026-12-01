@@ -2,7 +2,7 @@ package com.everlog.android.workout.data
 
 import arrow.core.Either
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.common.kotlin.Load
@@ -32,13 +32,13 @@ interface WorkoutRepository {
      * The workouts DataSync keeps synced, the last few months, following the cache as it changes, in no particular
      * order: there whenever they've synced once, without waiting for an older part. Empty without a signed-in user.
      */
-    fun syncedWorkouts(): Flow<Load<List<ELWorkout>>>
+    fun syncedWorkouts(): Flow<Load<List<WorkoutDto>>>
 
     /**
      * The user's workouts of the last [months] months, following the cache as it changes, in no particular order:
      * for a screen showing the recent weeks. Empty without a signed-in user.
      */
-    fun recentWorkouts(months: Int): Flow<Load<List<ELWorkout>>>
+    fun recentWorkouts(months: Int): Flow<Load<List<WorkoutDto>>>
 
     /**
      * The user's whole history, newest first, a page at a time: for a list the user scrolls back through. Holds only
@@ -57,7 +57,7 @@ interface WorkoutRepository {
      * through the history a part at a time. Waits the first time it reads further back than the sync months, for
      * that part to sync. None without a signed-in user.
      */
-    suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<ELWorkout>>
+    suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<WorkoutDto>>
 
     /**
      * When the user last did each exercise, by the exercise's uuid, from their [workouts] most recent workouts
@@ -84,14 +84,14 @@ class RealWorkoutRepository(
     private val session: UserSession,
 ) : WorkoutRepository {
 
-    private fun workouts(range: Range, complete: Boolean): Flow<Load<List<ELWorkout>>> {
+    private fun workouts(range: Range, complete: Boolean): Flow<Load<List<WorkoutDto>>> {
         val userId = session.user()?.id ?: return flowOf(Load.Ready(emptyList()))
         return dataSync.observe(workoutsOf(userId), range, complete)
     }
 
-    override fun syncedWorkouts(): Flow<Load<List<ELWorkout>>> = workouts(Range.Last(syncMonths), complete = false)
+    override fun syncedWorkouts(): Flow<Load<List<WorkoutDto>>> = workouts(Range.Last(syncMonths), complete = false)
 
-    override fun recentWorkouts(months: Int): Flow<Load<List<ELWorkout>>> = workouts(Range.Last(months), complete = false)
+    override fun recentWorkouts(months: Int): Flow<Load<List<WorkoutDto>>> = workouts(Range.Last(months), complete = false)
 
     override fun history(pageSize: Int): WorkoutHistoryRead {
         val userId = session.user()?.id ?: return NoHistory
@@ -119,7 +119,7 @@ class RealWorkoutRepository(
         )
     }
 
-    override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<ELWorkout>> {
+    override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<WorkoutDto>> {
         val userId = session.user()?.id ?: return Either.Right(emptyList())
         return dataSync.read(workoutsOf(userId), from, until).toEither()
     }
@@ -133,7 +133,7 @@ class RealWorkoutRepository(
             order = { it.orderBy(FirestoreFields.CREATED_DATE, Query.Direction.DESCENDING) },
             dateField = FirestoreFields.CREATED_DATE,
             dispatcher = dispatcher,
-        ) { it.toObject(ELWorkout::class.java) },
+        ) { it.toObject(WorkoutDto::class.java) },
     )
 
     // Waits for the recent sync until there's been one: the cache may hold only single workouts opened before
@@ -170,7 +170,7 @@ private object NoHistory : WorkoutHistoryRead {
 }
 
 // When each exercise was last done in these workouts, by the exercise's uuid
-internal fun exerciseLastDone(workouts: List<ELWorkout>): Map<String, Long> = buildMap {
+internal fun exerciseLastDone(workouts: List<WorkoutDto>): Map<String, Long> = buildMap {
     workouts.forEach { workout ->
         workout.routine?.exerciseGroups.orEmpty()
             .flatMap { group -> group.exercises.mapNotNull { it.exercise?.uuid } }

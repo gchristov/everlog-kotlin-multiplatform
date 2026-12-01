@@ -1,7 +1,7 @@
 package com.everlog.android.common.mvp
 
 /**
- * What the MVP bases need from the app. The app implements it and registers it in `ELApplication.onCreate`,
+ * What the MVP bases need from the app. The app implements it and registers it in `EverlogApplication.onCreate`,
  * as with the features' dependencies (see `android/README.md`).
  */
 interface CommonMvpDependencies {

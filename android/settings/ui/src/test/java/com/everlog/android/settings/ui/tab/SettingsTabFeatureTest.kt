@@ -8,7 +8,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import androidx.test.espresso.Espresso
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.testfixtures.FakeUserSession
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.kotlin.WeightUnit
@@ -30,7 +30,7 @@ import org.threeten.bp.DayOfWeek
 class SettingsTabFeatureTest : FeatureTest() {
 
     private val settings = FakeUserSettings(workoutsGoal = 3, weightStep = 1f, screenOn = true)
-    private val session = FakeUserSession(ELUser(id = "user", displayName = "Alex Smith", email = "alex@example.com"))
+    private val session = FakeUserSession(UserDto(id = "user", displayName = "Alex Smith", email = "alex@example.com"))
     private val opened = mutableListOf<String>()
     private var changes = 0
 
@@ -113,7 +113,7 @@ class SettingsTabFeatureTest : FeatureTest() {
 
     @Test
     fun aGuestHasNoAccountToLogOutOf() {
-        session.updateUser(ELUser(id = "guest"))
+        session.updateUser(UserDto(id = "guest"))
         show()
 
         scrollTo("Share Everlog")

@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
 import com.google.common.truth.Truth.assertThat
@@ -8,8 +8,8 @@ import org.junit.Test
 
 class WorkoutRepositoryTest {
 
-    private val bench = ELExercise(uuid = "bench")
-    private val row = ELExercise(uuid = "row")
+    private val bench = ExerciseDto(uuid = "bench")
+    private val row = ExerciseDto(uuid = "row")
 
     @Test
     fun `an exercise was last done in its newest workout, whatever the order`() {

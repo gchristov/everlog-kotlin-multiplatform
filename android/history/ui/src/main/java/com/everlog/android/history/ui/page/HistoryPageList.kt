@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.testTag
 import com.everlog.android.common.compose.elements.AppTimelineItem
 import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.format.workoutSummary
 import org.threeten.bp.LocalDate
 
@@ -32,7 +32,7 @@ internal fun HistoryList(
     state: HistoryPageState,
     listState: LazyListState,
     contentPadding: PaddingValues,
-    onWorkout: (ELWorkout) -> Unit,
+    onWorkout: (WorkoutDto) -> Unit,
     onReachedOldest: () -> Unit,
     onScrolledToDay: () -> Unit,
 ) {
@@ -82,7 +82,7 @@ internal fun HistoryList(
 
 // The day on a timeline, beside a group of its workouts
 @Composable
-private fun HistoryDayRow(day: HistoryDay, first: Boolean, last: Boolean, state: HistoryPageState, onWorkout: (ELWorkout) -> Unit) {
+private fun HistoryDayRow(day: HistoryDay, first: Boolean, last: Boolean, state: HistoryPageState, onWorkout: (WorkoutDto) -> Unit) {
     val context = LocalContext.current
     AppTimelineItem(date = day.date, first = first, last = last, modifier = Modifier.testTag(HistoryPageTags.day(day.date))) {
         AppListGroup {

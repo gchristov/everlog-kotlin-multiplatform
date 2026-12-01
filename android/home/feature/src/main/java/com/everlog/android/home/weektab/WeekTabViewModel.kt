@@ -1,7 +1,7 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
@@ -14,7 +14,7 @@ import com.everlog.android.home.data.week.weekStats
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.plan.data.currentWeek
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.nextStep
 import com.everlog.android.plan.data.withNextDaySkipped
 import com.everlog.android.plan.data.withNextRestDayDone
@@ -39,7 +39,7 @@ class WeekTabViewModel(
     private val today: () -> LocalDate,
 ) : CommonViewModel<WeekTabState>(dispatcher, initialState(settings, today())) {
 
-    private var recent: List<ELWorkout> = emptyList()
+    private var recent: List<WorkoutDto> = emptyList()
     private var notification: HomeNotification? = null
     private var shownBannerId: String? = null
 
@@ -97,7 +97,7 @@ class WeekTabViewModel(
     }
 
     // A rest day has nothing to open, so it explains itself; a workout day returns its template to open
-    fun onDayTapped(day: WeekTabPlanDay): ELRoutine? {
+    fun onDayTapped(day: WeekTabPlanDay): RoutineDto? {
         if (day.routine == null) setState { copy(prompt = WeekTabPrompt.RestDay) }
         return day.routine
     }
@@ -118,12 +118,12 @@ class WeekTabViewModel(
         return tap
     }
 
-    private fun showWeek(workouts: List<ELWorkout>) {
+    private fun showWeek(workouts: List<WorkoutDto>) {
         recent = workouts
         setState { withWeek(workouts).copy(loading = false) }
     }
 
-    private fun WeekTabState.withWeek(workouts: List<ELWorkout>): WeekTabState {
+    private fun WeekTabState.withWeek(workouts: List<WorkoutDto>): WeekTabState {
         val date = today()
         return copy(
             today = date,
@@ -133,9 +133,9 @@ class WeekTabViewModel(
         )
     }
 
-    private fun ongoingPlan(): ELPlan? = if (planProgress.hasOngoingPlan()) planProgress.ongoingPlan() else null
+    private fun ongoingPlan(): PlanDto? = if (planProgress.hasOngoingPlan()) planProgress.ongoingPlan() else null
 
-    private fun save(plan: ELPlan) {
+    private fun save(plan: PlanDto) {
         planProgress.setOngoingPlan(plan)
         refreshPlan()
     }
@@ -144,7 +144,7 @@ class WeekTabViewModel(
         setState { copy(plan = ongoingPlan()?.toPlan()) }
     }
 
-    private fun ELPlan.toPlan(): WeekTabPlan? {
+    private fun PlanDto.toPlan(): WeekTabPlan? {
         val week = currentWeek() ?: return null
         return WeekTabPlan(
             uuid = uuid,

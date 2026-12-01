@@ -1,6 +1,6 @@
 package com.everlog.android.template.details
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import rx.Observable
 
@@ -12,9 +12,9 @@ interface MvpViewRoutineDetails : BaseActivityMvpView {
 
     fun onClickPerform(): Observable<Void>
 
-    fun getItemToEdit(): ELRoutine
+    fun getItemToEdit(): RoutineDto
 
-    fun loadItemDetails(routine: ELRoutine)
+    fun loadItemDetails(routine: RoutineDto)
 
     fun toggleEmptyViewVisible(visible: Boolean)
 }

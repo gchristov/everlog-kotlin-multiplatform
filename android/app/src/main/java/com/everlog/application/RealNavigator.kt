@@ -13,8 +13,8 @@ import com.everlog.BuildConfig
 import com.everlog.R
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.login.LoginActivity
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.mvp.dialog.DialogBuilder
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.navigation.AppSettingsPrompt
@@ -75,8 +75,8 @@ import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.details.WorkoutDetailsActivity
 import com.everlog.android.workout.log.WorkoutLogActivity
 import com.everlog.android.workout.setsuggestions.SetSuggestionsActivity
-import com.everlog.constants.ELActivityRequestCodes
-import com.everlog.constants.ELConstants
+import com.everlog.constants.AppRequestCodes
+import com.everlog.constants.AppConstants
 import com.everlog.managers.RemoteConfigManager
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
@@ -104,9 +104,9 @@ class RealNavigator(
             Home -> replaceScreen(context, Intent(context, HomeActivity::class.java))
             Login -> replaceScreen(context, Intent(context, LoginActivity::class.java))
             // The splash screen reads onboarding's result to know whether it was finished
-            Onboarding -> startForResult(context, Intent(context, OnboardingActivity::class.java), ELActivityRequestCodes.REQUEST_ONBOARDING)
-            is Terms -> openWebView(context, ELConstants.URL_TERMS, destination.title)
-            is PrivacyPolicy -> openWebView(context, ELConstants.URL_PRIVACY, destination.title)
+            Onboarding -> startForResult(context, Intent(context, OnboardingActivity::class.java), AppRequestCodes.REQUEST_ONBOARDING)
+            is Terms -> openWebView(context, AppConstants.URL_TERMS, destination.title)
+            is PrivacyPolicy -> openWebView(context, AppConstants.URL_PRIVACY, destination.title)
             PlayStoreListing -> openPlayStoreListing(context)
             is WebLink -> openUrl(context, destination.url)
             ShareApp -> shareApp(context)
@@ -135,11 +135,11 @@ class RealNavigator(
             )
             is TemplateDetails -> context.startActivity(RoutineDetailsActivity.launchIntent(context, destination.routine, destination.viewOnly))
             is StartWorkout -> startWorkout(context, destination.routine, fromRoutine = true, fromPlan = destination.fromPlan)
-            StartEmptyWorkout -> startWorkout(context, ELRoutine.buildEmptyWorkout(), fromRoutine = false, fromPlan = false)
+            StartEmptyWorkout -> startWorkout(context, RoutineDto.buildEmptyWorkout(), fromRoutine = false, fromPlan = false)
             is ResumeWorkout -> openWorkout(context, destination.workout, fromPlan = null)
             is StartWorkoutConfirmation -> context.startActivity(
                 Intent(context, PerformRoutineActivity::class.java)
-                    .putExtra(ELConstants.EXTRA_ROUTINE, destination.routine)
+                    .putExtra(AppConstants.EXTRA_ROUTINE, destination.routine)
                     .putExtra(WorkoutExtras.FROM_PLAN, destination.fromPlan),
             )
             is WorkoutDetails -> context.startActivity(
@@ -159,7 +159,7 @@ class RealNavigator(
     override fun intent(context: Context, destination: ResultDestination<*>): Intent = when (destination) {
         ExercisePicker -> ExercisePickerActivity.launchIntent(context, true)
         is SetTypePicker -> Intent(context, SetTypePickerActivity::class.java)
-            .putExtra(ELConstants.EXTRA_NUMBER_OF_ITEMS, destination.exerciseCount)
+            .putExtra(AppConstants.EXTRA_NUMBER_OF_ITEMS, destination.exerciseCount)
         TemplatePicker -> Intent(context, RoutinePickerActivity::class.java)
         is TemplateEditor -> TemplateEditorActivity.launchIntent(context, destination.routine?.uuid, destination.showDetailsOnSuccess)
         is ExerciseGroupsEditor -> DefaultCreateExerciseGroupsActivity.launchIntent(
@@ -178,7 +178,7 @@ class RealNavigator(
         (context as? Activity)?.startActivityForResult(intent, requestCode)
     }
 
-    private fun startWorkout(context: Context, routine: ELRoutine, fromRoutine: Boolean, fromPlan: Boolean) {
+    private fun startWorkout(context: Context, routine: RoutineDto, fromRoutine: Boolean, fromPlan: Boolean) {
         AnalyticsManager.manager.workoutStarted(
             when {
                 fromPlan -> AnalyticsConstants.WORKOUT_SOURCE_PLAN
@@ -186,11 +186,11 @@ class RealNavigator(
                 else -> AnalyticsConstants.WORKOUT_SOURCE_QUICK
             },
         )
-        openWorkout(context, ELWorkout.getWorkoutFromRoutine(routine, fromRoutine), fromPlan)
+        openWorkout(context, WorkoutDto.getWorkoutFromRoutine(routine, fromRoutine), fromPlan)
     }
 
     // A resumed workout already knows whether it came from a plan, so it's opened without
-    private fun openWorkout(context: Context, workout: ELWorkout, fromPlan: Boolean?) {
+    private fun openWorkout(context: Context, workout: WorkoutDto, fromPlan: Boolean?) {
         val intent = Intent(context, WorkoutLogActivity::class.java)
             .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .putExtra(WorkoutExtras.WORKOUT, workout)
@@ -201,8 +201,8 @@ class RealNavigator(
     private fun openWebView(context: Context, url: String, title: String) {
         context.startActivity(
             Intent(context, WebViewActivity::class.java)
-                .putExtra(ELConstants.EXTRA_WEB_URL, url)
-                .putExtra(ELConstants.EXTRA_WEB_TITLE, title),
+                .putExtra(AppConstants.EXTRA_WEB_URL, url)
+                .putExtra(AppConstants.EXTRA_WEB_TITLE, title),
         )
     }
 

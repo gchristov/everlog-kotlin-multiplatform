@@ -29,7 +29,7 @@ import com.everlog.android.common.compose.elements.AppOverflowMenu
 import com.everlog.android.common.compose.elements.AppScreen
 import com.everlog.android.common.compose.elements.AppSheetAction
 import com.everlog.android.common.compose.elements.AppSnackbarHost
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.exercise.R
@@ -47,7 +47,7 @@ import kotlinx.coroutines.launch
 internal fun ExercisePageScreen(
     viewModel: ExercisePageViewModel,
     tab: ExercisePageTab,
-    onEdit: (ELExercise) -> Unit,
+    onEdit: (ExerciseDto) -> Unit,
     onFeedback: () -> Unit,
     onClose: () -> Unit,
 ) {

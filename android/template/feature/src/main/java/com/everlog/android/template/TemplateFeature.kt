@@ -1,10 +1,10 @@
 package com.everlog.android.template
 
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 
 interface TemplateAnalytics {
     fun routineDeleted()
-    fun setTypeSelected(type: ELSetType?)
+    fun setTypeSelected(type: SetType?)
 }
 
 // What the template screens are opened with and hand back. The app reads the same names.

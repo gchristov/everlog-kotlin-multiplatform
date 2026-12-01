@@ -6,7 +6,7 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.mvp.activity.SignedInComposeActivity
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
@@ -24,7 +24,7 @@ class ExercisePageActivity : SignedInComposeActivity() {
 
     override val requiredExtras = listOf(ExerciseExtras.EXERCISE)
 
-    private val exercise by lazy { intent.getSerializableExtra(ExerciseExtras.EXERCISE) as ELExercise }
+    private val exercise by lazy { intent.getSerializableExtra(ExerciseExtras.EXERCISE) as ExerciseDto }
 
     private val viewModel by viewModels<ExercisePageViewModel> {
         viewModelFactory {
@@ -65,7 +65,7 @@ class ExercisePageActivity : SignedInComposeActivity() {
     companion object {
         private val Feedback = FeedbackForm(FeedbackSource.EXERCISE_STATISTICS)
 
-        fun launchIntent(context: Context, exercise: ELExercise, tab: ExercisePageTab): Intent =
+        fun launchIntent(context: Context, exercise: ExerciseDto, tab: ExercisePageTab): Intent =
             Intent(context, ExercisePageActivity::class.java)
                 .putExtra(ExerciseExtras.EXERCISE, exercise)
                 .putExtra(ExerciseExtras.DETAILS_TAB, tab)

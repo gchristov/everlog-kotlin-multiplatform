@@ -5,7 +5,7 @@ import arrow.core.raise.either
 import arrow.core.raise.ensureNotNull
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -15,7 +15,7 @@ import dev.zacsweers.metro.Inject
  * still shows it. Fails without a signed-in user, or when the delete is rejected.
  */
 interface DeleteExerciseUseCase {
-    suspend operator fun invoke(exercise: ELExercise): Either<Throwable, Unit>
+    suspend operator fun invoke(exercise: ExerciseDto): Either<Throwable, Unit>
 }
 
 @ContributesBinding(AppScope::class)
@@ -26,7 +26,7 @@ class RealDeleteExerciseUseCase(
     private val session: UserSession,
 ) : DeleteExerciseUseCase {
 
-    override suspend operator fun invoke(exercise: ELExercise): Either<Throwable, Unit> = either {
+    override suspend operator fun invoke(exercise: ExerciseDto): Either<Throwable, Unit> = either {
         val uuid = ensureNotNull(exercise.uuid) { IllegalArgumentException("An exercise without a uuid") }
         val userId = Either.catch { session.requireUserId() }.bind()
         exerciseRepository.deleteOwnExercise(uuid).bind()

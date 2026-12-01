@@ -9,7 +9,7 @@ import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.SkuDetails
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.mvp.dialog.ToastBuilder
-import com.everlog.android.pro.data.model.ELProSkuDetails
+import com.everlog.android.pro.data.model.ProSkuDetails
 import rx.Observable
 import rx.subjects.PublishSubject
 import timber.log.Timber
@@ -31,11 +31,11 @@ class BillingManager private constructor(context: Context) : PurchasesUpdatedLis
     private val SKUS = hashMapOf(SkuType.SUBS to listOf(SKU_SUB_MONTH, SKU_SUB_YEAR))
 
     companion object {
-        fun convertSkus(result: BillingResult, skuDetailsList: List<SkuDetails>?): List<ELProSkuDetails> {
-            val results = ArrayList<ELProSkuDetails>()
+        fun convertSkus(result: BillingResult, skuDetailsList: List<SkuDetails>?): List<ProSkuDetails> {
+            val results = ArrayList<ProSkuDetails>()
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                 skuDetailsList?.forEach {
-                    results.add(ELProSkuDetails.withSkuDetails(it))
+                    results.add(ProSkuDetails.withSkuDetails(it))
                 }
             }
             return results

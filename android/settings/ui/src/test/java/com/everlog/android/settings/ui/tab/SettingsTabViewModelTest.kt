@@ -1,7 +1,7 @@
 package com.everlog.android.settings.ui.tab
 
 import android.content.Context
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.testfixtures.FakeUserSession
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -17,7 +17,7 @@ import org.threeten.bp.DayOfWeek
 class SettingsTabViewModelTest {
 
     private val settings = FakeUserSettings(workoutsGoal = 3, weightStep = 2.5f, screenOn = true)
-    private val session = FakeUserSession(ELUser(id = "user", displayName = "Alex Smith", email = "alex@example.com", photoUrl = "https://example.com/alex.jpg"))
+    private val session = FakeUserSession(UserDto(id = "user", displayName = "Alex Smith", email = "alex@example.com", photoUrl = "https://example.com/alex.jpg"))
     private val config = FakeSettingsConfig()
     private val analytics = FakeSettingsAnalytics()
     private var feedback = true
@@ -52,7 +52,7 @@ class SettingsTabViewModelTest {
 
     @Test
     fun `a guest has no account to show or log out of`() {
-        session.updateUser(ELUser(id = "guest"))
+        session.updateUser(UserDto(id = "guest"))
 
         assertThat(viewModel().state.value.account).isNull()
     }

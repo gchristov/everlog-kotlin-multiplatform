@@ -24,13 +24,13 @@ import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.history.ui.R as HistoryR
 import com.everlog.android.history.ui.page.HistoryPageTags
@@ -43,8 +43,8 @@ import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.log.WorkoutLogTags
 import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableTags
-import com.everlog.application.ELApplication
-import com.everlog.data.datastores.ELDatastore
+import com.everlog.application.EverlogApplication
+import com.everlog.data.datastores.AppDatastore
 import com.everlog.data.sync.AppDataSync
 import com.everlog.testutil.E2EAccount
 import com.google.common.truth.Truth.assertThat
@@ -79,28 +79,28 @@ class CoreLoopTest {
 
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val templateId = "e2e-core-loop-${System.currentTimeMillis()}"
-    private val template = ELRoutine(
+    private val template = RoutineDto(
         uuid = templateId,
         name = "E2E core loop",
         createdDate = System.currentTimeMillis(),
         exerciseGroups = mutableListOf(
-            ELExerciseGroup(
+            ExerciseGroupDto(
                 uuid = "group-e2e-bench",
-                type = ELSetType.SINGLE.name,
+                type = SetType.SINGLE.name,
                 exercises = mutableListOf(
-                    ELRoutineExercise("e2e-bench", ELExercise(uuid = "e2e-bench", name = "Bench press"), MutableList(2) { ELSet(requiredReps = 8) }),
+                    RoutineExerciseDto("e2e-bench", ExerciseDto(uuid = "e2e-bench", name = "Bench press"), MutableList(2) { SetDto(requiredReps = 8) }),
                 ),
             ),
         ),
     )
-    private var workout: ELWorkout? = null
+    private var workout: WorkoutDto? = null
 
     @Before
     fun setUp() {
         E2EAccount.signIn()
         WorkoutManager.manager.clearOngoingWorkout()
         runBlocking {
-            RealRoutineRepository(Dispatchers.IO, AppDataSync.instance, ELApplication.graph.userSession) { ELDatastore.routineStore() }
+            RealRoutineRepository(Dispatchers.IO, AppDataSync.instance, EverlogApplication.graph.userSession) { AppDatastore.routineStore() }
                 .saveRoutines(listOf(template))
         }
     }
@@ -108,8 +108,8 @@ class CoreLoopTest {
     @After
     fun tearDown() {
         WorkoutManager.manager.clearOngoingWorkout()
-        ELDatastore.routineStore().delete(template)
-        workout?.let { ELDatastore.workoutStore().delete(it) }
+        AppDatastore.routineStore().delete(template)
+        workout?.let { AppDatastore.workoutStore().delete(it) }
     }
 
     @Test

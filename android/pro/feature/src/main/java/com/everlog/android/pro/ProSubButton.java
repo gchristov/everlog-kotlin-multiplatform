@@ -7,7 +7,7 @@ import android.view.LayoutInflater;
 import android.widget.LinearLayout;
 
 import com.everlog.android.pro.R;
-import com.everlog.android.pro.data.model.ELProSkuDetails;
+import com.everlog.android.pro.data.model.ProSkuDetails;
 import com.everlog.android.pro.databinding.ViewBtnProSubBinding;
 
 import androidx.annotation.Nullable;
@@ -18,9 +18,9 @@ public class ProSubButton extends LinearLayout {
 
     private ViewBtnProSubBinding binding;
 
-    private ELProSkuDetails mDetails;
+    private ProSkuDetails mDetails;
 
-    private PublishSubject<ELProSkuDetails> mOnClick = PublishSubject.create();
+    private PublishSubject<ProSkuDetails> mOnClick = PublishSubject.create();
 
     public ProSubButton(Context context) {
         super(context);
@@ -46,7 +46,7 @@ public class ProSubButton extends LinearLayout {
         });
     }
 
-    public Observable<ELProSkuDetails> getOnClickListener() {
+    public Observable<ProSkuDetails> getOnClickListener() {
         return mOnClick;
     }
 
@@ -62,7 +62,7 @@ public class ProSubButton extends LinearLayout {
         binding.errorView.setVisibility(VISIBLE);
     }
 
-    public void showSku(ELProSkuDetails details) {
+    public void showSku(ProSkuDetails details) {
         this.mDetails = details;
         binding.progressBar.setVisibility(GONE);
         binding.contentPanel.setVisibility(VISIBLE);

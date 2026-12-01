@@ -3,7 +3,7 @@ package com.everlog.android.onboarding.data
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.template.data.RoutineRepository
 import dev.zacsweers.metro.AppScope
@@ -24,7 +24,7 @@ import kotlinx.coroutines.withContext
 interface SaveStarterRoutinesUseCase {
     suspend operator fun invoke(dto: Dto): Either<Throwable, Unit>
 
-    data class Dto(val routines: List<ELRoutine>)
+    data class Dto(val routines: List<RoutineDto>)
 }
 
 @ContributesBinding(AppScope::class)

@@ -1,7 +1,7 @@
 package com.everlog.android.statistics.data
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.WeightUnit
@@ -15,19 +15,19 @@ import org.threeten.bp.ZoneOffset
 class UserStatsTest {
 
     private val zone = ZoneOffset.UTC
-    private val bench = ELExercise(uuid = "bench", category = "CHEST")
-    private val squat = ELExercise(uuid = "squat", category = "LEGS")
+    private val bench = ExerciseDto(uuid = "bench", category = "CHEST")
+    private val squat = ExerciseDto(uuid = "squat", category = "LEGS")
 
     // Wednesday
     private val today = LocalDate.of(2026, 11, 4)
 
-    private fun finished(day: LocalDate, minutes: Long = 60, benchKg: Float = 100f, withSquat: Boolean = false): ELWorkout {
+    private fun finished(day: LocalDate, minutes: Long = 60, benchKg: Float = 100f, withSquat: Boolean = false): WorkoutDto {
         val completed = day.atTime(18, 0).toInstant(zone).toEpochMilli()
         val exercises = listOfNotNull(bench to listOf(loggedSet(5, benchKg)), if (withSquat) squat to listOf(loggedSet(5, 140f)) else null)
         return workout(completed, *exercises.toTypedArray()).apply { createdDate = completed - TimeUnit.MINUTES.toMillis(minutes) }
     }
 
-    private fun stats(period: StatsPeriod, vararg workouts: ELWorkout, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY) =
+    private fun stats(period: StatsPeriod, vararg workouts: WorkoutDto, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY) =
         userStats(workouts.toList(), period, today, firstDayOfWeek, WeightUnit.KILOGRAM, zone)
 
     @Test
@@ -99,7 +99,7 @@ class UserStatsTest {
     @Test
     fun `exercises without a category don't count towards the muscles`() {
         val uncategorised = finished(today, withSquat = true).apply {
-            routine!!.exerciseGroups[1].exercises[0].exercise = ELExercise(uuid = "squat", category = null)
+            routine!!.exerciseGroups[1].exercises[0].exercise = ExerciseDto(uuid = "squat", category = null)
             routine!!.exerciseGroups[0].exercises[0].exercise = null
         }
 

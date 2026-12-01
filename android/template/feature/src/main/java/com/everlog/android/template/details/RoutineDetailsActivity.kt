@@ -10,13 +10,13 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.common.mvp.util.ELGlideModule
+import com.everlog.android.common.mvp.util.GlideImages
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateGraph
@@ -120,11 +120,11 @@ open class RoutineDetailsActivity : BaseActivity(), MvpViewRoutineDetails {
         return RxView.clicks(binding.performBtn)
     }
 
-    override fun getItemToEdit(): ELRoutine {
-        return intent.getSerializableExtra(TemplateExtras.ROUTINE) as ELRoutine
+    override fun getItemToEdit(): RoutineDto {
+        return intent.getSerializableExtra(TemplateExtras.ROUTINE) as RoutineDto
     }
 
-    override fun loadItemDetails(routine: ELRoutine) {
+    override fun loadItemDetails(routine: RoutineDto) {
         binding.root.findViewById<SubtitleCollapsingToolbarLayout>(R.id.toolbar_layout).title = routine.name
         binding.root.findViewById<TextView>(R.id.routineName).text = routine.name
         binding.root.findViewById<SummaryCardCollapsing>(R.id.exercisesSummary).setSummary(routine.getTotalExercises().toString(), "Exercises")
@@ -153,7 +153,7 @@ open class RoutineDetailsActivity : BaseActivity(), MvpViewRoutineDetails {
         binding.root.findViewById<Toolbar>(R.id.toolbar).setNavigationIcon(DesignR.drawable.ic_back)
         setSupportActionBar(binding.root.findViewById(R.id.toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        ELGlideModule.loadImage(DesignR.drawable.background_workout, binding.root.findViewById(R.id.coverImage))
+        GlideImages.loadImage(DesignR.drawable.background_workout, binding.root.findViewById(R.id.coverImage))
         binding.root.findViewById<AppBarLayout>(R.id.appBar).addOnOffsetChangedListener(OnOffsetChangedListener { appBarLayout: AppBarLayout, verticalOffset: Int ->
             val percentage = abs(verticalOffset).toFloat() / appBarLayout.totalScrollRange
             binding.root.findViewById<View>(R.id.routineInfoContainer).alpha = 1 - percentage
@@ -171,7 +171,7 @@ open class RoutineDetailsActivity : BaseActivity(), MvpViewRoutineDetails {
     }
 
     companion object {
-        fun launchIntent(context: Context, routine: ELRoutine, viewOnly: Boolean): Intent =
+        fun launchIntent(context: Context, routine: RoutineDto, viewOnly: Boolean): Intent =
             Intent(context, RoutineDetailsActivity::class.java)
                 .putExtra(TemplateExtras.ROUTINE, routine)
                 .putExtra(TemplateExtras.VIEW_ONLY, viewOnly)

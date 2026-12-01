@@ -1,8 +1,8 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
@@ -67,7 +67,7 @@ internal class TemplateEditorViewModel(
 
     init {
         if (uuid == null) {
-            val routine = ELRoutine(uuid = UUID.randomUUID().toString(), name = defaultName, createdDate = clock())
+            val routine = RoutineDto(uuid = UUID.randomUUID().toString(), name = defaultName, createdDate = clock())
             setState { opened(routine, ids, defaultName) }
         } else {
             load(uuid)
@@ -240,7 +240,7 @@ internal class TemplateEditorViewModel(
         val next = blocks.getOrNull(at + 1) ?: return
         val exercises = listOf(first, next).flatMap { block -> block.exercises.indices.map { ExerciseRef(block.id, it) } }
         val type = first.setType?.takeIf { first.exercises.size > 1 && it.canBeSelected(exercises.size) }
-            ?: if (exercises.size == 2) ELSetType.SUPER else ELSetType.CIRCUIT
+            ?: if (exercises.size == 2) SetType.SUPER else SetType.CIRCUIT
         change { focusOn(null).copy(blocks = blocks.groupExercises(exercises, type, ids)).withoutGoneSets() }
         analytics.setTypeChanged(type)
     }
@@ -251,10 +251,10 @@ internal class TemplateEditorViewModel(
         val block = state.value.blocks.block(blockId)?.takeIf { it.exercises.size > 1 } ?: return
         val out = block.exercises.indices.drop(1).map { ExerciseRef(blockId, it) }
         change { focusOn(null).copy(blocks = blocks.ungroupExercises(out, ids)).withoutGoneSets() }
-        analytics.setTypeChanged(ELSetType.SINGLE)
+        analytics.setTypeChanged(SetType.SINGLE)
     }
 
-    fun onExercisesPicked(groups: List<ELExerciseGroup>) {
+    fun onExercisesPicked(groups: List<ExerciseGroupDto>) {
         if (groups.isEmpty()) return
         change { copy(blocks = blocks.addTemplateGroups(groups, ids)) }
         analytics.exercisesAdded()

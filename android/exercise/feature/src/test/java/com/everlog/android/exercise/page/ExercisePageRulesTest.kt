@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.page
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
 import com.google.common.truth.Truth.assertThat
@@ -42,5 +42,5 @@ class ExercisePageRulesTest {
     }
 
     private fun session(workoutUuid: String) =
-        ExerciseSession(workoutUuid, "Push", completedDate = 0, exercise = ELRoutineExercise("bench", ELExercise(uuid = "bench"), mutableListOf()))
+        ExerciseSession(workoutUuid, "Push", completedDate = 0, exercise = RoutineExerciseDto("bench", ExerciseDto(uuid = "bench"), mutableListOf()))
 }

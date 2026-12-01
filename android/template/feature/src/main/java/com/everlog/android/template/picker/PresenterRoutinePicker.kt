@@ -5,7 +5,7 @@ import android.content.Intent
 import androidx.recyclerview.widget.RecyclerView
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.TemplateEditor
@@ -13,7 +13,7 @@ import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateRequestCodes
-import com.everlog.android.template.data.store.ELColStoreRoutinesLoadedEvent
+import com.everlog.android.template.data.store.ColStoreRoutinesLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.template.picker.RoutinePickerAdapter
 import java.util.*
@@ -26,7 +26,7 @@ class PresenterRoutinePicker(
 ) : BaseActivityPresenter<MvpViewRoutinePicker>() {
 
     private var listAdapter: RecyclerAdapter? = null
-    private var mDataListManager: DataListManager<ELRoutine>? = null
+    private var mDataListManager: DataListManager<RoutineDto>? = null
 
     override fun init() {
         super.init()
@@ -41,7 +41,7 @@ class PresenterRoutinePicker(
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == TemplateRequestCodes.EDIT) {
             if (resultCode == Activity.RESULT_OK && data != null && data.hasExtra(TemplateExtras.ROUTINE)) {
-                handlePickRoutine(Objects.requireNonNull(data.getSerializableExtra(TemplateExtras.ROUTINE)) as ELRoutine)
+                handlePickRoutine(Objects.requireNonNull(data.getSerializableExtra(TemplateExtras.ROUTINE)) as RoutineDto)
                 return
             }
         }
@@ -53,7 +53,7 @@ class PresenterRoutinePicker(
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onRoutinesLoaded(event: ELColStoreRoutinesLoadedEvent) {
+    fun onRoutinesLoaded(event: ColStoreRoutinesLoadedEvent) {
         if (isAttachedToView) {
             if (event.error != null) {
                 mvpView?.toggleLoadingOverlay(false)
@@ -102,7 +102,7 @@ class PresenterRoutinePicker(
         mvpView?.toggleEmptyState(mDataListManager?.isEmpty ?: true)
     }
 
-    private fun handlePickRoutine(routine: ELRoutine) {
+    private fun handlePickRoutine(routine: RoutineDto) {
         if (routine.canBePerformed()) {
             val i = Intent()
             i.putExtra(TemplateExtras.ROUTINE, routine)
@@ -123,6 +123,6 @@ class PresenterRoutinePicker(
         listAdapter = RecyclerAdapter()
         mDataListManager = DataListManager(listAdapter!!)
         listAdapter?.addDataManager(mDataListManager)
-        listAdapter?.registerBinder(RoutinePickerAdapter.Binder { item: ELRoutine, _: Int -> handlePickRoutine(item) })
+        listAdapter?.registerBinder(RoutinePickerAdapter.Binder { item: RoutineDto, _: Int -> handlePickRoutine(item) })
     }
 }

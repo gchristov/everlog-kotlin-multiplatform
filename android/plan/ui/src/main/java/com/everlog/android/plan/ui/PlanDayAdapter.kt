@@ -13,7 +13,7 @@ import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.list.OnListItemListener
 import com.everlog.android.common.mvp.view.showPopupMenu
 import com.everlog.android.common.navigation.Navigator
-import com.everlog.android.plan.data.model.ELPlanDay
+import com.everlog.android.plan.data.model.PlanDayDto
 import com.everlog.android.plan.ui.databinding.RowPlanDayBinding
 
 class PlanDayAdapter {
@@ -23,7 +23,7 @@ class PlanDayAdapter {
         private val navigator: Navigator,
         private val session: UserSession,
         private val mListener: OnPlanDayListener,
-    ) : ItemBinder<ELPlanDay, ViewHolder>() {
+    ) : ItemBinder<PlanDayDto, ViewHolder>() {
 
         private var ongoing = false
         private var edit = false
@@ -43,10 +43,10 @@ class PlanDayAdapter {
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELPlanDay
+            return item is PlanDayDto
         }
 
-        override fun bind(holder: ViewHolder, item: ELPlanDay) {
+        override fun bind(holder: ViewHolder, item: PlanDayDto) {
             holder.render()
         }
     }
@@ -57,7 +57,7 @@ class PlanDayAdapter {
                      private val analytics: PlanAnalytics,
                      private val navigator: Navigator,
                      private val session: UserSession,
-                     private val listener: OnPlanDayListener) : ItemViewHolder<ELPlanDay>(itemView) {
+                     private val listener: OnPlanDayListener) : ItemViewHolder<PlanDayDto>(itemView) {
 
         private val binding = RowPlanDayBinding.bind(itemView)
 
@@ -163,10 +163,10 @@ class PlanDayAdapter {
         }
     }
 
-    interface OnPlanDayListener : OnListItemListener<ELPlanDay> {
-        fun onClickChooseRoutine(day: ELPlanDay, position: Int)
-        fun onClickSkip(day: ELPlanDay)
-        fun onClickStart(day: ELPlanDay)
+    interface OnPlanDayListener : OnListItemListener<PlanDayDto> {
+        fun onClickChooseRoutine(day: PlanDayDto, position: Int)
+        fun onClickSkip(day: PlanDayDto)
+        fun onClickStart(day: PlanDayDto)
         fun onDayEdited()
     }
 }

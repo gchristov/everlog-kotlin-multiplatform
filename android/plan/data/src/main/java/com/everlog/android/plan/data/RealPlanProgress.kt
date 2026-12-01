@@ -3,11 +3,11 @@ package com.everlog.android.plan.data
 import android.content.Context
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.persistence.PreferencesManager
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.model.ELPlanState
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.model.PlanStateDto
 import com.google.gson.Gson
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -25,7 +25,7 @@ class RealPlanProgress : PreferencesManager(), PlanProgress {
         ONGOING_PLAN_STATE,
     }
 
-    override fun checkCompletedWorkout(workout: ELWorkout, performingFromPlan: Boolean): Boolean {
+    override fun checkCompletedWorkout(workout: WorkoutDto, performingFromPlan: Boolean): Boolean {
         if (hasOngoingPlan() && performingFromPlan) {
             val state = ongoingPlanState()
             state?.finishWorkout(workout)
@@ -39,7 +39,7 @@ class RealPlanProgress : PreferencesManager(), PlanProgress {
         return false
     }
 
-    override fun updateRoutineForPlan(context: Context, toSave: ELRoutine) {
+    override fun updateRoutineForPlan(context: Context, toSave: RoutineDto) {
         if (hasOngoingPlan()) {
             val plan = ongoingPlan()
             plan!!.editRoutine(toSave)
@@ -48,7 +48,7 @@ class RealPlanProgress : PreferencesManager(), PlanProgress {
         }
     }
 
-    override fun deleteRoutineForPlan(context: Context, toSave: ELRoutine) {
+    override fun deleteRoutineForPlan(context: Context, toSave: RoutineDto) {
         if (hasOngoingPlan()) {
             val plan = ongoingPlan()
             plan!!.deleteRoutine(toSave)
@@ -57,7 +57,7 @@ class RealPlanProgress : PreferencesManager(), PlanProgress {
         }
     }
 
-    override fun isOngoing(plan: ELPlan?): Boolean {
+    override fun isOngoing(plan: PlanDto?): Boolean {
         return hasOngoingPlan() && ongoingPlan()?.uuid.equals(plan?.uuid)
     }
 
@@ -73,32 +73,32 @@ class RealPlanProgress : PreferencesManager(), PlanProgress {
         editor.apply()
     }
 
-    override fun ongoingPlan(): ELPlan? {
+    override fun ongoingPlan(): PlanDto? {
         val json = getPreference(PreferenceKeys.ONGOING_PLAN.name, "")
         if (!json.isNullOrEmpty()) {
             val gson = Gson()
-            return gson.fromJson(json, ELPlan::class.java)
+            return gson.fromJson(json, PlanDto::class.java)
         }
         return null
     }
 
-    override fun ongoingPlanState(): ELPlanState? {
+    override fun ongoingPlanState(): PlanStateDto? {
         val json = getPreference(PreferenceKeys.ONGOING_PLAN_STATE.name, "")
         if (!json.isNullOrEmpty()) {
             val gson = Gson()
-            return gson.fromJson(json, ELPlanState::class.java)
+            return gson.fromJson(json, PlanStateDto::class.java)
         }
         return null
     }
 
-    override fun setOngoingPlan(plan: ELPlan?) {
+    override fun setOngoingPlan(plan: PlanDto?) {
         val gson = Gson()
         val json = gson.toJson(plan)
         savePreference(json, PreferenceKeys.ONGOING_PLAN.name)
-        setOngoingState(ELPlanState())
+        setOngoingState(PlanStateDto())
     }
 
-    override fun setOngoingState(state: ELPlanState) {
+    override fun setOngoingState(state: PlanStateDto) {
         val gson = Gson()
         val json = gson.toJson(state)
         savePreference(json, PreferenceKeys.ONGOING_PLAN_STATE.name)

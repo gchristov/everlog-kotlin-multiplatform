@@ -12,19 +12,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.template.details.RoutineDetailsActivity
 import com.everlog.android.template.editor.TemplateEditorActivity
 import com.everlog.android.template.editor.TemplateEditorTags
-import com.everlog.application.ELApplication
-import com.everlog.constants.ELConstants
-import com.everlog.data.datastores.ELDatastore
+import com.everlog.application.EverlogApplication
+import com.everlog.constants.AppConstants
+import com.everlog.data.datastores.AppDatastore
 import com.everlog.data.sync.AppDataSync
 import com.everlog.managers.firebase.FirestorePathManager
 import com.everlog.testutil.E2EAccount
@@ -58,16 +58,16 @@ class TemplateEditorActivityTest {
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context: Context = instrumentation.targetContext
-    private val routine = ELRoutine(
+    private val routine = RoutineDto(
         uuid = "e2e-template-${System.currentTimeMillis()}",
         name = "E2E push",
         createdDate = System.currentTimeMillis(),
         exerciseGroups = mutableListOf(
-            ELExerciseGroup(
+            ExerciseGroupDto(
                 uuid = "group-e2e-bench",
-                type = ELSetType.SINGLE.name,
+                type = SetType.SINGLE.name,
                 exercises = mutableListOf(
-                    ELRoutineExercise("e2e-bench", ELExercise(uuid = "e2e-bench", name = "Bench press"), MutableList(2) { ELSet(requiredReps = 8) }),
+                    RoutineExerciseDto("e2e-bench", ExerciseDto(uuid = "e2e-bench", name = "Bench press"), MutableList(2) { SetDto(requiredReps = 8) }),
                 ),
             ),
         ),
@@ -78,7 +78,7 @@ class TemplateEditorActivityTest {
     fun setUp() {
         E2EAccount.signIn()
         runBlocking {
-            RealRoutineRepository(Dispatchers.IO, AppDataSync.instance, ELApplication.graph.userSession) { ELDatastore.routineStore() }
+            RealRoutineRepository(Dispatchers.IO, AppDataSync.instance, EverlogApplication.graph.userSession) { AppDatastore.routineStore() }
                 .saveRoutines(listOf(routine))
         }
         details = instrumentation.addMonitor(RoutineDetailsActivity::class.java.name, null, true)
@@ -87,7 +87,7 @@ class TemplateEditorActivityTest {
     @After
     fun tearDown() {
         details?.let(instrumentation::removeMonitor)
-        ELDatastore.routineStore().delete(routine)
+        AppDatastore.routineStore().delete(routine)
     }
 
     @Test
@@ -109,7 +109,7 @@ class TemplateEditorActivityTest {
 
         assertThat(screen.result.resultCode).isEqualTo(Activity.RESULT_OK)
         @Suppress("DEPRECATION")
-        val returned = screen.result.resultData.getSerializableExtra(ELConstants.EXTRA_ROUTINE) as ELRoutine
+        val returned = screen.result.resultData.getSerializableExtra(AppConstants.EXTRA_ROUTINE) as RoutineDto
         assertThat(returned.uuid).isEqualTo(routine.uuid)
         assertThat(details?.hits).isEqualTo(0)
         assertThat(stored().exerciseGroups.single().exercises.single().sets).hasSize(3)
@@ -118,8 +118,8 @@ class TemplateEditorActivityTest {
     private fun shows(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
 
     // As saved, from the cache, which a save updates straight away
-    private fun stored(): ELRoutine =
-        Tasks.await(FirestorePathManager.routinesCollection.document(routine.uuid!!).get(), 10, TimeUnit.SECONDS).toObject(ELRoutine::class.java)!!
+    private fun stored(): RoutineDto =
+        Tasks.await(FirestorePathManager.routinesCollection.document(routine.uuid!!).get(), 10, TimeUnit.SECONDS).toObject(RoutineDto::class.java)!!
 
     private companion object {
         const val TIMEOUT = 15_000L

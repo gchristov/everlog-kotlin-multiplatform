@@ -4,7 +4,7 @@ import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanRepository
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
 import com.google.common.truth.Truth.assertThat
@@ -19,7 +19,7 @@ class RealLoadWorkoutsTabListsUseCaseTest {
     private val exercises = FakeExerciseRepository()
     private val useCase = RealLoadWorkoutsTabListsUseCase(FakeCoroutineDispatcher, routines, plans, exercises)
 
-    private fun plan(name: String, vararg days: String) = ELPlan.newPlan("user").apply {
+    private fun plan(name: String, vararg days: String) = PlanDto.newPlan("user").apply {
         this.name = name
         weeks.single().getDays().forEachIndexed { index, day -> days.getOrNull(index)?.let { day.setRoutine(template(it)) } }
     }
