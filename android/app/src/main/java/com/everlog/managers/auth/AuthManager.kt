@@ -1,6 +1,7 @@
 package com.everlog.managers.auth
 
 import com.everlog.application.ELApplication
+import android.app.Activity
 import android.content.Intent
 import android.text.TextUtils
 import com.everlog.BuildConfig
@@ -18,7 +19,6 @@ import com.everlog.utils.device.DeviceUtils
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.apprate.AppLaunchManager
-import com.everlog.ui.navigator.Navigator
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -142,10 +142,11 @@ object AuthManager : PreferencesManager() {
         }
     }
 
-    fun loginWithGoogle(navigator: Navigator, listener: AuthActionListener) {
+    fun loginWithGoogle(activity: Activity, listener: AuthActionListener) {
         Timber.tag(TAG).i("Logging in with Google")
+        val client = mClient ?: return listener.onError(IllegalStateException("Google sign-in isn't set up"))
         mAuthListener = listener
-        navigator.openLoginWithGoogle(mClient)
+        activity.startActivityForResult(client.signInIntent, ELActivityRequestCodes.REQUEST_LOGIN_GOOGLE)
     }
 
     fun register(fullName: String,

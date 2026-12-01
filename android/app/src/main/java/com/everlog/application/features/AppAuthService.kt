@@ -5,7 +5,6 @@ import android.content.Intent
 import com.everlog.android.auth.AuthService
 import com.everlog.android.auth.data.AuthActionListener
 import com.everlog.managers.auth.AuthManager
-import com.everlog.ui.navigator.ELNavigator
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -17,7 +16,7 @@ class AppAuthService : AuthService {
 
     override fun loginAnonymously(listener: AuthActionListener) = AuthManager.loginAnonymously(listener)
 
-    override fun loginWithGoogle(activity: Activity, listener: AuthActionListener) = AuthManager.loginWithGoogle(ELNavigator(activity), listener)
+    override fun loginWithGoogle(activity: Activity, listener: AuthActionListener) = AuthManager.loginWithGoogle(activity, listener)
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         AuthManager.onActivityResult(requestCode, resultCode, data)

@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Something the user just did that might be a good moment to ask for a rating, passed to
- * [com.everlog.ui.navigator.Navigator.requestRatePrompt].
+ * [RatePromptController.request].
  *
  * Each trigger takes the data its rule needs and decides whether the action qualifies. Qualifying
  * actions from every trigger count towards the same goal in [RatePromptPacing], which decides when

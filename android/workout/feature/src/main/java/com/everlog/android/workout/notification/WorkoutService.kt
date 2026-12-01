@@ -60,9 +60,37 @@ class WorkoutService : Service() {
         internal const val ACTION_TIMER_REST_STOP = "ACTION_TIMER_REST_STOP"
         internal const val ACTION_NEXT = "ACTION_NEXT"
 
-        const val ACTION_SERVICE_START = "ACTION_SERVICE_START"
-        const val ACTION_SERVICE_STOP = "ACTION_SERVICE_STOP"
+        private const val ACTION_SERVICE_START = "ACTION_SERVICE_START"
+        private const val ACTION_SERVICE_STOP = "ACTION_SERVICE_STOP"
 
+        fun start(context: Context, workout: ELWorkout, shown: ShownSet?) {
+            context.startService(
+                Intent(context, WorkoutService::class.java)
+                    .setAction(ACTION_SERVICE_START)
+                    .putExtra(WorkoutExtras.WORKOUT, workout)
+                    .putExtra(WorkoutBroadcasts.EXTRA_SHOWN_SET, shown),
+            )
+        }
+
+        fun stop(context: Context) {
+            context.startService(Intent(context, WorkoutService::class.java).setAction(ACTION_SERVICE_STOP))
+        }
+
+        fun update(context: Context, workout: ELWorkout, shown: ShownSet?) {
+            LocalBroadcastManager.getInstance(context).sendBroadcast(
+                Intent(WorkoutBroadcasts.SERVICE_SET_UPDATED)
+                    .putExtra(WorkoutExtras.WORKOUT, workout)
+                    .putExtra(WorkoutBroadcasts.EXTRA_SHOWN_SET, shown),
+            )
+        }
+
+        fun showRest(context: Context, remainingPercent: Int, remainingSeconds: Int) {
+            LocalBroadcastManager.getInstance(context).sendBroadcast(
+                Intent(WorkoutBroadcasts.SERVICE_SHOW_REST_TIMER)
+                    .putExtra(WorkoutBroadcasts.EXTRA_REST_TIMER_PROGRESS, remainingPercent)
+                    .putExtra(WorkoutBroadcasts.EXTRA_REST_TIMER_REMAINING_SECONDS, remainingSeconds),
+            )
+        }
     }
 
     private val graph by lazy { appGraph<WorkoutGraph>() }
