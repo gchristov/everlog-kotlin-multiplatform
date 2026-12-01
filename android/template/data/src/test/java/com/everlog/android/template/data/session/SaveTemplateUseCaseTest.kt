@@ -2,6 +2,7 @@ package com.everlog.android.template.data.session
 
 import arrow.core.Either
 import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.session.RealSaveTemplateUseCase
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
@@ -12,7 +13,7 @@ import org.junit.Test
 
 class SaveTemplateUseCaseTest {
 
-    private val routine = RoutineDto(uuid = "push", name = "Push")
+    private val routine = Routine(uuid = "push", name = "Push", createdDate = 0, restSeconds = 60, blocks = emptyList())
     private val plan = FakeOngoingPlan()
 
     @Test
@@ -22,8 +23,8 @@ class SaveTemplateUseCaseTest {
         val result = RealSaveTemplateUseCase(Dispatchers.Unconfined, routines, plan)(routine)
 
         assertThat(result.isRight()).isTrue()
-        assertThat(routines.saved).containsExactly(listOf(routine))
-        assertThat(plan.replaced).containsExactly(routine)
+        assertThat(routines.saved).containsExactly(listOf(RoutineDto(uuid = "push", name = "Push")))
+        assertThat(plan.replaced).containsExactly(RoutineDto(uuid = "push", name = "Push"))
     }
 
     @Test

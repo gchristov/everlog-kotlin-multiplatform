@@ -1,5 +1,11 @@
 package com.everlog.android.template.editor
 
+import kotlinx.coroutines.flow.map
+import com.everlog.android.common.kotlin.map
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.template.data.toDto
+import com.everlog.android.template.data.Routine
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -159,7 +165,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
         compose.onNodeWithTag(TemplateEditorTags.Save).performClick()
         waitUntil(TIMEOUT) { exit != null }
         val saved = save.saved.single()
-        assertThat(exit).isEqualTo(TemplateEditorExit.Saved(saved, isNew = true))
+        assertThat(exit).isEqualTo(TemplateEditorExit.Saved(save.routines.single(), isNew = true))
         assertThat(saved.name).isEqualTo("Legs")
         assertThat(saved.exerciseGroups.map { it.restTimeSeconds }).containsExactly(20, 20)
         assertThat(saved.targets(0)).containsExactly(10 to 0, 16 to 0, 10 to 0, 10 to 0).inOrder()
@@ -221,7 +227,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
 
         waitUntil(TIMEOUT) { exit != null }
         val saved = save.saved.single()
-        assertThat(exit).isEqualTo(TemplateEditorExit.Saved(saved, isNew = false))
+        assertThat(exit).isEqualTo(TemplateEditorExit.Saved(save.routines.single(), isNew = false))
         assertThat(saved.uuid).isEqualTo("push")
         assertThat(saved.exerciseGroups[0].exercises.single().exercise?.name).isEqualTo("Paused bench press")
         assertThat(saved.targets(0)).hasSize(max)
@@ -510,14 +516,17 @@ class TemplateEditorFeatureTest : FeatureTest() {
     private class FakeLoadTemplate : LoadTemplateUseCase {
         val state = MutableStateFlow<Load<RoutineDto>>(Load.Loading)
 
-        override fun invoke(uuid: String): Flow<Load<RoutineDto>> = state
+        override fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>> = state.map { load -> load.map { it.toRoutine(ids) } }
     }
 
     private class FakeSaveTemplate : SaveTemplateUseCase {
         var result: Either<Throwable, Unit> = Either.Right(Unit)
-        val saved = mutableListOf<RoutineDto>()
+        val routines = mutableListOf<Routine>()
 
-        override suspend fun invoke(routine: RoutineDto): Either<Throwable, Unit> = result.onRight { saved += routine }
+        // As Firestore gets them
+        val saved get() = routines.map { it.toDto() }
+
+        override suspend fun invoke(routine: Routine): Either<Throwable, Unit> = result.onRight { routines += routine }
     }
 
     private object NoAnalytics : TemplateEditorAnalytics {

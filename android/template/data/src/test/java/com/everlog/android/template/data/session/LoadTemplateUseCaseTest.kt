@@ -1,5 +1,7 @@
 package com.everlog.android.template.data.session
 
+import com.everlog.android.template.data.Routine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
@@ -78,11 +80,14 @@ class LoadTemplateUseCaseTest {
             FakeExerciseRepository(),
         )
 
-        assertThat(names(useCase("push").first())).containsExactly("Bench press (old name)", "My curl (old name)", "Deleted exercise").inOrder()
+        assertThat(blockNames(useCase("push", WorkoutBuilderIds()).first())).containsExactly("Bench press (old name)", "My curl (old name)", "Deleted exercise").inOrder()
     }
 
     private fun item(uuid: String, name: String) =
         RoutineExerciseDto("$uuid-item", ExerciseDto(uuid = uuid, name = name), mutableListOf(SetDto(requiredReps = 10)))
+
+    private fun blockNames(template: Load<Routine>) =
+        (template as Load.Ready).value.blocks.map { it.exercises.single().exercise?.name }
 
     private fun names(template: Load<RoutineDto>) =
         (template as Load.Ready).value.exerciseGroups.map { it.exercises.single().exercise?.name }

@@ -3,12 +3,16 @@ package com.everlog.android.template.data.session
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
+import com.everlog.android.common.kotlin.map
 import com.everlog.android.common.kotlin.optional
 import com.everlog.android.common.kotlin.zip
 import com.everlog.android.exercise.data.ExerciseRepository
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.template.data.resolveExercises
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -17,6 +21,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import org.apache.commons.lang3.SerializationUtils
 
 /**
@@ -27,7 +32,8 @@ import org.apache.commons.lang3.SerializationUtils
  * Unavailable with the routine's sync error, or [TemplateNotFoundException] once it's known not to exist.
  */
 interface LoadTemplateUseCase {
-    operator fun invoke(uuid: String): Flow<Load<RoutineDto>>
+    // [ids] are the screen's, so the routine's blocks don't clash with blocks it adds
+    operator fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>>
 }
 
 @ContributesBinding(AppScope::class)
@@ -38,8 +44,9 @@ class RealLoadTemplateUseCase(
     private val exerciseRepository: ExerciseRepository,
 ) : LoadTemplateUseCase {
 
-    override operator fun invoke(uuid: String): Flow<Load<RoutineDto>> =
+    override operator fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>> =
         combine(routineRepository.routine(uuid), exerciseRepository.libraryExercises(), exerciseRepository.ownExercises(), ::templateOf)
+            .map { load -> load.map { it.toRoutine(ids) } }
             .flowOn(dispatcher)
 }
 

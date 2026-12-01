@@ -1,20 +1,21 @@
-package com.everlog.android.template.data.session
+package com.everlog.android.template.data
 
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.template.data.session.DefaultTimeSeconds
+import com.everlog.android.template.data.session.setExerciseMode
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.deleteSet
-import com.everlog.android.template.data.session.DefaultTimeSeconds
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
-class TemplateSessionMapperTest {
+class RoutineMapperTest {
 
     private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
     private val fly = ExerciseDto(uuid = "fly", name = "Fly")
@@ -24,7 +25,7 @@ class TemplateSessionMapperTest {
     fun `a template's targets become the values the editor shows`() {
         val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredReps = 10), SetDto(requiredReps = 8), SetDto())))
 
-        val sets = routine.toTemplateBlocks(WorkoutBuilderIds()).single().rounds.map { it.sets.single() }
+        val sets = routine.toRoutine(WorkoutBuilderIds()).blocks.single().rounds.map { it.sets.single() }
 
         assertThat(sets).containsExactly(WorkoutSet(reps = 10), WorkoutSet(reps = 8), WorkoutSet()).inOrder()
     }
@@ -33,7 +34,7 @@ class TemplateSessionMapperTest {
     fun `a timed target is a time set`() {
         val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredTimeSeconds = 45))))
 
-        val set = routine.toTemplateBlocks(WorkoutBuilderIds()).single().rounds.single().sets.single()
+        val set = routine.toRoutine(WorkoutBuilderIds()).blocks.single().rounds.single().sets.single()
 
         assertThat(set).isEqualTo(WorkoutSet(mode = SetMode.Time, timeSeconds = 45))
     }
@@ -42,34 +43,29 @@ class TemplateSessionMapperTest {
     fun `performed values and weights in a template are ignored`() {
         val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredReps = 10, reps = 8, weight = 60f, completedDate = 1L))))
 
-        val set = routine.toTemplateBlocks(WorkoutBuilderIds()).single().rounds.single().sets.single()
+        val set = routine.toRoutine(WorkoutBuilderIds()).blocks.single().rounds.single().sets.single()
 
         assertThat(set).isEqualTo(WorkoutSet(reps = 10))
     }
 
     @Test
-    fun `a superset comes back as it was, with its uuids, exercises and rest`() {
+    fun `a template comes back as it was, with its uuids, name, date, exercises and rest`() {
         val routine = routine(group("SUPER",
             fly to listOf(SetDto(requiredReps = 15), SetDto(requiredReps = 12)),
             raise to listOf(SetDto(requiredTimeSeconds = 30), SetDto(requiredTimeSeconds = 40))))
 
-        val saved = routine.withTemplateBlocks(routine.toTemplateBlocks(WorkoutBuilderIds()), restSeconds = 60)
+        val saved = routine.toRoutine(WorkoutBuilderIds()).toDto()
 
-        val group = saved.exerciseGroups.single()
-        assertThat(group.uuid).isEqualTo("group")
-        assertThat(group.type).isEqualTo("SUPER")
-        assertThat(group.exercises.map { it.uuid }).containsExactly("fly-item", "raise-item").inOrder()
-        assertThat(group.exercises.map { it.exercise }).containsExactly(fly, raise).inOrder()
-        assertThat(group.exercises[0].sets.map { it.asMap() }).isEqualTo(routine.exerciseGroups.single().exercises[0].sets.map { it.asMap() })
-        assertThat(group.exercises[1].sets.map { it.asMap() }).isEqualTo(routine.exerciseGroups.single().exercises[1].sets.map { it.asMap() })
+        assertThat(saved.asMap()).isEqualTo(routine.asMap())
+        assertThat(saved.exerciseGroups.single().exercises.map { it.exercise }).containsExactly(fly, raise).inOrder()
     }
 
     @Test
     fun `only the set's kind of target is saved, never a weight`() {
-        val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredReps = 10))))
-        val blocks = routine.toTemplateBlocks(WorkoutBuilderIds()).setExerciseMode(blockId = 1, exercise = 0, mode = SetMode.Time)
+        val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredReps = 10)))).toRoutine(WorkoutBuilderIds())
+        val timed = routine.copy(blocks = routine.blocks.setExerciseMode(blockId = 1, exercise = 0, mode = SetMode.Time))
 
-        val set = routine.withTemplateBlocks(blocks, restSeconds = 60).exerciseGroups.single().exercises.single().sets.single()
+        val set = timed.toDto().exerciseGroups.single().exercises.single().sets.single()
 
         assertThat(set.asMap()).containsAtLeast("requiredTimeSeconds", DefaultTimeSeconds, "requiredReps", null, "weight", null)
     }
@@ -78,18 +74,17 @@ class TemplateSessionMapperTest {
     fun `removed sets are left out, and a group left with one exercise is a single`() {
         val routine = routine(group("SUPER",
             fly to listOf(SetDto(requiredReps = 15), SetDto(requiredReps = 12)),
-            raise to listOf(SetDto(requiredReps = 10))))
-        val blocks = routine.toTemplateBlocks(WorkoutBuilderIds())
-        val block = blocks.single()
-        val (edited, _) = blocks.deleteSet(SetRef(block.id, block.rounds[0].id, 0))!!
+            raise to listOf(SetDto(requiredReps = 10)))).toRoutine(WorkoutBuilderIds())
+        val block = routine.blocks.single()
+        val (edited, _) = routine.blocks.deleteSet(SetRef(block.id, block.rounds[0].id, 0))!!
 
-        val group = routine.withTemplateBlocks(edited, restSeconds = 60).exerciseGroups.single()
+        val group = routine.copy(blocks = edited).toDto().exerciseGroups.single()
 
         assertThat(group.exercises.map { it.exercise }).containsExactly(fly, raise).inOrder()
         assertThat(group.exercises[0].sets.map { it.getRequiredReps() }).containsExactly(12)
 
         val (onlyFly, _) = edited.deleteSet(SetRef(block.id, block.rounds[0].id, 1))!!
-        val single = routine.withTemplateBlocks(onlyFly, restSeconds = 60).exerciseGroups.single()
+        val single = routine.copy(blocks = onlyFly).toDto().exerciseGroups.single()
         assertThat(single.type).isEqualTo("SINGLE")
         assertThat(single.exercises.map { it.exercise }).containsExactly(fly)
     }
@@ -98,23 +93,24 @@ class TemplateSessionMapperTest {
     fun `every group gets the template's rest`() {
         val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredReps = 5))), group("SINGLE", fly to listOf(SetDto(requiredReps = 12))))
 
-        val saved = routine.withTemplateBlocks(routine.toTemplateBlocks(WorkoutBuilderIds()), restSeconds = 90)
+        val saved = routine.toRoutine(WorkoutBuilderIds()).copy(restSeconds = 90).toDto()
 
         assertThat(saved.exerciseGroups.map { it.restTimeSeconds }).containsExactly(90, 90)
     }
 
     @Test
     fun `the template's rest is its first group's, no rest included, or the default without groups`() {
-        assertThat(routine(group("SINGLE", bench to listOf(SetDto()), rest = 45)).templateRestSeconds()).isEqualTo(45)
-        assertThat(routine(group("SINGLE", bench to listOf(SetDto()), rest = 0)).templateRestSeconds()).isEqualTo(0)
-        assertThat(routine().templateRestSeconds()).isEqualTo(ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS)
+        val ids = WorkoutBuilderIds()
+        assertThat(routine(group("SINGLE", bench to listOf(SetDto()), rest = 45)).toRoutine(ids).restSeconds).isEqualTo(45)
+        assertThat(routine(group("SINGLE", bench to listOf(SetDto()), rest = 0)).toRoutine(ids).restSeconds).isEqualTo(0)
+        assertThat(routine().toRoutine(ids).restSeconds).isEqualTo(ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS)
     }
 
     @Test
-    fun `saving leaves the routine it was loaded from as it was`() {
+    fun `mapping leaves the routine it came from as it was`() {
         val routine = routine(group("SINGLE", bench to listOf(SetDto(requiredReps = 5))))
 
-        val saved = routine.withTemplateBlocks(emptyList(), restSeconds = 60)
+        val saved = routine.toRoutine(WorkoutBuilderIds()).copy(blocks = emptyList()).toDto()
 
         assertThat(saved.exerciseGroups).isEmpty()
         assertThat(saved.uuid).isEqualTo("routine")
@@ -128,5 +124,6 @@ class TemplateSessionMapperTest {
         restTimeSeconds = rest,
     )
 
-    private fun routine(vararg groups: ExerciseGroupDto) = RoutineDto(uuid = "routine", name = "Push", exerciseGroups = groups.toMutableList())
+    private fun routine(vararg groups: ExerciseGroupDto) =
+        RoutineDto(uuid = "routine", name = "Push", exerciseGroups = groups.toMutableList(), createdDate = 1_000L)
 }

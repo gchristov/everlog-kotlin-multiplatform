@@ -1,9 +1,7 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.template.data.session.templateRestSeconds
-import com.everlog.android.template.data.session.toTemplateBlocks
-import com.everlog.android.template.data.session.withTemplateBlocks
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toDto
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
@@ -15,22 +13,21 @@ import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.everlog.android.workoutbuilder.ui.exercisetable.countField
 
-internal fun TemplateEditorState.opened(routine: RoutineDto, ids: WorkoutBuilderIds, defaultName: String): TemplateEditorState {
+internal fun TemplateEditorState.opened(routine: Routine, defaultName: String): TemplateEditorState {
     val opened = copy(
         load = TemplateLoad.Ready,
         routine = routine,
         name = routine.name?.takeIf { it.isNotBlank() } ?: defaultName,
-        restSeconds = routine.templateRestSeconds(),
-        blocks = routine.toTemplateBlocks(ids),
+        restSeconds = routine.restSeconds,
+        blocks = routine.blocks,
     )
     return opened.copy(opened = opened.content())
 }
 
 // The template as saving would write it
-internal fun TemplateEditorState.edited(): RoutineDto? =
-    routine?.withTemplateBlocks(blocks, restSeconds)?.also { it.name = name }
+internal fun TemplateEditorState.edited(): Routine? = routine?.copy(name = name, restSeconds = restSeconds, blocks = blocks)
 
-internal fun TemplateEditorState.content(): TemplateContent? = edited()?.let { routine ->
+internal fun TemplateEditorState.content(): TemplateContent? = edited()?.toDto()?.let { routine ->
     TemplateContent(
         name = routine.name.orEmpty(),
         restSeconds = restSeconds,
