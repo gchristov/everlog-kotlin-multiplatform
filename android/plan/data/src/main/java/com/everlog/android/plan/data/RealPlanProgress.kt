@@ -27,13 +27,10 @@ class RealPlanProgress : PreferencesManager(), PlanProgress {
 
     override fun checkCompletedWorkout(workout: WorkoutDto, performingFromPlan: Boolean): Boolean {
         if (hasOngoingPlan() && performingFromPlan) {
-            val state = ongoingPlanState()
-            state?.finishWorkout(workout)
             val plan = ongoingPlan()
             val day = plan?.getNextDay()
             day?.complete = true
             setOngoingPlan(plan)
-            setOngoingState(state!!)
             return true
         }
         return false
