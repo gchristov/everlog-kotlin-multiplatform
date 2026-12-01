@@ -2,6 +2,7 @@ package com.everlog.application.features
 
 import com.android.billingclient.api.Purchase
 import com.everlog.android.auth.data.UserSession
+import com.everlog.android.auth.data.isPro
 import com.everlog.android.pro.ProPurchases
 import com.everlog.android.pro.billing.BillingManager
 import com.everlog.android.pro.data.model.ProSkuDetails

@@ -72,12 +72,4 @@ data class ExerciseDto (
     fun getFirstChar(): String {
         return name?.get(0).toString()
     }
-
-    fun isEditable(userId: String?): Boolean {
-        return createdByUserId == userId
-    }
-
-    fun isLowerBody(): Boolean {
-        return "LEGS".equals(category, ignoreCase = true)
-    }
 }

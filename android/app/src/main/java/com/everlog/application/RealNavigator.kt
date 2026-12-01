@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.everlog.BuildConfig
 import com.everlog.R
 import com.everlog.android.auth.data.UserSession
+import com.everlog.android.auth.data.isPro
 import com.everlog.android.auth.login.LoginActivity
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.workout.WorkoutDto
