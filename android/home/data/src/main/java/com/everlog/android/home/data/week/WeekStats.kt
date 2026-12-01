@@ -2,6 +2,8 @@ package com.everlog.android.home.data.week
 
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workout.data.getDurationMillis
+import com.everlog.android.workout.data.getTotalWeight
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate

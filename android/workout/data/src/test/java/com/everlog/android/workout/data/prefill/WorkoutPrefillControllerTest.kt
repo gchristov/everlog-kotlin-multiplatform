@@ -12,6 +12,7 @@ import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
+import com.everlog.android.workout.data.findExercise
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController
 import com.everlog.android.workout.data.prefill.WorkoutPrefillController
 import com.google.common.truth.Truth.assertThat

@@ -28,6 +28,7 @@ import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.getCompletedSetsCount
 import com.everlog.constants.AppConstants
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.testutil.E2EAccount

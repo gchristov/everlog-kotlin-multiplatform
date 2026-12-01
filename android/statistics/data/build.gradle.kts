@@ -8,5 +8,6 @@ android {
 
 dependencies {
     implementation(projects.android.common.persistence)
+    implementation(projects.android.workout.data)
     testImplementation(projects.android.common.dataTest)
 }

@@ -72,6 +72,7 @@ import com.everlog.android.template.perform.PerformRoutineActivity
 import com.everlog.android.template.picker.RoutinePickerActivity
 import com.everlog.android.template.settype.SetTypePickerActivity
 import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.data.newWorkoutFromRoutine
 import com.everlog.android.workout.details.WorkoutDetailsActivity
 import com.everlog.android.workout.log.WorkoutLogActivity
 import com.everlog.android.workout.setsuggestions.SetSuggestionsActivity
@@ -186,7 +187,7 @@ class RealNavigator(
                 else -> AnalyticsConstants.WORKOUT_SOURCE_QUICK
             },
         )
-        openWorkout(context, WorkoutDto.getWorkoutFromRoutine(routine, fromRoutine), fromPlan)
+        openWorkout(context, newWorkoutFromRoutine(routine, fromRoutine), fromPlan)
     }
 
     // A resumed workout already knows whether it came from a plan, so it's opened without

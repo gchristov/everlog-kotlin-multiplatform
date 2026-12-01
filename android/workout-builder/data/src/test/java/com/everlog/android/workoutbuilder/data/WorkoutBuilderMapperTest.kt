@@ -176,17 +176,6 @@ class WorkoutBuilderMapperTest {
         assertThat(group.type).isEqualTo("SINGLE")
     }
 
-    @Test
-    fun `the next set for the notification skips removed sets`() {
-        val workout = workout(group("SUPER",
-            fly to listOf(SetDto(completedDate = 100, reps = 15), SetDto(reps = 14)),
-            raise to listOf(SetDto(reps = 12, removed = true), SetDto(reps = 10))))
-
-        val next = workout.getNextIncompleteState()!!
-
-        assertThat(next.setIndex to next.exerciseIndex).isEqualTo(1 to 0)
-    }
-
     private fun group(type: String, vararg exercises: Pair<ExerciseDto, List<SetDto>>) = ExerciseGroupDto(
         uuid = "group-$type",
         type = type,

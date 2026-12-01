@@ -4,6 +4,12 @@ import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvp.chart.BaseStatsController
+import com.everlog.android.workout.data.getCategoryCounts
+import com.everlog.android.workout.data.getDay
+import com.everlog.android.workout.data.getDurationMillis
+import com.everlog.android.workout.data.getMaxWeight
+import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workout.data.inRange
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieEntry

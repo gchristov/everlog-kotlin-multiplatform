@@ -1,5 +1,6 @@
 package com.everlog.android.workout.details;
 
+import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.android.common.navigation.ExerciseDetails;
 import com.everlog.android.common.navigation.ShareWorkout;
 import com.everlog.android.common.navigation.RatePrompt;
@@ -198,7 +199,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                 .compose(applyUISchedulers())
                 .subscribe(date -> {
                     if (!DateExtKt.isFuture(date)) {
-                        toEdit.setCompletedDateAsDate(date);
+                        WorkoutChangesKt.setCompletedDateAsDate(toEdit, date);
                         mAdapter.notifyDataSetChanged();
                         changesMade();
                     } else {
@@ -264,7 +265,8 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     private void handleSaveAsRoutine() {
         analytics.savedAsTemplate();
         // Save routine
-        RoutineDto toSave = SerializationUtils.clone(toEdit).getRoutineFromWorkout();
+        RoutineDto toSave = SerializationUtils.clone(toEdit).getRoutine();
+        toSave.convertPerformedStats();
         TemplateStores.routineStore().create(toSave, SetOptions.merge());
         // Replace routine for ongoing plan
         ongoingPlan.replaceRoutine(toSave);

@@ -13,6 +13,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.kotlin.notification.AppNotifications
+import com.everlog.android.workout.data.getNextIncompleteState
 import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import com.everlog.android.workout.R

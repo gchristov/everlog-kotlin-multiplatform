@@ -7,6 +7,9 @@ import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
+import com.everlog.android.workout.data.clearRemainingTimes
+import com.everlog.android.workout.data.prefillRequiredMetrics
+import com.everlog.android.workout.data.setCompletedDateAsDate
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
