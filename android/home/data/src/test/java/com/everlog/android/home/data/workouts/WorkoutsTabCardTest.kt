@@ -9,7 +9,7 @@ class WorkoutsTabCardTest {
     private val push = template("push", "Push day", createdDate = 2)
     private val pull = template("pull", "Pull day", createdDate = 1)
     private val legs = template("legs", "Legs", createdDate = 3)
-    private val templates = listOf(push, pull, legs)
+    private val templates = listOf(push, pull, legs).map { it.domain() }
     private val rotation = history("push", "pull", "legs", "push", "pull", "legs", "push", "pull", "legs", "push")
 
     // One week: push, a rest day, legs, then rest; [done] days already done
@@ -50,12 +50,12 @@ class WorkoutsTabCardTest {
     @Test
     fun `a clear pattern suggests the next template, saying what it follows`() {
         assertThat(workoutsTabCard(templates, rotation, ongoingPlan = null))
-            .isEqualTo(WorkoutsTabCard.Suggested(template = pull, afterName = "Push day", times = 3, of = 3))
+            .isEqualTo(WorkoutsTabCard.Suggested(template = pull.domain(), afterName = "Push day", times = 3, of = 3))
     }
 
     @Test
     fun `the latest template's name comes from its workouts once it's deleted`() {
-        val card = workoutsTabCard(listOf(pull, legs), rotation, ongoingPlan = null) as WorkoutsTabCard.Suggested
+        val card = workoutsTabCard(listOf(pull, legs).map { it.domain() }, rotation, ongoingPlan = null) as WorkoutsTabCard.Suggested
 
         assertThat(card.afterName).isEqualTo("push")
     }
@@ -67,7 +67,7 @@ class WorkoutsTabCardTest {
 
     @Test
     fun `templates but nothing done lately start with the one saved first`() {
-        assertThat(workoutsTabCard(templates, history(), ongoingPlan = null)).isEqualTo(WorkoutsTabCard.StartHere(pull))
+        assertThat(workoutsTabCard(templates, history(), ongoingPlan = null)).isEqualTo(WorkoutsTabCard.StartHere(pull.domain()))
     }
 
     @Test

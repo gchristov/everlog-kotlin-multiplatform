@@ -46,7 +46,7 @@ class WorkoutsTabPlansTest {
 
     @Test
     fun `templates in the plan being followed say so`() {
-        val templates = workoutsTabTemplates(listOf(push, legs, template("arms")), plan("strength", push, legs))
+        val templates = workoutsTabTemplates(listOf(push, legs, template("arms")).map { it.domain() }, plan("strength", push, legs))
 
         assertThat(templates.map { it.inPlan }).containsExactly(true, true, false).inOrder()
     }

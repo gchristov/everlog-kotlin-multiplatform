@@ -26,7 +26,7 @@ class WorkoutsTabViewModelTest {
     private fun viewModel() = WorkoutsTabViewModel(FakeCoroutineDispatcher, lists, recent, planProgress, analytics) { today }
 
     private fun ready(vararg templates: RoutineDto) {
-        lists.lists.value = Load.Ready(WorkoutsTabLists(templates.toList(), emptyList()))
+        lists.lists.value = Load.Ready(WorkoutsTabLists(templates.map { it.domain() }, emptyList()))
     }
 
     // Main journeys
@@ -49,8 +49,8 @@ class WorkoutsTabViewModelTest {
         ready(push, pull, legs)
         recent.history.value = Load.Ready(rotation)
 
-        assertThat(viewModel.state.value.card).isEqualTo(WorkoutsTabCard.Suggested(pull, afterName = "Push day", times = 3, of = 3))
-        assertThat(viewModel.onCardStart()).isEqualTo(WorkoutsTabStart(pull, fromPlan = false))
+        assertThat(viewModel.state.value.card).isEqualTo(WorkoutsTabCard.Suggested(pull.domain(), afterName = "Push day", times = 3, of = 3))
+        assertThat(viewModel.onCardStart()).isEqualTo(WorkoutsTabStart(pull.domain(), fromPlan = false))
         assertThat(analytics.starts).containsExactly(Triple("card", "suggested", true))
     }
 
@@ -62,7 +62,7 @@ class WorkoutsTabViewModelTest {
         recent.history.value = Load.Ready(rotation)
 
         assertThat(viewModel.state.value.card).isInstanceOf(WorkoutsTabCard.PlanNext::class.java)
-        assertThat(viewModel.onCardStart()).isEqualTo(WorkoutsTabStart(push, fromPlan = true))
+        assertThat(viewModel.onCardStart()).isEqualTo(WorkoutsTabStart(push.domain(), fromPlan = true))
         assertThat(viewModel.state.value.activePlan?.plan?.uuid).isEqualTo("strength")
     }
 
@@ -72,8 +72,8 @@ class WorkoutsTabViewModelTest {
         ready(push, pull, legs)
         recent.history.value = Load.Ready(rotation)
 
-        assertThat(viewModel.onTemplateStart(pull)).isEqualTo(WorkoutsTabStart(pull, fromPlan = false))
-        viewModel.onTemplateStart(legs)
+        assertThat(viewModel.onTemplateStart(pull.domain())).isEqualTo(WorkoutsTabStart(pull.domain(), fromPlan = false))
+        viewModel.onTemplateStart(legs.domain())
 
         assertThat(analytics.starts).containsExactly(
             Triple("template", "suggested", true),
@@ -102,7 +102,7 @@ class WorkoutsTabViewModelTest {
         ready(push, pull, legs)
         recent.history.value = Load.Ready(history())
 
-        assertThat(viewModel.state.value.card).isEqualTo(WorkoutsTabCard.StartHere(pull))
+        assertThat(viewModel.state.value.card).isEqualTo(WorkoutsTabCard.StartHere(pull.domain()))
     }
 
     @Test

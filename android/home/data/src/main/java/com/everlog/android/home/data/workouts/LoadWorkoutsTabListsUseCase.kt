@@ -1,5 +1,8 @@
 package com.everlog.android.home.data.workouts
 
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.IoDispatcher
@@ -24,7 +27,7 @@ import org.apache.commons.lang3.SerializationUtils
 
 // What the Workouts tab lists: the user's templates and plans, each by name, and how many exercises there are to browse
 data class WorkoutsTabLists(
-    val templates: List<RoutineDto>,
+    val templates: List<Routine>,
     val plans: List<PlanWithRoutines>,
     // The library's and the user's own; null when either can't be read
     val exercises: Int? = null,
@@ -62,8 +65,9 @@ class RealLoadWorkoutsTabListsUseCase(
             val count = library.optional().zip(own.optional()) { l, o -> if (l != null && o != null) l.size + o.size else null }
             routines.zip(plans) { templates, userPlans ->
                 val resolved = templates.withCurrentExercises((current as? Load.Ready)?.value.orEmpty())
+                val ids = WorkoutBuilderIds()
                 WorkoutsTabLists(
-                    templates = resolved.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }),
+                    templates = resolved.map { it.toRoutine(ids) }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }),
                     plans = withRoutines(userPlans, resolved).sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.plan.name.orEmpty() }),
                     exercises = (count as? Load.Ready)?.value,
                     exerciseImages = (current as? Load.Ready)?.value.orEmpty()

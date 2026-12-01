@@ -1,6 +1,8 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.currentWeek
 import com.everlog.android.plan.data.model.PlanDto
@@ -8,11 +10,11 @@ import com.everlog.android.plan.data.nextStep
 
 // The card on top of the Workouts tab
 sealed interface WorkoutsTabCard {
-    data class PlanNext(val plan: PlanDto, val routine: RoutineDto, val weekNumber: Int, val dayNumber: Int) : WorkoutsTabCard
+    data class PlanNext(val plan: PlanDto, val routine: Routine, val weekNumber: Int, val dayNumber: Int) : WorkoutsTabCard
 
-    data class Suggested(val template: RoutineDto, val afterName: String, val times: Int, val of: Int) : WorkoutsTabCard
+    data class Suggested(val template: Routine, val afterName: String, val times: Int, val of: Int) : WorkoutsTabCard
 
-    data class StartHere(val template: RoutineDto) : WorkoutsTabCard
+    data class StartHere(val template: Routine) : WorkoutsTabCard
 
     data object GetStarted : WorkoutsTabCard
 }
@@ -25,11 +27,11 @@ sealed interface WorkoutsTabCard {
  *
  * @param history Null while it's loading or couldn't load, which only leaves the plan and getting started.
  */
-fun workoutsTabCard(templates: List<RoutineDto>, history: TemplateHistory?, ongoingPlan: PlanDto?): WorkoutsTabCard? {
+fun workoutsTabCard(templates: List<Routine>, history: TemplateHistory?, ongoingPlan: PlanDto?): WorkoutsTabCard? {
     ongoingPlan?.planNext()?.let { return it }
     if (templates.isEmpty()) return WorkoutsTabCard.GetStarted
     history ?: return null
-    val byUuid = templates.filter { it.uuid != null }.associateBy { it.uuid!! }
+    val byUuid = templates.associateBy { it.uuid }
     suggestNextTemplate(history, byUuid.keys)?.let { suggestion ->
         val afterName = byUuid[suggestion.afterUuid]?.name ?: history.names[suggestion.afterUuid]
         if (afterName != null) {
@@ -44,5 +46,5 @@ private fun PlanDto.planNext(): WorkoutsTabCard.PlanNext? {
     val step = nextStep() as? PlanNextStep.Workout ?: return null
     val week = currentWeek() ?: return null
     val day = week.nextDay ?: return null
-    return WorkoutsTabCard.PlanNext(this, step.routine, week.index + 1, day + 1)
+    return WorkoutsTabCard.PlanNext(this, step.routine.toRoutine(WorkoutBuilderIds()), week.index + 1, day + 1)
 }

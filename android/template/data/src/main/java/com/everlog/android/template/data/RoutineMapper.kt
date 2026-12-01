@@ -38,7 +38,9 @@ fun ExerciseGroupDto.toTemplateBlock(ids: WorkoutBuilderIds): WorkoutBlock {
     return block.copy(rounds = block.rounds.map { round -> round.copy(sets = round.sets.map { it.asTarget() }) })
 }
 
-private fun WorkoutSet.asTarget() = WorkoutSet(mode = mode, reps = requiredReps, timeSeconds = requiredTimeSeconds, removed = removed)
+// Very old templates kept the values last done instead of a target, which stand in for one
+private fun WorkoutSet.asTarget() =
+    WorkoutSet(mode = mode, reps = requiredReps ?: reps, timeSeconds = requiredTimeSeconds ?: timeSeconds, removed = removed)
 
 private fun WorkoutBlock.toTemplateGroup(restSeconds: Int): ExerciseGroupDto? {
     val exercises = exercises.mapIndexedNotNull { index, exercise ->

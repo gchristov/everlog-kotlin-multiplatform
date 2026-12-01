@@ -49,6 +49,15 @@ class RoutineMapperTest {
     }
 
     @Test
+    fun `a set without a target shows the values last done instead`() {
+        val routine = routine(group("SINGLE", bench to listOf(SetDto(reps = 8, weight = 60f), SetDto(timeSeconds = 30))))
+
+        val sets = routine.toRoutine(WorkoutBuilderIds()).blocks.single().rounds.map { it.sets.single() }
+
+        assertThat(sets).containsExactly(WorkoutSet(reps = 8), WorkoutSet(mode = SetMode.Time, timeSeconds = 30)).inOrder()
+    }
+
+    @Test
     fun `a template comes back as it was, with its uuids, name, date, exercises and rest`() {
         val routine = routine(group("SUPER",
             fly to listOf(SetDto(requiredReps = 15), SetDto(requiredReps = 12)),
