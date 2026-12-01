@@ -1,5 +1,8 @@
 [versions]
 robolectric = "4.17"
+# The Android jar Robolectric runs tests on, for the SDK feature tests pin (FeatureTestDevice.Sdk, 35). Robolectric
+# names it per release: when bumping robolectric, take the SDK's version from its DefaultSdkProvider.
+robolectricAndroidAll = "15-robolectric-13954326-i7"
 agp = "8.13.2"
 kotlin = "2.3.21"
 metro = "1.5.1"
@@ -82,6 +85,7 @@ lottie = "6.7.1"
 
 [libraries]
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+robolectric-androidAll = { group = "org.robolectric", name = "android-all-instrumented", version.ref = "robolectricAndroidAll" }
 # Gradle plugins, applied through the convention plugins
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
