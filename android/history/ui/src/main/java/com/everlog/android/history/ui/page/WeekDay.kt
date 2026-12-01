@@ -1,9 +1,9 @@
-package com.everlog.android.common.kotlin
+package com.everlog.android.history.ui.page
 
 import org.threeten.bp.LocalDate
 import java.io.Serializable
 
-data class WeekDay (
+internal data class WeekDay (
 
         var day: String? = null,
         var date: LocalDate,

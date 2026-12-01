@@ -51,14 +51,16 @@ import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.R as KotlinR
-import com.everlog.android.common.kotlin.dayOfWeekFormatted
+import com.everlog.android.common.kotlin.toLocalDate
 import com.everlog.android.common.kotlin.format.StatsFormatUtils
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import com.everlog.android.home.R
+import java.util.Date
 import java.util.Locale
 import org.threeten.bp.DateTimeUtils
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
+import org.threeten.bp.format.DateTimeFormatter
 import org.threeten.bp.format.TextStyle
 
 @Composable
@@ -326,6 +328,8 @@ private fun PlayIcon() {
 }
 
 private fun LocalDate.formatted(): String = DateTimeUtils.toDate(atStartOfDay(ZoneId.systemDefault()).toInstant()).dayOfWeekFormatted()
+
+private fun Date.dayOfWeekFormatted(): String = DateTimeFormatter.ofPattern("EEEE, d LLL").format(toLocalDate())
 
 private val DayShape = RoundedCornerShape(WeekTabSizes.DayCorner)
 
