@@ -1,4 +1,4 @@
-package com.everlog.android.common.kotlin
+package com.everlog.android.history.ui.page
 
 import java.util.*
 import org.threeten.bp.DayOfWeek
@@ -6,7 +6,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.TemporalAdjusters
 
-fun DayOfWeek.buildWeekDays(): List<WeekDay> {
+internal fun DayOfWeek.buildWeekDays(): List<WeekDay> {
     var now = LocalDate.now()
     now = now.with(TemporalAdjusters.previousOrSame(this))
     val days = ArrayList<WeekDay>()

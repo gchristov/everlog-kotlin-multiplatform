@@ -5,10 +5,6 @@ import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.kotlin.isSameDay
-import com.everlog.android.common.kotlin.isSameMonth
-import com.everlog.android.common.kotlin.isSameWeek
-import com.everlog.android.common.kotlin.isSameYear
 import com.everlog.android.template.data.getExerciseUuids
 import com.everlog.android.template.data.getTotalExercises
 import com.everlog.android.workout.data.getBestSet

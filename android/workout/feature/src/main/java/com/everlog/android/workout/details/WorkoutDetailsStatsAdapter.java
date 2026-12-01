@@ -8,7 +8,6 @@ import android.view.ViewGroup;
 
 import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
-import com.everlog.android.common.kotlin.DateExtKt;
 import com.everlog.android.common.kotlin.format.StatsFormatUtils;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 import com.everlog.android.common.kotlin.WeightUnit;
@@ -99,7 +98,7 @@ public class WorkoutDetailsStatsAdapter {
 
         private void renderWorkout(WorkoutDto item) {
             binding.workoutName.setText(item.getName());
-            binding.dateLbl.setText(DateExtKt.workoutFormatted(item.getCompletedDateAsDate()));
+            binding.dateLbl.setText(WorkoutDatesKt.workoutFormatted(item.getCompletedDateAsDate()));
             binding.noteLbl.setText(item.getNote());
         }
 

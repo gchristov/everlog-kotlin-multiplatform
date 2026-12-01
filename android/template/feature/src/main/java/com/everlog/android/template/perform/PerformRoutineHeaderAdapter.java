@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 
 import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
-import com.everlog.android.common.kotlin.StringExtKt;
 import com.everlog.android.template.R;
 import com.everlog.android.template.databinding.RowHeaderRoutinePerformBinding;
 import com.everlog.android.template.perform.Header;
@@ -50,9 +49,9 @@ public class PerformRoutineHeaderAdapter {
 
         private void renderTips() {
             String text = itemView.getContext().getString(R.string.perform_routine_protip_1);
-            binding.tip1Field.setText(StringExtKt.fromHtml(text));
+            binding.tip1Field.setText(HtmlTextKt.fromHtml(text));
             text = itemView.getContext().getString(R.string.perform_routine_protip_2);
-            binding.tip2Field.setText(StringExtKt.fromHtml(text));
+            binding.tip2Field.setText(HtmlTextKt.fromHtml(text));
         }
     }
 }

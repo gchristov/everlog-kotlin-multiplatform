@@ -6,8 +6,9 @@ import android.app.TimePickerDialog
 import android.content.Context
 import android.widget.DatePicker
 import android.widget.TimePicker
-import com.everlog.android.common.kotlin.toLocalDateTime
+import java.util.Date
 import org.threeten.bp.DateTimeUtils
+import org.threeten.bp.Instant
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
 import rx.Observable
@@ -62,3 +63,5 @@ class DateTimeDialogs {
         }
     }
 }
+
+private fun Date.toLocalDateTime(): LocalDateTime = Instant.ofEpochMilli(time).atZone(ZoneId.systemDefault()).toLocalDateTime()

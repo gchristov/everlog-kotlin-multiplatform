@@ -29,9 +29,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.kotlin.buildWeekDays
-import com.everlog.android.common.kotlin.fromJava
-import com.everlog.android.common.kotlin.toJava
 import com.kizitonwose.calendar.compose.VerticalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay

@@ -2,10 +2,10 @@ package com.everlog.android.pro.data
 
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.Purchase.PurchaseState
-import com.everlog.android.common.kotlin.calendarDaysDifference
-import com.everlog.android.common.kotlin.timestampWithAddedDays
+import com.everlog.android.common.kotlin.toLocalDate
 import com.everlog.android.pro.data.model.ProSkuDetails
 import com.everlog.android.pro.data.model.ProSubscriptionDto
+import org.threeten.bp.ZoneOffset
 import java.util.Date
 
 // Records [purchase], starting the free trial the first time there is one
@@ -45,3 +45,8 @@ fun ProSubscriptionDto.proFreeTrialDaysRemaining(): Int = Date().calendarDaysDif
 
 private fun ProSubscriptionDto.isProPurchased(): Boolean =
     active && orderId != null && purchaseTime > 0 && purchaseToken != null && signature != null && sku != null
+
+private fun Date.timestampWithAddedDays(days: Int): Long =
+    toLocalDate().atStartOfDay().plusDays(days.toLong()).toInstant(ZoneOffset.UTC).toEpochMilli()
+
+private fun Date.calendarDaysDifference(another: Date): Int = toLocalDate().until(another.toLocalDate()).days

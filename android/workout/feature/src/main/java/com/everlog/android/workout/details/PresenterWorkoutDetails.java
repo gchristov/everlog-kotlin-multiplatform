@@ -17,7 +17,6 @@ import android.text.TextUtils;
 
 import com.ahamed.multiviewadapter.DataListManager;
 import com.ahamed.multiviewadapter.RecyclerAdapter;
-import com.everlog.android.common.kotlin.DateExtKt;
 import com.everlog.android.template.data.store.TemplateStores;
 import com.everlog.android.workout.R;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
@@ -199,7 +198,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                 .onBackpressureBuffer()
                 .compose(applyUISchedulers())
                 .subscribe(date -> {
-                    if (!DateExtKt.isFuture(date)) {
+                    if (!WorkoutDatesKt.isFuture(date)) {
                         WorkoutChangesKt.setCompletedDateAsDate(toEdit, date);
                         mAdapter.notifyDataSetChanged();
                         changesMade();
