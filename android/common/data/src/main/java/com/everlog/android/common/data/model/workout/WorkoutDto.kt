@@ -8,7 +8,6 @@ import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.kotlin.format.FormatUtils
 import com.everlog.android.common.kotlin.isSameDay
 import com.everlog.android.common.kotlin.isSameMonth
 import com.everlog.android.common.kotlin.isSameWeek
@@ -141,31 +140,8 @@ data class WorkoutDto(
         }
     }
 
-    /**
-     * True if any set isn't ticked yet, whatever its values. Once saved, a set counts as done if it has reps or a
-     * time, ticked or not.
-     */
-    fun hasUntickedSets(): Boolean {
-        return getExerciseGroups().any { group -> group.exercises.any { exercise -> exercise.sets.any { !it.isComplete() } } }
-    }
-
-    /**
-     * Sets not ticked yet that would still be saved as done on finishing, because they have reps or a time,
-     * e.g. prefilled from the template. Weight on its own doesn't count.
-     */
-    fun getUntickedSetsWithDataCount(): Int {
-        return getExerciseGroups().sumOf { group ->
-            group.exercises.sumOf { exercise -> exercise.sets.count { !it.isComplete() && !it.isWithoutData() } }
-        }
-    }
-
     fun getDurationMillis(): Long {
         return completedDate - createdDate
-    }
-
-    fun getOngoingDuration(): String {
-        val durationMillis = Date().time - createdDate
-        return FormatUtils.formatDurationShort(durationMillis, "mm:ss")
     }
 
     fun hasWeight(): Boolean {
@@ -289,12 +265,6 @@ data class WorkoutDto(
     }
 
     // Ongoing state
-
-    fun updateRestTime(timeSeconds: Int) {
-        getExerciseGroups().forEach {
-            it.restTimeSeconds = timeSeconds
-        }
-    }
 
     /**
      * The next set to perform: the first incomplete one after the most recently completed set, so

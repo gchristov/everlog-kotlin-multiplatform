@@ -26,15 +26,6 @@ data class RoutineDto(
             routine.name = Date().timeOfDayMessage() + " Workout"
             return routine
         }
-
-        @JvmStatic
-        fun buildNewRoutine(userId: String): RoutineDto {
-            val routine = RoutineDto()
-            routine.setCreatedDateAsDate(Date())
-            routine.uuid = UUID.randomUUID().toString()
-            routine.name = "My Template"
-            return routine
-        }
     }
 
     override fun documentId(): String {

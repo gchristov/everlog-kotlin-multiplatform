@@ -1,6 +1,5 @@
 package com.everlog.android.auth.data.model
 
-import android.text.TextUtils
 import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.pro.data.model.ProSubscriptionDto
@@ -59,16 +58,6 @@ data class UserDto (
         if (!displayName.isNullOrEmpty()) {
             val split = displayName!!.split(" ").toTypedArray()
             return split[0]
-        }
-        return null
-    }
-
-    fun getLastName(): String? {
-        if (!TextUtils.isEmpty(displayName)) {
-            val split = displayName!!.split(" ").toTypedArray()
-            if (split.size > 1) {
-                return split[1]
-            }
         }
         return null
     }

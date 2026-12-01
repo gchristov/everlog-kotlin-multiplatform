@@ -66,10 +66,6 @@ data class ExerciseGroupDto (
         this.type = type.name
     }
 
-    fun hasRestTime(): Boolean {
-        return restTimeSeconds > 0
-    }
-
     /**
      * Returns -1 if the exercise times are mixed, 0 if nothing set and the value otherwise
      */
