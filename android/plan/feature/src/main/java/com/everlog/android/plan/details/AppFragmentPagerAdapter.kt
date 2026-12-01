@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.view.tab
+package com.everlog.android.plan.details
 
 import android.os.Parcelable
 import android.view.ViewGroup

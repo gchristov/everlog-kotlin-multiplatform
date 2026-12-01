@@ -25,7 +25,7 @@ import com.everlog.android.common.mvp.util.KeyboardUtils
 import com.everlog.android.common.mvp.util.TextViewUtils
 import com.everlog.android.common.mvp.util.TouchableSpan
 import com.everlog.android.common.mvp.util.ViewUtils
-import com.everlog.android.common.mvp.view.CheckBoxTriStates
+import com.everlog.android.auth.login.CheckBoxTriStates
 import com.github.leandroborgesferreira.loadingbutton.customViews.CircularProgressButton
 import com.jakewharton.rxbinding.view.RxView
 import rx.Observable

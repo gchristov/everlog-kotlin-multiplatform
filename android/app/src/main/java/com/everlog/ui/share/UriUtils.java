@@ -1,4 +1,4 @@
-package com.imagepick.utils;
+package com.everlog.ui.share;
 
 import android.content.Context;
 import android.net.Uri;

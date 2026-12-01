@@ -3,8 +3,8 @@ package com.everlog.ui.onboarding
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.everlog.R
-import com.everlog.android.common.mvp.onboarding.BaseOnboardingController
-import com.everlog.android.common.mvp.onboarding.OnboardManager
+import com.everlog.ui.onboarding.BaseOnboardingController
+import com.everlog.ui.onboarding.OnboardManager
 import com.everlog.ui.activities.home.exercisegroup.CreateExerciseGroupsActivity
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateAdapter
 import com.getkeepsafe.taptargetview.TapTargetView

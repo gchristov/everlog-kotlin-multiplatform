@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.view;
+package com.everlog.android.workout.details;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.everlog.android.common.mvp.R;
+import com.everlog.android.workout.R;
 
 import androidx.annotation.Nullable;
 

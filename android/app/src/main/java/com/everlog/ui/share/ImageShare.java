@@ -1,4 +1,4 @@
-package com.imagepick.share;
+package com.everlog.ui.share;
 
 import android.app.Activity;
 import android.content.Context;
@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 
-import com.imagepick.utils.UriUtils;
+import com.everlog.ui.share.UriUtils;
 
 import java.io.File;
 import java.io.FileOutputStream;

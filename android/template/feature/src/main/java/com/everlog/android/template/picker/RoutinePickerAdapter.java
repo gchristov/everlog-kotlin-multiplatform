@@ -9,7 +9,7 @@ import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
 import com.everlog.android.common.data.model.RoutineDto;
 import com.everlog.android.common.kotlin.format.SummaryFormatKt;
-import com.everlog.android.common.mvp.databinding.RowRoutinePickerBinding;
+import com.everlog.android.template.databinding.RowRoutinePickerBinding;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 
 public class RoutinePickerAdapter {
@@ -24,7 +24,7 @@ public class RoutinePickerAdapter {
 
         @Override
         public ViewHolder create(LayoutInflater inflater, ViewGroup parent) {
-            return new ViewHolder(inflater.inflate(com.everlog.android.common.mvp.R.layout.row_routine_picker, parent, false));
+            return new ViewHolder(inflater.inflate(com.everlog.android.template.R.layout.row_routine_picker, parent, false));
         }
 
         @Override

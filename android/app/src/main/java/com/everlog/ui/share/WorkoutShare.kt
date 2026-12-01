@@ -16,7 +16,7 @@ import com.everlog.android.workout.data.getDurationMillis
 import com.everlog.android.workout.data.getTotalExercises
 import com.everlog.android.workout.data.getTotalSets
 import com.everlog.android.workout.data.getTotalWeight
-import com.imagepick.share.ImageShare
+import com.everlog.ui.share.ImageShare
 import timber.log.Timber
 import com.everlog.android.common.kotlin.R as KotlinR
 

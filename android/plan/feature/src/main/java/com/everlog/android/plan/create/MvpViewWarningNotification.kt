@@ -1,6 +1,6 @@
 package com.everlog.android.plan.create
 
-import com.everlog.android.common.mvp.view.BaseViewMvpView
+import com.everlog.android.plan.mvp.BaseViewMvpView
 import rx.Observable
 
 interface MvpViewWarningNotification : BaseViewMvpView {

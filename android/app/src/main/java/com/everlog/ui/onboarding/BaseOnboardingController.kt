@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.onboarding
+package com.everlog.ui.onboarding
 
 import android.app.Activity
 import android.graphics.Point
