@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.template.data.toDto
 import android.content.Context
 import android.content.Intent
 import androidx.activity.viewModels
@@ -58,9 +59,9 @@ class TemplateEditorActivity : SignedInComposeActivity() {
     // The routine goes back as the old editor's did: the routine picker starts a workout from a new one
     private fun exit(exit: TemplateEditorExit) {
         if (exit is TemplateEditorExit.Saved) {
-            setResult(RESULT_OK, Intent().putExtra(TemplateExtras.ROUTINE, exit.routine))
+            setResult(RESULT_OK, Intent().putExtra(TemplateExtras.ROUTINE, exit.routine.toDto()))
             if (exit.isNew && intent.getBooleanExtra(TemplateExtras.SHOW_DETAILS_ON_SUCCESS, true)) {
-                startActivity(RoutineDetailsActivity.launchIntent(this, exit.routine, viewOnly = false))
+                startActivity(RoutineDetailsActivity.launchIntent(this, exit.routine.toDto(), viewOnly = false))
             }
         }
         finish()

@@ -1,23 +1,37 @@
-package com.everlog.android.template.data.session
+package com.everlog.android.template.data
 
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.toBuilderBlock
-import org.apache.commons.lang3.SerializationUtils
 
-// Maps a routine (a workout template) between RoutineDto and the session's blocks, so the template editor can use the
-// workout screen's model, table and rules. A template's sets hold targets only, which RoutineDto stores as requiredReps
-// or requiredTimeSeconds. In the blocks they sit in the sets' reps and time, the values the table shows and the
-// keypad types into. Templates hold no weight.
+// Maps a template between RoutineDto, which Firestore and the old screens use, and Routine. A template's sets hold
+// targets only, which RoutineDto stores as requiredReps or requiredTimeSeconds; in the blocks they sit in the sets'
+// reps and time, the values the table shows and the keypad types into. Templates hold no weight.
 
-fun RoutineDto.toTemplateBlocks(ids: WorkoutBuilderIds): List<WorkoutBlock> = exerciseGroups.map { it.toTemplateBlock(ids) }
+// [ids] are the screen's, so the blocks' ids don't clash with blocks it adds
+fun RoutineDto.toRoutine(ids: WorkoutBuilderIds): Routine = Routine(
+    uuid = uuid!!,
+    name = name,
+    createdDate = createdDate,
+    // One time for the whole template, which every group holds a copy of
+    restSeconds = exerciseGroups.firstOrNull()?.restTimeSeconds ?: ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS,
+    blocks = exerciseGroups.map { it.toTemplateBlock(ids) },
+)
+
+// What saving writes: every group with the template's rest, removed sets left out, and anything left empty without them
+fun Routine.toDto(): RoutineDto = RoutineDto(
+    uuid = uuid,
+    name = name,
+    exerciseGroups = blocks.mapNotNull { it.toTemplateGroup(restSeconds) }.toMutableList(),
+    createdDate = createdDate,
+)
 
 fun ExerciseGroupDto.toTemplateBlock(ids: WorkoutBuilderIds): WorkoutBlock {
     val block = toBuilderBlock(ids)
@@ -25,21 +39,6 @@ fun ExerciseGroupDto.toTemplateBlock(ids: WorkoutBuilderIds): WorkoutBlock {
 }
 
 private fun WorkoutSet.asTarget() = WorkoutSet(mode = mode, reps = requiredReps, timeSeconds = requiredTimeSeconds, removed = removed)
-
-/**
- * The rest after each set. It's one time for the whole template, which every group holds a copy of.
- */
-fun RoutineDto.templateRestSeconds(): Int = exerciseGroups.firstOrNull()?.restTimeSeconds ?: ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS
-
-/**
- * A copy of this routine with the editor's [blocks] as its exercise groups, each with [restSeconds] of rest. Removed
- * sets are left out, and so is anything left empty without them.
- */
-fun RoutineDto.withTemplateBlocks(blocks: List<WorkoutBlock>, restSeconds: Int): RoutineDto {
-    val copy = SerializationUtils.clone(this)
-    copy.exerciseGroups = blocks.mapNotNull { it.toTemplateGroup(restSeconds) }.toMutableList()
-    return copy
-}
 
 private fun WorkoutBlock.toTemplateGroup(restSeconds: Int): ExerciseGroupDto? {
     val exercises = exercises.mapIndexedNotNull { index, exercise ->

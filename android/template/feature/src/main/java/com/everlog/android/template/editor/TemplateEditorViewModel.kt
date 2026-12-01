@@ -1,7 +1,7 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.template.data.Routine
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
@@ -67,8 +67,14 @@ internal class TemplateEditorViewModel(
 
     init {
         if (uuid == null) {
-            val routine = RoutineDto(uuid = UUID.randomUUID().toString(), name = defaultName, createdDate = clock())
-            setState { opened(routine, ids, defaultName) }
+            val routine = Routine(
+                uuid = UUID.randomUUID().toString(),
+                name = defaultName,
+                createdDate = clock(),
+                restSeconds = ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS,
+                blocks = emptyList(),
+            )
+            setState { opened(routine, defaultName) }
         } else {
             load(uuid)
         }
@@ -93,8 +99,8 @@ internal class TemplateEditorViewModel(
         loading?.cancel()
         setState { copy(load = TemplateLoad.Loading) }
         loading = launchCoroutine {
-            when (val load = loadTemplate(uuid).first { it != Load.Loading }) {
-                is Load.Ready -> setState { opened(load.value, ids, defaultName) }
+            when (val load = loadTemplate(uuid, ids).first { it != Load.Loading }) {
+                is Load.Ready -> setState { opened(load.value, defaultName) }
                 is Load.Unavailable -> setState {
                     copy(load = if (load.error is TemplateNotFoundException) TemplateLoad.NotFound else TemplateLoad.Failed)
                 }

@@ -1,9 +1,10 @@
 package com.everlog.android.template.data.session
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.di.IoDispatcher
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.toDto
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -17,7 +18,7 @@ import kotlinx.coroutines.withContext
  * plan as it was.
  */
 interface SaveTemplateUseCase {
-    suspend operator fun invoke(routine: RoutineDto): Either<Throwable, Unit>
+    suspend operator fun invoke(routine: Routine): Either<Throwable, Unit>
 }
 
 @ContributesBinding(AppScope::class)
@@ -28,7 +29,8 @@ class RealSaveTemplateUseCase(
     private val ongoingPlanRepository: OngoingPlanRepository,
 ) : SaveTemplateUseCase {
 
-    override suspend operator fun invoke(routine: RoutineDto): Either<Throwable, Unit> = withContext(dispatcher) {
-        routineRepository.saveRoutines(listOf(routine)).onRight { ongoingPlanRepository.replaceRoutine(routine) }
+    override suspend operator fun invoke(routine: Routine): Either<Throwable, Unit> = withContext(dispatcher) {
+        val dto = routine.toDto()
+        routineRepository.saveRoutines(listOf(dto)).onRight { ongoingPlanRepository.replaceRoutine(dto) }
     }
 }
