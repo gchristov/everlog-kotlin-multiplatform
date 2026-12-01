@@ -47,6 +47,10 @@ import com.everlog.android.common.compose.elements.AppTimelineItem
 import com.everlog.android.common.compose.elements.TimelineSizes
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
+import com.everlog.android.common.data.model.exercise.getSetsWithData
+import com.everlog.android.common.data.model.exercise.getTotalReps
+import com.everlog.android.common.data.model.exercise.getTotalTimeSeconds
+import com.everlog.android.common.data.model.exercise.getTotalWeight
 import com.everlog.android.common.data.model.set.summaryValues
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.exerciseSummary

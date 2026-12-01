@@ -4,6 +4,7 @@ import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.exercise.estimated1RM
+import com.everlog.android.common.data.model.exercise.getSetsWithData
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.clearPerformedStats
 import com.everlog.android.common.data.model.set.isWithoutData

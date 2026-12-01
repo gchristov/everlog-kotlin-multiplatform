@@ -2,6 +2,7 @@ package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.data.model.set.isRepsEntered

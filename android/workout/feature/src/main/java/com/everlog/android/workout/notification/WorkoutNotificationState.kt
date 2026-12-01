@@ -1,5 +1,8 @@
 package com.everlog.android.workout.notification
 
+import com.everlog.android.common.data.model.exercise.getExercisesForSetIndex
+import com.everlog.android.common.data.model.exercise.getName
+import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.WorkoutState
