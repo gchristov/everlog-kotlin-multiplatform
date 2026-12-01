@@ -22,6 +22,7 @@ import com.everlog.android.exercise.data.model.library.ExerciseRegistryDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.LibraryExerciseDto
 import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.SetOptions
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -37,10 +38,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 
 interface ExerciseRepository {
-    /**
-     * The global exercise library, the exercises everyone has. A one-off read, unlike
-     * ELExercisesStore, which also listens for changes and merges in the user's own exercises.
-     */
+    // The global exercise library, the exercises everyone has, as a one-off read
     suspend fun globalExercises(): Either<Throwable, List<ELExercise>>
 
     /**
@@ -88,6 +86,13 @@ interface ExerciseRepository {
      * during a Firebase Test Lab run.
      */
     suspend fun deleteOwnExercise(uuid: String): Either<Throwable, Unit>
+
+    /**
+     * Saves one of the user's own exercises, merged into the stored one. It doesn't wait for the server: Firestore
+     * puts it in the cache straight away and saves it on the server once online, so it fails only when the save
+     * can't start, e.g. with no user. Nothing is saved during a Firebase Test Lab run.
+     */
+    fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit>
 
     companion object {
         const val ServerTimeout = 5_000L
@@ -173,6 +178,16 @@ class RealExerciseRepository(
             val confirmed = withTimeoutOrNull(ExerciseRepository.ServerTimeout) { document.delete().await(); true }
             if (confirmed == null) Timber.tag(TAG).w("Deleted an exercise offline, it syncs once back online")
         }
+    }
+
+    override fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit> = Either.catch {
+        if (CommonData.dependencies.isTestLabRun()) {
+            Timber.tag(TAG).w("Not saving an exercise in a Firebase Test Lab run")
+            return@catch
+        }
+        FirestorePaths.exercises(session.requireUserId()).document(exercise.documentId())
+            .set(exercise.asMap(), SetOptions.merge())
+            .addOnFailureListener { Timber.tag(TAG).e(it, "Couldn't save an exercise") }
     }
 
     override fun registry(): Flow<Load<ExerciseRegistry?>> = dataSync.observe(

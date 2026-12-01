@@ -8,9 +8,6 @@ import com.everlog.android.plan.data.model.ELPlan
 import com.everlog.android.plan.data.store.PlanStores
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
-import com.everlog.android.exercise.data.store.ELExercisesStore
-import com.everlog.android.exercise.data.store.ELUserExerciseStore
-import com.everlog.android.exercise.data.store.ExerciseStores
 import com.everlog.android.template.data.store.ELUserRoutineInMemoryStore
 import com.everlog.android.template.data.store.ELUserRoutineStore
 import com.everlog.android.template.data.store.ELUserRoutinesInMemoryStore
@@ -38,12 +35,6 @@ class ELDatastore {
         fun routineStore(): DocumentStore<ELRoutine> = TemplateStores.routineStore()
 
         @JvmStatic
-        fun exercisesStore(): ELExercisesStore = ExerciseStores.exercisesStore()
-
-        @JvmStatic
-        fun exerciseStore(): ELUserExerciseStore = ExerciseStores.exerciseStore()
-
-        @JvmStatic
         @Synchronized
         fun userStore(): ELUserStore {
             if (mUserStore == null) {
@@ -65,7 +56,6 @@ class ELDatastore {
         fun destroy() {
             WorkoutStores.destroy()
             TemplateStores.destroy()
-            ExerciseStores.destroy()
             mUserStore?.destroy()
             mUserStore = null
             PlanStores.destroy()

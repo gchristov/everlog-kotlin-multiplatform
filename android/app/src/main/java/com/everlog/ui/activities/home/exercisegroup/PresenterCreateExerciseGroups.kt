@@ -8,7 +8,6 @@ import android.os.Bundle
 import androidx.recyclerview.widget.RecyclerView
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.exercise.ELExercise
 import com.everlog.android.common.data.model.exercise.ELExerciseGroup
 import com.everlog.android.common.data.model.exercise.ELRoutineExercise
 import com.everlog.android.common.data.model.set.ELSet
@@ -16,7 +15,6 @@ import com.everlog.android.common.data.model.set.ELSetType
 import com.everlog.config.AppConfig
 import com.everlog.constants.ELActivityRequestCodes
 import com.everlog.constants.ELConstants
-import com.everlog.android.exercise.data.store.ELExercisesStore.ELColStoreExerciseModifiedEvent
 import com.everlog.managers.analytics.AnalyticsManager
 // import icepick.State
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -26,8 +24,6 @@ import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateHeaderAdapter
 import com.everlog.ui.adapters.items.ExerciseGroupCreateHeader
 import com.everlog.ui.dialog.AppDialogs
 import com.everlog.ui.navigator.navigator
-import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
 
 abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : BaseActivityPresenter<T>() {
 
@@ -103,11 +99,6 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
             }
         }
         mSelectedGroup = null
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onExerciseModified(event: ELColStoreExerciseModifiedEvent) {
-        handleEditExerciseEvent(event.item)
     }
 
     internal fun getListAdapter(): RecyclerAdapter {
@@ -317,13 +308,6 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups> : 
         handleSelectionCancel()
         loadWorkoutSettings()
         changesMade(false)
-    }
-
-    protected open fun handleEditExerciseEvent(exercise: ELExercise) {
-        if (isAttachedToView && mSelectedGroups.isNotEmpty()) {
-            mSelectedGroups.forEach { it.updateExercise(exercise) }
-            changesMade(true)
-        }
     }
 
     protected fun buildExerciseGroups() {

@@ -11,7 +11,7 @@ import com.everlog.android.common.data.model.exercise.ELExercise;
 import com.everlog.android.auth.data.UserSession;
 import com.everlog.android.auth.data.UserSessionKt;
 import com.everlog.android.exercise.data.ExerciseImageStorage;
-import com.everlog.android.exercise.data.store.ExerciseStores;
+import com.everlog.android.exercise.data.ExerciseRepository;
 import com.everlog.android.exercise.ExerciseExtras;
 import com.everlog.android.exercise.R;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
@@ -19,7 +19,6 @@ import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils;
 import com.everlog.android.common.kotlin.Utils;
 import com.everlog.android.common.mvp.util.KeyboardUtils;
 import com.everlog.android.exercise.data.ExerciseCopies;
-import com.google.firebase.firestore.SetOptions;
 import com.imagepick.ImagePickerOptions;
 import com.imagepick.ImagePickerResult;
 
@@ -33,6 +32,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
 //    @State
     boolean mChangesMade = false;
     private final UserSession session;
+    private final ExerciseRepository repository;
     private final ExerciseImageStorage imageStorage;
     private final ExerciseCopies copies;
     private final ExerciseAnalytics analytics;
@@ -42,8 +42,9 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
     private boolean mEditMode = false;
     private Uri mPickedImageUri;
 
-    public PresenterCreateExercise(UserSession session, ExerciseImageStorage imageStorage, ExerciseCopies copies, ExerciseAnalytics analytics, Navigator navigator) {
+    public PresenterCreateExercise(UserSession session, ExerciseRepository repository, ExerciseImageStorage imageStorage, ExerciseCopies copies, ExerciseAnalytics analytics, Navigator navigator) {
         this.session = session;
+        this.repository = repository;
         this.imageStorage = imageStorage;
         this.copies = copies;
         this.analytics = analytics;
@@ -136,7 +137,7 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
             if (mChangesMade) {
                 // Save exercise.
                 ELExercise toSave = buildChangedItem();
-                ExerciseStores.exerciseStore().create(toSave, SetOptions.merge());
+                repository.saveOwnExercise(toSave);
                 getMvpView().showToast(R.string.create_exercise_saved);
                 if (mEditMode) {
                     analytics.exerciseModified();

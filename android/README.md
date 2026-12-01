@@ -21,7 +21,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | --- | --- | --- | --- |
 | `auth` | Login, reset password |  | The signed-in user (`UserSession`, `RealUserSession`), the user and device stores and models |
 | `onboarding` | The onboarding: welcome, questions, building and the reveal |  | The starter routines |
-| `exercise` | The exercise picker, detail and create screens |  | `ExerciseRepository`, the exercise library and guide use cases, the exercise stores, `ExerciseImageStorage` |
+| `exercise` | The exercise picker, detail and create screens |  | `ExerciseRepository`, the exercise library and guide use cases, `ExerciseLookup`, `ExerciseImageStorage` |
 | `workout` | The workout screen, Set suggestions, workout details, `WorkoutService` and its notification |  | `WorkoutManager`, the ongoing workout, prefill, the workout stores, `WorkoutBroadcasts` |
 | `workout-builder` | No `feature` module | The exercise table and edit list the workout screen and the template editor show (`exercisetable`) | The workout being built (blocks, rounds, sets), its mapping to and from `ELWorkout` and the rules that edit it |
 | `home` | Home (`screen`: `HomeActivity`, `HomeViewModel`) and its tabs as routes it hosts: the Week tab with its banner (`weektab`), the Workouts tab (`workoutstab`), and the Activity tab, which shows the statistics and history pages | | The banner's Remote Config model and whether the user dismissed it (`HomeNotifications`), the Week tab's numbers (`weekStats`), the Workouts tab's lists and the card on top (`workouts`: the templates and plans, the templates of recent workouts, the next-template suggestion) |
