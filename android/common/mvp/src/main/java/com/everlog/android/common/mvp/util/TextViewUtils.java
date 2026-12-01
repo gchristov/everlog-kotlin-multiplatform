@@ -33,16 +33,6 @@ public class TextViewUtils {
         textView.setText(stringBuilder, TextView.BufferType.SPANNABLE);
     }
 
-    public static void addWorkoutLinkSpan(TextView textView,
-                                          String text,
-                                          int start,
-                                          int end) {
-        Spannable spannedTitle = new SpannableString(text);
-        spannedTitle.setSpan(new ForegroundColorSpan(ContextCompat.getColor(textView.getContext(), com.everlog.android.common.design.R.color.main_accent)), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        spannedTitle.setSpan(new UnderlineSpan(), start, end, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        textView.setText(spannedTitle);
-    }
-
     public static void addProFeatureSpan(TextView textView,
                                          String text,
                                          int start,

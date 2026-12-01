@@ -11,13 +11,6 @@ class ViewModelFactory(private val viewModelBlock: () -> ViewModel) : ViewModelP
     }
 }
 
-@Suppress("unused")
-inline fun <reified T : ViewModel> ViewModelStoreOwner.getViewModel(noinline viewModelBlock: () -> T) =
-    ViewModelProvider(this, ViewModelFactory {
-        viewModelBlock()
-    }).get(T::class.java)
-
-@Suppress("unused")
 inline fun <reified T : ViewModel> ViewModelStoreOwner.createViewModelFactory(noinline viewModelBlock: () -> T) =
     ViewModelFactory {
         viewModelBlock()
