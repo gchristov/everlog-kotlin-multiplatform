@@ -1,14 +1,14 @@
 package com.everlog.android.onboarding.data
 
-import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
-import com.everlog.android.template.data.Routine
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.exercise.data.ExerciseLibraryEmptyException
 import com.everlog.android.exercise.data.ExerciseRepository
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject

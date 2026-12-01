@@ -1,24 +1,24 @@
 package com.everlog.android.onboarding
 
-import com.everlog.android.template.data.toDto
 import arrow.core.Either
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
-import com.everlog.android.onboarding.data.RealBuildStarterRoutinesUseCase
-import com.everlog.android.onboarding.data.RealSaveStarterRoutinesUseCase
-import com.everlog.android.onboarding.data.StarterRoutineGenerator
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
 import com.everlog.android.onboarding.Answer
 import com.everlog.android.onboarding.OnboardingQuestions
 import com.everlog.android.onboarding.OnboardingStep
 import com.everlog.android.onboarding.OnboardingViewModel
 import com.everlog.android.onboarding.StarterRoutinesProgress
-import com.everlog.android.template.testfixtures.FakeRoutineRepository
+import com.everlog.android.onboarding.data.RealBuildStarterRoutinesUseCase
+import com.everlog.android.onboarding.data.RealSaveStarterRoutinesUseCase
+import com.everlog.android.onboarding.data.StarterRoutineGenerator
 import com.everlog.android.onboarding.testfixtures.exerciseLibrary
+import com.everlog.android.template.data.toDto
+import com.everlog.android.template.testfixtures.FakeRoutineRepository
 import com.google.common.truth.Truth.assertThat
+import org.junit.Test
 import java.io.IOException
 import java.util.Locale
-import org.junit.Test
 
 /**
  * How the onboarding moves through its steps. OnboardingViewModelAnalyticsTest covers what it logs.

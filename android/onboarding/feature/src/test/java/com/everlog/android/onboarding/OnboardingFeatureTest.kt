@@ -1,8 +1,5 @@
 package com.everlog.android.onboarding
 
-import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
-import com.everlog.android.template.data.Routine
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -24,10 +21,13 @@ import com.everlog.android.onboarding.OnboardingViewModel
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.StarterRoutineGenerator
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.google.common.truth.Truth.assertThat
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test
+import java.io.IOException
 
 /**
  * The onboarding driven as a user would, with the real view-model. The templates are built from the answers as the

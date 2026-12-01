@@ -1,10 +1,10 @@
 package com.everlog.android.onboarding.data
 
-import com.everlog.android.template.data.Routine
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
 import com.everlog.android.template.data.toDto
 import dev.zacsweers.metro.AppScope
