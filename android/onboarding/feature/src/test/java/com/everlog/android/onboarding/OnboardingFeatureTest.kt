@@ -11,7 +11,6 @@ import arrow.core.Either
 import arrow.core.left
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.onboarding.OnboardingAnalytics
@@ -22,10 +21,13 @@ import com.everlog.android.onboarding.OnboardingViewModel
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.StarterRoutineGenerator
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.google.common.truth.Truth.assertThat
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test
+import java.io.IOException
 
 /**
  * The onboarding driven as a user would, with the real view-model. The templates are built from the answers as the
@@ -35,7 +37,7 @@ import org.junit.Test
 class OnboardingFeatureTest : FeatureTest() {
 
     private val settings = RecordingSettings()
-    private val saved = mutableListOf<List<RoutineDto>>()
+    private val saved = mutableListOf<List<Routine>>()
     private var buildFailures = 0
     private var saveFailures = 0
     private var closed = false
@@ -141,7 +143,7 @@ class OnboardingFeatureTest : FeatureTest() {
                     if (buildFailures-- > 0) return IOException("Offline").left()
                     val week = StarterRoutineGenerator.generate(dto.profile)
                     val library = week.routines.flatMap { it.exercises }.map { ExerciseDto(uuid = it.exerciseId, name = it.exerciseId) }
-                    return week.toRoutines(library, dto.createdDate).map { BuildStarterRoutinesUseCase.Result(week, it) }
+                    return week.toRoutines(library, dto.createdDate).map { routines -> BuildStarterRoutinesUseCase.Result(week, routines.map { it.toRoutine(WorkoutBuilderIds()) }) }
                 }
             },
             saveStarterRoutinesUseCase = object : SaveStarterRoutinesUseCase {

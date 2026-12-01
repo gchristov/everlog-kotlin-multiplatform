@@ -3,10 +3,12 @@ package com.everlog.android.onboarding.data
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.exercise.data.ExerciseLibraryEmptyException
 import com.everlog.android.exercise.data.ExerciseRepository
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -28,7 +30,7 @@ interface BuildStarterRoutinesUseCase {
     data class Dto(val profile: StarterProfile, val createdDate: Long)
 
     // The routines are in the same order as the week's
-    data class Result(val week: StarterWeek, val routines: List<RoutineDto>)
+    data class Result(val week: StarterWeek, val routines: List<Routine>)
 }
 
 @ContributesBinding(AppScope::class)
@@ -45,7 +47,8 @@ class RealBuildStarterRoutinesUseCase(
             val week = StarterRoutineGenerator.generate(dto.profile)
             val library = exerciseRepository.globalExercises().bind()
             ensure(library.isNotEmpty()) { ExerciseLibraryEmptyException() }
-            BuildStarterRoutinesUseCase.Result(week, week.toRoutines(library, dto.createdDate).bind())
+            val ids = WorkoutBuilderIds()
+            BuildStarterRoutinesUseCase.Result(week, week.toRoutines(library, dto.createdDate).bind().map { it.toRoutine(ids) })
         }
     }
 }

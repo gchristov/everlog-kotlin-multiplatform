@@ -131,11 +131,11 @@ private fun RevealRoutines(
                 RoutineCard(
                     routine = routine,
                     // The library's images for the exercises, in the same order
-                    imageUrls = starter.routines.getOrNull(index)?.exerciseGroups.orEmpty().map { group ->
-                        group.exercises.firstOrNull()?.exercise?.imageUrl
+                    imageUrls = starter.routines.getOrNull(index)?.blocks.orEmpty().map { block ->
+                        block.exercises.firstOrNull()?.exercise?.imageUrl
                     },
-                    names = starter.routines.getOrNull(index)?.exerciseGroups.orEmpty().map { group ->
-                        group.exercises.firstOrNull()?.exercise?.name
+                    names = starter.routines.getOrNull(index)?.blocks.orEmpty().map { block ->
+                        block.exercises.firstOrNull()?.exercise?.name
                     },
                     open = index in openRoutines,
                     onToggle = { onRoutineToggle(index) },

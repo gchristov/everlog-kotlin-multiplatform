@@ -3,9 +3,10 @@ package com.everlog.android.onboarding.data
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.toDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -24,7 +25,7 @@ import kotlinx.coroutines.withContext
 interface SaveStarterRoutinesUseCase {
     suspend operator fun invoke(dto: Dto): Either<Throwable, Unit>
 
-    data class Dto(val routines: List<RoutineDto>)
+    data class Dto(val routines: List<Routine>)
 }
 
 @ContributesBinding(AppScope::class)
@@ -39,7 +40,7 @@ class RealSaveStarterRoutinesUseCase(
     ): Either<Throwable, Unit> = withContext(dispatcher) {
         either {
             ensure(dto.routines.isNotEmpty()) { StarterRoutinesEmptyException() }
-            routineRepository.saveRoutines(dto.routines).bind()
+            routineRepository.saveRoutines(dto.routines.map { it.toDto() }).bind()
         }
     }
 }
