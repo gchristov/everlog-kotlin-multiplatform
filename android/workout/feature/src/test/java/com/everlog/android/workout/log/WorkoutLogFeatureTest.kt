@@ -36,8 +36,6 @@ import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.exercise.getExercisesForSetIndex
-import com.everlog.android.common.data.model.exercise.getName
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.data.model.workout.WorkoutDto
@@ -66,6 +64,8 @@ import com.everlog.android.workout.log.WorkoutLogTags
 import com.everlog.android.workout.log.WorkoutLogViewModel
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
+import com.everlog.android.workoutbuilder.data.getName
 import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableTags
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred

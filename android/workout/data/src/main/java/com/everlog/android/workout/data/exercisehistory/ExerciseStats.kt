@@ -1,14 +1,14 @@
 package com.everlog.android.workout.data.exercisehistory
 
-import com.everlog.android.common.data.model.exercise.estimated1RM
-import com.everlog.android.common.data.model.exercise.getBestSet
-import com.everlog.android.common.data.model.exercise.getTotalReps
-import com.everlog.android.common.data.model.exercise.getTotalWeight
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.getWeight
-import com.everlog.android.common.data.model.set.isBetterThan
-import com.everlog.android.common.data.model.set.isWeightEntered
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workout.data.estimated1RM
+import com.everlog.android.workout.data.getBestSet
+import com.everlog.android.workout.data.getTotalReps
+import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workoutbuilder.data.getWeight
+import com.everlog.android.workoutbuilder.data.isBetterThan
+import com.everlog.android.workoutbuilder.data.isWeightEntered
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate

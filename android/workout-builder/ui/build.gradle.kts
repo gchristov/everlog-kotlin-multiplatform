@@ -17,4 +17,5 @@ dependencies {
     api(projects.android.common.navigation)
     // The old routine and workout details screens' exercise summary
     implementation(projects.android.common.mvp)
+    implementation(projects.android.workout.data)
 }

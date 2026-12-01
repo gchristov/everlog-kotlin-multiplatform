@@ -1,5 +1,6 @@
-package com.everlog.android.common.data.model.set
+package com.everlog.android.workoutbuilder.data
 
+import com.everlog.android.common.data.model.set.SetDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

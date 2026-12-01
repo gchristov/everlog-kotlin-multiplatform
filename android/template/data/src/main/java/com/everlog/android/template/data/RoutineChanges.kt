@@ -2,10 +2,10 @@ package com.everlog.android.template.data
 
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.clearPerformedStats
-import com.everlog.android.common.data.model.exercise.convertPerformedStats
-import com.everlog.android.common.data.model.exercise.resolveExercises
-import com.everlog.android.common.data.model.exercise.updateExercise
+import com.everlog.android.workoutbuilder.data.clearPerformedStats
+import com.everlog.android.workoutbuilder.data.convertPerformedStats
+import com.everlog.android.workoutbuilder.data.resolveExercises
+import com.everlog.android.workoutbuilder.data.updateExercise
 
 // Shows the library's or the user's current version of each exercise, so a rename shows
 fun RoutineDto.resolveExercises(exerciseMap: Map<String, ExerciseDto>) {

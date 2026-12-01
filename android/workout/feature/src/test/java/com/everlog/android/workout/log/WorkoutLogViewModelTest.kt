@@ -10,7 +10,6 @@ import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.set.isComplete
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.kotlin.WeightUnit
@@ -39,6 +38,7 @@ import com.everlog.android.workout.log.WorkoutLogSettings
 import com.everlog.android.workout.log.WorkoutLogViewModel
 import com.everlog.android.workout.log.WorkoutTimer
 import com.everlog.android.workout.log.stopped
+import com.everlog.android.workoutbuilder.data.isComplete
 import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.notification.ShownSet

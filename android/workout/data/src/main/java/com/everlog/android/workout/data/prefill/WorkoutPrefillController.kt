@@ -3,15 +3,15 @@ package com.everlog.android.workout.data.prefill
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.exercise.estimated1RM
-import com.everlog.android.common.data.model.exercise.getSetsWithData
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.clearPerformedStats
-import com.everlog.android.common.data.model.set.isWithoutData
 import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.estimated1RM
 import com.everlog.android.workout.data.findExercise
+import com.everlog.android.workout.data.getSetsWithData
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workoutbuilder.data.clearPerformedStats
+import com.everlog.android.workoutbuilder.data.isWithoutData
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
