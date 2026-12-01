@@ -6,19 +6,19 @@ import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter
-import com.everlog.android.common.navigation.ExerciseDetails
 import com.everlog.android.common.navigation.Navigator
-import com.everlog.android.common.navigation.StartWorkout
-import com.everlog.android.common.navigation.TemplateEditor
 import com.everlog.android.common.navigation.openForResult
+import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateAnalytics
 import com.everlog.android.template.data.canBePerformed
+import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.store.DocStoreRoutineLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores
+import com.everlog.android.workout.data.navigation.StartWorkout
+import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 

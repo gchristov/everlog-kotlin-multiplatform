@@ -1,6 +1,5 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.template.data.toDto
 import android.content.Context
 import android.content.Intent
 import androidx.activity.viewModels
@@ -9,13 +8,14 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.SignedInComposeActivity
-import com.everlog.android.common.navigation.ExerciseDetails
-import com.everlog.android.common.navigation.ExercisePicker
 import com.everlog.android.common.navigation.openForResult
+import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateGraph
+import com.everlog.android.template.data.toDto
 import com.everlog.android.template.details.RoutineDetailsActivity
+import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker
 import kotlinx.coroutines.Dispatchers
 
 /**

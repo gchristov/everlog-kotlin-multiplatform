@@ -14,12 +14,12 @@ import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.ExerciseLibrary
 import com.everlog.android.common.navigation.PlanDetails
 import com.everlog.android.common.navigation.StartEmptyWorkout
-import com.everlog.android.common.navigation.StartWorkout
-import com.everlog.android.common.navigation.TemplateDetails
-import com.everlog.android.common.navigation.TemplateEditor
 import com.everlog.android.home.HomeGraph
 import com.everlog.android.home.HomeScreenNames
+import com.everlog.android.template.data.navigation.TemplateDetails
+import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.toDto
+import com.everlog.android.workout.data.navigation.StartWorkout
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
 

@@ -1,11 +1,5 @@
 package com.everlog.android.template.editor
 
-import kotlinx.coroutines.flow.map
-import com.everlog.android.common.kotlin.map
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
-import com.everlog.android.template.data.toRoutine
-import com.everlog.android.template.data.toDto
-import com.everlog.android.template.data.Routine
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -35,11 +29,15 @@ import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
-import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.common.kotlin.map
 import com.everlog.android.exercise.data.model.library.LibraryExercise
+import com.everlog.android.exercise.data.navigation.ExerciseTab
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.session.LoadTemplateUseCase
 import com.everlog.android.template.data.session.SaveTemplateUseCase
 import com.everlog.android.template.data.session.TemplateNotFoundException
+import com.everlog.android.template.data.toDto
+import com.everlog.android.template.data.toRoutine
 import com.everlog.android.template.editor.TemplateEditorAnalytics
 import com.everlog.android.template.editor.TemplateEditorExit
 import com.everlog.android.template.editor.TemplateEditorScreen
@@ -49,11 +47,13 @@ import com.everlog.android.template.editor.opened
 import com.everlog.android.template.editor.timeForAllSets
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import org.junit.Test
 
 /**

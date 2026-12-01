@@ -29,14 +29,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.everlog.android.common.compose.CommonComposeActivity
 import com.everlog.android.common.compose.elements.AppBarScrollBehavior
 import com.everlog.android.common.compose.elements.AppConfirmSheet
-import com.everlog.android.common.compose.elements.AppSheetAction
 import com.everlog.android.common.compose.elements.AppScreen
+import com.everlog.android.common.compose.elements.AppSheetAction
 import com.everlog.android.common.compose.elements.rememberAppBarScrollBehavior
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvvm.createViewModelFactory
-import com.everlog.android.common.navigation.TemplateEditor
 import com.everlog.android.onboarding.R
+import com.everlog.android.template.data.navigation.TemplateEditor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.android.awaitFrame
 

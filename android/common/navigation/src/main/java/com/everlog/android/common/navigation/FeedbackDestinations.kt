@@ -1,7 +1,7 @@
 package com.everlog.android.common.navigation
 
 // Opens the feedback form for [source]. Remote Config may have none, see Navigator.canOpen.
-data class FeedbackForm(val source: FeedbackSource) : Destination
+data class FeedbackForm(val source: FeedbackSource) : CommonDestination
 
 /** Where a feedback form was opened from. [id] is what analytics and the form's `{source}` get. */
 enum class FeedbackSource(val id: String, val form: Form) {

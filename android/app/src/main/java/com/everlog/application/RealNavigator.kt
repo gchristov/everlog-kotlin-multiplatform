@@ -19,13 +19,10 @@ import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.mvp.dialog.DialogBuilder
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.navigation.AppSettingsPrompt
+import com.everlog.android.common.navigation.CommonDestination
 import com.everlog.android.common.navigation.DesignSystem
 import com.everlog.android.common.navigation.Destination
-import com.everlog.android.common.navigation.ExerciseDetails
-import com.everlog.android.common.navigation.ExerciseGroupsEditor
 import com.everlog.android.common.navigation.ExerciseLibrary
-import com.everlog.android.common.navigation.ExercisePicker
-import com.everlog.android.common.navigation.ExerciseTab
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
 import com.everlog.android.common.navigation.Home
@@ -40,22 +37,15 @@ import com.everlog.android.common.navigation.PrivacyPolicy
 import com.everlog.android.common.navigation.ProBuy
 import com.everlog.android.common.navigation.ProBuyOrManage
 import com.everlog.android.common.navigation.ProCongratulations
-import com.everlog.android.common.navigation.RatePrompt
 import com.everlog.android.common.navigation.ResultDestination
-import com.everlog.android.common.navigation.ResumeWorkout
 import com.everlog.android.common.navigation.SetSuggestions
-import com.everlog.android.common.navigation.SetTypePicker
 import com.everlog.android.common.navigation.ShareApp
-import com.everlog.android.common.navigation.ShareWorkout
 import com.everlog.android.common.navigation.StartEmptyWorkout
-import com.everlog.android.common.navigation.StartWorkout
-import com.everlog.android.common.navigation.StartWorkoutConfirmation
-import com.everlog.android.common.navigation.TemplateDetails
-import com.everlog.android.common.navigation.TemplateEditor
-import com.everlog.android.common.navigation.TemplatePicker
 import com.everlog.android.common.navigation.Terms
 import com.everlog.android.common.navigation.WebLink
-import com.everlog.android.common.navigation.WorkoutDetails
+import com.everlog.android.exercise.data.navigation.ExerciseDestination
+import com.everlog.android.exercise.data.navigation.ExerciseDetails
+import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.exercise.page.ExercisePageActivity
 import com.everlog.android.exercise.page.ExercisePageTab
 import com.everlog.android.exercise.picker.ExercisePickerActivity
@@ -67,19 +57,34 @@ import com.everlog.android.plan.details.PlanDetailsActivity
 import com.everlog.android.pro.ProActivity
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.showcase.DesignSystemActivity
+import com.everlog.android.template.data.navigation.TemplateDestination
+import com.everlog.android.template.data.navigation.TemplateDetails
+import com.everlog.android.template.data.navigation.TemplateEditor
+import com.everlog.android.template.data.navigation.TemplatePicker
 import com.everlog.android.template.details.RoutineDetailsActivity
 import com.everlog.android.template.editor.TemplateEditorActivity
 import com.everlog.android.template.perform.PerformRoutineActivity
 import com.everlog.android.template.picker.RoutinePickerActivity
 import com.everlog.android.template.settype.SetTypePickerActivity
 import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.data.navigation.RatePrompt
+import com.everlog.android.workout.data.navigation.ResumeWorkout
+import com.everlog.android.workout.data.navigation.ShareWorkout
+import com.everlog.android.workout.data.navigation.StartWorkout
+import com.everlog.android.workout.data.navigation.StartWorkoutConfirmation
+import com.everlog.android.workout.data.navigation.WorkoutDestination
+import com.everlog.android.workout.data.navigation.WorkoutDetails
 import com.everlog.android.workout.data.newEmptyWorkoutRoutine
 import com.everlog.android.workout.data.newWorkoutFromRoutine
 import com.everlog.android.workout.details.WorkoutDetailsActivity
 import com.everlog.android.workout.log.WorkoutLogActivity
 import com.everlog.android.workout.setsuggestions.SetSuggestionsActivity
-import com.everlog.constants.AppRequestCodes
+import com.everlog.android.workoutbuilder.data.navigation.ExerciseGroupsEditor
+import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker
+import com.everlog.android.workoutbuilder.data.navigation.SetTypePicker
+import com.everlog.android.workoutbuilder.data.navigation.WorkoutBuilderDestination
 import com.everlog.constants.AppConstants
+import com.everlog.constants.AppRequestCodes
 import com.everlog.managers.RemoteConfigManager
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
@@ -103,7 +108,28 @@ class RealNavigator(
 
     override fun open(context: Context, destination: Destination) {
         when (destination) {
-            is ResultDestination<*> -> context.startActivity(intent(context, destination))
+            is CommonDestination -> openCommon(context, destination)
+            is ExerciseDestination -> openExercise(context, destination)
+            is WorkoutBuilderDestination -> context.startActivity(workoutBuilderIntent(context, destination))
+            is TemplateDestination -> context.startActivity(templateIntent(context, destination))
+            is WorkoutDestination -> openWorkout(context, destination)
+            else -> error("RealNavigator doesn't open ${destination::class.simpleName}'s family of destinations yet")
+        }
+    }
+
+    override fun canOpen(destination: Destination): Boolean = when (destination) {
+        is FeedbackForm -> RemoteConfigManager.manager.feedbackFormUrl(destination.source) != null
+        else -> true
+    }
+
+    override fun intent(context: Context, destination: ResultDestination<*>): Intent = when (destination) {
+        is WorkoutBuilderDestination -> workoutBuilderIntent(context, destination)
+        is TemplateDestination -> templateIntent(context, destination)
+        else -> error("RealNavigator doesn't open ${destination::class.simpleName}'s family of destinations for a result yet")
+    }
+
+    private fun openCommon(context: Context, destination: CommonDestination) {
+        when (destination) {
             Home -> replaceScreen(context, Intent(context, HomeActivity::class.java))
             Login -> replaceScreen(context, Intent(context, LoginActivity::class.java))
             // The splash screen reads onboarding's result to know whether it was finished
@@ -113,9 +139,7 @@ class RealNavigator(
             PlayStoreListing -> openPlayStoreListing(context)
             is WebLink -> openUrl(context, destination.url)
             ShareApp -> shareApp(context)
-            is ShareWorkout -> shareWorkout(context as Activity, destination.workout, userSettings.weightUnit())
             is AppSettingsPrompt -> promptForAppSettings(context, destination.rationale)
-            is RatePrompt -> requestRatePrompt(context, RatePromptTrigger.WorkoutCompleted(destination.workout), destination.delayMillis)
             is FeedbackForm -> openFeedbackForm(context, destination.source)
             SetSuggestions -> context.startActivity(SetSuggestionsActivity.launchIntent(context))
             DesignSystem -> context.startActivity(Intent(context, DesignSystemActivity::class.java))
@@ -126,6 +150,12 @@ class RealNavigator(
             PlanCongratulations -> openCongratulations(context, CongratulateActivity.Type.PLAN_FINISH)
             NewPlan -> context.startActivity(CreatePlanActivity.launchIntent(context, null))
             ExerciseLibrary -> context.startActivity(ExercisePickerActivity.launchIntent(context, false))
+            StartEmptyWorkout -> startWorkout(context, newEmptyWorkoutRoutine(), fromRoutine = false, fromPlan = false)
+        }
+    }
+
+    private fun openExercise(context: Context, destination: ExerciseDestination) {
+        when (destination) {
             is ExerciseDetails -> context.startActivity(
                 ExercisePageActivity.launchIntent(
                     context,
@@ -136,9 +166,28 @@ class RealNavigator(
                     },
                 ),
             )
-            is TemplateDetails -> context.startActivity(RoutineDetailsActivity.launchIntent(context, destination.routine, destination.viewOnly))
+        }
+    }
+
+    private fun workoutBuilderIntent(context: Context, destination: WorkoutBuilderDestination): Intent = when (destination) {
+        ExercisePicker -> ExercisePickerActivity.launchIntent(context, true)
+        is SetTypePicker -> Intent(context, SetTypePickerActivity::class.java)
+            .putExtra(AppConstants.EXTRA_NUMBER_OF_ITEMS, destination.exerciseCount)
+        is ExerciseGroupsEditor -> DefaultCreateExerciseGroupsActivity.launchIntent(
+            context,
+            DefaultCreateExerciseGroupsActivity.Companion.Properties().groups(destination.groups),
+        )
+    }
+
+    private fun templateIntent(context: Context, destination: TemplateDestination): Intent = when (destination) {
+        is TemplateDetails -> RoutineDetailsActivity.launchIntent(context, destination.routine, destination.viewOnly)
+        TemplatePicker -> Intent(context, RoutinePickerActivity::class.java)
+        is TemplateEditor -> TemplateEditorActivity.launchIntent(context, destination.routine?.uuid, destination.showDetailsOnSuccess)
+    }
+
+    private fun openWorkout(context: Context, destination: WorkoutDestination) {
+        when (destination) {
             is StartWorkout -> startWorkout(context, destination.routine, fromRoutine = true, fromPlan = destination.fromPlan)
-            StartEmptyWorkout -> startWorkout(context, newEmptyWorkoutRoutine(), fromRoutine = false, fromPlan = false)
             is ResumeWorkout -> openWorkout(context, destination.workout, fromPlan = null)
             is StartWorkoutConfirmation -> context.startActivity(
                 Intent(context, PerformRoutineActivity::class.java)
@@ -151,24 +200,9 @@ class RealNavigator(
                     .putExtra(WorkoutExtras.JUST_FINISHED, destination.justFinished)
                     .putExtra(WorkoutExtras.FROM_PLAN, destination.fromPlan),
             )
+            is ShareWorkout -> shareWorkout(context as Activity, destination.workout, userSettings.weightUnit())
+            is RatePrompt -> requestRatePrompt(context, RatePromptTrigger.WorkoutCompleted(destination.workout), destination.delayMillis)
         }
-    }
-
-    override fun canOpen(destination: Destination): Boolean = when (destination) {
-        is FeedbackForm -> RemoteConfigManager.manager.feedbackFormUrl(destination.source) != null
-        else -> true
-    }
-
-    override fun intent(context: Context, destination: ResultDestination<*>): Intent = when (destination) {
-        ExercisePicker -> ExercisePickerActivity.launchIntent(context, true)
-        is SetTypePicker -> Intent(context, SetTypePickerActivity::class.java)
-            .putExtra(AppConstants.EXTRA_NUMBER_OF_ITEMS, destination.exerciseCount)
-        TemplatePicker -> Intent(context, RoutinePickerActivity::class.java)
-        is TemplateEditor -> TemplateEditorActivity.launchIntent(context, destination.routine?.uuid, destination.showDetailsOnSuccess)
-        is ExerciseGroupsEditor -> DefaultCreateExerciseGroupsActivity.launchIntent(
-            context,
-            DefaultCreateExerciseGroupsActivity.Companion.Properties().groups(destination.groups),
-        )
     }
 
     // Home and login start the app's flow again, so the screen that opened them closes

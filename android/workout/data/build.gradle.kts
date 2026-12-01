@@ -7,6 +7,8 @@ android {
 }
 
 dependencies {
+    // The destinations that open its screens, which other features use
+    api(projects.android.common.navigation)
     implementation(projects.android.datasync)
     implementation(projects.android.auth.data)
     implementation(projects.android.settings.data)

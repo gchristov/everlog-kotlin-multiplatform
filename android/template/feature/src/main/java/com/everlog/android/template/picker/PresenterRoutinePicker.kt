@@ -8,19 +8,19 @@ import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Navigator
-import com.everlog.android.common.navigation.TemplateEditor
 import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateRequestCodes
 import com.everlog.android.template.data.canBePerformed
+import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.store.ColStoreRoutinesLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.template.picker.RoutinePickerAdapter
-import java.util.*
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import rx.Observable
+import java.util.*
 
 class PresenterRoutinePicker(
     private val navigator: Navigator,

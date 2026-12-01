@@ -46,7 +46,8 @@ import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.setTypeTitle
-import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.exercise.data.navigation.ExerciseTab
+import com.everlog.android.template.R
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
@@ -57,7 +58,6 @@ import com.everlog.android.workoutbuilder.ui.exercisetable.GroupThumbnailSizes
 import com.everlog.android.workoutbuilder.ui.exercisetable.InsetDeleteButton
 import com.everlog.android.workoutbuilder.ui.exercisetable.countField
 import com.everlog.android.workoutbuilder.ui.exercisetable.typedSeconds
-import com.everlog.android.template.R
 
 private object ExerciseSizes {
     val ThumbnailCorner = 12.dp

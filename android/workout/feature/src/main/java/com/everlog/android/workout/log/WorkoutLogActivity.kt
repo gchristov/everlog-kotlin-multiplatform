@@ -18,18 +18,18 @@ import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.MvpBroadcasts
 import com.everlog.android.common.mvp.activity.SignedInComposeActivity
 import com.everlog.android.common.navigation.AppSettingsPrompt
-import com.everlog.android.common.navigation.ExerciseDetails
-import com.everlog.android.common.navigation.ExercisePicker
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
 import com.everlog.android.common.navigation.SetSuggestions
-import com.everlog.android.common.navigation.WorkoutDetails
 import com.everlog.android.common.navigation.launcher
 import com.everlog.android.common.navigation.openForResult
+import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.workout.R
 import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.WorkoutGraph
+import com.everlog.android.workout.data.navigation.WorkoutDetails
 import com.everlog.android.workout.data.prefill.RealWorkoutSetPrefill
+import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker
 import kotlinx.coroutines.Dispatchers
 
 class WorkoutLogActivity : SignedInComposeActivity() {

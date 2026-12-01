@@ -17,11 +17,11 @@ import com.everlog.constants.AppConstants
 import com.everlog.managers.analytics.AnalyticsManager
 // import icepick.State
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.common.navigation.ExerciseDetails
-import com.everlog.android.common.navigation.ExercisePicker
-import com.everlog.android.common.navigation.ExerciseTab
+import com.everlog.android.exercise.data.navigation.ExerciseDetails
+import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker
+import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.common.navigation.Navigator
-import com.everlog.android.common.navigation.SetTypePicker
+import com.everlog.android.workoutbuilder.data.navigation.SetTypePicker
 import com.everlog.android.common.navigation.openForResult
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateAdapter
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateHeaderAdapter
