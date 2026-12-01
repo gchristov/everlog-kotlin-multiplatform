@@ -4,6 +4,7 @@ import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.set.isRepsEntered
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import org.apache.commons.lang3.SerializationUtils
 
@@ -66,7 +67,7 @@ fun SetDto.toBuilderSet(): WorkoutSet {
         reps = getReps().takeIf { it > 0 },
         timeSeconds = time,
         // Older app versions saved a missing weight as -1
-        weightKg = getWeightKg()?.takeIf { it > 0 },
+        weightKg = weight?.takeIf { it > 0 },
         requiredReps = getRequiredReps().takeIf { it > 0 },
         requiredTimeSeconds = requiredTime,
         startedDate = getStartedDate().takeIf { it > 0 },

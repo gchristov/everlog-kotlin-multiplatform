@@ -10,6 +10,7 @@ import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.set.isComplete
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.kotlin.WeightUnit
@@ -1005,7 +1006,7 @@ class WorkoutLogViewModelTest {
         assertThat(viewModel.set(0, 0).isSuggested(ValueField.Weight)).isTrue()
         // Typed over, so it stays
         assertThat(viewModel.set(0, 1).weightKg).isEqualTo(65f)
-        assertThat(store.ongoing?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.getWeightKg()).isEqualTo(72f)
+        assertThat(store.ongoing?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.weight).isEqualTo(72f)
     }
 
     @Test
@@ -1571,14 +1572,14 @@ class WorkoutLogViewModelTest {
 
         override fun fill(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet {
             val last = source.lastSession?.exercise?.sets?.getOrNull(index) ?: return set
-            val weighed = if (set.weightKg == null) set.copy(weightKg = goalWeightKg ?: last.getWeightKg()) else set
+            val weighed = if (set.weightKg == null) set.copy(weightKg = goalWeightKg ?: last.weight) else set
             val empty = set.reps == null && set.timeSeconds == null && set.requiredReps == null && set.requiredTimeSeconds == null
             return if (empty) weighed.copy(reps = last.getReps()) else weighed
         }
 
         override fun fillAdded(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet {
             val last = source.lastSession?.exercise?.sets?.getOrNull(index) ?: return set
-            return set.copy(weightKg = last.getWeightKg(), reps = last.getReps())
+            return set.copy(weightKg = last.weight, reps = last.getReps())
         }
     }
 
