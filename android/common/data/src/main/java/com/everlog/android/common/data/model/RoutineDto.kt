@@ -2,6 +2,12 @@ package com.everlog.android.common.data.model
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.clearPerformedStats
+import com.everlog.android.common.data.model.exercise.convertPerformedStats
+import com.everlog.android.common.data.model.exercise.getExerciseUuids
+import com.everlog.android.common.data.model.exercise.getTotalSetsCount
+import com.everlog.android.common.data.model.exercise.resolveExercises
+import com.everlog.android.common.data.model.exercise.updateExercise
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.kotlin.timeOfDayMessage
 import java.io.Serializable

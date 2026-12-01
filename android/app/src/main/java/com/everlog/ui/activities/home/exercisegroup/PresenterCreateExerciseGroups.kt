@@ -25,6 +25,11 @@ import com.everlog.android.common.navigation.SetTypePicker
 import com.everlog.android.common.navigation.openForResult
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateAdapter
 import com.everlog.ui.adapters.exercise.group.ExerciseGroupCreateHeaderAdapter
+import com.everlog.ui.adapters.exercise.group.changeSetType
+import com.everlog.ui.adapters.exercise.group.ensureEqualSets
+import com.everlog.ui.adapters.exercise.group.getCommonExerciseTime
+import com.everlog.ui.adapters.exercise.group.isWithOnlyOneExercise
+import com.everlog.ui.adapters.exercise.group.setCommonSettings
 import com.everlog.ui.adapters.items.ExerciseGroupCreateHeader
 import com.everlog.ui.dialog.AppDialogs
 

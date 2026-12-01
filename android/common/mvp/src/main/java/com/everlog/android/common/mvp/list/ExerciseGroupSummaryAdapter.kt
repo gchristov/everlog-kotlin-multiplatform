@@ -13,6 +13,11 @@ import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.getName
+import com.everlog.android.common.data.model.exercise.getSetType
+import com.everlog.android.common.data.model.exercise.getTotalReps
+import com.everlog.android.common.data.model.exercise.getTotalTimeSeconds
+import com.everlog.android.common.data.model.exercise.getTotalWeight
 import com.everlog.android.common.mvp.R
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto

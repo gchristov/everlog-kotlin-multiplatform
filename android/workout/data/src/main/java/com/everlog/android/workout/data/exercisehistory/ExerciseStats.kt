@@ -1,6 +1,9 @@
 package com.everlog.android.workout.data.exercisehistory
 
 import com.everlog.android.common.data.model.exercise.estimated1RM
+import com.everlog.android.common.data.model.exercise.getBestSet
+import com.everlog.android.common.data.model.exercise.getTotalReps
+import com.everlog.android.common.data.model.exercise.getTotalWeight
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.getWeight
 import com.everlog.android.common.data.model.set.isBetterThan

@@ -2,6 +2,7 @@ package com.everlog.android.workout.data.prefill
 
 import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.exercise.getName
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.getWeight
 import com.everlog.android.common.data.model.workout.WorkoutDto

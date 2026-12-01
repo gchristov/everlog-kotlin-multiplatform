@@ -2,6 +2,7 @@ package com.everlog.android.workout.data.exercisehistory
 
 import arrow.core.Either
 import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.getSetsWithData
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.loggedSet

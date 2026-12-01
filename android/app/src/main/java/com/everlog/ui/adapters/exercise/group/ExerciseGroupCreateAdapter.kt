@@ -1,5 +1,9 @@
 package com.everlog.ui.adapters.exercise.group
 
+import com.everlog.android.common.data.model.exercise.getExercisesForSetIndex
+import com.everlog.android.common.data.model.exercise.getName
+import com.everlog.android.common.data.model.exercise.getSetType
+import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.getWeight
 import com.everlog.android.common.data.model.set.isComplete

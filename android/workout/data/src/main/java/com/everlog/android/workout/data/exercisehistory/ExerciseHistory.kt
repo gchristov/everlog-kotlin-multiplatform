@@ -1,6 +1,7 @@
 package com.everlog.android.workout.data.exercisehistory
 
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.exercise.getSetsWithData
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import kotlinx.coroutines.flow.Flow
