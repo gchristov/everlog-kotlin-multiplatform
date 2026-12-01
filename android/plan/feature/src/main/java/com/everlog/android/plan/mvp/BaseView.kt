@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.view
+package com.everlog.android.plan.mvp
 
 import android.content.Context
 import android.util.AttributeSet

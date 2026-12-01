@@ -1,4 +1,4 @@
-package com.imagepick.share;
+package com.everlog.ui.share;
 
 import android.graphics.Bitmap;
 

@@ -5,9 +5,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.fragment.BaseFragment
-import com.everlog.android.common.mvp.fragment.BaseFragmentMvpView
-import com.everlog.android.common.mvp.fragment.BaseFragmentPresenter
+import com.everlog.android.plan.mvp.BaseFragment
+import com.everlog.android.plan.mvp.BaseFragmentMvpView
+import com.everlog.android.plan.mvp.BaseFragmentPresenter
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.R
 import com.everlog.android.plan.data.model.PlanDto

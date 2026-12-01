@@ -1,11 +1,11 @@
-package com.everlog.android.common.mvp.view
+package com.everlog.android.pro
 
 import android.content.Context
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.widget.LinearLayout
-import com.everlog.android.common.mvp.databinding.ViewBadgeProBinding
+import com.everlog.android.pro.databinding.ViewBadgeProBinding
 import com.everlog.android.common.design.R as DesignR
 
 class ProBadge : LinearLayout {

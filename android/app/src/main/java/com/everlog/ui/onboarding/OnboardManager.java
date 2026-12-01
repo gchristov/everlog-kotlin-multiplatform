@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.onboarding;
+package com.everlog.ui.onboarding;
 
 import com.everlog.android.common.persistence.PreferencesManager;
 

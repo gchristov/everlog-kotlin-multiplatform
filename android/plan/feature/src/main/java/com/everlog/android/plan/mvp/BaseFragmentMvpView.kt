@@ -1,4 +1,4 @@
-package com.everlog.android.common.mvp.fragment
+package com.everlog.android.plan.mvp
 
 import androidx.fragment.app.FragmentActivity
 import com.everlog.android.common.mvp.BaseMvpView

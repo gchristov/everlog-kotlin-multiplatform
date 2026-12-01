@@ -1,7 +1,7 @@
 package com.everlog.android.plan.create
 
 import com.everlog.android.common.kotlin.Utils
-import com.everlog.android.common.mvp.view.BaseViewPresenter
+import com.everlog.android.plan.mvp.BaseViewPresenter
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.ProBuy
 
