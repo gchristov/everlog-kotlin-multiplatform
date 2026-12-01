@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.Routine
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
@@ -76,7 +76,7 @@ class WorkoutsTabViewModel(
         return start
     }
 
-    fun onTemplateStart(template: RoutineDto): WorkoutsTabStart {
+    fun onTemplateStart(template: Routine): WorkoutsTabStart {
         val card = state.value.card
         val suggested = card is WorkoutsTabCard.Suggested && card.template.uuid == template.uuid
         analytics.workoutsTabStarted(FromTemplate, card?.kind, suggested)

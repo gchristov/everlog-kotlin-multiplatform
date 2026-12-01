@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.Routine
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.PlanWithRoutines
 import com.everlog.android.plan.data.currentWeek
@@ -17,7 +17,7 @@ fun workoutsTabPlans(plans: List<PlanWithRoutines>, ongoing: PlanDto?): Pair<Wor
     return active to plans.map { it.plan }.filter { it.uuid != ongoing?.uuid }.map { it.toPlan() }
 }
 
-fun workoutsTabTemplates(templates: List<RoutineDto>, ongoing: PlanDto?): List<WorkoutsTabTemplate> {
+fun workoutsTabTemplates(templates: List<Routine>, ongoing: PlanDto?): List<WorkoutsTabTemplate> {
     val inPlan = ongoing?.getRoutinesToResolve().orEmpty()
     return templates.map { WorkoutsTabTemplate(it, inPlan = it.uuid in inPlan) }
 }

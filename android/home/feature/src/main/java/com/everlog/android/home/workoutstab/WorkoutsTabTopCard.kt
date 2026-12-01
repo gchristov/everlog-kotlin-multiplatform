@@ -1,5 +1,6 @@
 package com.everlog.android.home.workoutstab
 
+import com.everlog.android.template.data.Routine
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -24,7 +25,6 @@ import com.everlog.android.common.compose.elements.AppHighlightAction
 import com.everlog.android.common.compose.elements.AppHighlightCard
 import com.everlog.android.common.compose.elements.AppThumbnailStack
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.home.R
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
 import org.threeten.bp.LocalDate
@@ -34,7 +34,7 @@ import org.threeten.bp.LocalDate
 internal fun WorkoutsTabTopCard(
     card: WorkoutsTabCard?,
     onStart: () -> Unit,
-    onDetails: (RoutineDto) -> Unit,
+    onDetails: (Routine) -> Unit,
     onNewTemplate: () -> Unit,
     onStartEmpty: () -> Unit,
     modifier: Modifier = Modifier,
@@ -51,7 +51,7 @@ internal fun WorkoutsTabTopCard(
 private fun TopCard(
     card: WorkoutsTabCard,
     onStart: () -> Unit,
-    onDetails: (RoutineDto) -> Unit,
+    onDetails: (Routine) -> Unit,
     onNewTemplate: () -> Unit,
     onStartEmpty: () -> Unit,
     modifier: Modifier,
@@ -98,8 +98,8 @@ private fun TopCard(
 }
 
 @Composable
-private fun Peek(routine: RoutineDto) {
-    AppThumbnailStack(imageUrls = routine.exerciseGroups.flatMap { it.exercises }.take(PeekCount).map { it.exercise?.imageUrl })
+private fun Peek(routine: Routine) {
+    AppThumbnailStack(imageUrls = routine.blocks.flatMap { it.exercises }.take(PeekCount).map { it.exercise?.imageUrl })
 }
 
 // Without templates: two made-up ones, faded, to show what saved templates look like

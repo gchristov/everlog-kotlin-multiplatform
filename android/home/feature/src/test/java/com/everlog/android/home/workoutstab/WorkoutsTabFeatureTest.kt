@@ -148,7 +148,7 @@ class WorkoutsTabFeatureTest : FeatureTest() {
         show(templates = null, history = null)
         compose.onNodeWithText("Your templates").assertDoesNotExist()
 
-        lists.lists.value = Load.Ready(WorkoutsTabLists(listOf(push), emptyList()))
+        lists.lists.value = Load.Ready(WorkoutsTabLists(listOf(push.domain()), emptyList()))
 
         waitUntil(WaitMillis) { shows("Your templates") }
     }
@@ -160,7 +160,7 @@ class WorkoutsTabFeatureTest : FeatureTest() {
 
         waitUntil(WaitMillis) { shows("Couldn't load your templates") }
         compose.onNodeWithTag(WorkoutsTabTags.Retry).performClick()
-        lists.lists.value = Load.Ready(WorkoutsTabLists(listOf(push), emptyList()))
+        lists.lists.value = Load.Ready(WorkoutsTabLists(listOf(push.domain()), emptyList()))
 
         waitUntil(WaitMillis) { shows("Push day") }
         assertThat(lists.reads).isEqualTo(2)
@@ -192,7 +192,7 @@ class WorkoutsTabFeatureTest : FeatureTest() {
         history: TemplateHistory?,
         plans: List<PlanDto> = emptyList(),
     ) {
-        templates?.let { lists.lists.value = Load.Ready(WorkoutsTabLists(it, plans.map { plan -> PlanWithRoutines(plan, emptyMap()) }, exercises = 229)) }
+        templates?.let { lists.lists.value = Load.Ready(WorkoutsTabLists(it.map { t -> t.domain() }, plans.map { plan -> PlanWithRoutines(plan, emptyMap()) }, exercises = 229)) }
         history?.let { recent.history.value = Load.Ready(it) }
         viewModel = WorkoutsTabViewModel(Dispatchers.Main, lists, recent, planProgress, analytics) { LocalDate.of(2026, 11, 10) }
         setContent {

@@ -35,7 +35,7 @@ import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.Routine
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.home.R
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
@@ -43,7 +43,7 @@ import com.everlog.android.home.data.workouts.WorkoutsTabCard
 // What the Workouts tab opens, which the fragment wires to the navigator
 class WorkoutsTabActions(
     val showExercises: () -> Unit,
-    val showTemplate: (RoutineDto) -> Unit,
+    val showTemplate: (Routine) -> Unit,
     val start: (WorkoutsTabStart) -> Unit,
     val startEmpty: () -> Unit,
     val newTemplate: () -> Unit,
@@ -72,7 +72,7 @@ internal fun WorkoutsTabContent(
     bottomPadding: Dp,
     onToggle: (String) -> Unit,
     onCardStart: () -> Unit,
-    onTemplateStart: (RoutineDto) -> Unit,
+    onTemplateStart: (Routine) -> Unit,
     onRetry: () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
@@ -110,7 +110,7 @@ private fun Lists(
     state: WorkoutsTabState,
     actions: WorkoutsTabActions,
     onToggle: (String) -> Unit,
-    onTemplateStart: (RoutineDto) -> Unit,
+    onTemplateStart: (Routine) -> Unit,
     margin: Modifier,
 ) {
     Section(
