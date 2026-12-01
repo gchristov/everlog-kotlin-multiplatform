@@ -1,6 +1,6 @@
 package com.everlog.android.workoutbuilder.ui.exercisetable
 
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
@@ -34,7 +34,7 @@ class ExerciseTableRowsTest {
         uuid = null,
         type = null,
         restSeconds = 60,
-        exercises = names.map { WorkoutExercise(it, ELExercise(uuid = it, name = it)) },
+        exercises = names.map { WorkoutExercise(it, ExerciseDto(uuid = it, name = it)) },
         rounds = rounds.mapIndexed { r, sets -> WorkoutRound(id * 10 + r, sets) },
     )
 

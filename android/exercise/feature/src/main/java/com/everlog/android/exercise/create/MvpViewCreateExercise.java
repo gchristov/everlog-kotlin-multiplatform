@@ -1,6 +1,6 @@
 package com.everlog.android.exercise.create;
 
-import com.everlog.android.common.data.model.exercise.ELExercise;
+import com.everlog.android.common.data.model.exercise.ExerciseDto;
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView;
 import com.imagepick.ImagePickerOptions;
 import com.imagepick.ImagePickerResult;
@@ -17,7 +17,7 @@ public interface MvpViewCreateExercise extends BaseActivityMvpView {
 
     Observable<Void> onClickImage();
 
-    ELExercise getItemToEdit();
+    ExerciseDto getItemToEdit();
 
     // For a new exercise, the name it starts with, if any
     String getNameToCreate();
@@ -26,9 +26,9 @@ public interface MvpViewCreateExercise extends BaseActivityMvpView {
 
     int getSelectedCategoryIndex();
 
-    void loadExerciseDetails(ELExercise exercise, int selectedCategoryIndex);
+    void loadExerciseDetails(ExerciseDto exercise, int selectedCategoryIndex);
 
-    void setExerciseImage(ELExercise exercise);
+    void setExerciseImage(ExerciseDto exercise);
 
     Observable<ImagePickerResult> showImagePicker(ImagePickerOptions options);
 }

@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data.prefill
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.workout.data.WorkoutRepository
@@ -17,7 +17,7 @@ import kotlinx.coroutines.withContext
  * from the user's workout history. Exercises never done are left out.
  */
 interface LoadPrefillSourcesUseCase {
-    suspend operator fun invoke(exercises: List<ELExercise>): Either<Throwable, Map<String, PrefillSource>>
+    suspend operator fun invoke(exercises: List<ExerciseDto>): Either<Throwable, Map<String, PrefillSource>>
 }
 
 @ContributesBinding(AppScope::class)
@@ -37,7 +37,7 @@ class RealLoadPrefillSourcesUseCase(
 
     // Usually only the last months. An exercise not done in those reads the rest of the year, which waits for the
     // full history the first time after an install.
-    override suspend operator fun invoke(exercises: List<ELExercise>): Either<Throwable, Map<String, PrefillSource>> {
+    override suspend operator fun invoke(exercises: List<ExerciseDto>): Either<Throwable, Map<String, PrefillSource>> {
         val now = clock()
         return prefillHistory(exercises, now, workoutRepository::workoutsCreatedBetween).map { history ->
             withContext(dispatcher) { WorkoutPrefillController.buildPrefillSources(exercises, history, now, settings.weightUnit()) }

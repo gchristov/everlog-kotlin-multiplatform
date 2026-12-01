@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
 import org.threeten.bp.LocalDate
 
@@ -22,7 +22,7 @@ data class WorkoutsTabState(
     val exampleImages: Map<String, String> = emptyMap(),
 )
 
-data class WorkoutsTabTemplate(val routine: ELRoutine, val inPlan: Boolean) {
+data class WorkoutsTabTemplate(val routine: RoutineDto, val inPlan: Boolean) {
     val uuid: String get() = routine.uuid.orEmpty()
 }
 
@@ -43,4 +43,4 @@ data class WorkoutsTabActivePlan(
 )
 
 // A workout to start from the tab: [fromPlan] counts it as the plan's next day
-data class WorkoutsTabStart(val routine: ELRoutine, val fromPlan: Boolean)
+data class WorkoutsTabStart(val routine: RoutineDto, val fromPlan: Boolean)

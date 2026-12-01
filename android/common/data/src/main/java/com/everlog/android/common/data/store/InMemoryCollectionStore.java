@@ -1,6 +1,6 @@
 package com.everlog.android.common.data.store;
 
-import com.everlog.android.common.data.store.events.ELColStoreItemsLoadedEvent;
+import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent;
 import com.everlog.android.common.kotlin.Utils;
 
 import org.greenrobot.eventbus.EventBus;
@@ -23,7 +23,7 @@ public abstract class InMemoryCollectionStore<T> implements CollectionStore<T> {
     // Loads run one at a time and post in that order, so an older list can't replace a newer one
     private final Object mLoadLock = new Object();
 
-    protected abstract ELColStoreItemsLoadedEvent<T> getCollectionStoreItemLoadedEvent(@Nullable List<T> items,
+    protected abstract ColStoreItemsLoadedEvent<T> getCollectionStoreItemLoadedEvent(@Nullable List<T> items,
                                                                                        @Nullable Throwable error,
                                                                                        boolean fromCache);
 

@@ -1,7 +1,7 @@
 package com.everlog.android.home.screen
 
 import androidx.lifecycle.SavedStateHandle
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.plan.data.PlanProgress
@@ -77,7 +77,7 @@ class HomeViewModel(
     }
 
     // The workout to open again
-    fun onResumeWorkout(): ELWorkout? {
+    fun onResumeWorkout(): WorkoutDto? {
         val prompt = state.value.prompt as? HomePrompt.OngoingWorkout ?: return null
         analytics.ongoingWorkoutPromptCancelled()
         setState { copy(prompt = null) }

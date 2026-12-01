@@ -1,7 +1,7 @@
 package com.everlog.android.workout.testfixtures
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.workout.data.WorkoutHistory
 import com.everlog.android.workout.data.WorkoutHistoryRead
@@ -14,9 +14,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 // Workouts set by the test: [recent] for any number of months, unless [synced] or a month count in [byMonths] has
 // its own, and [history] for the paged read. Each is Loading until the test says otherwise.
 class FakeWorkoutRepository : WorkoutRepository {
-    val recent = MutableStateFlow<Load<List<ELWorkout>>>(Load.Loading)
-    var synced: MutableStateFlow<Load<List<ELWorkout>>>? = null
-    val byMonths = mutableMapOf<Int, MutableStateFlow<Load<List<ELWorkout>>>>()
+    val recent = MutableStateFlow<Load<List<WorkoutDto>>>(Load.Loading)
+    var synced: MutableStateFlow<Load<List<WorkoutDto>>>? = null
+    val byMonths = mutableMapOf<Int, MutableStateFlow<Load<List<WorkoutDto>>>>()
 
     // How many reads of each month count have started, for a retry
     val reads = mutableMapOf<Int, Int>()
@@ -32,14 +32,14 @@ class FakeWorkoutRepository : WorkoutRepository {
         return history
     }
 
-    override fun syncedWorkouts(): Flow<Load<List<ELWorkout>>> = synced ?: recent
+    override fun syncedWorkouts(): Flow<Load<List<WorkoutDto>>> = synced ?: recent
 
-    override fun recentWorkouts(months: Int): Flow<Load<List<ELWorkout>>> {
+    override fun recentWorkouts(months: Int): Flow<Load<List<WorkoutDto>>> {
         reads[months] = (reads[months] ?: 0) + 1
         return byMonths[months] ?: recent
     }
 
-    override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<ELWorkout>> =
+    override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<WorkoutDto>> =
         Either.Right(emptyList())
 
     override suspend fun exerciseLastDone(workouts: Int): Either<Throwable, Map<String, Long>> = Either.Right(emptyMap())

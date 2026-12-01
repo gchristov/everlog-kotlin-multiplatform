@@ -19,11 +19,11 @@ import com.everlog.android.common.kotlin.DateExtKt;
 import com.everlog.android.template.data.store.TemplateStores;
 import com.everlog.android.workout.R;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
-import com.everlog.android.workout.data.store.ELDocStoreWorkoutLoadedEvent;
+import com.everlog.android.workout.data.store.DocStoreWorkoutLoadedEvent;
 import com.everlog.android.workout.data.store.WorkoutStores;
-import com.everlog.android.common.data.model.ELRoutine;
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup;
-import com.everlog.android.common.data.model.workout.ELWorkout;
+import com.everlog.android.common.data.model.RoutineDto;
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto;
+import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.common.kotlin.Utils;
 import com.everlog.android.common.mvp.list.ExerciseGroupSummaryAdapter;
@@ -51,7 +51,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     // dialog covers the screen.
     private static final long RATE_PROMPT_DELAY_MILLIS = 3500;
 
-    private ELWorkout toEdit;
+    private WorkoutDto toEdit;
     private boolean mLoadedItemOnce;
 
     public PresenterWorkoutDetails(UserSettings settings, WorkoutDetailsAnalytics analytics, Navigator navigator, WorkoutStats stats, OngoingPlanRepository ongoingPlan) {
@@ -102,14 +102,14 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        List<ELExerciseGroup> edited = ExerciseGroupsEditor.Companion.result(requestCode, resultCode, data);
+        List<ExerciseGroupDto> edited = ExerciseGroupsEditor.Companion.result(requestCode, resultCode, data);
         if (edited != null) {
             handleEditExercises(edited);
         }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    public void onWorkoutLoaded(ELDocStoreWorkoutLoadedEvent event) {
+    public void onWorkoutLoaded(DocStoreWorkoutLoadedEvent event) {
         if (isAttachedToView()) {
             if (event.getError() != null) {
                 handleError(event.getError());
@@ -171,7 +171,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                 }, throwable -> handleError(throwable)));
     }
 
-    private void observeDeleteConfirm(ELWorkout workout) {
+    private void observeDeleteConfirm(WorkoutDto workout) {
         subscriptions.add(getMvpView().showDestructivePrompt(com.everlog.android.common.design.R.string.delete_title, com.everlog.android.common.design.R.string.delete_prompt, com.everlog.android.common.design.R.string.delete, com.everlog.android.common.design.R.string.cancel)
                 .compose(applyUISchedulers())
                 .subscribe(action -> {
@@ -237,7 +237,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
 
     // Saving
 
-    private void deleteWorkout(ELWorkout workout) {
+    private void deleteWorkout(WorkoutDto workout) {
         WorkoutStores.workoutStore().delete(workout);
         getMvpView().closeScreen();
     }
@@ -264,7 +264,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     private void handleSaveAsRoutine() {
         analytics.savedAsTemplate();
         // Save routine
-        ELRoutine toSave = SerializationUtils.clone(toEdit).getRoutineFromWorkout();
+        RoutineDto toSave = SerializationUtils.clone(toEdit).getRoutineFromWorkout();
         TemplateStores.routineStore().create(toSave, SetOptions.merge());
         // Replace routine for ongoing plan
         ongoingPlan.replaceRoutine(toSave);
@@ -281,10 +281,10 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
 
     private void handleCheckWeeklyGoalComplete() {
         // Fetch all workouts.
-        WorkoutStores.workoutsStore().getItems(new OnStoreItemsListener<ELWorkout>() {
+        WorkoutStores.workoutsStore().getItems(new OnStoreItemsListener<WorkoutDto>() {
 
             @Override
-            public void onItemsLoaded(List<ELWorkout> items, boolean fromCache) {
+            public void onItemsLoaded(List<WorkoutDto> items, boolean fromCache) {
                 stats.workoutsThisWeek(items, workoutsThisWeek -> {
                         if (isAttachedToView()) {
                             if (getMvpView().performingFromPlan()) {
@@ -309,7 +309,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
         });
     }
 
-    private void handleEditExercises(List<ELExerciseGroup> groups) {
+    private void handleEditExercises(List<ExerciseGroupDto> groups) {
         toEdit.setExerciseGroups(groups);
         loadViewData();
         changesMade();
@@ -321,31 +321,31 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
         mAdapter.addDataManager(mDataListManager);
         mAdapter.registerBinders(new WorkoutDetailsStatsAdapter.Binder(settings.weightUnit(), new WorkoutDetailsStatsAdapter.OnWorkoutDetailsStatsListener() {
             @Override
-            public void onClickEditName(ELWorkout workout) {
+            public void onClickEditName(WorkoutDto workout) {
                 analytics.nameModified();
                 observeEditNameConfirm();
             }
 
             @Override
-            public void onClickEditDate(ELWorkout workout) {
+            public void onClickEditDate(WorkoutDto workout) {
                 analytics.dateModified();
                 observeEditDateConfirm();
             }
 
             @Override
-            public void onClickEditNote(ELWorkout workout) {
+            public void onClickEditNote(WorkoutDto workout) {
                 analytics.notesModified();
                 observeEditNoteConfirm();
             }
 
             @Override
-            public void onClickEditExercises(ELWorkout workout) {
+            public void onClickEditExercises(WorkoutDto workout) {
                 analytics.exercisesModified();
                 NavigatorKt.openForResult(navigator, getMvpView().getActivity(), new ExerciseGroupsEditor(workout.getExerciseGroups()));
             }
 
             @Override
-            public void onItemClicked(ELWorkout item, int position) {}
+            public void onItemClicked(WorkoutDto item, int position) {}
         }), new ExerciseGroupSummaryAdapter().build(new ExerciseGroupSummaryAdapter.Builder()
                 .setShowTemplates(false)
                 .setWeightUnit(settings.weightUnit())

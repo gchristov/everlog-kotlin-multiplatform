@@ -20,15 +20,15 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.home.screen.HomeActivity
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.constants.ELConstants
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.constants.AppConstants
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.testutil.E2EAccount
 import com.everlog.android.workout.log.WorkoutLogActivity
@@ -86,7 +86,7 @@ class OngoingWorkoutLaunchTest {
         launchFromLauncher()
 
         val opened = awaitOpened(workoutScreen)
-        assertThat((opened.intent.getSerializableExtra(ELConstants.EXTRA_WORKOUT) as ELWorkout).uuid).isEqualTo(workout.uuid)
+        assertThat((opened.intent.getSerializableExtra(AppConstants.EXTRA_WORKOUT) as WorkoutDto).uuid).isEqualTo(workout.uuid)
         assertThat(home.hits).isEqualTo(1)
         compose.onNodeWithText("Bench press").assertExists()
         compose.waitUntil(TIMEOUT) { workoutNotificationShows() }
@@ -113,7 +113,7 @@ class OngoingWorkoutLaunchTest {
         launchFromLauncher()
 
         val opened = awaitOpened(workoutScreen)
-        assertThat((opened.intent.getSerializableExtra(ELConstants.EXTRA_WORKOUT) as ELWorkout).uuid).isEqualTo(workout.uuid)
+        assertThat((opened.intent.getSerializableExtra(AppConstants.EXTRA_WORKOUT) as WorkoutDto).uuid).isEqualTo(workout.uuid)
         compose.onNodeWithText("Bench press").assertExists()
         assertThat(WorkoutManager.manager.ongoingWorkout()?.getCompletedSetsCount()).isEqualTo(1)
     }
@@ -173,16 +173,16 @@ class OngoingWorkoutLaunchTest {
     private fun workoutNotificationShows(): Boolean =
         context.getSystemService(NotificationManager::class.java).activeNotifications.any { it.packageName == context.packageName }
 
-    private fun workout() = ELWorkout(
+    private fun workout() = WorkoutDto(
         uuid = "e2e-workout-${System.currentTimeMillis()}",
         createdDate = System.currentTimeMillis(),
-        routine = ELRoutine(name = "E2E", exerciseGroups = mutableListOf(
-            ELExerciseGroup(
+        routine = RoutineDto(name = "E2E", exerciseGroups = mutableListOf(
+            ExerciseGroupDto(
                 uuid = "group-e2e-bench",
-                type = ELSetType.SINGLE.name,
-                exercises = mutableListOf(ELRoutineExercise("e2e-bench", ELExercise(uuid = "e2e-bench", name = "Bench press"), mutableListOf(
-                    ELSet(requiredReps = 8, reps = 8, completedDate = System.currentTimeMillis()),
-                    ELSet(requiredReps = 8),
+                type = SetType.SINGLE.name,
+                exercises = mutableListOf(RoutineExerciseDto("e2e-bench", ExerciseDto(uuid = "e2e-bench", name = "Bench press"), mutableListOf(
+                    SetDto(requiredReps = 8, reps = 8, completedDate = System.currentTimeMillis()),
+                    SetDto(requiredReps = 8),
                 ))),
             ),
         )),

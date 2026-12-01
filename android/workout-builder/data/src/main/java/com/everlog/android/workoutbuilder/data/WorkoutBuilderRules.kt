@@ -1,8 +1,8 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.set.SetType
 
 // How the ongoing workout changes, as pure functions on its blocks, so they can be tested without a screen.
 // Sets are done in order: block by block, round by round, exercise by exercise. In a superset or circuit a round
@@ -42,7 +42,7 @@ private fun List<WorkoutBlock>.updateRound(blockId: Long, roundId: Long, transfo
 }
 
 /**
- * Sets one of the set's values. Like ELSet, nothing under 1 counts as a value, so it clears it.
+ * Sets one of the set's values. Like SetDto, nothing under 1 counts as a value, so it clears it.
  *
  * @param value Reps, seconds, or kg for [ValueField.Weight]
  */
@@ -103,7 +103,7 @@ fun List<WorkoutBlock>.completeSet(ref: SetRef, current: SetRef?, now: Long): Co
  */
 fun List<WorkoutBlock>.uncompleteSet(ref: SetRef): List<WorkoutBlock> = updateSet(ref) { it.copy(completedDate = null) }
 
-fun List<WorkoutBlock>.addGroups(groups: List<ELExerciseGroup>, ids: WorkoutBuilderIds): List<WorkoutBlock> = this + groups.map { it.toBuilderBlock(ids) }
+fun List<WorkoutBlock>.addGroups(groups: List<ExerciseGroupDto>, ids: WorkoutBuilderIds): List<WorkoutBlock> = this + groups.map { it.toBuilderBlock(ids) }
 
 /**
  * A new round after the last, with the last round's values and targets, not done. Every exercise gets a set, one
@@ -148,7 +148,7 @@ private fun WorkoutBlock.withoutExercise(index: Int): WorkoutBlock {
     return copy(
         exercises = exercises,
         rounds = rounds.map { round -> round.copy(sets = round.sets.filterIndexed { i, _ -> i != index }) }.filterNot { round -> round.sets.all { it.removed } },
-        type = if (exercises.size == 1) ELSetType.SINGLE.name else type,
+        type = if (exercises.size == 1) SetType.SINGLE.name else type,
     )
 }
 
@@ -180,6 +180,6 @@ fun List<WorkoutBlock>.withRestSeconds(seconds: Int): List<WorkoutBlock> = map {
  * The exercises as they are now, e.g. renamed since the workout started, by uuid. Exercises not in [current] stay as
  * they are, and equal blocks come back when nothing differs.
  */
-fun List<WorkoutBlock>.withExercises(current: Map<String, ELExercise>): List<WorkoutBlock> = map { block ->
+fun List<WorkoutBlock>.withExercises(current: Map<String, ExerciseDto>): List<WorkoutBlock> = map { block ->
     block.copy(exercises = block.exercises.map { item -> current[item.exercise?.uuid]?.let { item.copy(exercise = it) } ?: item })
 }

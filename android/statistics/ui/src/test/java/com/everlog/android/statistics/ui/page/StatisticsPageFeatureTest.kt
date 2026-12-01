@@ -11,7 +11,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.statistics.data.StatisticsPreferences
@@ -35,7 +35,7 @@ class StatisticsPageFeatureTest : FeatureTest() {
 
     private val today = LocalDate.now()
     private val workouts = FakeWorkoutRepository()
-    private val year = MutableStateFlow<Load<List<ELWorkout>>>(Load.Loading).also { workouts.byMonths[12] = it }
+    private val year = MutableStateFlow<Load<List<WorkoutDto>>>(Load.Loading).also { workouts.byMonths[12] = it }
     private val picked = mutableListOf<StatsPeriod>()
     private var feedbackOpened = false
 
@@ -106,9 +106,9 @@ class StatisticsPageFeatureTest : FeatureTest() {
             .performClick()
     }
 
-    private fun finishedToday(): ELWorkout {
+    private fun finishedToday(): WorkoutDto {
         val completed = today.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return ELWorkout(completedDate = completed).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }
     }
 
     private fun show() {

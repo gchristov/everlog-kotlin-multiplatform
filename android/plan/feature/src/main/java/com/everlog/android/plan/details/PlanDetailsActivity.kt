@@ -16,13 +16,13 @@ import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.common.mvp.util.ELGlideModule
-import com.everlog.android.common.mvp.view.tab.ELFragmentPagerAdapter
+import com.everlog.android.common.mvp.util.GlideImages
+import com.everlog.android.common.mvp.view.tab.AppFragmentPagerAdapter
 import com.everlog.android.plan.PlanExtras
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.PlanScreenNames
 import com.everlog.android.plan.R
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.databinding.ActivityPlanDetailsBinding
 import com.everlog.android.plan.details.WeekDaysFragment
 import com.google.android.material.appbar.SubtitleCollapsingToolbarLayout
@@ -37,7 +37,7 @@ class PlanDetailsActivity : BaseActivity(), MvpViewPlanDetails {
 
     companion object {
         @JvmStatic
-        fun launchIntent(context: Context, plan: ELPlan): Intent =
+        fun launchIntent(context: Context, plan: PlanDto): Intent =
             Intent(context, PlanDetailsActivity::class.java).putExtra(PlanExtras.PLAN_UUID, plan.uuid)
 
         fun launchIntent(context: Context, planUuid: String): Intent =
@@ -107,7 +107,7 @@ class PlanDetailsActivity : BaseActivity(), MvpViewPlanDetails {
         toggleShimmerLayout(binding.root.findViewById(R.id.bottomShimmerContainer), show, false, DesignR.color.background_toolbar)
     }
 
-    override fun loadPlanDetails(plan: ELPlan, showStop: Boolean) {
+    override fun loadPlanDetails(plan: PlanDto, showStop: Boolean) {
         binding.root.findViewById<SubtitleCollapsingToolbarLayout>(R.id.toolbar_layout).subtitle = (String.format("%s  •  %s  •  %s", plan.name, resources.getQuantityString(R.plurals.weeks, plan.weeks.size, plan.weeks.size), resources.getQuantityString(DesignR.plurals.days, plan.getDaysCount(), plan.getDaysCount())))
         binding.root.findViewById<ScrollingPagerIndicator>(R.id.indicator).visibility = if (plan.weeks.size > 1) View.VISIBLE else View.GONE
         binding.root.findViewById<Button>(R.id.toggleStartBtn).visibility = View.VISIBLE
@@ -120,7 +120,7 @@ class PlanDetailsActivity : BaseActivity(), MvpViewPlanDetails {
         setPageTitle()
         // Photo
         if (plan.imageUrl != null) {
-            ELGlideModule.loadImage(plan.imageUrl, binding.root.findViewById(R.id.coverImage))
+            GlideImages.loadImage(plan.imageUrl, binding.root.findViewById(R.id.coverImage))
         } else {
             binding.root.findViewById<ImageView>(R.id.coverImage).setImageDrawable(null)
         }
@@ -182,11 +182,11 @@ class PlanDetailsActivity : BaseActivity(), MvpViewPlanDetails {
         binding.root.findViewById<ScrollingPagerIndicator>(R.id.indicator).attachToPager(binding.pager)
     }
 
-    private class WeekPagerAdapter(fragmentManager: FragmentManager) : ELFragmentPagerAdapter(fragmentManager) {
+    private class WeekPagerAdapter(fragmentManager: FragmentManager) : AppFragmentPagerAdapter(fragmentManager) {
 
-        private var mPlan: ELPlan? = null
+        private var mPlan: PlanDto? = null
 
-        fun setPlan(plan: ELPlan) {
+        fun setPlan(plan: PlanDto) {
             mPlan = plan
             val frags = ArrayList<Fragment>()
             for (i in plan.weeks.indices) {

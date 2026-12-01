@@ -1,9 +1,9 @@
 package com.everlog.android.template.data
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
@@ -22,11 +22,11 @@ class ExerciseTemplateCountsTest {
         assertThat(exerciseTemplateCounts(emptyList())).isEmpty()
     }
 
-    private fun routine(uuid: String, vararg exercises: String) = ELRoutine(
+    private fun routine(uuid: String, vararg exercises: String) = RoutineDto(
         uuid = uuid,
         name = uuid,
         exerciseGroups = exercises.mapIndexed { index, exercise ->
-            ELExerciseGroup(uuid = "$uuid-$index", type = "SINGLE", exercises = mutableListOf(ELRoutineExercise("$uuid-$index-item", ELExercise(uuid = exercise, name = exercise), mutableListOf())))
+            ExerciseGroupDto(uuid = "$uuid-$index", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto("$uuid-$index-item", ExerciseDto(uuid = exercise, name = exercise), mutableListOf())))
         }.toMutableList(),
     )
 }

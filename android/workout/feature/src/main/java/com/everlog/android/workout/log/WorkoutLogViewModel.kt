@@ -1,9 +1,9 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
@@ -66,7 +66,7 @@ import timber.log.Timber
  */
 internal class WorkoutLogViewModel(
     dispatcher: CoroutineDispatcher,
-    private val workout: ELWorkout,
+    private val workout: WorkoutDto,
     private val resumed: Boolean,
     private val fromPlan: Boolean,
     private val repository: OngoingWorkoutRepository,
@@ -330,27 +330,27 @@ internal class WorkoutLogViewModel(
     // The notification's buttons. [position] is the set it shows, in the workout it was last sent.
 
     // The main button, which does what the screen's does for the set
-    fun onNotificationMainAction(position: ELWorkoutState) {
+    fun onNotificationMainAction(position: WorkoutState) {
         val ref = setAt(position) ?: return
         finishTyping()
         if (state.value.startsTimer(ref)) startSetTimer(ref, fromNotification = true) else complete(ref, fromNotification = true)
     }
 
-    fun onNotificationWeight(position: ELWorkoutState, direction: Int) {
+    fun onNotificationWeight(position: WorkoutState, direction: Int) {
         setAt(position)?.let { step(CellFocus(it, ValueField.Weight), direction) }
     }
 
-    fun onNotificationReps(position: ELWorkoutState, direction: Int) {
+    fun onNotificationReps(position: WorkoutState, direction: Int) {
         setAt(position)?.let { step(CellFocus(it, ValueField.Reps), direction) }
     }
 
     // While the set's timer runs, the keypad's ± change the timer instead
-    fun onNotificationTime(position: ELWorkoutState, direction: Int) {
+    fun onNotificationTime(position: WorkoutState, direction: Int) {
         val ref = setAt(position) ?: return
         if (state.value.isTiming(ref)) onTimerStep(direction) else step(CellFocus(ref, ValueField.Time), direction)
     }
 
-    fun onNotificationStopTimer(position: ELWorkoutState) {
+    fun onNotificationStopTimer(position: WorkoutState) {
         val ref = setAt(position) ?: return
         if (state.value.isTiming(ref)) endTimer(fromNotification = true)
     }
@@ -359,7 +359,7 @@ internal class WorkoutLogViewModel(
         if (state.value.timer is WorkoutTimer.Rest) endTimer(fromNotification = true)
     }
 
-    private fun setAt(position: ELWorkoutState): SetRef? = workout.setAt(state.value.blocks, position)
+    private fun setAt(position: WorkoutState): SetRef? = workout.setAt(state.value.blocks, position)
 
     private fun type(key: Char) {
         val state = state.value
@@ -492,7 +492,7 @@ internal class WorkoutLogViewModel(
         analytics.restChanged(seconds)
     }
 
-    fun onExercisesPicked(groups: List<ELExerciseGroup>) {
+    fun onExercisesPicked(groups: List<ExerciseGroupDto>) {
         if (groups.isEmpty()) return
         val before = state.value.blocks
         change {
@@ -523,7 +523,7 @@ internal class WorkoutLogViewModel(
         }
     }
 
-    private suspend fun fillFromHistory(blocks: List<WorkoutBlock>, exercises: List<ELExercise>, fill: Boolean) {
+    private suspend fun fillFromHistory(blocks: List<WorkoutBlock>, exercises: List<ExerciseDto>, fill: Boolean) {
         val started = clock()
         val loaded = loadPrefillSources(exercises)
         analytics.historyLoaded(exercises.size, clock() - started, failed = loaded.isLeft())
@@ -656,7 +656,7 @@ internal class WorkoutLogViewModel(
          * The launch intent only has the workout as it was when it started. When it's resumed, or Android rebuilds
          * the screen after the app was killed, the saved copy has everything done since.
          */
-        fun load(launched: ELWorkout, repository: OngoingWorkoutRepository): LoadedWorkout {
+        fun load(launched: WorkoutDto, repository: OngoingWorkoutRepository): LoadedWorkout {
             val saved = repository.savedCopyOf(launched)
             if (saved != null) {
                 saved.clearRemainingTimes()
@@ -668,4 +668,4 @@ internal class WorkoutLogViewModel(
     }
 }
 
-internal data class LoadedWorkout(val workout: ELWorkout, val resumed: Boolean)
+internal data class LoadedWorkout(val workout: WorkoutDto, val resumed: Boolean)

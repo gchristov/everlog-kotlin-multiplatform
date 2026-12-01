@@ -3,7 +3,7 @@ package com.everlog.android.exercise.data
 import android.net.Uri
 import arrow.core.Either
 import com.everlog.android.auth.testfixtures.FakeUserSession
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
@@ -11,7 +11,7 @@ import org.junit.Test
 
 class RealDeleteExerciseUseCaseTest {
 
-    private val exercise = ELExercise(uuid = "own", name = "Landmine press")
+    private val exercise = ExerciseDto(uuid = "own", name = "Landmine press")
     private val repository = FakeExerciseRepository()
     private val images = FakeImageStorage()
 
@@ -45,7 +45,7 @@ class RealDeleteExerciseUseCaseTest {
 
     @Test
     fun `an exercise without a uuid isn't deleted`() {
-        val result = runBlocking { RealDeleteExerciseUseCase(repository, images, FakeUserSession())(ELExercise(name = "No id")) }
+        val result = runBlocking { RealDeleteExerciseUseCase(repository, images, FakeUserSession())(ExerciseDto(name = "No id")) }
 
         assertThat(result.isLeft()).isTrue()
         assertThat(repository.deletedExercises).isEmpty()
@@ -58,9 +58,9 @@ class RealDeleteExerciseUseCaseTest {
 
         override fun resumePendingUploads() = Unit
 
-        override fun uploadExerciseImage(filePath: Uri, exercise: ELExercise, userId: String) = Unit
+        override fun uploadExerciseImage(filePath: Uri, exercise: ExerciseDto, userId: String) = Unit
 
-        override fun deleteExerciseImage(exercise: ELExercise, userId: String) {
+        override fun deleteExerciseImage(exercise: ExerciseDto, userId: String) {
             deleted += exercise.uuid to userId
         }
     }

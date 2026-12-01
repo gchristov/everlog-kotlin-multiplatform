@@ -1,9 +1,9 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ELExerciseHistory
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import timber.log.Timber
 
@@ -12,7 +12,7 @@ abstract class BaseWorkoutPrefillController {
     abstract fun tag(): String
 
     abstract fun prefill(source: PrefillSource,
-                         setToPrefill: ELSet,
+                         setToPrefill: SetDto,
                          setIndex: Int,
                          settings: PrefillSettings)
 
@@ -21,14 +21,14 @@ abstract class BaseWorkoutPrefillController {
                 setIndex + 1, message)
     }
 
-    internal fun printExerciseMessage(workout: ELWorkout,
-                                      exercise: ELRoutineExercise,
+    internal fun printExerciseMessage(workout: WorkoutDto,
+                                      exercise: RoutineExerciseDto,
                                       setIndex: Int, message: String) {
         Timber.tag(tag()).d("[%s] [%s] [%s] [SET %s] %s",
                 workout.getName(), workout.getCompletedDateAsDate(), exercise.getName()?.uppercase(), setIndex + 1, message)
     }
 
-    internal fun buildSetInfo(set: ELSet, weightUnit: WeightUnit): String {
+    internal fun buildSetInfo(set: SetDto, weightUnit: WeightUnit): String {
         return String.format("weight=%.2f, reps=%d, time=%d", set.getWeight(weightUnit), set.getReps(), set.getTimeSeconds())
     }
 
@@ -39,5 +39,5 @@ abstract class BaseWorkoutPrefillController {
      * @param orm the 1RM to target, or 0 if there's no recent set to estimate it from (see BaseStatsController.calculate1RM),
      * in which case the last session's weights are used instead
      */
-    class PrefillSource(val lastSession: ELExerciseHistory?, val orm: Float)
+    class PrefillSource(val lastSession: ExerciseHistoryItem?, val orm: Float)
 }

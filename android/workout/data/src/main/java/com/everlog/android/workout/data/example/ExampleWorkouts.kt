@@ -1,11 +1,11 @@
 package com.everlog.android.workout.data.example
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import java.util.concurrent.TimeUnit
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
@@ -16,7 +16,7 @@ import org.threeten.bp.ZoneId
  * turns through [names] (e.g. Legs, Push, Pull), each with a few exercises of its muscles and weights that slowly go
  * up. The same every time for the same [until], so an example doesn't change as the screen redraws.
  */
-fun exampleWorkouts(until: LocalDate, names: List<String?> = List(Days.size) { null }, zone: ZoneId = ZoneId.systemDefault()): List<ELWorkout> {
+fun exampleWorkouts(until: LocalDate, names: List<String?> = List(Days.size) { null }, zone: ZoneId = ZoneId.systemDefault()): List<WorkoutDto> {
     val days = generateSequence(until.minusYears(1)) { it.plusDays(1) }
         .takeWhile { !it.isAfter(until) }
         .filter { it.dayOfWeek in TrainingDays }
@@ -26,9 +26,9 @@ fun exampleWorkouts(until: LocalDate, names: List<String?> = List(Days.size) { n
         val progress = index.toFloat() / days.size
         val started = day.atTime(18, 0).atZone(zone).toInstant().toEpochMilli()
         val minutes = BaseMinutes + (index * 7) % MinutesSpread
-        ELWorkout(
+        WorkoutDto(
             uuid = "example-$index",
-            routine = ELRoutine(name = names.getOrNull(kind), exerciseGroups = Days[kind].map { it.group(progress) }.toMutableList()),
+            routine = RoutineDto(name = names.getOrNull(kind), exerciseGroups = Days[kind].map { it.group(progress) }.toMutableList()),
             createdDate = started,
             completedDate = started + TimeUnit.MINUTES.toMillis(minutes.toLong()),
         )
@@ -36,10 +36,10 @@ fun exampleWorkouts(until: LocalDate, names: List<String?> = List(Days.size) { n
 }
 
 private class ExampleExercise(val uuid: String, val category: String, val startKg: Float, val gainKg: Float) {
-    fun group(progress: Float): ELExerciseGroup {
+    fun group(progress: Float): ExerciseGroupDto {
         val weight = Math.round((startKg + gainKg * progress) / 2.5f) * 2.5f
-        val sets = MutableList(3) { ELSet(reps = 8, weight = weight) }
-        return ELExerciseGroup(exercises = mutableListOf(ELRoutineExercise(uuid, ELExercise(uuid = uuid, category = category), sets)))
+        val sets = MutableList(3) { SetDto(reps = 8, weight = weight) }
+        return ExerciseGroupDto(exercises = mutableListOf(RoutineExerciseDto(uuid, ExerciseDto(uuid = uuid, category = category), sets)))
     }
 }
 

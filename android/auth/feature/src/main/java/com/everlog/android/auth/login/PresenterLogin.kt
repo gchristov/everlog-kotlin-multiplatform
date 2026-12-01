@@ -8,7 +8,7 @@ import com.everlog.android.auth.AuthRequestCodes
 import com.everlog.android.auth.AuthService
 import com.everlog.android.auth.R
 import com.everlog.android.auth.data.AuthActionListener
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.login.ValidationUtils
 import com.everlog.android.auth.resetpassword.ResetPasswordActivity
 import com.everlog.android.common.design.R as DesignR
@@ -118,7 +118,7 @@ class PresenterLogin(
     private fun handleLoginGoogle() {
         mvpView?.showGoogleLoading(LoginActivity.LoadingState.LOADING)
         auth.loginWithGoogle(mvpView.getActivity()!!, object : AuthActionListener() {
-            override fun onSuccess(user: ELUser, newUser: Boolean) {
+            override fun onSuccess(user: UserDto, newUser: Boolean) {
                 saveOnboardingPending(newUser)
                 if (isAttachedToView) {
                     mvpView?.showGoogleLoading(LoginActivity.LoadingState.DONE)
@@ -145,7 +145,7 @@ class PresenterLogin(
             KeyboardUtils.hideKeyboard(mvpView.getActivity())
             mvpView?.showLoginLoading(LoginActivity.LoadingState.LOADING)
             auth.login(email, password, object : AuthActionListener() {
-                override fun onSuccess(user: ELUser, newUser: Boolean) {
+                override fun onSuccess(user: UserDto, newUser: Boolean) {
                     saveOnboardingPending(newUser)
                     if (isAttachedToView) {
                         mvpView?.showLoginLoading(LoginActivity.LoadingState.DONE)
@@ -168,7 +168,7 @@ class PresenterLogin(
     private fun handleLoginAnonymous() {
         mvpView?.showGetStartedLoading(LoginActivity.LoadingState.LOADING)
         auth.loginAnonymously(object : AuthActionListener() {
-            override fun onSuccess(user: ELUser, newUser: Boolean) {
+            override fun onSuccess(user: UserDto, newUser: Boolean) {
                 saveOnboardingPending(newUser)
                 if (isAttachedToView) {
                     mvpView?.showGetStartedLoading(LoginActivity.LoadingState.DONE)
@@ -199,7 +199,7 @@ class PresenterLogin(
                 KeyboardUtils.hideKeyboard(mvpView.getActivity())
                 mvpView.showRegisterLoading(LoginActivity.LoadingState.LOADING)
                 auth.register(name, email, password, object : AuthActionListener() {
-                    override fun onSuccess(user: ELUser, newUser: Boolean) {
+                    override fun onSuccess(user: UserDto, newUser: Boolean) {
                         saveOnboardingPending(newUser)
                         if (isAttachedToView) {
                             mvpView?.showRegisterLoading(LoginActivity.LoadingState.DONE)

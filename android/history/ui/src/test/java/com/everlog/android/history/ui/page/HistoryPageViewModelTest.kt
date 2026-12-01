@@ -1,7 +1,7 @@
 package com.everlog.android.history.ui.page
 
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.Load
@@ -30,15 +30,15 @@ class HistoryPageViewModelTest {
 
     private fun viewModel() = HistoryPageViewModel(FakeCoroutineDispatcher, workouts, settings, preferences, listOf("Legs", "Push", "Pull")) { today }
 
-    private fun finishedOn(day: LocalDate, hour: Int = 18): ELWorkout {
+    private fun finishedOn(day: LocalDate, hour: Int = 18): WorkoutDto {
         val completed = day.atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return ELWorkout(completedDate = completed).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }
     }
 
     private val newest = finishedOn(today.minusDays(1))
     private val older = finishedOn(today.minusDays(10))
 
-    private fun shown(vararg workouts: ELWorkout, loadingMore: Boolean = false, complete: Boolean = false, failed: Boolean = false) {
+    private fun shown(vararg workouts: WorkoutDto, loadingMore: Boolean = false, complete: Boolean = false, failed: Boolean = false) {
         this.workouts.history.loads.value = Load.Ready(WorkoutHistory(workouts.toList(), loadingMore, complete, failed))
     }
 
@@ -64,7 +64,7 @@ class HistoryPageViewModelTest {
     @Test
     fun `a set edited elsewhere shows in place`() {
         val viewModel = viewModel()
-        val squat = ELExercise(uuid = "squat", name = "Squat")
+        val squat = ExerciseDto(uuid = "squat", name = "Squat")
         val completed = today.minusDays(1).atTime(18, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         shown(workout(completed, squat to listOf(loggedSet(reps = 15, weightKg = 10f))))
 

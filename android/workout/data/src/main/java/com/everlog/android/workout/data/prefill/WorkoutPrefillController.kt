@@ -1,11 +1,11 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseHistory
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.exercise.estimated1RM
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.common.kotlin.WeightUnit
 import timber.log.Timber
@@ -30,7 +30,7 @@ class WorkoutPrefillController {
          *
          * @return what each exercise was prefilled from, by exercise uuid, so sets added later can use it
          */
-        internal fun prefill(exercises: List<ELRoutineExercise>, history: List<ELWorkout>, now: Long, settings: PrefillSettings): Map<String, PrefillSource> {
+        internal fun prefill(exercises: List<RoutineExerciseDto>, history: List<WorkoutDto>, now: Long, settings: PrefillSettings): Map<String, PrefillSource> {
             val sources = buildPrefillSources(exercises.mapNotNull { it.exercise }, history, now, settings.weightUnit)
             applyPrefill(exercises, sources, settings)
             return sources
@@ -39,7 +39,7 @@ class WorkoutPrefillController {
         /**
          * @return what each exercise would be prefilled from, by exercise uuid
          */
-        internal fun buildPrefillSources(exercises: List<ELExercise>, history: List<ELWorkout>, now: Long, weightUnit: WeightUnit): Map<String, PrefillSource> {
+        internal fun buildPrefillSources(exercises: List<ExerciseDto>, history: List<WorkoutDto>, now: Long, weightUnit: WeightUnit): Map<String, PrefillSource> {
             // The store orders by created date, which can differ from when the workout was completed
             val newestFirst = history.sortedByDescending { it.completedDate }
             val sources = HashMap<String, PrefillSource>()
@@ -49,7 +49,7 @@ class WorkoutPrefillController {
             return sources
         }
 
-        internal fun applyPrefill(exercises: List<ELRoutineExercise>, sources: Map<String, PrefillSource>, settings: PrefillSettings) {
+        internal fun applyPrefill(exercises: List<RoutineExerciseDto>, sources: Map<String, PrefillSource>, settings: PrefillSettings) {
             Timber.tag(TAG).d("Starting set prefill")
             exercises.forEach { routineExercise ->
                 val source = sources[routineExercise.exercise?.uuid] ?: return@forEach
@@ -66,7 +66,7 @@ class WorkoutPrefillController {
          *
          * @return true if the set was prefilled
          */
-        fun prefillAddedSet(source: PrefillSource, addedSet: ELSet, setIndex: Int, settings: PrefillSettings): Boolean {
+        fun prefillAddedSet(source: PrefillSource, addedSet: SetDto, setIndex: Int, settings: PrefillSettings): Boolean {
             val historicSet = source.lastSession?.exercise?.sets?.getOrNull(setIndex)
             if (historicSet == null || historicSet.isWithoutData()) {
                 return false
@@ -82,7 +82,7 @@ class WorkoutPrefillController {
 
         // Fills a set's empty values from its exercise's source: the 1RM target for the muscle goal, then its last
         // session's set at the same index. Also used by the Compose workout screen, set by set.
-        internal fun prefillSet(source: PrefillSource, setToPrefill: ELSet, setIndex: Int, settings: PrefillSettings) {
+        internal fun prefillSet(source: PrefillSource, setToPrefill: SetDto, setIndex: Int, settings: PrefillSettings) {
             // 1. Prefill using 1RM
             WorkoutPrefill1RMController().prefill(source, setToPrefill, setIndex, settings)
             // 2. Prefill from history
@@ -95,24 +95,24 @@ class WorkoutPrefillController {
          *
          * @param newestFirst the user's workouts, most recently completed first
          */
-        internal fun buildPrefillSource(exercise: ELExercise,
-                                        newestFirst: List<ELWorkout>,
+        internal fun buildPrefillSource(exercise: ExerciseDto,
+                                        newestFirst: List<WorkoutDto>,
                                         now: Long,
                                         weightUnit: WeightUnit): PrefillSource {
             // Sessions where the exercise was actually logged, newest first
             val sessions = newestFirst
                     .filter { now - it.completedDate <= LAST_SESSION_WINDOW_MILLIS }
-                    .flatMap { workout -> workout.sessionsOf(exercise).map { ELExerciseHistory(it, workout) } }
+                    .flatMap { workout -> workout.sessionsOf(exercise).map { ExerciseHistoryItem(it, workout) } }
             val orm = best1RM(sessions.filter { now - it.workout!!.completedDate <= ORM_WINDOW_MILLIS }, weightUnit)
             return PrefillSource(sessions.firstOrNull(), orm)
         }
 
-        private fun best1RM(sessions: List<ELExerciseHistory>, weightUnit: WeightUnit): Float {
+        private fun best1RM(sessions: List<ExerciseHistoryItem>, weightUnit: WeightUnit): Float {
             return sessions.maxOfOrNull { it.exercise!!.estimated1RM(weightUnit) } ?: 0f
         }
     }
 }
 
 // Where the workout logged the exercise, leaving out the times it was in the workout but never done
-internal fun ELWorkout.sessionsOf(exercise: ELExercise): List<ELRoutineExercise> =
+internal fun WorkoutDto.sessionsOf(exercise: ExerciseDto): List<RoutineExerciseDto> =
         findExercise(exercise).orEmpty().filter { it.getSetsWithData().isNotEmpty() }

@@ -12,45 +12,45 @@ import android.view.animation.RotateAnimation
 import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.everlog.android.common.mvp.util.ViewUtils
-import com.everlog.android.pro.ELProFeature
-import com.everlog.android.pro.ELProQuestion
+import com.everlog.android.pro.ProFeatureItem
+import com.everlog.android.pro.ProQuestion
 import com.everlog.android.pro.R
 import com.everlog.android.pro.databinding.RowProFeatureBinding
 import com.everlog.android.pro.databinding.RowProQuestionBinding
 
 class ProUpgradeAdapter {
 
-    class FeatureBinder : ItemBinder<ELProFeature, FeatureViewHolder>() {
+    class FeatureBinder : ItemBinder<ProFeatureItem, FeatureViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): FeatureViewHolder {
             return FeatureViewHolder(inflater.inflate(R.layout.row_pro_feature, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELProFeature
+            return item is ProFeatureItem
         }
 
-        override fun bind(holder: FeatureViewHolder, item: ELProFeature) {
+        override fun bind(holder: FeatureViewHolder, item: ProFeatureItem) {
             holder.render()
         }
     }
 
-    class QuestionBinder : ItemBinder<ELProQuestion, QuestionViewHolder>() {
+    class QuestionBinder : ItemBinder<ProQuestion, QuestionViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): QuestionViewHolder {
             return QuestionViewHolder(inflater.inflate(R.layout.row_pro_question, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELProQuestion
+            return item is ProQuestion
         }
 
-        override fun bind(holder: QuestionViewHolder, item: ELProQuestion) {
+        override fun bind(holder: QuestionViewHolder, item: ProQuestion) {
             holder.render()
         }
     }
 
-    class FeatureViewHolder(itemView: View) : ItemViewHolder<ELProFeature>(itemView) {
+    class FeatureViewHolder(itemView: View) : ItemViewHolder<ProFeatureItem>(itemView) {
 
         private val binding = RowProFeatureBinding.bind(itemView)
 
@@ -75,7 +75,7 @@ class ProUpgradeAdapter {
         }
     }
 
-    class QuestionViewHolder(itemView: View) : ItemViewHolder<ELProQuestion>(itemView) {
+    class QuestionViewHolder(itemView: View) : ItemViewHolder<ProQuestion>(itemView) {
 
         private val binding = RowProQuestionBinding.bind(itemView)
 

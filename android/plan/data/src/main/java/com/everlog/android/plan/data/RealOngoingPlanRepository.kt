@@ -1,7 +1,7 @@
 package com.everlog.android.plan.data
 
 import android.content.Context
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -14,7 +14,7 @@ class RealOngoingPlanRepository(
     private val planProgress: PlanProgress,
 ) : OngoingPlanRepository {
 
-    override fun replaceRoutine(routine: ELRoutine) = planProgress.updateRoutineForPlan(context, routine)
+    override fun replaceRoutine(routine: RoutineDto) = planProgress.updateRoutineForPlan(context, routine)
 
-    override fun removeRoutine(routine: ELRoutine) = planProgress.deleteRoutineForPlan(context, routine)
+    override fun removeRoutine(routine: RoutineDto) = planProgress.deleteRoutineForPlan(context, routine)
 }

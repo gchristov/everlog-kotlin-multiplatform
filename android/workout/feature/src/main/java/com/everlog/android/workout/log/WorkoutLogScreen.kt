@@ -52,7 +52,7 @@ import com.everlog.android.common.compose.elements.keypad.AppKeypadTimer
 import com.everlog.android.common.compose.elements.keypad.AppKeypadTimerStyle
 import com.everlog.android.common.compose.elements.keypad.AppKeypadToggle
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.UnitUtils
 import com.everlog.android.common.kotlin.WeightUnit
@@ -91,7 +91,7 @@ import kotlinx.coroutines.launch
 internal fun WorkoutLogScreen(
     viewModel: WorkoutLogViewModel,
     onAddExercise: () -> Unit,
-    onOpenExercise: (ELExercise, ExerciseTab) -> Unit,
+    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
     onOpenSetSuggestions: () -> Unit,
     onExit: (WorkoutLogExit) -> Unit,
     // Null when there's no feedback form, which leaves it out of the options
@@ -129,7 +129,7 @@ internal fun WorkoutLogScreen(
             override fun onStartTimer(ref: SetRef) = viewModel.onStartSetTimer(ref)
             override fun onAddSet(blockId: Long) = viewModel.onAddSet(blockId)
             override fun onDeleteSet(ref: SetRef) = viewModel.onDeleteSet(ref)
-            override fun onOpenExercise(exercise: ELExercise, tab: ExerciseTab) = onOpenExercise(exercise, tab)
+            override fun onOpenExercise(exercise: ExerciseDto, tab: ExerciseTab) = onOpenExercise(exercise, tab)
             override fun onDeleteExercise(blockId: Long) = viewModel.onDeleteExercise(blockId)
         }
     }
@@ -335,7 +335,7 @@ private fun EmptyTable(contentPadding: PaddingValues, unit: WeightUnit) {
                 uuid = null,
                 type = null,
                 restSeconds = 0,
-                exercises = listOf(WorkoutExercise(null, ELExercise(name = name))),
+                exercises = listOf(WorkoutExercise(null, ExerciseDto(name = name))),
                 rounds = listOf(
                     WorkoutRound(-2, listOf(set.copy(completedDate = 1))),
                     WorkoutRound(-3, listOf(set)),

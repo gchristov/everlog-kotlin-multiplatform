@@ -6,13 +6,13 @@ import android.graphics.Canvas
 import android.view.View
 import android.widget.TextView
 import com.everlog.R
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.StatsFormatUtils
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.mvp.util.ViewUtils
-import com.imagepick.share.ELImageShare
+import com.imagepick.share.ImageShare
 import timber.log.Timber
 import com.everlog.android.common.kotlin.R as KotlinR
 
@@ -21,7 +21,7 @@ private const val SHARE_WORKOUT_TEXT = "I have just completed a workout with Eve
 private const val URL_PLAY_STORE = "https://play.google.com/store/apps/details?id=com.everlog"
 
 // Shares an image of [workout]'s stats through the system share sheet
-fun shareWorkout(activity: Activity, workout: ELWorkout, weightUnit: WeightUnit) {
+fun shareWorkout(activity: Activity, workout: WorkoutDto, weightUnit: WeightUnit) {
     val size = ViewUtils.dpToPxFromRaw(activity, R.dimen.share_workout_size)
     val view = View.inflate(activity, R.layout.view_share_workout, null)
     view.findViewById<TextView>(R.id.nameField).text = workout.getName()
@@ -38,7 +38,7 @@ fun shareWorkout(activity: Activity, workout: ELWorkout, weightUnit: WeightUnit)
     view.layout(0, 0, view.measuredWidth, view.measuredHeight)
     val bitmap = Bitmap.createBitmap(view.measuredWidth, view.measuredHeight, Bitmap.Config.ARGB_8888)
     view.draw(Canvas(bitmap))
-    ELImageShare
+    ImageShare
         .withActivity(activity)
         .withBitmap(bitmap)
         .withCaption(SHARE_WORKOUT_TEXT.format(URL_PLAY_STORE))

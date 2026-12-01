@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.prefill
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.at
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
@@ -25,7 +25,7 @@ import java.io.IOException
 
 class RealLoadPrefillSourcesUseCaseTest {
 
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
     private val now = at(2026, 10, 1)
     private val repository = FakeWorkoutRepository()
     private val useCase = RealLoadPrefillSourcesUseCase(FakeCoroutineDispatcher, repository, FakeUserSettings(unit = WeightUnit.KILOGRAM)) { now }
@@ -73,12 +73,12 @@ class RealLoadPrefillSourcesUseCaseTest {
     }
 
     private class FakeWorkoutRepository : WorkoutRepository {
-        val history = mutableListOf<ELWorkout>()
+        val history = mutableListOf<WorkoutDto>()
         val reads = mutableListOf<Pair<Long, Long?>>()
         var failure: Throwable? = null
         var beforeRead: suspend () -> Unit = {}
 
-        override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<ELWorkout>> {
+        override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<WorkoutDto>> {
             beforeRead()
             reads += from to until
             failure?.let { return Either.Left(it) }
@@ -87,9 +87,9 @@ class RealLoadPrefillSourcesUseCaseTest {
 
         override suspend fun exerciseLastDone(workouts: Int): Either<Throwable, Map<String, Long>> = Either.Right(emptyMap())
 
-        override fun recentWorkouts(months: Int): Flow<Load<List<ELWorkout>>> = flowOf(Load.Ready(history))
+        override fun recentWorkouts(months: Int): Flow<Load<List<WorkoutDto>>> = flowOf(Load.Ready(history))
 
-        override fun syncedWorkouts(): Flow<Load<List<ELWorkout>>> = flowOf(Load.Ready(history))
+        override fun syncedWorkouts(): Flow<Load<List<WorkoutDto>>> = flowOf(Load.Ready(history))
 
         override fun history(pageSize: Int): WorkoutHistoryRead = error("Not read by prefill")
 

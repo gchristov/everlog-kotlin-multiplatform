@@ -3,11 +3,11 @@ package com.everlog.android.home.screen
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.home.HomeAnalytics
 
 internal class FakeHomeServices : HomeServices {
-    var ongoing: ELWorkout? = null
+    var ongoing: WorkoutDto? = null
     var started = 0
     var resumed = 0
     var paused = 0

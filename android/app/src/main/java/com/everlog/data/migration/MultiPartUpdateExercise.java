@@ -1,10 +1,10 @@
 package com.everlog.data.migration;
 
-import com.everlog.data.datastores.ELDatastore;
+import com.everlog.data.datastores.AppDatastore;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
-import com.everlog.android.common.data.model.ELRoutine;
-import com.everlog.android.common.data.model.exercise.ELExercise;
-import com.everlog.android.common.data.model.workout.ELWorkout;
+import com.everlog.android.common.data.model.RoutineDto;
+import com.everlog.android.common.data.model.exercise.ExerciseDto;
+import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.managers.firebase.FirestorePathManager;
 import com.google.firebase.firestore.SetOptions;
 
@@ -20,9 +20,9 @@ public class MultiPartUpdateExercise implements Migration {
 
     private static MigrationThread mPreviousMigration;
 
-    private ELExercise changedExercise;
+    private ExerciseDto changedExercise;
 
-    public MultiPartUpdateExercise(ELExercise changedExercise) {
+    public MultiPartUpdateExercise(ExerciseDto changedExercise) {
         this.changedExercise = changedExercise;
     }
 
@@ -37,10 +37,10 @@ public class MultiPartUpdateExercise implements Migration {
 
     private static class MigrationThread extends Thread {
 
-        private ELExercise mChangedExercise;
+        private ExerciseDto mChangedExercise;
         private boolean mIsCancelled;
 
-        MigrationThread(ELExercise changedExercise) {
+        MigrationThread(ExerciseDto changedExercise) {
             this.mChangedExercise = changedExercise;
         }
 
@@ -59,20 +59,20 @@ public class MultiPartUpdateExercise implements Migration {
             }
         }
 
-        private void migrateRoutines(ELExercise changedExercise) {
+        private void migrateRoutines(ExerciseDto changedExercise) {
             Timber.tag(TAG).i("Running routines migration");
-            ELDatastore.routinesStore().getItems(new OnStoreItemsListener<ELRoutine>() {
+            AppDatastore.routinesStore().getItems(new OnStoreItemsListener<RoutineDto>() {
 
                 @Override
-                public void onItemsLoaded(List<ELRoutine> items, boolean fromCache) {
-                    for (ELRoutine routine : items) {
+                public void onItemsLoaded(List<RoutineDto> items, boolean fromCache) {
+                    for (RoutineDto routine : items) {
                         if (mIsCancelled) {
                             Timber.tag(TAG).i("Cancelled");
                             return;
                         }
                         if (routine.updateExercise(changedExercise)) {
                             Timber.tag(TAG).d("Found matching routine, saving");
-                            ELDatastore.routineStore().create(routine, SetOptions.merge());
+                            AppDatastore.routineStore().create(routine, SetOptions.merge());
                         }
                     }
                     Timber.tag(TAG).i("Finished routines migration");
@@ -85,20 +85,20 @@ public class MultiPartUpdateExercise implements Migration {
             });
         }
 
-        private void migrateHistory(ELExercise changedExercise) {
+        private void migrateHistory(ExerciseDto changedExercise) {
             Timber.tag(TAG).i("Running history migration");
-            ELDatastore.workoutsStore().getItems(new OnStoreItemsListener<ELWorkout>() {
+            AppDatastore.workoutsStore().getItems(new OnStoreItemsListener<WorkoutDto>() {
 
                 @Override
-                public void onItemsLoaded(List<ELWorkout> items, boolean fromCache) {
-                    for (ELWorkout workout : items) {
+                public void onItemsLoaded(List<WorkoutDto> items, boolean fromCache) {
+                    for (WorkoutDto workout : items) {
                         if (mIsCancelled) {
                             Timber.tag(TAG).i("Cancelled");
                             return;
                         }
                         if (workout.updateExercise(changedExercise)) {
                             Timber.tag(TAG).d("Found matching history item, saving");
-                            ELDatastore.workoutStore().create(workout, SetOptions.merge());
+                            AppDatastore.workoutStore().create(workout, SetOptions.merge());
                         }
                     }
                     Timber.tag(TAG).i("Finished history migration");

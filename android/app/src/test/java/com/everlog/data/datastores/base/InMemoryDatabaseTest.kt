@@ -1,6 +1,6 @@
 package com.everlog.data.datastores.base
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.InMemoryDatabase
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
@@ -9,9 +9,9 @@ import org.junit.Test
 class InMemoryDatabaseTest {
 
     private val routines = "routines"
-    private val byName: Comparator<ELRoutine> = compareBy(nullsFirst()) { it.name }
+    private val byName: Comparator<RoutineDto> = compareBy(nullsFirst()) { it.name }
 
-    private fun routine(uuid: String, name: String) = ELRoutine(uuid = uuid, name = name)
+    private fun routine(uuid: String, name: String) = RoutineDto(uuid = uuid, name = name)
 
     @After
     fun tearDown() {
@@ -20,7 +20,7 @@ class InMemoryDatabaseTest {
 
     @Test
     fun `an empty collection has no items`() {
-        assertThat(InMemoryDatabase.items<ELRoutine>(routines, byName)).isEmpty()
+        assertThat(InMemoryDatabase.items<RoutineDto>(routines, byName)).isEmpty()
         assertThat(InMemoryDatabase.get(routines, "1")).isNull()
     }
 
@@ -30,7 +30,7 @@ class InMemoryDatabaseTest {
         InMemoryDatabase.put(routines, "1", routine("1", "Arms"))
         InMemoryDatabase.put(routines, "3", routine("3", "Back"))
 
-        val items = InMemoryDatabase.items<ELRoutine>(routines, byName)
+        val items = InMemoryDatabase.items<RoutineDto>(routines, byName)
 
         assertThat(items.map { it.name }).containsExactly("Arms", "Back", "Chest").inOrder()
     }
@@ -40,8 +40,8 @@ class InMemoryDatabaseTest {
         InMemoryDatabase.put(routines, "1", routine("1", "Arms"))
         InMemoryDatabase.put(routines, "1", routine("1", "Arms day"))
 
-        assertThat(InMemoryDatabase.items<ELRoutine>(routines, byName).map { it.name }).containsExactly("Arms day")
-        assertThat((InMemoryDatabase.get(routines, "1") as ELRoutine).name).isEqualTo("Arms day")
+        assertThat(InMemoryDatabase.items<RoutineDto>(routines, byName).map { it.name }).containsExactly("Arms day")
+        assertThat((InMemoryDatabase.get(routines, "1") as RoutineDto).name).isEqualTo("Arms day")
     }
 
     @Test
@@ -51,7 +51,7 @@ class InMemoryDatabaseTest {
 
         InMemoryDatabase.delete(routines, "1")
 
-        assertThat(InMemoryDatabase.items<ELRoutine>(routines, byName).map { it.uuid }).containsExactly("2")
+        assertThat(InMemoryDatabase.items<RoutineDto>(routines, byName).map { it.uuid }).containsExactly("2")
         assertThat(InMemoryDatabase.get(routines, "1")).isNull()
     }
 
@@ -59,14 +59,14 @@ class InMemoryDatabaseTest {
     fun `collections are separate`() {
         InMemoryDatabase.put("plans", "1", routine("1", "Arms"))
 
-        assertThat(InMemoryDatabase.items<ELRoutine>(routines, byName)).isEmpty()
+        assertThat(InMemoryDatabase.items<RoutineDto>(routines, byName)).isEmpty()
     }
 
     @Test
     fun `items without an ID are ignored`() {
         InMemoryDatabase.put(routines, null, routine("1", "Arms"))
 
-        assertThat(InMemoryDatabase.items<ELRoutine>(routines, byName)).isEmpty()
+        assertThat(InMemoryDatabase.items<RoutineDto>(routines, byName)).isEmpty()
         assertThat(InMemoryDatabase.get(routines, null)).isNull()
     }
 
@@ -76,10 +76,10 @@ class InMemoryDatabaseTest {
         InMemoryDatabase.put(routines, "1", saved)
         saved.name = "Edited without saving"
 
-        (InMemoryDatabase.get(routines, "1") as ELRoutine).name = "Edited after reading"
-        InMemoryDatabase.items<ELRoutine>(routines, byName).first().name = "Edited in a list"
+        (InMemoryDatabase.get(routines, "1") as RoutineDto).name = "Edited after reading"
+        InMemoryDatabase.items<RoutineDto>(routines, byName).first().name = "Edited in a list"
 
-        assertThat((InMemoryDatabase.get(routines, "1") as ELRoutine).name).isEqualTo("Arms")
+        assertThat((InMemoryDatabase.get(routines, "1") as RoutineDto).name).isEqualTo("Arms")
     }
 
     @Test

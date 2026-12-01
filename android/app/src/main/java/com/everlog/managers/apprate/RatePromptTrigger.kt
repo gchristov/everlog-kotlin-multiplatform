@@ -1,6 +1,6 @@
 package com.everlog.managers.apprate
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.config.AppConfig
 import java.util.concurrent.TimeUnit
 
@@ -30,7 +30,7 @@ sealed class RatePromptTrigger {
     /**
      * A workout was just finished. Short ones don't count, as they're likely tests or accidental saves.
      */
-    class WorkoutCompleted(private val workout: ELWorkout) : RatePromptTrigger() {
+    class WorkoutCompleted(private val workout: WorkoutDto) : RatePromptTrigger() {
 
         override val source = "workout_completed"
 

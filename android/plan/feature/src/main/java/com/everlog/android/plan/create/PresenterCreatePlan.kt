@@ -8,7 +8,7 @@ import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -26,14 +26,14 @@ import com.everlog.android.plan.ui.applyProLock
 import com.everlog.android.plan.cover.CoverImagePickerActivity
 import com.everlog.android.plan.data.PlanBroadcasts
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.model.ELPlanDay
-import com.everlog.android.plan.data.model.ELPlanWeek
-import com.everlog.android.plan.data.store.ELDocStorePlanLoadedEvent
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.model.PlanDayDto
+import com.everlog.android.plan.data.model.PlanWeekDto
+import com.everlog.android.plan.data.store.DocStorePlanLoadedEvent
 import com.everlog.android.plan.data.store.PlanStores
 import com.everlog.android.plan.details.PlanDetailsActivity
 import com.google.firebase.firestore.SetOptions
-import com.imagepick.dialog.ELPickerDialog
+import com.imagepick.dialog.PickerDialog
 // import icepick.State
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -54,7 +54,7 @@ class PresenterCreatePlan(
     var mShowingPanel = CreatePlanActivity.Flow.INFO
     // @State
     @JvmField
-    var toEdit: ELPlan? = null
+    var toEdit: PlanDto? = null
     // @State
     @JvmField
     var mSelectedWeek: Int? = null
@@ -73,12 +73,12 @@ class PresenterCreatePlan(
     // Weeks
 
     private val mWeeksAdapter = RecyclerAdapter()
-    private val mWeeksDataListManager = DataListManager<ELPlanWeek>(mWeeksAdapter)
+    private val mWeeksDataListManager = DataListManager<PlanWeekDto>(mWeeksAdapter)
 
     // Days
 
     private val mDaysAdapter = RecyclerAdapter()
-    private val mDaysDataListManager = DataListManager<ELPlanDay>(mDaysAdapter)
+    private val mDaysDataListManager = DataListManager<PlanDayDto>(mDaysAdapter)
 
     override fun init() {
         super.init()
@@ -125,7 +125,7 @@ class PresenterCreatePlan(
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onPlanLoaded(event: ELDocStorePlanLoadedEvent) {
+    fun onPlanLoaded(event: DocStorePlanLoadedEvent) {
         if (isAttachedToView) {
             mvpView?.toggleLoadingOverlay(false)
             if (event.error != null) {
@@ -310,7 +310,7 @@ class PresenterCreatePlan(
     }
 
     private fun handleChangeImage() {
-        ELPickerDialog.withActivity(mvpView?.getActivity())
+        PickerDialog.withActivity(mvpView?.getActivity())
                 .title(R.string.cover_picker_edit_image_title)
                 .menuLayout(R.menu.menu_sheet_edit_cover_image)
                 .actionListener { which ->
@@ -324,11 +324,11 @@ class PresenterCreatePlan(
     }
 
     private fun handleAddWeek() {
-        ELPickerDialog.withActivity(mvpView.getActivity())
+        PickerDialog.withActivity(mvpView.getActivity())
                 .title(R.string.create_plan_add_week_prompt)
                 .menuLayout(R.menu.menu_sheet_plan_week_new)
                 .actionListener { which ->
-                    var week: ELPlanWeek? = null
+                    var week: PlanWeekDto? = null
                     if (which == R.id.action_copy_previous) {
                         week = toEdit?.duplicatePreviousWeek()
                     } else if (which == R.id.action_new) {
@@ -339,7 +339,7 @@ class PresenterCreatePlan(
                 .show()
     }
 
-    private fun handleRoutinePicked(routine: ELRoutine?) {
+    private fun handleRoutinePicked(routine: RoutineDto?) {
         toEdit!!.weeks[mSelectedWeek!!].getDays()[mSelectedDay!!].setRoutine(routine)
         refreshInfo()
         refreshLists()
@@ -351,7 +351,7 @@ class PresenterCreatePlan(
         mvpView?.togglePanel(flow, weekNumber)
     }
 
-    private fun addWeek(week: ELPlanWeek?) {
+    private fun addWeek(week: PlanWeekDto?) {
         if (week != null) {
             mWeeksDataListManager.add(week)
             analytics.weekAdded()
@@ -405,7 +405,7 @@ class PresenterCreatePlan(
         showPanel(CreatePlanActivity.Flow.WEEKS)
     }
 
-    private fun showDays(week: ELPlanWeek?, weekIndex: Int) {
+    private fun showDays(week: PlanWeekDto?, weekIndex: Int) {
         mSelectedWeek = weekIndex
         mDaysDataListManager.clear()
         week?.applyProLock(session.user())
@@ -434,7 +434,7 @@ class PresenterCreatePlan(
 
     // Item changes
 
-    private fun buildChangedItem(): ELPlan {
+    private fun buildChangedItem(): PlanDto {
         toEdit?.name = mvpView.getPlanName()
         return toEdit!!
     }
@@ -459,7 +459,7 @@ class PresenterCreatePlan(
              of days and workouts attached, which will definitely go over at some point.
             */
             if (toEdit == null) {
-                toEdit = ELPlan.newPlan(session.requireUserId())
+                toEdit = PlanDto.newPlan(session.requireUserId())
                 PlanStores.planStore().create(toEdit!!, SetOptions.merge())
             }
         }
@@ -469,15 +469,15 @@ class PresenterCreatePlan(
         // Weeks
         mWeeksAdapter.addDataManager(mWeeksDataListManager)
         mWeeksAdapter.registerBinder(PlanWeekAdapter.Binder(object : PlanWeekAdapter.OnPlanWeekListener {
-            override fun onItemClicked(item: ELPlanWeek, position: Int) {
+            override fun onItemClicked(item: PlanWeekDto, position: Int) {
                 showDays(item, position)
             }
 
-            override fun onClickDuplicate(week: ELPlanWeek, position: Int) {
+            override fun onClickDuplicate(week: PlanWeekDto, position: Int) {
                 addWeek(toEdit?.duplicateWeek(week))
             }
 
-            override fun onClickDelete(week: ELPlanWeek, position: Int) {
+            override fun onClickDelete(week: PlanWeekDto, position: Int) {
                 if (toEdit?.weeks?.size!! <= 1) {
                     mvpView?.showToast(R.string.create_plan_cannot_be_empty_prompt)
                 } else {
@@ -488,7 +488,7 @@ class PresenterCreatePlan(
         // Days
         mDaysAdapter.addDataManager(mDaysDataListManager)
         mDaysAdapter.registerBinder(PlanDayAdapter.Binder(analytics, navigator, session, object : PlanDayAdapter.OnPlanDayListener {
-            override fun onClickChooseRoutine(day: ELPlanDay, position: Int) {
+            override fun onClickChooseRoutine(day: PlanDayDto, position: Int) {
                 mSelectedDay = position
                 mvpView?.getActivity()?.let { navigator.openForResult(it, TemplatePicker) }
             }
@@ -497,11 +497,11 @@ class PresenterCreatePlan(
                 changesMade()
             }
 
-            override fun onItemClicked(item: ELPlanDay, position: Int) {}
+            override fun onItemClicked(item: PlanDayDto, position: Int) {}
 
-            override fun onClickSkip(day: ELPlanDay) {}
+            override fun onClickSkip(day: PlanDayDto) {}
 
-            override fun onClickStart(day: ELPlanDay) {}
+            override fun onClickStart(day: PlanDayDto) {}
         }).setEdit(true))
     }
 }

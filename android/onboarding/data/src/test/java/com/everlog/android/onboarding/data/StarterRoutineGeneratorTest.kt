@@ -1,6 +1,6 @@
 package com.everlog.android.onboarding.data
 
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.onboarding.data.StarterProfile
 import com.everlog.android.onboarding.data.StarterProfile.Experience
 import com.everlog.android.onboarding.data.StarterProfile.Goal
@@ -332,7 +332,7 @@ class StarterRoutineGeneratorTest {
         assertThat(routines.map { it.createdDate }).containsExactly(1_000L, 1_001L).inOrder()
         routines.forEach { routine ->
             assertThat(routine.uuid).isNotNull()
-            assertThat(routine.exerciseGroups.map { it.type }.distinct()).containsExactly(ELSetType.SINGLE.name)
+            assertThat(routine.exerciseGroups.map { it.type }.distinct()).containsExactly(SetType.SINGLE.name)
             assertThat(routine.exerciseGroups.map { it.restTimeSeconds }.distinct()).containsExactly(90)
         }
         val upper = routines.first().exerciseGroups.map { it.exercises.single().exercise }

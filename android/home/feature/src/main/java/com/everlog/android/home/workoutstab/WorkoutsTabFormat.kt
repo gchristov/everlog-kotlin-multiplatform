@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.set.SetDto
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
@@ -18,7 +18,7 @@ sealed interface SetsTarget {
 }
 
 // A template's sets keep a target or the values last done; either says what the set asks for
-fun setsTarget(sets: List<ELSet>): SetsTarget {
+fun setsTarget(sets: List<SetDto>): SetsTarget {
     val reps = sets.mapNotNull { set -> set.getReps().takeIf { it > 0 } ?: set.getRequiredReps().takeIf { it > 0 } }
     if (sets.isNotEmpty() && reps.size == sets.size) {
         return SetsTarget.Reps(sets.size, reps.min(), reps.max())

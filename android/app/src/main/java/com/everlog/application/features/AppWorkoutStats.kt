@@ -1,6 +1,6 @@
 package com.everlog.application.features
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.statistics.ui.UserStatsController
 import com.everlog.android.settings.data.UserSettings
@@ -12,7 +12,7 @@ import dev.zacsweers.metro.Inject
 @ContributesBinding(AppScope::class)
 @Inject
 class AppWorkoutStats(private val settings: UserSettings) : WorkoutStats {
-    override fun workoutsThisWeek(workouts: List<ELWorkout>, onCount: (Int) -> Unit, onError: (Throwable) -> Unit) =
+    override fun workoutsThisWeek(workouts: List<WorkoutDto>, onCount: (Int) -> Unit, onError: (Throwable) -> Unit) =
         UserStatsController(settings.weightUnit(), settings.firstDayOfWeek()).loadStats(RangeType.WEEK, workouts, object : UserStatsController.OnCompleteListener {
             override fun onComplete(result: UserStatsController.StatsResult) = onCount(result.workoutsCompleted)
 

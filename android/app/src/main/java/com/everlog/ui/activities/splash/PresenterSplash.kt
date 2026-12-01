@@ -1,11 +1,11 @@
 package com.everlog.ui.activities.splash
 
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.everlog.android.auth.data.model.ELUser
-import com.everlog.constants.ELActivityRequestCodes
+import com.everlog.android.auth.data.model.UserDto
+import com.everlog.constants.AppRequestCodes
 import com.everlog.managers.auth.AuthManager
 import com.everlog.android.auth.data.AuthActionListener
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -52,15 +52,15 @@ class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == ELActivityRequestCodes.REQUEST_ONBOARDING) {
+        if (requestCode == AppRequestCodes.REQUEST_ONBOARDING) {
             // RESULT_OK whether the user set up or skipped. Anything else means onboarding was closed
             // without finishing, e.g. the system removed it after the app died, so it's still to do,
             // unless it was finished from another screen in the meantime (see PresenterLogin).
-            if (resultCode != Activity.RESULT_OK && ELApplication.graph.realUserSettings.onboardingPending()) {
+            if (resultCode != Activity.RESULT_OK && EverlogApplication.graph.realUserSettings.onboardingPending()) {
                 open(Onboarding)
             } else {
                 openedOnboarding = false
-                ELApplication.graph.realUserSettings.setOnboardingPending(false)
+                EverlogApplication.graph.realUserSettings.setOnboardingPending(false)
                 open(Home)
             }
         }
@@ -73,7 +73,7 @@ class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<
                 checkAppStatus()
             }
 
-            override fun onSuccess(user: ELUser) {
+            override fun onSuccess(user: UserDto) {
                 isReady = true
                 checkAppStatus()
             }
@@ -99,7 +99,7 @@ class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<
         when {
             !AuthManager.isLoggedIn -> open(Login)
             // A new account whose onboarding was interrupted, e.g. by closing the app, picks it up again
-            ELApplication.graph.realUserSettings.onboardingPending() -> {
+            EverlogApplication.graph.realUserSettings.onboardingPending() -> {
                 openedOnboarding = true
                 open(Onboarding)
             }

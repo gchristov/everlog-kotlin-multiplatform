@@ -1,17 +1,17 @@
 package com.everlog.android.plan.data
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.plan.data.model.PlanDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class OngoingPlanRulesTest {
 
-    private val legs = ELRoutine(uuid = "legs", name = "Legs")
+    private val legs = RoutineDto(uuid = "legs", name = "Legs")
 
     // A plan of [weeks] weeks with legs on each week's first day and rest on the others, and [done] days done
-    private fun plan(weeks: Int = 2, done: Int = 0): ELPlan {
-        val plan = ELPlan.newPlan("user")
+    private fun plan(weeks: Int = 2, done: Int = 0): PlanDto {
+        val plan = PlanDto.newPlan("user")
         repeat(weeks - 1) { plan.addNewWeek() }
         plan.weeks.forEach { week ->
             week.getDays().forEachIndexed { index, day -> if (index == 0) day.setRoutine(legs) else day.setRest(true) }
@@ -48,7 +48,7 @@ class OngoingPlanRulesTest {
 
     @Test
     fun `a plan without weeks has no current week`() {
-        assertThat(ELPlan().currentWeek()).isNull()
+        assertThat(PlanDto().currentWeek()).isNull()
     }
 
     @Test

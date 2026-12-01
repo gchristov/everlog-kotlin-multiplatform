@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
@@ -11,7 +11,7 @@ import com.everlog.android.home.data.workouts.WorkoutsTabCard
 import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.home.data.workouts.workoutsTabCard
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -76,7 +76,7 @@ class WorkoutsTabViewModel(
         return start
     }
 
-    fun onTemplateStart(template: ELRoutine): WorkoutsTabStart {
+    fun onTemplateStart(template: RoutineDto): WorkoutsTabStart {
         val card = state.value.card
         val suggested = card is WorkoutsTabCard.Suggested && card.template.uuid == template.uuid
         analytics.workoutsTabStarted(FromTemplate, card?.kind, suggested)
@@ -90,7 +90,7 @@ class WorkoutsTabViewModel(
         }
     }
 
-    private fun show(lists: Load<WorkoutsTabLists>, history: Load<TemplateHistory>, plan: ELPlan?) {
+    private fun show(lists: Load<WorkoutsTabLists>, history: Load<TemplateHistory>, plan: PlanDto?) {
         when (lists) {
             Load.Loading -> Unit
             is Load.Unavailable -> setState { copy(loading = false, unavailable = true) }
@@ -122,7 +122,7 @@ class WorkoutsTabViewModel(
         analytics.workoutsCardShown(card.kind)
     }
 
-    private fun ongoingPlan(): ELPlan? = if (planProgress.hasOngoingPlan()) planProgress.ongoingPlan() else null
+    private fun ongoingPlan(): PlanDto? = if (planProgress.hasOngoingPlan()) planProgress.ongoingPlan() else null
 
     private companion object {
         const val FromCard = "card"

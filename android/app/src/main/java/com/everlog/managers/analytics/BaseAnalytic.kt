@@ -1,7 +1,7 @@
 package com.everlog.managers.analytics
 
 import android.os.Bundle
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.managers.appupdate.AppUpdateController
 import com.everlog.utils.device.DeviceUtils
@@ -184,7 +184,7 @@ abstract class BaseAnalytic : Analytic {
         logEvent(AnalyticsConstants.EVENT_ROUTINE_EXERCISE_MODIFIED)
     }
 
-    override fun setTypeSelected(type: ELSetType?) {
+    override fun setTypeSelected(type: SetType?) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_TYPE] = type?.name
         logEvent(AnalyticsConstants.EVENT_SET_TYPE_SELECTED, map)
@@ -234,7 +234,7 @@ abstract class BaseAnalytic : Analytic {
         logEvent(AnalyticsConstants.EVENT_SET_DELETED)
     }
 
-    override fun setCompleted(source: String, type: ELSetType?, timed: Boolean) {
+    override fun setCompleted(source: String, type: SetType?, timed: Boolean) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_SOURCE] = source
         map[AnalyticsConstants.PROPERTY_SET_TYPE] = type?.name
@@ -243,7 +243,7 @@ abstract class BaseAnalytic : Analytic {
         logEvent(AnalyticsConstants.EVENT_SET_COMPLETED, map)
     }
 
-    override fun setGroupCompleted(source: String, type: ELSetType?, exercises: Int) {
+    override fun setGroupCompleted(source: String, type: SetType?, exercises: Int) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_SOURCE] = source
         map[AnalyticsConstants.PROPERTY_SET_TYPE] = type?.name
@@ -251,7 +251,7 @@ abstract class BaseAnalytic : Analytic {
         logEvent(AnalyticsConstants.EVENT_SET_GROUP_COMPLETED, map)
     }
 
-    override fun setEdited(type: ELSetType?, timed: Boolean) {
+    override fun setEdited(type: SetType?, timed: Boolean) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_SET_TYPE] = type?.name
         map[AnalyticsConstants.PROPERTY_TIMED] = if (timed) 1 else 0

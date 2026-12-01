@@ -12,12 +12,12 @@ import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.mvp.R
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.data.model.set.summaryValues
 import com.everlog.android.common.mvp.databinding.RowExerciseGroupSummaryBinding
 import com.everlog.android.common.mvp.databinding.RowExerciseWithinSetSummaryBinding
@@ -44,7 +44,7 @@ class ExerciseGroupSummaryAdapter {
     class Builder {
         internal var showTemplates = true
         internal var weightUnit = WeightUnit.KILOGRAM
-        internal var onExerciseClicked: (Context, ELExercise) -> Unit = { _, _ -> }
+        internal var onExerciseClicked: (Context, ExerciseDto) -> Unit = { _, _ -> }
 
         fun setShowTemplates(showTemplates: Boolean): Builder {
             this.showTemplates = showTemplates
@@ -56,32 +56,32 @@ class ExerciseGroupSummaryAdapter {
             return this
         }
 
-        fun setOnExerciseClicked(onExerciseClicked: (Context, ELExercise) -> Unit): Builder {
+        fun setOnExerciseClicked(onExerciseClicked: (Context, ExerciseDto) -> Unit): Builder {
             this.onExerciseClicked = onExerciseClicked
             return this
         }
     }
 
-    inner class GroupBinder : ItemBinder<ELExerciseGroup, GroupViewHolder>() {
+    inner class GroupBinder : ItemBinder<ExerciseGroupDto, GroupViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): GroupViewHolder {
             return GroupViewHolder(inflater.inflate(R.layout.row_exercise_group_summary, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELExerciseGroup
+            return item is ExerciseGroupDto
         }
 
-        override fun bind(holder: GroupViewHolder, item: ELExerciseGroup) {
+        override fun bind(holder: GroupViewHolder, item: ExerciseGroupDto) {
             holder.render()
         }
     }
 
-    inner class GroupViewHolder internal constructor(itemView: View) : ItemViewHolder<ELExerciseGroup>(itemView) {
+    inner class GroupViewHolder internal constructor(itemView: View) : ItemViewHolder<ExerciseGroupDto>(itemView) {
 
         private val binding = RowExerciseGroupSummaryBinding.bind(itemView)
         private val mAdapter = RecyclerAdapter()
-        private val mDataListManager = DataListManager<ELRoutineExercise>(mAdapter)
+        private val mDataListManager = DataListManager<RoutineExerciseDto>(mAdapter)
 
         init {
             setupListView()
@@ -95,7 +95,7 @@ class ExerciseGroupSummaryAdapter {
         }
 
         private fun renderSetType() {
-            binding.setTypeLbl.text = String.format("%ss", if (item.getSetType() === ELSetType.SINGLE) "Set" else ArrayResourceTypeUtils.withSetTypes().getTitle(item.type!!, item.type?.lowercase(Locale.getDefault())?.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() } + " Set"))
+            binding.setTypeLbl.text = String.format("%ss", if (item.getSetType() === SetType.SINGLE) "Set" else ArrayResourceTypeUtils.withSetTypes().getTitle(item.type!!, item.type?.lowercase(Locale.getDefault())?.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() } + " Set"))
         }
 
         private fun renderExercises() {
@@ -113,26 +113,26 @@ class ExerciseGroupSummaryAdapter {
         }
     }
 
-    inner class ExerciseBinder : ItemBinder<ELRoutineExercise, ExerciseViewHolder>() {
+    inner class ExerciseBinder : ItemBinder<RoutineExerciseDto, ExerciseViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): ExerciseViewHolder {
             return ExerciseViewHolder(inflater.inflate(R.layout.row_exercise_within_set_summary, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELRoutineExercise
+            return item is RoutineExerciseDto
         }
 
-        override fun bind(holder: ExerciseViewHolder, item: ELRoutineExercise) {
+        override fun bind(holder: ExerciseViewHolder, item: RoutineExerciseDto) {
             holder.render()
         }
     }
 
-    inner class ExerciseViewHolder(itemView: View) : ItemViewHolder<ELRoutineExercise>(itemView) {
+    inner class ExerciseViewHolder(itemView: View) : ItemViewHolder<RoutineExerciseDto>(itemView) {
 
         private val binding = RowExerciseWithinSetSummaryBinding.bind(itemView)
         private val mAdapter = RecyclerAdapter()
-        private val mDataListManager = DataListManager<ELSet>(mAdapter)
+        private val mDataListManager = DataListManager<SetDto>(mAdapter)
 
         init {
             setupListView()
@@ -184,22 +184,22 @@ class ExerciseGroupSummaryAdapter {
         }
     }
 
-    inner class SetBinder : ItemBinder<ELSet, SetViewHolder>() {
+    inner class SetBinder : ItemBinder<SetDto, SetViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): SetViewHolder {
             return SetViewHolder(inflater.inflate(MvpR.layout.row_set_summary, parent, false))
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELSet
+            return item is SetDto
         }
 
-        override fun bind(holder: SetViewHolder, item: ELSet) {
+        override fun bind(holder: SetViewHolder, item: SetDto) {
             holder.render()
         }
     }
 
-    inner class SetViewHolder(itemView: View) : ItemViewHolder<ELSet>(itemView) {
+    inner class SetViewHolder(itemView: View) : ItemViewHolder<SetDto>(itemView) {
 
         private val binding = RowSetSummaryBinding.bind(itemView)
 

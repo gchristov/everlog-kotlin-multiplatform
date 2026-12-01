@@ -7,18 +7,18 @@ import android.view.ViewGroup;
 import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
 import com.everlog.android.template.R;
-import com.everlog.android.common.data.model.set.ELSetType;
+import com.everlog.android.common.data.model.set.SetType;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 import com.everlog.android.template.settype.SetTypeSummaryView;
 
 public class SetTypeAdapter {
 
-    public static class Binder extends ItemBinder<ELSetType, ViewHolder> {
+    public static class Binder extends ItemBinder<SetType, ViewHolder> {
 
-        private final OnListItemListener<ELSetType> mListener;
+        private final OnListItemListener<SetType> mListener;
         private int mSelectedExercisesCount;
 
-        public Binder(OnListItemListener<ELSetType> actionListener) {
+        public Binder(OnListItemListener<SetType> actionListener) {
             this.mListener = actionListener;
         }
 
@@ -32,30 +32,30 @@ public class SetTypeAdapter {
         }
 
         @Override
-        public void bind(ViewHolder holder, ELSetType item) {
+        public void bind(ViewHolder holder, SetType item) {
             holder.setItem(item, mSelectedExercisesCount);
             holder.itemView.setOnClickListener(v -> mListener.onItemClicked(item, holder.getAbsoluteAdapterPosition()));
         }
 
         @Override
         public boolean canBindData(Object item) {
-            return item instanceof ELSetType;
+            return item instanceof SetType;
         }
     }
 
-    static class ViewHolder extends ItemViewHolder<ELSetType> {
+    static class ViewHolder extends ItemViewHolder<SetType> {
 
         SetTypeSummaryView mSetTypeView;
 
         private int mSelectedExercisesCount;
-        private ELSetType item;
+        private SetType item;
 
         ViewHolder(View itemView) {
             super(itemView);
             mSetTypeView = itemView.findViewById(R.id.setTypeView);
         }
 
-        public void setItem(ELSetType item, int selectedExercisesCount) {
+        public void setItem(SetType item, int selectedExercisesCount) {
             this.item = item;
             this.mSelectedExercisesCount = selectedExercisesCount;
             renderSet();

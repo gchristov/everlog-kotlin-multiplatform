@@ -4,7 +4,7 @@ import android.app.Activity.RESULT_OK
 import android.content.Intent
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -48,7 +48,7 @@ class PresenterSetTypePicker(
     private fun loadSetTypes() {
         val items = ArrayList<Any>()
         for (typeString in ArrayResourceTypeUtils.withSetTypes().types) {
-            items.add(ELSetType.valueOf(typeString))
+            items.add(SetType.valueOf(typeString))
         }
         if (feedback != null) {
             items.add(Footer(R.string.select_set_type_footer, DesignR.string.exercises_footer_link))
@@ -58,7 +58,7 @@ class PresenterSetTypePicker(
 
     // Handlers
 
-    private fun handleSetTypeSelected(type: ELSetType) {
+    private fun handleSetTypeSelected(type: SetType) {
         if (type.canBeSelected(mvpView.getSelectedExercisesCount())) {
             analytics.setTypeSelected(type)
             val i = Intent()

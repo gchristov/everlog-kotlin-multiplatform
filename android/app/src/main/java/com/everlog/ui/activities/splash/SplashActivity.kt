@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.everlog.R
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import com.everlog.managers.AppUsageReminderManager
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
@@ -57,6 +57,6 @@ class SplashActivity : BaseActivity(), MvpViewSplash {
     // Setup
 
     public override fun setupPresenter() {
-        mPresenter = PresenterSplash(ELApplication.graph.navigator)
+        mPresenter = PresenterSplash(EverlogApplication.graph.navigator)
     }
 }

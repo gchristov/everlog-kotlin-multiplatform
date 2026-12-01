@@ -22,12 +22,12 @@ import androidx.test.espresso.Espresso
 import arrow.core.Either
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.navigation.ExerciseTab
 import com.everlog.android.exercise.data.model.library.LibraryExercise
@@ -225,7 +225,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
         assertThat(saved.uuid).isEqualTo("push")
         assertThat(saved.exerciseGroups[0].exercises.single().exercise?.name).isEqualTo("Paused bench press")
         assertThat(saved.targets(0)).hasSize(max)
-        assertThat(saved.exerciseGroups[1].type).isEqualTo(ELSetType.SUPER.name)
+        assertThat(saved.exerciseGroups[1].type).isEqualTo(SetType.SUPER.name)
         assertThat(saved.exerciseGroups[1].exercises.map { exercise -> exercise.sets.map { it.getRequiredReps() } })
             .containsExactly(listOf(12, 12), listOf(15, 12)).inOrder()
     }
@@ -253,7 +253,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
         compose.onNodeWithTag(TemplateEditorTags.Save).performClick()
         waitUntil(TIMEOUT) { exit != null }
         val saved = save.saved.single()
-        assertThat(saved.exerciseGroups.map { it.type }).containsExactly(ELSetType.SINGLE.name, ELSetType.SINGLE.name)
+        assertThat(saved.exerciseGroups.map { it.type }).containsExactly(SetType.SINGLE.name, SetType.SINGLE.name)
         assertThat(saved.exerciseGroups.map { it.exercises.single().exercise?.name }).containsExactly("Bench press", "Cable fly").inOrder()
         assertThat(saved.targets(0)).containsExactly(8 to 0)
     }
@@ -305,7 +305,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
         assertThat(saved.exerciseGroups.map { group -> group.exercises.map { it.exercise?.name } }).containsExactly(
             listOf("Lateral raise"), listOf("Bench press", "Cable fly"),
         ).inOrder()
-        assertThat(saved.exerciseGroups.map { it.type }).containsExactly(ELSetType.SINGLE.name, ELSetType.SUPER.name).inOrder()
+        assertThat(saved.exerciseGroups.map { it.type }).containsExactly(SetType.SINGLE.name, SetType.SUPER.name).inOrder()
         // The fly kept its 2 sets of 12; the bench press's third round copies the fly's last
         assertThat(saved.exerciseGroups[1].exercises.map { exercise -> exercise.sets.map { it.getRequiredReps() } })
             .containsExactly(listOf(10, 8, 8), listOf(12, 12, 12)).inOrder()
@@ -441,36 +441,36 @@ class TemplateEditorFeatureTest : FeatureTest() {
     }
 
     // Bench press 10, 8 and 8 reps, then a superset of fly and raise, 2 rounds of 12, with 1:30 of rest
-    private fun push() = ELRoutine(
+    private fun push() = RoutineDto(
         uuid = "push",
         name = "Push",
         exerciseGroups = mutableListOf(
-            group(ELSetType.SINGLE, ELExercise(uuid = "bench", name = "Bench press") to listOf(10, 8, 8)),
+            group(SetType.SINGLE, ExerciseDto(uuid = "bench", name = "Bench press") to listOf(10, 8, 8)),
             group(
-                ELSetType.SUPER,
-                ELExercise(uuid = "fly", name = "Cable fly") to listOf(12, 12),
-                ELExercise(uuid = "raise", name = "Lateral raise") to listOf(12, 12),
+                SetType.SUPER,
+                ExerciseDto(uuid = "fly", name = "Cable fly") to listOf(12, 12),
+                ExerciseDto(uuid = "raise", name = "Lateral raise") to listOf(12, 12),
             ),
         ),
     )
 
-    private fun group(type: ELSetType, vararg exercises: Pair<ELExercise, List<Int>>) = ELExerciseGroup(
+    private fun group(type: SetType, vararg exercises: Pair<ExerciseDto, List<Int>>) = ExerciseGroupDto(
         uuid = "group-${exercises.first().first.uuid}",
         type = type.name,
         restTimeSeconds = 90,
         exercises = exercises.map { (exercise, reps) ->
-            ELRoutineExercise("${exercise.uuid}-item", exercise, reps.map { ELSet(requiredReps = it) }.toMutableList())
+            RoutineExerciseDto("${exercise.uuid}-item", exercise, reps.map { SetDto(requiredReps = it) }.toMutableList())
         }.toMutableList(),
     )
 
     // As the picker hands an exercise over: one empty set
-    private fun picked(name: String) = ELExerciseGroup(
+    private fun picked(name: String) = ExerciseGroupDto(
         uuid = "group-$name",
-        type = ELSetType.SINGLE.name,
-        exercises = mutableListOf(ELRoutineExercise.buildRoutineExercise(ELExercise(uuid = name, name = name))),
+        type = SetType.SINGLE.name,
+        exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(ExerciseDto(uuid = name, name = name))),
     )
 
-    private fun ELRoutine.targets(group: Int) =
+    private fun RoutineDto.targets(group: Int) =
         exerciseGroups[group].exercises.single().sets.map { it.getRequiredReps() to it.getRequiredTimeSeconds() }
 
     // Scrolled into view, as a long exercise runs past the screen and taps off it don't land
@@ -508,16 +508,16 @@ class TemplateEditorFeatureTest : FeatureTest() {
         compose.onNode(hasContentDescription("Delete") and hasAnyAncestor(hasTestTag(TemplateEditorTags.Keypad))).performClick()
 
     private class FakeLoadTemplate : LoadTemplateUseCase {
-        val state = MutableStateFlow<Load<ELRoutine>>(Load.Loading)
+        val state = MutableStateFlow<Load<RoutineDto>>(Load.Loading)
 
-        override fun invoke(uuid: String): Flow<Load<ELRoutine>> = state
+        override fun invoke(uuid: String): Flow<Load<RoutineDto>> = state
     }
 
     private class FakeSaveTemplate : SaveTemplateUseCase {
         var result: Either<Throwable, Unit> = Either.Right(Unit)
-        val saved = mutableListOf<ELRoutine>()
+        val saved = mutableListOf<RoutineDto>()
 
-        override suspend fun invoke(routine: ELRoutine): Either<Throwable, Unit> = result.onRight { saved += routine }
+        override suspend fun invoke(routine: RoutineDto): Either<Throwable, Unit> = result.onRight { saved += routine }
     }
 
     private object NoAnalytics : TemplateEditorAnalytics {
@@ -528,7 +528,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
         override fun setDeleted() = Unit
         override fun restChanged(seconds: Int) = Unit
         override fun timeForAllSets(seconds: Int) = Unit
-        override fun setTypeChanged(type: ELSetType) = Unit
+        override fun setTypeChanged(type: SetType) = Unit
         override fun valueChanged(field: ValueField, value: Int?) = Unit
         override fun leavePromptShown() = Unit
         override fun leavePromptSaved() = Unit

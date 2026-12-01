@@ -1,6 +1,6 @@
 package com.everlog.android.statistics.ui
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvp.chart.BaseStatsController
@@ -25,7 +25,7 @@ class UserStatsController(
     }
 
     fun loadStats(range: RangeType,
-                  history: List<ELWorkout>,
+                  history: List<WorkoutDto>,
                   listener: OnCompleteListener?) {
         Observable.just(calculateStats(range, history)
                 .observeOn(AndroidSchedulers.mainThread())
@@ -36,7 +36,7 @@ class UserStatsController(
                 }, { throwable -> listener?.onError(throwable) }))
     }
 
-    private fun calculateStats(range: RangeType, history: List<ELWorkout>): Observable<StatsResult> {
+    private fun calculateStats(range: RangeType, history: List<WorkoutDto>): Observable<StatsResult> {
         return Observable.fromCallable {
             val stats = StatsResult()
             val categoryCounts: MutableMap<String, PieEntry> = HashMap()

@@ -10,7 +10,7 @@ import com.everlog.android.common.mvp.fragment.BaseFragmentMvpView
 import com.everlog.android.common.mvp.fragment.BaseFragmentPresenter
 import com.everlog.android.plan.PlanGraph
 import com.everlog.android.plan.R
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.databinding.FragmentPlanWeekBinding
 
 class WeekDaysFragment : BaseFragment(), MvpViewWeekDays {
@@ -19,7 +19,7 @@ class WeekDaysFragment : BaseFragment(), MvpViewWeekDays {
     private var _binding: FragmentPlanWeekBinding? = null
     private val binding get() = _binding!!
 
-    private var mPlan: ELPlan? = null
+    private var mPlan: PlanDto? = null
     private var mWeekIndex = 0
 
     override fun onFragmentCreated() {
@@ -44,7 +44,7 @@ class WeekDaysFragment : BaseFragment(), MvpViewWeekDays {
         return mPresenter as? BaseFragmentPresenter<T>
     }
 
-    override fun getPlan(): ELPlan? {
+    override fun getPlan(): PlanDto? {
         return mPlan
     }
 
@@ -52,7 +52,7 @@ class WeekDaysFragment : BaseFragment(), MvpViewWeekDays {
         return mWeekIndex
     }
 
-    fun setData(plan: ELPlan?, weekIndex: Int) {
+    fun setData(plan: PlanDto?, weekIndex: Int) {
         this.mPlan = plan
         this.mWeekIndex = weekIndex
     }

@@ -42,7 +42,7 @@ import com.everlog.android.common.compose.elements.keypad.AppKeypadInput
 import com.everlog.android.common.compose.elements.keypad.AppKeypadNote
 import com.everlog.android.common.compose.elements.keypad.AppKeypadToggle
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.formatClock
@@ -65,7 +65,7 @@ private val NoWeights = WeightUnit.KILOGRAM
 internal fun TemplateEditorScreen(
     viewModel: TemplateEditorViewModel,
     onAddExercise: () -> Unit,
-    onOpenExercise: (ELExercise, ExerciseTab) -> Unit,
+    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
     onExit: (TemplateEditorExit) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()

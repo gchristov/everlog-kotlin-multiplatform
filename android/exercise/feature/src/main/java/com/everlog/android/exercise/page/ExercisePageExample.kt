@@ -1,8 +1,8 @@
 package com.everlog.android.exercise.page
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
@@ -33,7 +33,7 @@ internal fun exampleSessions(today: LocalDate, workoutNames: List<String>, zone:
             workoutUuid = "example-$index",
             workoutName = workoutNames.getOrNull(index % workoutNames.size.coerceAtLeast(1)),
             completedDate = day.atTime(17 + random.nextInt(3), random.nextInt(60)).atZone(zone).toInstant().toEpochMilli(),
-            exercise = ELRoutineExercise(Example.Uuid, ELExercise(uuid = Example.Uuid), sets(working, reps, random)),
+            exercise = RoutineExerciseDto(Example.Uuid, ExerciseDto(uuid = Example.Uuid), sets(working, reps, random)),
         )
     }
 }
@@ -49,14 +49,14 @@ private fun trainingDays(today: LocalDate, random: Random): List<LocalDate> {
 
 // A warm-up at about two thirds, then two or three working sets losing a rep or two as they tire, the last sometimes
 // a little heavier for fewer reps
-private fun sets(working: Float, reps: Int, random: Random): MutableList<ELSet> {
-    val sets = mutableListOf(ELSet(reps = 10 + random.nextInt(3), weight = plates(working * Example.WarmUp)))
+private fun sets(working: Float, reps: Int, random: Random): MutableList<SetDto> {
+    val sets = mutableListOf(SetDto(reps = 10 + random.nextInt(3), weight = plates(working * Example.WarmUp)))
     var setReps = (reps + random.nextInt(-1, 2)).coerceIn(Example.MinReps - 1, Example.MaxReps + 1)
     repeat(2 + random.nextInt(2)) {
-        sets += ELSet(reps = setReps, weight = working)
+        sets += SetDto(reps = setReps, weight = working)
         setReps = (setReps - random.nextInt(3)).coerceAtLeast(4)
     }
-    if (random.nextInt(Example.TopSetOneIn) == 0) sets += ELSet(reps = 4 + random.nextInt(3), weight = working + Example.PlateKg)
+    if (random.nextInt(Example.TopSetOneIn) == 0) sets += SetDto(reps = 4 + random.nextInt(3), weight = working + Example.PlateKg)
     return sets
 }
 

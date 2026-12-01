@@ -1,12 +1,12 @@
 package com.everlog.managers.auth
 
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class SavedUserTest {
 
-    private val saved = ELUser().apply { id = "uid" }
+    private val saved = UserDto().apply { id = "uid" }
 
     @Test
     fun `the saved user of the signed-in account is carried on with`() {

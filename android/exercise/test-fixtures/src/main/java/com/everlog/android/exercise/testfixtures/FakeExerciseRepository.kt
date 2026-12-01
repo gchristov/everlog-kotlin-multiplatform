@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.testfixtures
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.ExerciseRepository
 import com.everlog.android.exercise.data.model.library.ExerciseRegistry
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flowOf
 import java.util.concurrent.CopyOnWriteArrayList
 
 class FakeExerciseRepository(
-    var globalExercises: Either<Throwable, List<ELExercise>> = Either.Right(emptyList()),
+    var globalExercises: Either<Throwable, List<ExerciseDto>> = Either.Right(emptyList()),
     var libraryExercise: Load<LibraryExercise?> = Load.Ready(null),
     var library: Load<List<LibraryExercise>> = Load.Ready(emptyList()),
     var own: Load<List<LibraryExercise>> = Load.Ready(emptyList()),
@@ -20,7 +20,7 @@ class FakeExerciseRepository(
     var globalExercisesCalls = 0
         private set
 
-    override suspend fun globalExercises(): Either<Throwable, List<ELExercise>> {
+    override suspend fun globalExercises(): Either<Throwable, List<ExerciseDto>> {
         globalExercisesCalls++
         return globalExercises
     }
@@ -68,9 +68,9 @@ class FakeExerciseRepository(
 
     var saveResult: Either<Throwable, Unit> = Either.Right(Unit)
 
-    val savedExercises = mutableListOf<ELExercise>()
+    val savedExercises = mutableListOf<ExerciseDto>()
 
-    override fun saveOwnExercise(exercise: ELExercise): Either<Throwable, Unit> {
+    override fun saveOwnExercise(exercise: ExerciseDto): Either<Throwable, Unit> {
         savedExercises += exercise
         return saveResult
     }

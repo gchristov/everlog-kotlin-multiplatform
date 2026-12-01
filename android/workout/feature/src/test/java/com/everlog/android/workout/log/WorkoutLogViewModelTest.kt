@@ -3,15 +3,15 @@ package com.everlog.android.workout.log
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELExerciseHistory
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.ExerciseHistoryItem
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.library.LibraryExercise
@@ -62,10 +62,10 @@ class WorkoutLogViewModelTest {
     private val ownUpdates = MutableSharedFlow<List<LibraryExercise>>(extraBufferCapacity = 1)
 
     // Bench press, 2 sets of 8, then a superset of fly and raise, 2 rounds of 12
-    private fun template() = ELWorkout(
+    private fun template() = WorkoutDto(
         uuid = "workout",
         createdDate = now - 60_000,
-        routine = ELRoutine(
+        routine = RoutineDto(
             name = "Push",
             exerciseGroups = mutableListOf(
                 group("SINGLE", "bench" to 8, sets = 2),
@@ -74,7 +74,7 @@ class WorkoutLogViewModelTest {
         ),
     )
 
-    private fun viewModel(launched: ELWorkout = template()): WorkoutLogViewModel {
+    private fun viewModel(launched: WorkoutDto = template()): WorkoutLogViewModel {
         val loaded = WorkoutLogViewModel.load(launched, store)
         return WorkoutLogViewModel(
             dispatcher = FakeCoroutineDispatcher,
@@ -401,7 +401,7 @@ class WorkoutLogViewModelTest {
 
     @Test
     fun `an exercise added to an empty workout is selected`() {
-        val viewModel = viewModel(ELWorkout(uuid = "empty", routine = ELRoutine(name = "Quick")))
+        val viewModel = viewModel(WorkoutDto(uuid = "empty", routine = RoutineDto(name = "Quick")))
         assertThat(viewModel.state.value.selected).isNull()
 
         viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)))
@@ -468,10 +468,10 @@ class WorkoutLogViewModelTest {
 
     @Test
     fun `the last set of the workout starts a rest, which keeps running as the next set is added`() {
-        val oneSet = ELWorkout(
+        val oneSet = WorkoutDto(
             uuid = "workout",
             createdDate = now - 60_000,
-            routine = ELRoutine(name = "Push", exerciseGroups = mutableListOf(group("SINGLE", "bench" to 8, sets = 1))),
+            routine = RoutineDto(name = "Push", exerciseGroups = mutableListOf(group("SINGLE", "bench" to 8, sets = 1))),
         )
         val viewModel = viewModel(oneSet)
         viewModel.onTick(viewModel.ref(0, 0))
@@ -1486,7 +1486,7 @@ class WorkoutLogViewModelTest {
     }
 
     private fun position(group: Int, set: Int, exercise: Int, exercises: Int = 0) =
-        ELWorkoutState(groupIndex = group, setIndex = set, exerciseIndex = exercise, exercisesInGroup = exercises)
+        WorkoutState(groupIndex = group, setIndex = set, exerciseIndex = exercise, exercisesInGroup = exercises)
 
     // Bench press's first set switched to time and its timer running
     private fun timedSetRunning(seconds: String): WorkoutLogViewModel {
@@ -1498,24 +1498,24 @@ class WorkoutLogViewModelTest {
         return viewModel
     }
 
-    private fun group(type: String, vararg exercises: Pair<String, Int>, sets: Int) = ELExerciseGroup(
+    private fun group(type: String, vararg exercises: Pair<String, Int>, sets: Int) = ExerciseGroupDto(
         uuid = "group-${exercises.first().first}",
         type = type,
         exercises = exercises.map { (name, reps) ->
-            ELRoutineExercise(name, ELExercise(uuid = name, name = name), MutableList(sets) { ELSet(requiredReps = reps) })
+            RoutineExerciseDto(name, ExerciseDto(uuid = name, name = name), MutableList(sets) { SetDto(requiredReps = reps) })
         }.toMutableList(),
         restTimeSeconds = 90,
     )
 
     private class FakeStore : OngoingWorkoutRepository {
         // The ongoing workout as saved before the screen opened, if it's being resumed
-        var saved: ELWorkout? = null
-        var ongoing: ELWorkout? = null
-        var finished: ELWorkout? = null
+        var saved: WorkoutDto? = null
+        var ongoing: WorkoutDto? = null
+        var finished: WorkoutDto? = null
 
-        override fun savedCopyOf(workout: ELWorkout): ELWorkout? = saved?.takeIf { it.uuid == workout.uuid }
+        override fun savedCopyOf(workout: WorkoutDto): WorkoutDto? = saved?.takeIf { it.uuid == workout.uuid }
 
-        override fun saveOngoing(workout: ELWorkout) {
+        override fun saveOngoing(workout: WorkoutDto) {
             ongoing = workout
         }
 
@@ -1523,7 +1523,7 @@ class WorkoutLogViewModelTest {
             ongoing = null
         }
 
-        override fun saveFinished(workout: ELWorkout, fromPlan: Boolean) {
+        override fun saveFinished(workout: WorkoutDto, fromPlan: Boolean) {
             finished = workout
         }
     }
@@ -1559,13 +1559,13 @@ class WorkoutLogViewModelTest {
 
         override fun fillsSets() = fills
 
-        override suspend fun invoke(exercises: List<ELExercise>): Either<Throwable, Map<String, PrefillSource>> {
+        override suspend fun invoke(exercises: List<ExerciseDto>): Either<Throwable, Map<String, PrefillSource>> {
             loading?.await()
             if (fails) return IllegalStateException("offline").left()
             val weight = lastWeightKg ?: return emptyMap<String, PrefillSource>().right()
             return exercises.associate { exercise ->
-                val sets = MutableList(lastSets) { ELSet(reps = 8, weight = weight) }
-                exercise.uuid!! to PrefillSource(ELExerciseHistory(ELRoutineExercise(exercise.uuid, exercise, sets), ELWorkout()), orm = oneRepMax)
+                val sets = MutableList(lastSets) { SetDto(reps = 8, weight = weight) }
+                exercise.uuid!! to PrefillSource(ExerciseHistoryItem(RoutineExerciseDto(exercise.uuid, exercise, sets), WorkoutDto()), orm = oneRepMax)
             }.right()
         }
 
@@ -1583,14 +1583,14 @@ class WorkoutLogViewModelTest {
     }
 
     private class FakeNotification : WorkoutLogNotification {
-        var started: ELWorkout? = null
+        var started: WorkoutDto? = null
         var stopped = false
         // The workout it was last sent, and the set in it to show
-        var shown: ELWorkout? = null
+        var shown: WorkoutDto? = null
         var shownSet: ShownSet? = null
         var rest: Pair<Int, Int>? = null
 
-        override fun start(workout: ELWorkout, shown: ShownSet?) {
+        override fun start(workout: WorkoutDto, shown: ShownSet?) {
             started = workout
             shownSet = shown
         }
@@ -1599,7 +1599,7 @@ class WorkoutLogViewModelTest {
             stopped = true
         }
 
-        override fun update(workout: ELWorkout, shown: ShownSet?) {
+        override fun update(workout: WorkoutDto, shown: ShownSet?) {
             this.shown = workout
             shownSet = shown
             rest = null
@@ -1644,15 +1644,15 @@ class WorkoutLogViewModelTest {
             events += "keypad_hidden ${source.id}"
         }
 
-        override fun setCompleted(type: ELSetType?, timed: Boolean, fromNotification: Boolean) {
+        override fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean) {
             events += "set_completed $type" + if (fromNotification) " notification" else ""
         }
 
-        override fun setGroupCompleted(type: ELSetType?, exercises: Int, fromNotification: Boolean) {
+        override fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean) {
             events += "set_group_completed $type $exercises" + if (fromNotification) " notification" else ""
         }
 
-        override fun setEdited(type: ELSetType?, timed: Boolean) {
+        override fun setEdited(type: SetType?, timed: Boolean) {
             events += "set_edited $type"
         }
 

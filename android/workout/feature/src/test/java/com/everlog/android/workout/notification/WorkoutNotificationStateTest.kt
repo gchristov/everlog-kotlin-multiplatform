@@ -1,12 +1,12 @@
 package com.everlog.android.workout.notification
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.datatest.plannedSet
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.workout.data.notification.ShownSet
@@ -21,9 +21,9 @@ import org.junit.Test
 
 class WorkoutNotificationStateTest {
 
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
-    private val squat = ELExercise(uuid = "squat", name = "Squat")
-    private val plank = ELExercise(uuid = "plank", name = "Plank")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
+    private val squat = ExerciseDto(uuid = "squat", name = "Squat")
+    private val plank = ExerciseDto(uuid = "plank", name = "Plank")
 
     // State selection
 
@@ -72,7 +72,7 @@ class WorkoutNotificationStateTest {
     fun `next set is the first incomplete set`() {
         val workout = workout(0,
                 bench to listOf(completedSet(), completedSet()),
-                squat to listOf(completedSet(), ELSet(requiredReps = 5, reps = 5, weight = 100f), plannedSet()))
+                squat to listOf(completedSet(), SetDto(requiredReps = 5, reps = 5, weight = 100f), plannedSet()))
 
         val state = WorkoutNotificationState.from(workout, null) as NextSet
 
@@ -87,7 +87,7 @@ class WorkoutNotificationStateTest {
     fun `a set chosen on the screen shows rather than the next one`() {
         val workout = workout(0, bench to listOf(plannedSet(), plannedSet()), squat to listOf(plannedSet()))
 
-        val shown = ShownSet(ELWorkoutState(groupIndex = 1, setIndex = 0, exerciseIndex = 0), startsTimer = true)
+        val shown = ShownSet(WorkoutState(groupIndex = 1, setIndex = 0, exerciseIndex = 0), startsTimer = true)
         val state = WorkoutNotificationState.from(workout, null, shown) as NextSet
 
         assertThat(state.exerciseName).isEqualTo("Squat")
@@ -98,7 +98,7 @@ class WorkoutNotificationStateTest {
     fun `a chosen set that's no longer in the workout shows the next one`() {
         val workout = workout(0, bench to listOf(plannedSet(), plannedSet()))
 
-        val shown = ShownSet(ELWorkoutState(groupIndex = 3, setIndex = 0, exerciseIndex = 0), startsTimer = true)
+        val shown = ShownSet(WorkoutState(groupIndex = 3, setIndex = 0, exerciseIndex = 0), startsTimer = true)
         val state = WorkoutNotificationState.from(workout, null, shown) as NextSet
 
         assertThat(state.exerciseName).isEqualTo("Bench press")
@@ -142,7 +142,7 @@ class WorkoutNotificationStateTest {
 
     @Test
     fun `rep based set shows reps, with no weight as empty`() {
-        val workout = workout(0, bench to listOf(ELSet(requiredReps = 8, reps = 8)))
+        val workout = workout(0, bench to listOf(SetDto(requiredReps = 8, reps = 8)))
 
         val state = WorkoutNotificationState.from(workout, null) as NextSet
 
@@ -154,7 +154,7 @@ class WorkoutNotificationStateTest {
     @Test
     fun `values not entered are empty, as the workout table shows them`() {
         // Older app versions saved a missing weight as -1
-        val workout = workout(0, bench to listOf(ELSet(weight = -1f)))
+        val workout = workout(0, bench to listOf(SetDto(weight = -1f)))
 
         val state = WorkoutNotificationState.from(workout, null) as NextSet
 
@@ -165,7 +165,7 @@ class WorkoutNotificationStateTest {
 
     @Test
     fun `time based set shows time`() {
-        val workout = workout(0, plank to listOf(ELSet(requiredTimeSeconds = 40, timeSeconds = 40)))
+        val workout = workout(0, plank to listOf(SetDto(requiredTimeSeconds = 40, timeSeconds = 40)))
 
         val state = WorkoutNotificationState.from(workout, null) as NextSet
 
@@ -176,7 +176,7 @@ class WorkoutNotificationStateTest {
 
     @Test
     fun `running exercise timer shows the remaining time`() {
-        val set = ELSet(requiredTimeSeconds = 40, timeSeconds = 40)
+        val set = SetDto(requiredTimeSeconds = 40, timeSeconds = 40)
         set.remainingTimeSeconds = 12
         val workout = workout(0, plank to listOf(set))
 
@@ -188,12 +188,12 @@ class WorkoutNotificationStateTest {
 
     @Test
     fun `super set reports the exercise position within the group`() {
-        val group = ELExerciseGroup(type = "SUPER", exercises = mutableListOf(
-                ELRoutineExercise(bench.uuid, bench, mutableListOf(completedSet(), plannedSet())),
-                ELRoutineExercise(squat.uuid, squat, mutableListOf(completedSet(), plannedSet()))))
+        val group = ExerciseGroupDto(type = "SUPER", exercises = mutableListOf(
+                RoutineExerciseDto(bench.uuid, bench, mutableListOf(completedSet(), plannedSet())),
+                RoutineExerciseDto(squat.uuid, squat, mutableListOf(completedSet(), plannedSet()))))
         // Complete the bench press in the second round, so squat is next
         group.exercises[0].sets[1].updateCompletedDate(1L)
-        val workout = ELWorkout(routine = ELRoutine(exerciseGroups = mutableListOf(group)))
+        val workout = WorkoutDto(routine = RoutineDto(exerciseGroups = mutableListOf(group)))
 
         val state = WorkoutNotificationState.from(workout, null) as NextSet
 
@@ -205,5 +205,5 @@ class WorkoutNotificationStateTest {
         assertThat(state.totalSets).isEqualTo(2)
     }
 
-    private fun completedSet(completedDate: Long = 1L) = ELSet(requiredReps = 8, reps = 8, weight = 60f, completedDate = completedDate)
+    private fun completedSet(completedDate: Long = 1L) = SetDto(requiredReps = 8, reps = 8, weight = 60f, completedDate = completedDate)
 }

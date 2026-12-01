@@ -26,7 +26,7 @@ dependencies {
     api(libs.mpandroidchart)
     api(libs.glide)
     api(libs.taptargetview)
-    // ExerciseImageView shows ELExercise
+    // ExerciseImageView shows ExerciseDto
     api(projects.android.common.data)
     implementation(libs.textDrawable)
     implementation(libs.ucrop)

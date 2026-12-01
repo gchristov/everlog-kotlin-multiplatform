@@ -1,11 +1,11 @@
 package com.everlog.android.common.datatest
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import java.time.LocalDateTime
 import java.time.ZoneId
 
@@ -19,19 +19,19 @@ fun at(year: Int, month: Int, day: Int): Long {
 /**
  * A set that was performed, as found in workout history.
  */
-fun loggedSet(reps: Int, weightKg: Float) = ELSet(reps = reps, weight = weightKg)
+fun loggedSet(reps: Int, weightKg: Float) = SetDto(reps = reps, weight = weightKg)
 
 /**
  * A set that hasn't been performed yet, as found in a workout that's just been started.
  */
-fun plannedSet() = ELSet(requiredReps = 8)
+fun plannedSet() = SetDto(requiredReps = 8)
 
 /**
  * A workout with one exercise group per given exercise.
  */
-fun workout(completedDate: Long, vararg exercises: Pair<ELExercise, List<ELSet>>): ELWorkout {
+fun workout(completedDate: Long, vararg exercises: Pair<ExerciseDto, List<SetDto>>): WorkoutDto {
     val groups = exercises.map { (exercise, sets) ->
-        ELExerciseGroup(exercises = mutableListOf(ELRoutineExercise(exercise.uuid, exercise, sets.toMutableList())))
+        ExerciseGroupDto(exercises = mutableListOf(RoutineExerciseDto(exercise.uuid, exercise, sets.toMutableList())))
     }
-    return ELWorkout(routine = ELRoutine(exerciseGroups = groups.toMutableList()), completedDate = completedDate)
+    return WorkoutDto(routine = RoutineDto(exerciseGroups = groups.toMutableList()), completedDate = completedDate)
 }

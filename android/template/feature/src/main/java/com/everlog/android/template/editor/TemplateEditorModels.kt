@@ -1,6 +1,6 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.workoutbuilder.data.DeletedSets
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
@@ -13,7 +13,7 @@ import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 internal data class TemplateEditorState(
     val isNew: Boolean,
     val load: TemplateLoad,
-    val routine: ELRoutine? = null,
+    val routine: RoutineDto? = null,
     val name: String = "",
     val restSeconds: Int = 0,
     val blocks: List<WorkoutBlock> = emptyList(),
@@ -74,7 +74,7 @@ internal sealed interface TemplateEditorMessage {
 }
 
 internal sealed interface TemplateEditorExit {
-    data class Saved(val routine: ELRoutine, val isNew: Boolean) : TemplateEditorExit
+    data class Saved(val routine: RoutineDto, val isNew: Boolean) : TemplateEditorExit
 
     data object Closed : TemplateEditorExit
 }

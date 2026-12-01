@@ -1,21 +1,21 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import org.apache.commons.lang3.SerializationUtils
 
-// Maps the ongoing workout between ELWorkout and the builder's blocks. A round is the sets at the same index
+// Maps the ongoing workout between WorkoutDto and the builder's blocks. A round is the sets at the same index
 // across a group's exercises. An exercise with fewer sets than the others has removed sets in the rounds it's
 // missing from, so the rounds still line up.
 
-fun ELWorkout.toBuilderBlocks(ids: WorkoutBuilderIds): List<WorkoutBlock> {
+fun WorkoutDto.toBuilderBlocks(ids: WorkoutBuilderIds): List<WorkoutBlock> {
     return getExerciseGroups().map { it.toBuilderBlock(ids) }
 }
 
-fun ELExerciseGroup.toBuilderBlock(ids: WorkoutBuilderIds): WorkoutBlock {
+fun ExerciseGroupDto.toBuilderBlock(ids: WorkoutBuilderIds): WorkoutBlock {
     return WorkoutBlock(
         id = ids.next(),
         uuid = uuid,
@@ -34,30 +34,30 @@ fun ELExerciseGroup.toBuilderBlock(ids: WorkoutBuilderIds): WorkoutBlock {
  * @param finished Leaves out removed sets and anything left empty without them, for the workout that's saved to
  * Firestore. The ongoing workout keeps them, so its rounds line up when it's loaded again.
  */
-fun ELWorkout.withBuilderBlocks(blocks: List<WorkoutBlock>, finished: Boolean = false): ELWorkout {
+fun WorkoutDto.withBuilderBlocks(blocks: List<WorkoutBlock>, finished: Boolean = false): WorkoutDto {
     val copy = SerializationUtils.clone(this)
     copy.setExerciseGroups(blocks.mapNotNull { it.toExerciseGroup(finished) }.toMutableList())
     return copy
 }
 
-private fun WorkoutBlock.toExerciseGroup(finished: Boolean): ELExerciseGroup? {
+private fun WorkoutBlock.toExerciseGroup(finished: Boolean): ExerciseGroupDto? {
     val exercises = exercises.mapIndexedNotNull { index, exercise ->
         val sets = rounds.map { it.sets[index] }
             // Removed sets after the exercise's last set aren't needed to line it up
             .dropLastWhile { it.removed }
             .filterNot { finished && it.removed }
         if (finished && sets.isEmpty()) return@mapIndexedNotNull null
-        ELRoutineExercise(exercise.uuid, exercise.exercise, sets.map { it.toELSet() }.toMutableList())
+        RoutineExerciseDto(exercise.uuid, exercise.exercise, sets.map { it.toELSet() }.toMutableList())
     }
     if (exercises.isEmpty()) {
         return null
     }
     // The rules take an exercise with no sets left out of its block already, this is in case one slips through
-    val type = if (exercises.size == 1 && exercises.size < this.exercises.size) ELSetType.SINGLE.name else type
-    return ELExerciseGroup(uuid = uuid, type = type, exercises = exercises.toMutableList(), restTimeSeconds = restSeconds)
+    val type = if (exercises.size == 1 && exercises.size < this.exercises.size) SetType.SINGLE.name else type
+    return ExerciseGroupDto(uuid = uuid, type = type, exercises = exercises.toMutableList(), restTimeSeconds = restSeconds)
 }
 
-fun ELSet.toBuilderSet(): WorkoutSet {
+fun SetDto.toBuilderSet(): WorkoutSet {
     val requiredTime = if (isRequiredTimeEntered()) getRequiredTimeSeconds() else null
     val time = if (isTimeEntered()) getTimeSeconds() else null
     return WorkoutSet(
@@ -78,10 +78,10 @@ fun ELSet.toBuilderSet(): WorkoutSet {
     )
 }
 
-// Reps and time are separate in ELSet, so only the mode's are saved
-fun WorkoutSet.toELSet(): ELSet {
+// Reps and time are separate in SetDto, so only the mode's are saved
+fun WorkoutSet.toELSet(): SetDto {
     val reps = mode == SetMode.Reps
-    return ELSet(
+    return SetDto(
         startedDate = startedDate,
         completedDate = completedDate,
         requiredReps = requiredReps.takeIf { reps },

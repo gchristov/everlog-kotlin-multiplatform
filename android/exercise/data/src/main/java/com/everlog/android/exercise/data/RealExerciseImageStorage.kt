@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.data
 
 import android.net.Uri
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.persistence.PreferencesManager
 import com.google.android.gms.tasks.Task
 import com.google.firebase.storage.FirebaseStorage
@@ -44,13 +44,13 @@ class RealExerciseImageStorage(
         resumePendingExercises()
     }
 
-    override fun uploadExerciseImage(filePath: Uri, exercise: ELExercise, userId: String) {
+    override fun uploadExerciseImage(filePath: Uri, exercise: ExerciseDto, userId: String) {
         val ref = mStorageReference.child(getUserExercisePath(exercise, userId))
         saveExerciseUpload(ref.toString(), exercise)
         resumeUpload(ref, filePath)
     }
 
-    override fun deleteExerciseImage(exercise: ELExercise, userId: String) {
+    override fun deleteExerciseImage(exercise: ExerciseDto, userId: String) {
         val ref = mStorageReference.child(getUserExercisePath(exercise, userId))
         deleteImage(ref)
     }
@@ -69,7 +69,7 @@ class RealExerciseImageStorage(
         upload.resume()
     }
 
-    private fun getUserExercisePath(exercise: ELExercise, userId: String): String {
+    private fun getUserExercisePath(exercise: ExerciseDto, userId: String): String {
         return String.format("exercises/%s/%s", userId, exercise.uuid)
     }
 
@@ -79,7 +79,7 @@ class RealExerciseImageStorage(
             try {
                 val ref = mStorage.getReferenceFromUrl(uploadKey)
                 val dataJson = getPreference(uploadKey, "")
-                val (_, _, _, _, _, imageUrl) = Gson().fromJson(dataJson, ELExercise::class.java)
+                val (_, _, _, _, _, imageUrl) = Gson().fromJson(dataJson, ExerciseDto::class.java)
                 resumeUpload(ref, Uri.parse(imageUrl))
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -88,11 +88,11 @@ class RealExerciseImageStorage(
         }
     }
 
-    private fun saveExerciseUpload(uploadUrl: String?, exercise: ELExercise) {
+    private fun saveExerciseUpload(uploadUrl: String?, exercise: ExerciseDto) {
         saveStorageUpload(uploadUrl, Gson().toJson(exercise), PreferenceKeys.EXERCISE_UPLOAD_TASK_IDS.name)
     }
 
-    private fun finishExerciseUpload(ref: StorageReference, exercise: ELExercise) {
+    private fun finishExerciseUpload(ref: StorageReference, exercise: ExerciseDto) {
         // Fetch the final image url.
         Timber.tag(TAG).d("Finished exercise image upload: url=$ref")
         ref.downloadUrl
@@ -128,7 +128,7 @@ class RealExerciseImageStorage(
                 // An exercise image has finished.
                 exerciseUploadKeys.remove(uploadUrl)
                 savePreference(exerciseUploadKeys, PreferenceKeys.EXERCISE_UPLOAD_TASK_IDS.name)
-                val exercise = Gson().fromJson(dataJson, ELExercise::class.java)
+                val exercise = Gson().fromJson(dataJson, ExerciseDto::class.java)
                 finishExerciseUpload(mStorage.getReferenceFromUrl(uploadUrl), exercise)
             }
             removePreference(uploadUrl)

@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import com.everlog.android.common.compose.elements.AppExample
 import com.everlog.android.common.compose.elements.AppExampleLabel
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
@@ -66,7 +66,7 @@ private fun exampleBlocks(name: String) = listOf(
         uuid = null,
         type = null,
         restSeconds = 0,
-        exercises = listOf(WorkoutExercise(null, ELExercise(name = name))),
+        exercises = listOf(WorkoutExercise(null, ExerciseDto(name = name))),
         rounds = (2L..4L).map { WorkoutRound(-it, listOf(WorkoutSet(reps = 10))) },
     ),
 )

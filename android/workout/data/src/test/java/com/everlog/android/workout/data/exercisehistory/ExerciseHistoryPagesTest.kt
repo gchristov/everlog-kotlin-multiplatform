@@ -1,9 +1,9 @@
 package com.everlog.android.workout.data.exercisehistory
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.plannedSet
 import com.everlog.android.common.datatest.workout
@@ -26,11 +26,11 @@ class ExerciseHistoryPagesTest {
     private val year = TimeUnit.DAYS.toMillis(365)
     private val now = 1_790_000_000_000L
     private val recentFrom = now - year
-    private val squat = ELExercise(uuid = "squat", name = "Squat")
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
+    private val squat = ExerciseDto(uuid = "squat", name = "Squat")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
 
-    private val recent = MutableStateFlow<Load<List<ELWorkout>>>(Load.Loading)
-    private val history = mutableListOf<ELWorkout>()
+    private val recent = MutableStateFlow<Load<List<WorkoutDto>>>(Load.Loading)
+    private val history = mutableListOf<WorkoutDto>()
     private var oldest: Either<Throwable, Long?> = Either.Right(null)
     private var failure: Throwable? = null
     private var oldestReads = 0
@@ -237,7 +237,7 @@ class ExerciseHistoryPagesTest {
 
     private fun Load<ExerciseHistory>.history(): ExerciseHistory = (this as Load.Ready).value
 
-    private fun done(uuid: String, date: Long, vararg exercises: Pair<ELExercise, List<ELSet>>): ELWorkout =
+    private fun done(uuid: String, date: Long, vararg exercises: Pair<ExerciseDto, List<SetDto>>): WorkoutDto =
         workout(date, *exercises).apply {
             this.uuid = uuid
             createdDate = date

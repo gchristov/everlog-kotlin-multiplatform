@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.set.SetDto
 import timber.log.Timber
 
 class WorkoutPrefillHistoryController: BaseWorkoutPrefillController() {
@@ -9,7 +9,7 @@ class WorkoutPrefillHistoryController: BaseWorkoutPrefillController() {
         return "PrefillHistoryController"
     }
 
-    override fun prefill(source: PrefillSource, setToPrefill: ELSet, setIndex: Int, settings: PrefillSettings) {
+    override fun prefill(source: PrefillSource, setToPrefill: SetDto, setIndex: Int, settings: PrefillSettings) {
         // Make sure history is not empty
         val historicEntry = source.lastSession
         if (historicEntry == null) {

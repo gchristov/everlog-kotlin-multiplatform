@@ -1,12 +1,12 @@
 package com.everlog.android.onboarding.data
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.onboarding.data.StarterProfile.Experience
 import com.everlog.android.onboarding.data.StarterProfile.Goal
 import com.everlog.android.onboarding.data.StarterRoutine.Target
@@ -44,7 +44,7 @@ data class StarterWeek(
      * points at the wrong uuid, this is an [ExerciseNotFoundException] listing them all, rather
      * than routines with exercises left out.
      */
-    fun toRoutines(library: Collection<ELExercise>, createdDate: Long): Either<ExerciseNotFoundException, List<ELRoutine>> {
+    fun toRoutines(library: Collection<ExerciseDto>, createdDate: Long): Either<ExerciseNotFoundException, List<RoutineDto>> {
         val byId = library.filter { it.uuid != null }.associateBy { it.uuid!! }
         val missing = routines.flatMap { routine ->
             routine.exercises.filter { it.exerciseId !in byId }.map { routine.name to it }
@@ -80,22 +80,22 @@ data class StarterRoutine(
     }
 
     // Every exercise must be in the library, which StarterWeek.toRoutines checks first
-    internal fun toRoutine(library: Map<String, ELExercise>, createdDate: Long): ELRoutine {
+    internal fun toRoutine(library: Map<String, ExerciseDto>, createdDate: Long): RoutineDto {
         val groups = exercises.map { exercise ->
             val sets = List(exercise.sets) {
                 when (val target = exercise.target) {
-                    is Target.Reps -> ELSet(requiredReps = target.range.last)
-                    is Target.Time -> ELSet(requiredTimeSeconds = target.seconds)
+                    is Target.Reps -> SetDto(requiredReps = target.range.last)
+                    is Target.Time -> SetDto(requiredTimeSeconds = target.seconds)
                 }
             }
-            ELExerciseGroup(
+            ExerciseGroupDto(
                 uuid = UUID.randomUUID().toString(),
-                type = ELSetType.SINGLE.name,
-                exercises = mutableListOf(ELRoutineExercise(UUID.randomUUID().toString(), library.getValue(exercise.exerciseId), sets.toMutableList())),
+                type = SetType.SINGLE.name,
+                exercises = mutableListOf(RoutineExerciseDto(UUID.randomUUID().toString(), library.getValue(exercise.exerciseId), sets.toMutableList())),
                 restTimeSeconds = restTimeSeconds,
             )
         }
-        return ELRoutine(
+        return RoutineDto(
             uuid = UUID.randomUUID().toString(),
             name = name,
             exerciseGroups = groups.toMutableList(),

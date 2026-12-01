@@ -1,10 +1,10 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
@@ -22,13 +22,13 @@ import org.junit.Test
 class LoadTemplateUseCaseTest {
 
     private val error = IllegalStateException("offline")
-    private val routine = ELRoutine(
+    private val routine = RoutineDto(
         uuid = "push",
         name = "Push",
         exerciseGroups = mutableListOf(
-            ELExerciseGroup(uuid = "g1", type = "SINGLE", exercises = mutableListOf(item("bench", "Bench press (old name)"))),
-            ELExerciseGroup(uuid = "g2", type = "SINGLE", exercises = mutableListOf(item("mine", "My curl (old name)"))),
-            ELExerciseGroup(uuid = "g3", type = "SINGLE", exercises = mutableListOf(item("deleted", "Deleted exercise"))),
+            ExerciseGroupDto(uuid = "g1", type = "SINGLE", exercises = mutableListOf(item("bench", "Bench press (old name)"))),
+            ExerciseGroupDto(uuid = "g2", type = "SINGLE", exercises = mutableListOf(item("mine", "My curl (old name)"))),
+            ExerciseGroupDto(uuid = "g3", type = "SINGLE", exercises = mutableListOf(item("deleted", "Deleted exercise"))),
         ),
     )
     private val library = listOf(LibraryExercise(uuid = "bench", name = "Barbell Bench Press"))
@@ -82,8 +82,8 @@ class LoadTemplateUseCaseTest {
     }
 
     private fun item(uuid: String, name: String) =
-        ELRoutineExercise("$uuid-item", ELExercise(uuid = uuid, name = name), mutableListOf(ELSet(requiredReps = 10)))
+        RoutineExerciseDto("$uuid-item", ExerciseDto(uuid = uuid, name = name), mutableListOf(SetDto(requiredReps = 10)))
 
-    private fun names(template: Load<ELRoutine>) =
+    private fun names(template: Load<RoutineDto>) =
         (template as Load.Ready).value.exerciseGroups.map { it.exercises.single().exercise?.name }
 }

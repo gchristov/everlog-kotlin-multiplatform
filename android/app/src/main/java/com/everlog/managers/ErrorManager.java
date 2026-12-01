@@ -3,7 +3,7 @@ package com.everlog.managers;
 import android.util.Log;
 
 import com.everlog.android.common.kotlin.AppContext;
-import com.everlog.constants.ELConstants;
+import com.everlog.constants.AppConstants;
 import com.everlog.logging.CrashlyticsTree;
 import com.everlog.logging.HyperlogTree;
 import com.everlog.utils.device.DeviceUtils;
@@ -38,7 +38,7 @@ public class ErrorManager {
     public void userIdentify(String userId) {
         // Crashlytics
         FirebaseCrashlytics.getInstance().setUserId(userId);
-        FirebaseCrashlytics.getInstance().setCustomKey(ELConstants.FIELD_CRASHLYTICS_USER_ID, userId);
+        FirebaseCrashlytics.getInstance().setCustomKey(AppConstants.FIELD_CRASHLYTICS_USER_ID, userId);
         // Test Lab can set its flag after the app process has started (seen on Play pre-launch
         // devices), so check again once the user is known
         tagFirebaseTestLabRun();

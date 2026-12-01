@@ -6,18 +6,18 @@ import android.view.ViewGroup;
 
 import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
-import com.everlog.android.common.data.model.ELRoutine;
+import com.everlog.android.common.data.model.RoutineDto;
 import com.everlog.android.common.kotlin.format.SummaryFormatKt;
 import com.everlog.android.common.mvp.databinding.RowRoutinePickerBinding;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 
 public class RoutinePickerAdapter {
 
-    public static class Binder extends ItemBinder<ELRoutine, ViewHolder> {
+    public static class Binder extends ItemBinder<RoutineDto, ViewHolder> {
 
-        private final OnListItemListener<ELRoutine> mListener;
+        private final OnListItemListener<RoutineDto> mListener;
 
-        public Binder(OnListItemListener<ELRoutine> actionListener) {
+        public Binder(OnListItemListener<RoutineDto> actionListener) {
             this.mListener = actionListener;
         }
 
@@ -28,11 +28,11 @@ public class RoutinePickerAdapter {
 
         @Override
         public boolean canBindData(Object item) {
-            return item instanceof ELRoutine;
+            return item instanceof RoutineDto;
         }
 
         @Override
-        public void bind(ViewHolder holder, ELRoutine item) {
+        public void bind(ViewHolder holder, RoutineDto item) {
             holder.setItem(item);
             holder.itemView.setOnClickListener(v -> {
                 if (mListener != null) {
@@ -42,7 +42,7 @@ public class RoutinePickerAdapter {
         }
     }
 
-    static class ViewHolder extends ItemViewHolder<ELRoutine> {
+    static class ViewHolder extends ItemViewHolder<RoutineDto> {
 
         private final RowRoutinePickerBinding binding;
 
@@ -51,7 +51,7 @@ public class RoutinePickerAdapter {
             binding = RowRoutinePickerBinding.bind(itemView);
         }
 
-        public void setItem(ELRoutine item) {
+        public void setItem(RoutineDto item) {
             renderSummary(item);
             renderPickerMode();
         }
@@ -60,7 +60,7 @@ public class RoutinePickerAdapter {
             binding.rightArrow.setVisibility(View.VISIBLE);
         }
 
-        private void renderSummary(ELRoutine item) {
+        private void renderSummary(RoutineDto item) {
             binding.routineName.setText(item.getName());
             binding.routineSummary.setText(SummaryFormatKt.routineSummary(binding.getRoot().getContext(), item.getTotalExercises(), item.getTotalSets()));
         }

@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
@@ -25,7 +25,7 @@ class WorkoutsTabViewModelTest {
 
     private fun viewModel() = WorkoutsTabViewModel(FakeCoroutineDispatcher, lists, recent, planProgress, analytics) { today }
 
-    private fun ready(vararg templates: ELRoutine) {
+    private fun ready(vararg templates: RoutineDto) {
         lists.lists.value = Load.Ready(WorkoutsTabLists(templates.toList(), emptyList()))
     }
 

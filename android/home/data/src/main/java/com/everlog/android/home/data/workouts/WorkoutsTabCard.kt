@@ -1,18 +1,18 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.currentWeek
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.nextStep
 
 // The card on top of the Workouts tab
 sealed interface WorkoutsTabCard {
-    data class PlanNext(val plan: ELPlan, val routine: ELRoutine, val weekNumber: Int, val dayNumber: Int) : WorkoutsTabCard
+    data class PlanNext(val plan: PlanDto, val routine: RoutineDto, val weekNumber: Int, val dayNumber: Int) : WorkoutsTabCard
 
-    data class Suggested(val template: ELRoutine, val afterName: String, val times: Int, val of: Int) : WorkoutsTabCard
+    data class Suggested(val template: RoutineDto, val afterName: String, val times: Int, val of: Int) : WorkoutsTabCard
 
-    data class StartHere(val template: ELRoutine) : WorkoutsTabCard
+    data class StartHere(val template: RoutineDto) : WorkoutsTabCard
 
     data object GetStarted : WorkoutsTabCard
 }
@@ -25,7 +25,7 @@ sealed interface WorkoutsTabCard {
  *
  * @param history Null while it's loading or couldn't load, which only leaves the plan and getting started.
  */
-fun workoutsTabCard(templates: List<ELRoutine>, history: TemplateHistory?, ongoingPlan: ELPlan?): WorkoutsTabCard? {
+fun workoutsTabCard(templates: List<RoutineDto>, history: TemplateHistory?, ongoingPlan: PlanDto?): WorkoutsTabCard? {
     ongoingPlan?.planNext()?.let { return it }
     if (templates.isEmpty()) return WorkoutsTabCard.GetStarted
     history ?: return null
@@ -40,7 +40,7 @@ fun workoutsTabCard(templates: List<ELRoutine>, history: TemplateHistory?, ongoi
     return null
 }
 
-private fun ELPlan.planNext(): WorkoutsTabCard.PlanNext? {
+private fun PlanDto.planNext(): WorkoutsTabCard.PlanNext? {
     val step = nextStep() as? PlanNextStep.Workout ?: return null
     val week = currentWeek() ?: return null
     val day = week.nextDay ?: return null

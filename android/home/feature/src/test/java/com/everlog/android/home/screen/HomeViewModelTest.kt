@@ -1,12 +1,12 @@
 package com.everlog.android.home.screen
 
 import androidx.lifecycle.SavedStateHandle
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.test.FakeCoroutineDispatcher
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -20,9 +20,9 @@ class HomeViewModelTest {
 
     private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, planProgress, analytics)
 
-    private val bench = ELExercise(uuid = "bench")
-    private fun doneSet() = ELSet(reps = 8, weight = 60f, completedDate = 1_000L)
-    private val twoSetsDone = workout(1_000L, bench to listOf(doneSet(), doneSet(), ELSet()))
+    private val bench = ExerciseDto(uuid = "bench")
+    private fun doneSet() = SetDto(reps = 8, weight = 60f, completedDate = 1_000L)
+    private val twoSetsDone = workout(1_000L, bench to listOf(doneSet(), doneSet(), SetDto()))
 
     // Tabs
 
@@ -87,7 +87,7 @@ class HomeViewModelTest {
         viewModel.onWeekEmpty(false)
         assertThat(viewModel.state.value.button).isEqualTo(HomeButton.StartWorkout)
 
-        planProgress.plan = ELPlan.newPlan("user")
+        planProgress.plan = PlanDto.newPlan("user")
         viewModel.onResumed()
         assertThat(viewModel.state.value.button).isNull()
     }

@@ -13,8 +13,8 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.history.data.HistoryPreferences
 import com.everlog.android.history.data.HistoryView
@@ -181,7 +181,7 @@ class HistoryPageFeatureTest : FeatureTest() {
         compose.onNodeWithTag(HistoryPageTags.Example).assertDoesNotExist()
     }
 
-    private fun shown(history: List<ELWorkout>, complete: Boolean = false, loadingMore: Boolean = false) {
+    private fun shown(history: List<WorkoutDto>, complete: Boolean = false, loadingMore: Boolean = false) {
         workouts.history.loads.value = Load.Ready(WorkoutHistory(history, loadingMore = loadingMore, complete = complete))
     }
 
@@ -190,9 +190,9 @@ class HistoryPageFeatureTest : FeatureTest() {
         compose.onNode(hasText(name) and !hasAnyAncestor(hasTestTag(HistoryPageTags.View)) and !hasTestTag(HistoryPageTags.View)).performClick()
     }
 
-    private fun finished(day: LocalDate, name: String): ELWorkout {
+    private fun finished(day: LocalDate, name: String): WorkoutDto {
         val completed = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return ELWorkout(completedDate = completed, routine = ELRoutine(name = name)).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed, routine = RoutineDto(name = name)).apply { createdDate = completed - 3_600_000 }
     }
 
     private fun show(): HistoryPageViewModel {

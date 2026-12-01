@@ -1,18 +1,18 @@
 package com.everlog.managers.auth
 
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import android.app.Activity
 import android.content.Intent
 import android.text.TextUtils
 import com.everlog.BuildConfig
 import com.everlog.R
 import com.everlog.android.auth.data.AuthActionListener
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.persistence.PreferencesManager
-import com.everlog.constants.ELActivityRequestCodes
-import com.everlog.constants.ELConstants
-import com.everlog.data.datastores.ELDatastore
+import com.everlog.constants.AppRequestCodes
+import com.everlog.constants.AppConstants
+import com.everlog.data.datastores.AppDatastore
 import com.everlog.android.common.data.store.OnStoreItemListener
 import com.everlog.data.sync.AppDataSync
 import com.everlog.utils.device.DeviceUtils
@@ -48,12 +48,12 @@ object AuthManager : PreferencesManager() {
         when {
             isLoggedIn -> {
                 val uid = mAuth!!.currentUser!!.uid
-                val saved = savedUserFor(uid, ELApplication.graph.userSession.user())
+                val saved = savedUserFor(uid, EverlogApplication.graph.userSession.user())
                 if (saved != null) {
                     Timber.tag(TAG).i("Initializing with the saved user")
                     // The store updates the saved user when the document arrives
-                    ELDatastore.userStore().getItem(uid, object : OnStoreItemListener<ELUser> {
-                        override fun onItemLoaded(item: ELUser, fromCache: Boolean) = Unit
+                    AppDatastore.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
+                        override fun onItemLoaded(item: UserDto, fromCache: Boolean) = Unit
 
                         override fun onItemLoadingError(throwable: Throwable) {
                             Timber.tag(TAG).w("Couldn't refresh the saved user: %s", throwable.message)
@@ -64,8 +64,8 @@ object AuthManager : PreferencesManager() {
                 }
                 Timber.tag(TAG).i("Initializing with logged in user")
                 // Initialize the user session with the latest local account
-                ELDatastore.userStore().getItem(uid, object : OnStoreItemListener<ELUser> {
-                    override fun onItemLoaded(item: ELUser, fromCache: Boolean) {
+                AppDatastore.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
+                    override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                         listener.onSuccess(item)
                     }
 
@@ -78,7 +78,7 @@ object AuthManager : PreferencesManager() {
                     }
                 })
             }
-            ELApplication.graph.realUserSettings.loggedIn() -> {
+            EverlogApplication.graph.realUserSettings.loggedIn() -> {
                 handleAuthError(Exception("User previously logged in but not anymore => logging out"), object : AuthActionListener() {
                     override fun onError(throwable: Throwable) {
                         logout(listener)
@@ -95,7 +95,7 @@ object AuthManager : PreferencesManager() {
     // Login management
 
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?): Boolean {
-        if (requestCode == ELActivityRequestCodes.REQUEST_LOGIN_GOOGLE) {
+        if (requestCode == AppRequestCodes.REQUEST_LOGIN_GOOGLE) {
             handleGoogleLoginResult(data)
             return true
         }
@@ -103,11 +103,11 @@ object AuthManager : PreferencesManager() {
     }
 
     val isLoggedIn: Boolean
-        get() = ELApplication.graph.realUserSettings.loggedIn() && mAuth?.currentUser != null
+        get() = EverlogApplication.graph.realUserSettings.loggedIn() && mAuth?.currentUser != null
 
     // Test Lab runs are redirected to this account on login
     val isFirebaseTestLabAccount: Boolean
-        get() = mAuth?.currentUser?.email == ELConstants.FIREBASE_TEST_LAB_EMAIL
+        get() = mAuth?.currentUser?.email == AppConstants.FIREBASE_TEST_LAB_EMAIL
 
     fun login(email: String,
               password: String,
@@ -118,8 +118,8 @@ object AuthManager : PreferencesManager() {
         if (DeviceUtils.isFirebaseTestLabRun()) {
             Timber.tag(TAG).i("Redirecting Firebase Test Lab anonymous login to email login")
             // Force Firebase Test Lab session to use pre-existing account
-            fEmail = ELConstants.FIREBASE_TEST_LAB_EMAIL
-            fPassword = ELConstants.FIREBASE_TEST_LAB_PASSWORD
+            fEmail = AppConstants.FIREBASE_TEST_LAB_EMAIL
+            fPassword = AppConstants.FIREBASE_TEST_LAB_PASSWORD
         } else {
             Timber.tag(TAG).i("Logging in using email")
         }
@@ -132,7 +132,7 @@ object AuthManager : PreferencesManager() {
         if (DeviceUtils.isFirebaseTestLabRun()) {
             // Force Firebase Test Lab session to use pre-existing account
             Timber.tag(TAG).i("Redirecting Firebase Test Lab anonymous login to email login")
-            login(ELConstants.FIREBASE_TEST_LAB_EMAIL, ELConstants.FIREBASE_TEST_LAB_PASSWORD, listener)
+            login(AppConstants.FIREBASE_TEST_LAB_EMAIL, AppConstants.FIREBASE_TEST_LAB_PASSWORD, listener)
         } else {
             Timber.tag(TAG).i("Logging in anonymously")
             mAuthListener = listener
@@ -146,7 +146,7 @@ object AuthManager : PreferencesManager() {
         Timber.tag(TAG).i("Logging in with Google")
         val client = mClient ?: return listener.onError(IllegalStateException("Google sign-in isn't set up"))
         mAuthListener = listener
-        activity.startActivityForResult(client.signInIntent, ELActivityRequestCodes.REQUEST_LOGIN_GOOGLE)
+        activity.startActivityForResult(client.signInIntent, AppRequestCodes.REQUEST_LOGIN_GOOGLE)
     }
 
     fun register(fullName: String,
@@ -157,7 +157,7 @@ object AuthManager : PreferencesManager() {
         if (DeviceUtils.isFirebaseTestLabRun()) {
             // Force Firebase Test Lab session to use pre-existing account
             Timber.tag(TAG).i("Redirecting Firebase Test Lab registration to login")
-            login(ELConstants.FIREBASE_TEST_LAB_EMAIL, ELConstants.FIREBASE_TEST_LAB_PASSWORD, listener)
+            login(AppConstants.FIREBASE_TEST_LAB_EMAIL, AppConstants.FIREBASE_TEST_LAB_PASSWORD, listener)
         } else {
             Timber.tag(TAG).i("Registering using email")
             mAuth
@@ -177,16 +177,16 @@ object AuthManager : PreferencesManager() {
     fun logout(listener: AuthActionListener) {
         Timber.tag(TAG).i("Logging out")
         // Stores
-        ELDatastore.destroy()
+        AppDatastore.destroy()
         AppDataSync.instance.signOut()
         // Local state
-        ELApplication.graph.realUserSettings.setLoggedIn(false)
-        ELApplication.graph.userSession.clearUser()
+        EverlogApplication.graph.realUserSettings.setLoggedIn(false)
+        EverlogApplication.graph.userSession.clearUser()
         AnalyticsManager.manager.userLogout()
         AppLaunchManager.manager.clearAppUserData()
-        ELApplication.graph.homeNotifications.clear()
-        ELApplication.graph.realUserSettings.clearUserPreferences()
-        ELApplication.graph.planProgress.clearOngoingPlan()
+        EverlogApplication.graph.homeNotifications.clear()
+        EverlogApplication.graph.realUserSettings.clearUserPreferences()
+        EverlogApplication.graph.planProgress.clearOngoingPlan()
         mAuth?.signOut()
         mClient?.signOut()?.addOnCompleteListener {
             listener.onLogout()
@@ -206,7 +206,7 @@ object AuthManager : PreferencesManager() {
                         Timber.tag(TAG).i("Using Firebase Test Lab account")
                         // Force Firebase Test Lab session to use pre-existing account
                         mAuth
-                                ?.signInWithEmailAndPassword(ELConstants.FIREBASE_TEST_LAB_EMAIL, ELConstants.FIREBASE_TEST_LAB_PASSWORD)
+                                ?.signInWithEmailAndPassword(AppConstants.FIREBASE_TEST_LAB_EMAIL, AppConstants.FIREBASE_TEST_LAB_PASSWORD)
                                 ?.addOnCompleteListener(getLoginHandler(AnalyticsConstants.LOGIN_METHOD_EMAIL))
                     } else {
                         Timber.tag(TAG).i("Logging in with Google credential")
@@ -246,7 +246,7 @@ object AuthManager : PreferencesManager() {
         return OnCompleteListener { task ->
             if (task.isSuccessful && mAuth?.currentUser != null) {
                 Timber.tag(TAG).i("Login handler success")
-                val user = ELUser.buildUser(mAuth!!.currentUser!!)
+                val user = UserDto.buildUser(mAuth!!.currentUser!!)
                 val userJustRegistered = task.result?.additionalUserInfo?.isNewUser == true
                 if (userJustRegistered) {
                     AnalyticsManager.manager.userRegister(user.id, method)
@@ -272,7 +272,7 @@ object AuthManager : PreferencesManager() {
                             .build()
                     // Update user profile
                     mAuth?.currentUser?.updateProfile(changeRequest)?.addOnCompleteListener {
-                        val user = ELUser.buildUser(mAuth!!.currentUser!!)
+                        val user = UserDto.buildUser(mAuth!!.currentUser!!)
                         AnalyticsManager.manager.userRegister(user.id, AnalyticsConstants.LOGIN_METHOD_EMAIL)
                         finishLocalLogin(user, task.result?.additionalUserInfo?.isNewUser == true)
                     }
@@ -297,7 +297,7 @@ object AuthManager : PreferencesManager() {
         }
     }
 
-    private fun finishLocalLogin(user: ELUser, justRegistered: Boolean) {
+    private fun finishLocalLogin(user: UserDto, justRegistered: Boolean) {
         /*
          * Discovered something that looks like a bug in Firestore where set(..., merge=true)
          * overwrites the user subscription even if no subscription is provided. We are therefore
@@ -306,13 +306,13 @@ object AuthManager : PreferencesManager() {
          */
         val block = Runnable {
             saveUser(user)
-            ELApplication.graph.realUserSettings.setLoggedIn(true)
+            EverlogApplication.graph.realUserSettings.setLoggedIn(true)
             mAuthListener?.onSuccess(user, justRegistered)
         }
         // This is required here for the refresh to work
-        ELApplication.graph.userSession.updateUser(user)
-        refreshLocalUser(object : OnStoreItemListener<ELUser> {
-            override fun onItemLoaded(item: ELUser, fromCache: Boolean) {
+        EverlogApplication.graph.userSession.updateUser(user)
+        refreshLocalUser(object : OnStoreItemListener<UserDto> {
+            override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                 block.run()
             }
 
@@ -324,20 +324,20 @@ object AuthManager : PreferencesManager() {
 
     // Firebase
 
-    fun saveUser(user: ELUser) {
+    fun saveUser(user: UserDto) {
         if (BuildConfig.DEBUG) {
             Timber.tag(TAG).i("Saving user profile: user=%s", user)
         } else {
             Timber.tag(TAG).i("Saving user profile")
         }
-        ELApplication.graph.userSession.updateUser(user)
-        ELDatastore.userStore().create(user, SetOptions.merge())
+        EverlogApplication.graph.userSession.updateUser(user)
+        AppDatastore.userStore().create(user, SetOptions.merge())
     }
 
-    private fun refreshLocalUser(listener: OnStoreItemListener<ELUser>) {
+    private fun refreshLocalUser(listener: OnStoreItemListener<UserDto>) {
         Timber.tag(TAG).i("Refreshing user profile")
-        ELDatastore.userStore().getItem(ELApplication.graph.userSession.user()?.id, object : OnStoreItemListener<ELUser> {
-            override fun onItemLoaded(item: ELUser, fromCache: Boolean) {
+        AppDatastore.userStore().getItem(EverlogApplication.graph.userSession.user()?.id, object : OnStoreItemListener<UserDto> {
+            override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                 if (BuildConfig.DEBUG) {
                     Timber.tag(TAG).i("User profile refreshed: user=%s", item)
                 } else {

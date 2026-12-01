@@ -1,8 +1,8 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.ELRoutine
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.Load
@@ -12,7 +12,7 @@ import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.home.data.model.HomeNotification
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
@@ -25,7 +25,7 @@ import java.io.IOException
 
 class WeekTabViewModelTest {
 
-    private val bench = ELExercise(uuid = "bench")
+    private val bench = ExerciseDto(uuid = "bench")
 
     // Wednesday
     private var today = LocalDate.of(2026, 11, 4)
@@ -39,7 +39,7 @@ class WeekTabViewModelTest {
 
     private fun viewModel() = WeekTabViewModel(FakeCoroutineDispatcher, workouts, settings, planProgress, notifications, config, analytics) { today }
 
-    private fun finishedOn(day: LocalDate): ELWorkout {
+    private fun finishedOn(day: LocalDate): WorkoutDto {
         val completed = day.atTime(18, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         return workout(completed, bench to listOf(loggedSet(5, 100f))).apply { createdDate = completed - 3_600_000 }
     }
@@ -206,11 +206,11 @@ class WeekTabViewModelTest {
 
     // Plan
 
-    private val legs = ELRoutine(uuid = "legs", name = "Legs")
+    private val legs = RoutineDto(uuid = "legs", name = "Legs")
 
     // [weeks] weeks with legs on each week's first day and rest on the others, and [done] days done
-    private fun plan(weeks: Int = 2, done: Int = 0): ELPlan {
-        val plan = ELPlan.newPlan("user").apply { name = "Strength" }
+    private fun plan(weeks: Int = 2, done: Int = 0): PlanDto {
+        val plan = PlanDto.newPlan("user").apply { name = "Strength" }
         repeat(weeks - 1) { plan.addNewWeek() }
         plan.weeks.forEach { week ->
             week.getDays().forEachIndexed { index, day -> if (index == 0) day.setRoutine(legs) else day.setRest(true) }

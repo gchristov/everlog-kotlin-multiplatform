@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.page
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
@@ -31,8 +31,8 @@ class ExercisePageViewModelTest {
 
     // A Thursday
     private var today = LocalDate.of(2026, 11, 5)
-    private val bench = ELExercise(uuid = "bench", name = "Bench press", category = "CHEST")
-    private val own = ELExercise(uuid = "own", name = "Landmine press", category = "SHOULDERS", createdByUserId = "user")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press", category = "CHEST")
+    private val own = ExerciseDto(uuid = "own", name = "Landmine press", category = "SHOULDERS", createdByUserId = "user")
     private val workouts = FakeWorkoutRepository()
     private val history = workouts.exerciseHistory
     private val settings = FakeUserSettings()
@@ -323,7 +323,7 @@ class ExercisePageViewModelTest {
         assertThat(viewModel(own).state.value.range).isEqualTo(ExerciseStatsRange.Last12Months)
     }
 
-    private fun viewModel(exercise: ELExercise = bench) = ExercisePageViewModel(
+    private fun viewModel(exercise: ExerciseDto = bench) = ExercisePageViewModel(
         dispatcher = FakeCoroutineDispatcher,
         exercise = exercise,
         userId = "user",
@@ -342,11 +342,11 @@ class ExercisePageViewModelTest {
     private fun ready(vararg sessions: ExerciseSession): Load<ExerciseHistory> =
         Load.Ready(ExerciseHistory(sessions.toList(), loadingMore = false, complete = false, failed = false))
 
-    private fun session(workoutUuid: String, day: LocalDate, vararg sets: ELSet) = ExerciseSession(
+    private fun session(workoutUuid: String, day: LocalDate, vararg sets: SetDto) = ExerciseSession(
         workoutUuid = workoutUuid,
         workoutName = "Push",
         completedDate = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
-        exercise = ELRoutineExercise(bench.uuid, bench, sets.toMutableList()),
+        exercise = RoutineExerciseDto(bench.uuid, bench, sets.toMutableList()),
     )
 
     private class FakeAnalytics : ExercisePageAnalytics {
@@ -382,9 +382,9 @@ class ExercisePageViewModelTest {
 
     private class FakeDelete : DeleteExerciseUseCase {
         var result: Either<Throwable, Unit> = Either.Right(Unit)
-        val deleted = mutableListOf<ELExercise>()
+        val deleted = mutableListOf<ExerciseDto>()
 
-        override suspend fun invoke(exercise: ELExercise): Either<Throwable, Unit> {
+        override suspend fun invoke(exercise: ExerciseDto): Either<Throwable, Unit> {
             deleted += exercise
             return result
         }

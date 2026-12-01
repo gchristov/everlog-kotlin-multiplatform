@@ -3,7 +3,7 @@ package com.everlog.android.plan.details
 import android.content.DialogInterface
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.data.store.ELDocumentStore
+import com.everlog.android.common.data.store.FirestoreDocumentStore
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Home
@@ -13,8 +13,8 @@ import com.everlog.android.plan.R
 import com.everlog.android.plan.create.CreatePlanActivity
 import com.everlog.android.plan.data.PlanBroadcasts
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.store.ELDocStorePlanLoadedEvent
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.store.DocStorePlanLoadedEvent
 import com.everlog.android.plan.data.store.PlanStores
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -26,8 +26,8 @@ class PresenterPlanDetails(
 ) : BaseActivityPresenter<MvpViewPlanDetails>() {
 
 
-    private var toEdit: ELPlan? = null
-    private var mRealPlan: ELPlan? = null
+    private var toEdit: PlanDto? = null
+    private var mRealPlan: PlanDto? = null
     private var mLoadedItemOnce = false
 
     override fun onReady() {
@@ -44,7 +44,7 @@ class PresenterPlanDetails(
 
     override fun handleError(throwable: Throwable?) {
         super.handleError(throwable)
-        if (throwable is ELDocumentStore.ItemNotFoundError && !mLoadedItemOnce) {
+        if (throwable is FirestoreDocumentStore.ItemNotFoundError && !mLoadedItemOnce) {
             observePlanNotFoundConfirm()
         }
     }
@@ -56,7 +56,7 @@ class PresenterPlanDetails(
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onPlanLoaded(event: ELDocStorePlanLoadedEvent) {
+    fun onPlanLoaded(event: DocStorePlanLoadedEvent) {
         if (isAttachedToView) {
             mvpView?.toggleLoadingOverlay(false)
             if (event.error != null) {
@@ -107,7 +107,7 @@ class PresenterPlanDetails(
                 })
     }
 
-    private fun observeDeleteConfirm(plan: ELPlan) {
+    private fun observeDeleteConfirm(plan: PlanDto) {
         subscriptions.add(mvpView.showDestructivePrompt(DesignR.string.delete_title, DesignR.string.delete_prompt, DesignR.string.delete, DesignR.string.cancel)
                 .compose(applyUISchedulers())
                 .subscribe({ action ->
@@ -209,7 +209,7 @@ class PresenterPlanDetails(
         mvpView?.getActivity()?.let { navigator.open(it, Home) }
     }
 
-    private fun handleDeletePlan(plan: ELPlan) {
+    private fun handleDeletePlan(plan: PlanDto) {
         // Delete plan from database
         PlanStores.planStore().delete(plan)
         analytics.deleted()

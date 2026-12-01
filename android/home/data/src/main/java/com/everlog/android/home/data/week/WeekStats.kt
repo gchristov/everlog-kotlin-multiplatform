@@ -1,6 +1,6 @@
 package com.everlog.android.home.data.week
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -21,7 +21,7 @@ data class WeekStats(
 
 // The week [today] is in, of the [workouts] finished in it
 fun weekStats(
-    workouts: List<ELWorkout>,
+    workouts: List<WorkoutDto>,
     today: LocalDate,
     firstDayOfWeek: DayOfWeek,
     weightUnit: WeightUnit,
@@ -41,6 +41,6 @@ fun weekStats(
     )
 }
 
-private fun ELWorkout.completedOn(zone: ZoneId): LocalDate = Instant.ofEpochMilli(completedDate).atZone(zone).toLocalDate()
+private fun WorkoutDto.completedOn(zone: ZoneId): LocalDate = Instant.ofEpochMilli(completedDate).atZone(zone).toLocalDate()
 
 private const val DaysPerWeek = 7L

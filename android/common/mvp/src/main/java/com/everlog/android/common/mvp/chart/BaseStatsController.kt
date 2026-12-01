@@ -1,6 +1,6 @@
 package com.everlog.android.common.mvp.chart
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.github.mikephil.charting.data.BarEntry
@@ -27,7 +27,7 @@ abstract class BaseStatsController {
         }
     }
 
-    protected fun calculateAccumulativeValue(workout: ELWorkout,
+    protected fun calculateAccumulativeValue(workout: WorkoutDto,
                                              currentValues: MutableMap<Long, Entry>,
                                              newValue: Int,
                                              range: RangeType) {
@@ -40,7 +40,7 @@ abstract class BaseStatsController {
         currentValues[keys.first] = currentEntry
     }
 
-    protected fun calculateAccumulativeValue(workout: ELWorkout,
+    protected fun calculateAccumulativeValue(workout: WorkoutDto,
                                              currentValues: MutableMap<Long, BarEntry>,
                                              newValue: Float,
                                              range: RangeType) {
@@ -53,7 +53,7 @@ abstract class BaseStatsController {
         currentValues[keys.first] = currentEntry
     }
 
-    protected fun calculateAverageValue(workout: ELWorkout,
+    protected fun calculateAverageValue(workout: WorkoutDto,
                                         currentValues: MutableMap<Long, Entry>,
                                         currentValuesPerTimePeriod: MutableMap<Int, MutableList<Float>>,
                                         newValue: Float,
@@ -73,7 +73,7 @@ abstract class BaseStatsController {
         currentValuesPerTimePeriod[keys.second.toInt()] = valuesToSum
     }
 
-    private fun getChartXAndDividerKey(workout: ELWorkout, range: RangeType): Pair<Long, Float> {
+    private fun getChartXAndDividerKey(workout: WorkoutDto, range: RangeType): Pair<Long, Float> {
         val workoutDate: Long
         val x: Float
         when (range) {

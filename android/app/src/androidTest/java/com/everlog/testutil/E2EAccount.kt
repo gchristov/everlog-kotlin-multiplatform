@@ -1,10 +1,10 @@
 package com.everlog.testutil
 
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import androidx.test.platform.app.InstrumentationRegistry
 import com.everlog.BuildConfig
 import com.everlog.android.auth.data.AuthActionListener
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 import com.everlog.managers.auth.AuthManager
 import com.google.common.truth.Truth.assertThat
 import java.util.concurrent.CountDownLatch
@@ -17,12 +17,12 @@ import java.util.concurrent.TimeUnit
  */
 object E2EAccount {
     fun signIn() {
-        if (ELApplication.graph.userSession.user() != null) return
+        if (EverlogApplication.graph.userSession.user() != null) return
         val signedIn = CountDownLatch(1)
         var error: Throwable? = null
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             AuthManager.login(BuildConfig.E2E_TEST_USER_EMAIL, BuildConfig.E2E_TEST_USER_PASSWORD, object : AuthActionListener() {
-                override fun onSuccess(user: ELUser, newUser: Boolean) = signedIn.countDown()
+                override fun onSuccess(user: UserDto, newUser: Boolean) = signedIn.countDown()
 
                 override fun onError(throwable: Throwable) {
                     error = throwable

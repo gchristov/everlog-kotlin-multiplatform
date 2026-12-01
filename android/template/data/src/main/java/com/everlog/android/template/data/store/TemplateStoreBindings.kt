@@ -1,6 +1,6 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.DocumentStore
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
@@ -12,5 +12,5 @@ import dev.zacsweers.metro.Provides
 @BindingContainer
 object TemplateStoreBindings {
     @Provides
-    fun routineStore(): DocumentStore<ELRoutine> = TemplateStores.routineStore()
+    fun routineStore(): DocumentStore<RoutineDto> = TemplateStores.routineStore()
 }

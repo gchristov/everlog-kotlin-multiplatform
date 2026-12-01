@@ -1,6 +1,6 @@
 package com.everlog.android.exercise.page
 
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.library.ExerciseGuide
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
@@ -31,7 +31,7 @@ enum class ExercisePageTab {
  * @param historyExample Sample sessions to show, faded, once the history turns out to have none
  */
 data class ExercisePageState(
-    val exercise: ELExercise,
+    val exercise: ExerciseDto,
     val own: Boolean,
     val guide: ExerciseGuide = ExerciseGuide(),
     val range: ExerciseStatsRange,

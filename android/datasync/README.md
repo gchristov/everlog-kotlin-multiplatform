@@ -1,7 +1,7 @@
 # DataSync
 
 How the app reads Firestore data: always from Firestore's local cache, which `DataSync` keeps in step with the
-server when a read needs it. It replaces the old stores (`ELCollectionStore`, `ELDocumentStore`) and their
+server when a read needs it. It replaces the old stores (`FirestoreCollectionStore`, `FirestoreDocumentStore`) and their
 EventBus events, screen by screen.
 
 Two things shape everything here:
@@ -187,7 +187,7 @@ that needs it arrives.
   over the sources' flows, not in `DataSync` or a decorator. For example, plans hold routine uuids: a plans
   repository combines the user's plans, their routines (both `SyncPlan.Whole`) and the exercises, the way
   `exerciseLibraryOf` does. That costs no reads beyond the syncs, and a rename anywhere reaches every open screen.
-  This replaces `ELPlanDecorator` and `ELRoutineDecorator`. Combine `Load`s with `zip` (wait for both, pass on
+  This replaces `PlanDecorator` and `RoutineDecorator`. Combine `Load`s with `zip` (wait for both, pass on
   `Unavailable`) and `optional()` for a part the join can do without, as `LoadTemplateUseCase` does.
 - **Hydrating on the backend.** Keeping joins as pure functions in repositories means they can move to the server:
   a Cloud Function writes the joined or summarised fields onto the document. The repository then reads one source

@@ -14,7 +14,7 @@ import com.everlog.android.common.compose.elements.AppExpandableCardGroup
 import com.everlog.android.common.compose.elements.AppExpandableCardRow
 import com.everlog.android.common.compose.elements.AppSecondaryButton
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.format.setTypeTitle
 import com.everlog.android.home.R
 import org.threeten.bp.LocalDate
@@ -61,7 +61,7 @@ internal fun WorkoutsTabTemplateCard(
 
 // A superset or circuit is one group under its type; a single exercise is a group of its own
 @Composable
-internal fun exerciseGroups(routine: ELRoutine): List<AppExpandableCardGroup> {
+internal fun exerciseGroups(routine: RoutineDto): List<AppExpandableCardGroup> {
     val context = LocalContext.current
     return routine.exerciseGroups.map { group ->
         AppExpandableCardGroup(

@@ -1,6 +1,6 @@
 package com.everlog.managers
 
-import com.everlog.application.ELApplication
+import com.everlog.application.EverlogApplication
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -9,13 +9,13 @@ import android.os.Bundle
 import androidx.core.app.NotificationManagerCompat
 import com.everlog.R
 import com.everlog.android.common.kotlin.AppContext
-import com.everlog.android.common.kotlin.notification.ELNotificationManager
+import com.everlog.android.common.kotlin.notification.AppNotifications
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.config.AppUsageNotification
 import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.apprate.AppLaunchManager
 import com.everlog.receivers.AppUsageReceiver
-import com.everlog.services.fcm.ELFirebaseMessagingService
+import com.everlog.services.fcm.AppMessagingService
 import timber.log.Timber
 import java.util.*
 import java.util.concurrent.TimeUnit
@@ -85,7 +85,7 @@ class AppUsageReminderManager : PreferencesManager() {
                 return
             }
             if (reminder?.isDue(now) == true) {
-                ELFirebaseMessagingService.notify(NOTIFICATION_ID, reminder.title, reminder.description, Bundle().apply {
+                AppMessagingService.notify(NOTIFICATION_ID, reminder.title, reminder.description, Bundle().apply {
                     putInt(EXTRA_REMINDER_ATTEMPT, reminder.attempt)
                     putString(EXTRA_REMINDER_TITLE, reminder.title)
                 })
@@ -101,7 +101,7 @@ class AppUsageReminderManager : PreferencesManager() {
         @JvmStatic
         fun cancel() {
             // Cancel notification
-            ELNotificationManager.cancel(NOTIFICATION_ID)
+            AppNotifications.cancel(NOTIFICATION_ID)
             // Cancel future reminder
             cancelAlarm()
             Timber.tag(TAG).i("Cancelled app usage reminder")
@@ -118,7 +118,7 @@ class AppUsageReminderManager : PreferencesManager() {
         }
 
         private fun nextReminder(now: Long): AppUsageNotification.Reminder? {
-            if (!ELApplication.graph.realUserSettings.loggedIn()) {
+            if (!EverlogApplication.graph.realUserSettings.loggedIn()) {
                 Timber.tag(TAG).i("No app usage reminder - logged out")
                 return null
             }

@@ -4,7 +4,7 @@ import arrow.core.Either
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.common.data.CommonData
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.DocumentStore
 import com.everlog.android.datasync.CollectionSource
 import com.everlog.android.datasync.DataSync
@@ -34,13 +34,13 @@ interface RoutineRepository {
      * One of the user's routines as it changes, read from the cache, or null once it's known not to exist, e.g.
      * deleted on another phone. Null without a signed-in user.
      */
-    fun routine(uuid: String): Flow<Load<ELRoutine?>>
+    fun routine(uuid: String): Flow<Load<RoutineDto?>>
 
     /**
      * All of the user's routines (workout templates) as they change, in no particular order, once they've synced
      * from the server at least once. Empty without a signed-in user.
      */
-    fun routines(): Flow<Load<List<ELRoutine>>>
+    fun routines(): Flow<Load<List<RoutineDto>>>
 
     /**
      * Saves the routines to the user's routines in one write, so either all of them are saved or
@@ -50,7 +50,7 @@ interface RoutineRepository {
      * away and sends it when back online. So if the server hasn't confirmed it within
      * [ServerTimeout], it counts as saved. It fails if the write is rejected, e.g. with no user.
      */
-    suspend fun saveRoutines(routines: List<ELRoutine>): Either<Throwable, Unit>
+    suspend fun saveRoutines(routines: List<RoutineDto>): Either<Throwable, Unit>
 
     /**
      * How many of the user's routines (workout templates) use each exercise, by the exercise's
@@ -73,34 +73,34 @@ class RealRoutineRepository(
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
     private val dataSync: DataSync,
     private val session: UserSession,
-    private val testLabRoutines: () -> DocumentStore<ELRoutine>,
+    private val testLabRoutines: () -> DocumentStore<RoutineDto>,
 ) : RoutineRepository {
 
     // Its own document: the routines' cache may hold only some of them, so missing from it doesn't mean deleted
-    override fun routine(uuid: String): Flow<Load<ELRoutine?>> {
+    override fun routine(uuid: String): Flow<Load<RoutineDto?>> {
         val userId = session.user()?.id ?: return flowOf(Load.Ready(null))
         return dataSync.observe(
             DocumentSource("routine/$uuid", userId, FirestoreDocument(FirestorePaths.routines(userId).document(uuid), dispatcher) {
-                it.toObject(ELRoutine::class.java)
+                it.toObject(RoutineDto::class.java)
             }),
         )
     }
 
-    override fun routines(): Flow<Load<List<ELRoutine>>> {
+    override fun routines(): Flow<Load<List<RoutineDto>>> {
         val userId = session.user()?.id ?: return flowOf(Load.Ready(emptyList()))
         return dataSync.observe(
             CollectionSource(
                 "routines",
                 userId,
                 SyncPlan.Whole,
-                FirestoreCollection(FirestorePaths.routines(userId), dispatcher = dispatcher) { it.toObject(ELRoutine::class.java) },
-                // The routine screens cache single routines (ELUserRoutineStore), and counts need all of them
+                FirestoreCollection(FirestorePaths.routines(userId), dispatcher = dispatcher) { it.toObject(RoutineDto::class.java) },
+                // The routine screens cache single routines (UserRoutineStore), and counts need all of them
                 completeOnly = true,
             ),
         )
     }
 
-    override suspend fun saveRoutines(routines: List<ELRoutine>): Either<Throwable, Unit> = withContext(dispatcher) {
+    override suspend fun saveRoutines(routines: List<RoutineDto>): Either<Throwable, Unit> = withContext(dispatcher) {
         Either.catch {
             if (CommonData.dependencies.isTestLabRun()) {
                 routines.forEach { testLabRoutines().create(it, SetOptions.merge()) }
@@ -128,7 +128,7 @@ class RealRoutineRepository(
 }
 
 // How many of the routines use each exercise, by the exercise's uuid. An exercise in a routine twice counts once.
-internal fun exerciseTemplateCounts(routines: List<ELRoutine>): Map<String, Int> =
+internal fun exerciseTemplateCounts(routines: List<RoutineDto>): Map<String, Int> =
     routines
         .flatMap { routine -> routine.exerciseGroups.flatMap { group -> group.exercises.mapNotNull { it.exercise?.uuid } }.toSet() }
         .groupingBy { it }

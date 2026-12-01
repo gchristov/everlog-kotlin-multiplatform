@@ -5,7 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import com.everlog.android.common.data.model.workout.ELWorkoutState
+import com.everlog.android.common.data.model.workout.WorkoutState
 
 /**
  * The notification's buttons, which WorkoutService sends as local broadcasts, each with the set it shows.
@@ -18,7 +18,7 @@ internal class WorkoutLogNotificationReceiver(private val viewModel: WorkoutLogV
             return
         }
         @Suppress("DEPRECATION")
-        val position = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE) as? ELWorkoutState ?: return
+        val position = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE) as? WorkoutState ?: return
         when (intent.action) {
             WorkoutBroadcasts.REQUEST_COMPLETE_SET -> viewModel.onNotificationMainAction(position)
             WorkoutBroadcasts.REQUEST_INCREASE_WEIGHT -> viewModel.onNotificationWeight(position, 1)

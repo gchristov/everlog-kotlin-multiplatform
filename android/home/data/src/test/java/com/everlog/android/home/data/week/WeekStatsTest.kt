@@ -1,7 +1,7 @@
 package com.everlog.android.home.data.week
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.WeightUnit
@@ -16,19 +16,19 @@ import java.util.concurrent.TimeUnit
 class WeekStatsTest {
 
     private val zone = ZoneOffset.UTC
-    private val bench = ELExercise(uuid = "bench")
+    private val bench = ExerciseDto(uuid = "bench")
 
     // Wednesday
     private val today = LocalDate.of(2026, 11, 4)
 
-    private fun finished(day: LocalDate, minutes: Long = 60, weightKg: Float = 100f): ELWorkout {
+    private fun finished(day: LocalDate, minutes: Long = 60, weightKg: Float = 100f): WorkoutDto {
         val completed = LocalDateTime.of(day.year, day.monthValue, day.dayOfMonth, 18, 0).toInstant(zone).toEpochMilli()
         return workout(completed, bench to listOf(loggedSet(5, weightKg))).apply {
             createdDate = completed - TimeUnit.MINUTES.toMillis(minutes)
         }
     }
 
-    private fun stats(vararg workouts: ELWorkout, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY) =
+    private fun stats(vararg workouts: WorkoutDto, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY) =
         weekStats(workouts.toList(), today, firstDayOfWeek, WeightUnit.KILOGRAM, zone)
 
     @Test

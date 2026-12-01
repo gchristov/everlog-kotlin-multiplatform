@@ -1,10 +1,10 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.exercise.ELExercise
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.exercise.ELRoutineExercise
-import com.everlog.android.common.data.model.set.ELSet
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.ExerciseRef
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
@@ -18,13 +18,13 @@ import org.junit.Test
 
 class TemplateSessionRulesTest {
 
-    private val bench = ELExercise(uuid = "bench", name = "Bench press")
-    private val fly = ELExercise(uuid = "fly", name = "Fly")
-    private val raise = ELExercise(uuid = "raise", name = "Lateral raise")
+    private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
+    private val fly = ExerciseDto(uuid = "fly", name = "Fly")
+    private val raise = ExerciseDto(uuid = "raise", name = "Lateral raise")
 
     @Test
     fun `a picked exercise starts with three sets of ten`() {
-        val picked = ELExerciseGroup(uuid = "g", type = "SINGLE", exercises = mutableListOf(ELRoutineExercise.buildRoutineExercise(bench)))
+        val picked = ExerciseGroupDto(uuid = "g", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(bench)))
 
         val block = emptyList<WorkoutBlock>().addTemplateGroups(listOf(picked), WorkoutBuilderIds()).single()
 
@@ -39,10 +39,10 @@ class TemplateSessionRulesTest {
     @Test
     fun `a picked superset gets three rounds of ten for each exercise, after the blocks already there`() {
         val existing = listOf(block(1, sets = listOf(listOf(WorkoutSet(reps = 5)))))
-        val picked = ELExerciseGroup(
+        val picked = ExerciseGroupDto(
             uuid = "g",
             type = "SUPER",
-            exercises = mutableListOf(ELRoutineExercise.buildRoutineExercise(fly), ELRoutineExercise.buildRoutineExercise(raise)),
+            exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(fly), RoutineExerciseDto.buildRoutineExercise(raise)),
         )
 
         val blocks = existing.addTemplateGroups(listOf(picked), WorkoutBuilderIds(start = 100))
@@ -53,8 +53,8 @@ class TemplateSessionRulesTest {
 
     @Test
     fun `a picked group that already has targets keeps them`() {
-        val picked = ELExerciseGroup(uuid = "g", type = "SINGLE", exercises = mutableListOf(
-            ELRoutineExercise("item", bench, mutableListOf(ELSet(requiredTimeSeconds = 60))),
+        val picked = ExerciseGroupDto(uuid = "g", type = "SINGLE", exercises = mutableListOf(
+            RoutineExerciseDto("item", bench, mutableListOf(SetDto(requiredTimeSeconds = 60))),
         ))
 
         val block = emptyList<WorkoutBlock>().addTemplateGroups(listOf(picked), WorkoutBuilderIds()).single()
@@ -111,10 +111,10 @@ class TemplateSessionRulesTest {
 
     // Grouping, ungrouping and deleting picked exercises
 
-    private val benchItem = WorkoutExercise("bench-item", ELExercise(uuid = "bench"))
-    private val flyItem = WorkoutExercise("fly-item", ELExercise(uuid = "fly"))
-    private val raiseItem = WorkoutExercise("raise-item", ELExercise(uuid = "raise"))
-    private val squatItem = WorkoutExercise("squat-item", ELExercise(uuid = "squat"))
+    private val benchItem = WorkoutExercise("bench-item", ExerciseDto(uuid = "bench"))
+    private val flyItem = WorkoutExercise("fly-item", ExerciseDto(uuid = "fly"))
+    private val raiseItem = WorkoutExercise("raise-item", ExerciseDto(uuid = "raise"))
+    private val squatItem = WorkoutExercise("squat-item", ExerciseDto(uuid = "squat"))
 
     private fun single(id: Long, exercise: WorkoutExercise, vararg reps: Int) = WorkoutBlock(
         id = id,
@@ -140,7 +140,7 @@ class TemplateSessionRulesTest {
     fun `picked singles become one group where the first was, their sets lined up by copying the shorter one's last`() {
         val blocks = listOf(single(1, benchItem, 10, 8, 8), single(2, squatItem, 5), single(3, flyItem, 15, 12))
 
-        val grouped = blocks.groupExercises(listOf(ExerciseRef(3, 0), ExerciseRef(1, 0)), ELSetType.SUPER, WorkoutBuilderIds(100))
+        val grouped = blocks.groupExercises(listOf(ExerciseRef(3, 0), ExerciseRef(1, 0)), SetType.SUPER, WorkoutBuilderIds(100))
 
         assertThat(grouped.shape()).containsExactly("SUPER" to listOf("bench-item", "fly-item"), "SINGLE" to listOf("squat-item")).inOrder()
         assertThat(grouped[0].rounds.map { round -> round.sets.map { it.reps } })
@@ -153,7 +153,7 @@ class TemplateSessionRulesTest {
     fun `an exercise picked out of a superset leaves the other as a single`() {
         val blocks = listOf(superset(1, flyItem, raiseItem, rounds = 2), single(2, squatItem, 5, 5))
 
-        val grouped = blocks.groupExercises(listOf(ExerciseRef(1, 1), ExerciseRef(2, 0)), ELSetType.SUPER, WorkoutBuilderIds(100))
+        val grouped = blocks.groupExercises(listOf(ExerciseRef(1, 1), ExerciseRef(2, 0)), SetType.SUPER, WorkoutBuilderIds(100))
 
         assertThat(grouped.shape()).containsExactly("SUPER" to listOf("raise-item", "squat-item"), "SINGLE" to listOf("fly-item")).inOrder()
     }
@@ -162,8 +162,8 @@ class TemplateSessionRulesTest {
     fun `picking the whole of one block only changes its type`() {
         val blocks = listOf(superset(1, flyItem, raiseItem, rounds = 2), single(2, benchItem, 8))
 
-        val changed = blocks.groupExercises(listOf(ExerciseRef(1, 0), ExerciseRef(1, 1)), ELSetType.CIRCUIT, WorkoutBuilderIds(100))
-        val dropped = blocks.groupExercises(listOf(ExerciseRef(2, 0)), ELSetType.DROP, WorkoutBuilderIds(100))
+        val changed = blocks.groupExercises(listOf(ExerciseRef(1, 0), ExerciseRef(1, 1)), SetType.CIRCUIT, WorkoutBuilderIds(100))
+        val dropped = blocks.groupExercises(listOf(ExerciseRef(2, 0)), SetType.DROP, WorkoutBuilderIds(100))
 
         assertThat(changed[0]).isEqualTo(blocks[0].copy(type = "CIRCUIT"))
         assertThat(dropped[1]).isEqualTo(blocks[1].copy(type = "DROP"))
@@ -191,7 +191,7 @@ class TemplateSessionRulesTest {
         uuid = null,
         type = if (sets.first().size > 1) "SUPER" else "SINGLE",
         restSeconds = 60,
-        exercises = sets.first().indices.map { WorkoutExercise("item$it", ELExercise(uuid = "e$it")) },
+        exercises = sets.first().indices.map { WorkoutExercise("item$it", ExerciseDto(uuid = "e$it")) },
         rounds = sets.mapIndexed { r, round -> WorkoutRound(id * 10 + r, round) },
     )
 }

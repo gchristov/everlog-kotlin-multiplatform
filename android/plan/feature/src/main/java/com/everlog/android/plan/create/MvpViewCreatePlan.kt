@@ -1,6 +1,6 @@
 package com.everlog.android.plan.create
 
-import com.everlog.android.plan.data.model.ELPlan
+import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import rx.Observable
 
@@ -18,7 +18,7 @@ interface MvpViewCreatePlan : BaseActivityMvpView {
 
     fun getItemToEditUuid(): String?
 
-    fun loadPlanDetails(plan: ELPlan)
+    fun loadPlanDetails(plan: PlanDto)
 
     fun getPlanName(): String
 

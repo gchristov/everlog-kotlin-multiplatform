@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.picker
 
 import androidx.lifecycle.SavedStateHandle
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.LoadExerciseLibraryUseCase
@@ -64,20 +64,20 @@ class ExercisePickerViewModelTest {
     fun `adding returns the picks in the order they were picked, with the set type`() {
         val viewModel = viewModel()
         viewModel.tap(dumbbellBench, barbellBench)
-        viewModel.onAdd(ELSetType.SUPER)
+        viewModel.onAdd(SetType.SUPER)
 
-        assertThat(viewModel.state.value.result).isEqualTo(PickerResult(listOf(dumbbellBench, barbellBench), ELSetType.SUPER))
+        assertThat(viewModel.state.value.result).isEqualTo(PickerResult(listOf(dumbbellBench, barbellBench), SetType.SUPER))
     }
 
     @Test
     fun `a set type chosen before the library loads waits for it`() {
         val viewModel = viewModel(loaded = false)
         viewModel.tap(barbellBench)
-        viewModel.onAdd(ELSetType.SINGLE)
+        viewModel.onAdd(SetType.SINGLE)
         assertThat(viewModel.state.value.result).isNull()
 
         library.value = Load.Ready(LibraryFixtures.library())
-        assertThat(viewModel.state.value.result).isEqualTo(PickerResult(listOf(barbellBench), ELSetType.SINGLE))
+        assertThat(viewModel.state.value.result).isEqualTo(PickerResult(listOf(barbellBench), SetType.SINGLE))
     }
 
     @Test
@@ -152,7 +152,7 @@ class ExercisePickerViewModelTest {
         viewModel.tap(barbellBench, barbellBench)
         assertThat(viewModel.state.value.picked).isEmpty()
 
-        viewModel.onAdd(ELSetType.SINGLE)
+        viewModel.onAdd(SetType.SINGLE)
 
         assertThat(viewModel.state.value.result).isNull()
         assertThat(analytics.events.filter { it.startsWith("added") }).isEmpty()

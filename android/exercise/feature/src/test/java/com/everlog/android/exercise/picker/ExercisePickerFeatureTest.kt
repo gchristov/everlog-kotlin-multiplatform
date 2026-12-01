@@ -12,7 +12,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.espresso.Espresso
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.LoadExerciseLibraryUseCase
 import com.everlog.android.exercise.data.model.library.ExerciseLibrary
@@ -69,7 +69,7 @@ class ExercisePickerFeatureTest : FeatureTest() {
         compose.onNodeWithText("Dumbbell Bench Press").performClick()
         compose.onNodeWithText("Add 1 exercise").performClick()
         waitUntil(WaitMillis) { result != null }
-        assertThat(result).isEqualTo(PickerResult(listOf(DumbbellBench), ELSetType.SINGLE))
+        assertThat(result).isEqualTo(PickerResult(listOf(DumbbellBench), SetType.SINGLE))
 
         // Two picks can go in as a superset, whose kind is picked on another screen
         result = null
@@ -78,9 +78,9 @@ class ExercisePickerFeatureTest : FeatureTest() {
         compose.onNodeWithText("Barbell Row").performClick()
         compose.onNodeWithText("Add as a superset").performClick()
         assertThat(setTypeFor).isEqualTo(2)
-        viewModel.onAdd(ELSetType.SUPER)
+        viewModel.onAdd(SetType.SUPER)
         waitUntil(WaitMillis) { result != null }
-        assertThat(result).isEqualTo(PickerResult(listOf(DumbbellBench, BarbellRow), ELSetType.SUPER))
+        assertThat(result).isEqualTo(PickerResult(listOf(DumbbellBench, BarbellRow), SetType.SUPER))
     }
 
     @Test

@@ -1,7 +1,7 @@
 package com.everlog.android.onboarding.data
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.onboarding.data.RealSaveStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
@@ -15,7 +15,7 @@ import java.io.IOException
 
 class RealSaveStarterRoutinesUseCaseTest {
 
-    private val routines = listOf(ELRoutine(uuid = "upper", name = "Upper"), ELRoutine(uuid = "lower", name = "Lower"))
+    private val routines = listOf(RoutineDto(uuid = "upper", name = "Upper"), RoutineDto(uuid = "lower", name = "Lower"))
     private val repository = FakeRoutineRepository()
 
     @Test

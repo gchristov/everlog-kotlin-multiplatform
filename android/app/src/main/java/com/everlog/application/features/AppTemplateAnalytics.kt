@@ -1,6 +1,6 @@
 package com.everlog.application.features
 
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.template.TemplateAnalytics
 import com.everlog.managers.analytics.AnalyticsManager
 import dev.zacsweers.metro.AppScope
@@ -12,5 +12,5 @@ import dev.zacsweers.metro.Inject
 class AppTemplateAnalytics : TemplateAnalytics {
     override fun routineDeleted() = AnalyticsManager.manager.routineDeleted()
 
-    override fun setTypeSelected(type: ELSetType?) = AnalyticsManager.manager.setTypeSelected(type)
+    override fun setTypeSelected(type: SetType?) = AnalyticsManager.manager.setTypeSelected(type)
 }

@@ -1,6 +1,6 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.IoDispatcher
 import com.everlog.android.common.kotlin.optional
@@ -23,7 +23,7 @@ import org.apache.commons.lang3.SerializationUtils
 
 // What the Workouts tab lists: the user's templates and plans, each by name, and how many exercises there are to browse
 data class WorkoutsTabLists(
-    val templates: List<ELRoutine>,
+    val templates: List<RoutineDto>,
     val plans: List<PlanWithRoutines>,
     // The library's and the user's own; null when either can't be read
     val exercises: Int? = null,
@@ -74,7 +74,7 @@ class RealLoadWorkoutsTabListsUseCase(
 }
 
 // Copies, so the cached routines aren't changed
-private fun List<ELRoutine>.withCurrentExercises(current: List<LibraryExercise>): List<ELRoutine> {
+private fun List<RoutineDto>.withCurrentExercises(current: List<LibraryExercise>): List<RoutineDto> {
     if (current.isEmpty()) return this
     val byUuid = current.associate { it.uuid to it.toELExercise() }
     return map { routine -> SerializationUtils.clone(routine).apply { resolveExercises(byUuid) } }

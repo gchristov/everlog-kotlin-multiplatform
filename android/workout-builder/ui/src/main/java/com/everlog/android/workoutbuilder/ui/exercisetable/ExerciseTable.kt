@@ -79,7 +79,7 @@ import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.compose.elements.AppThumbnail
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.EmptyValue
 import com.everlog.android.common.kotlin.format.setTypeTitle
@@ -342,7 +342,7 @@ private fun ExerciseHeader(index: Int, block: WorkoutBlock, actions: ExerciseTab
 }
 
 // The press shows with the thumbnail's corners, which a rounder shape would cut into
-private fun Modifier.openingInfo(exercise: ELExercise?, actions: ExerciseTableActions, corner: Dp) =
+private fun Modifier.openingInfo(exercise: ExerciseDto?, actions: ExerciseTableActions, corner: Dp) =
     if (exercise == null) this else clip(RoundedCornerShape(corner)).clickable { actions.onOpenExercise(exercise, ExerciseTab.Info) }
 
 // The middle of a group header's last exercise, which the exercise menu lines up with

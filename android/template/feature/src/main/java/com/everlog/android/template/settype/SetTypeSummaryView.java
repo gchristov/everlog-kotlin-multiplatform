@@ -7,7 +7,7 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 
 import com.everlog.android.template.R;
-import com.everlog.android.common.data.model.set.ELSetType;
+import com.everlog.android.common.data.model.set.SetType;
 import com.everlog.android.common.kotlin.format.SetTypeFormatKt;
 import com.everlog.android.template.databinding.ViewSetTypeSummaryBinding;
 
@@ -37,7 +37,7 @@ public class SetTypeSummaryView extends RelativeLayout {
         setupLayout(attrs, defStyle);
     }
 
-    public void setSetType(ELSetType type) {
+    public void setSetType(SetType type) {
         binding.setTypeLbl.setText(SetTypeFormatKt.setTypeTitle(getContext(), type.name()));
         binding.setDescriptionLbl.setText(SetTypeFormatKt.setTypeDescription(getContext(), type.name()));
     }

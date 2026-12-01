@@ -1,6 +1,6 @@
 package com.everlog.android.exercise.page
 
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
@@ -32,7 +32,7 @@ import timber.log.Timber
  */
 class ExercisePageViewModel(
     dispatcher: CoroutineDispatcher,
-    exercise: ELExercise,
+    exercise: ExerciseDto,
     userId: String?,
     private val readHistory: (String) -> ExerciseHistoryRead,
     private val loadGuide: LoadExerciseGuideUseCase,
@@ -177,7 +177,7 @@ class ExercisePageViewModel(
     private companion object {
         const val TAG = "ExercisePage"
 
-        fun initialState(exercise: ELExercise, own: Boolean, range: ExerciseStatsRange, settings: UserSettings, today: LocalDate, feedback: Boolean) = ExercisePageState(
+        fun initialState(exercise: ExerciseDto, own: Boolean, range: ExerciseStatsRange, settings: UserSettings, today: LocalDate, feedback: Boolean) = ExercisePageState(
             exercise = exercise,
             own = own,
             range = range,

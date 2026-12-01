@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ELExercise
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
@@ -13,7 +13,7 @@ import org.junit.Test
 
 class WorkoutSessionPrefillTest {
 
-    private val bench = WorkoutExercise(uuid = "bench", exercise = ELExercise(uuid = "bench", name = "Bench press"))
+    private val bench = WorkoutExercise(uuid = "bench", exercise = ExerciseDto(uuid = "bench", name = "Bench press"))
     private val sources = mapOf("bench" to PrefillSource(lastSession = null, orm = 0f))
 
     @Test

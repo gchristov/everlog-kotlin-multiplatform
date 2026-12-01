@@ -2,7 +2,7 @@ package com.everlog.android.workout.data.exercisehistory
 
 import arrow.core.Either
 import arrow.core.raise.either
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.map
 import kotlinx.coroutines.CoroutineDispatcher
@@ -29,10 +29,10 @@ import kotlin.math.max
  */
 internal class ExerciseHistoryPages(
     private val exerciseUuid: String,
-    private val recent: Flow<Load<List<ELWorkout>>>,
+    private val recent: Flow<Load<List<WorkoutDto>>>,
     private val recentFrom: Long,
     private val oldest: suspend () -> Either<Throwable, Long?>,
-    private val readBetween: suspend (from: Long, until: Long) -> Either<Throwable, List<ELWorkout>>,
+    private val readBetween: suspend (from: Long, until: Long) -> Either<Throwable, List<WorkoutDto>>,
     private val dispatcher: CoroutineDispatcher,
 ) : ExerciseHistoryRead {
 

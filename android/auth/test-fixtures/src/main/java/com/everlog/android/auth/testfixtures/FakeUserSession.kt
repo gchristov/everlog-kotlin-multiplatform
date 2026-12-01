@@ -1,12 +1,12 @@
 package com.everlog.android.auth.testfixtures
 
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.auth.data.model.UserDto
 
-class FakeUserSession(private var signedIn: ELUser? = ELUser(id = "user")) : UserSession {
-    override fun user(): ELUser? = signedIn
+class FakeUserSession(private var signedIn: UserDto? = UserDto(id = "user")) : UserSession {
+    override fun user(): UserDto? = signedIn
 
-    override fun updateUser(user: ELUser) {
+    override fun updateUser(user: UserDto) {
         signedIn = user
     }
 

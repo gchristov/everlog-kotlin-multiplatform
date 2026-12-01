@@ -1,6 +1,6 @@
 package com.everlog.android.home.screen
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 
 // Home's tabs, in the bottom bar's order
 enum class HomeTab { Week, Workouts, Activity, Settings }
@@ -36,12 +36,12 @@ enum class HomeSheet {
 
 sealed interface HomePrompt {
     // A workout was left going: resume or discard it
-    data class OngoingWorkout(val workout: ELWorkout) : HomePrompt
+    data class OngoingWorkout(val workout: WorkoutDto) : HomePrompt
 }
 
 // What Home opens when it comes back to the front
 sealed interface HomeResume {
-    data class Reopen(val workout: ELWorkout) : HomeResume
+    data class Reopen(val workout: WorkoutDto) : HomeResume
 
     // Nothing in the way, so an app update can be offered
     data object CheckForUpdate : HomeResume

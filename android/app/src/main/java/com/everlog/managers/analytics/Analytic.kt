@@ -1,6 +1,6 @@
 package com.everlog.managers.analytics
 
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.managers.appupdate.AppUpdateController
 
@@ -41,7 +41,7 @@ interface Analytic {
     fun routineLeavePromptDiscarded()
     fun routineLeavePromptCancelled()
 
-    fun setTypeSelected(type: ELSetType?)
+    fun setTypeSelected(type: SetType?)
     fun setWeightModified(value: Float?)
     fun setRequiredRepsModified(value: Int?)
     fun setRepsModified(value: Int?)
@@ -50,9 +50,9 @@ interface Analytic {
     fun setRestTimeModified(value: Int?)
     fun setAdded()
     fun setDeleted()
-    fun setCompleted(source: String, type: ELSetType?, timed: Boolean)
-    fun setGroupCompleted(source: String, type: ELSetType?, exercises: Int)
-    fun setEdited(type: ELSetType?, timed: Boolean)
+    fun setCompleted(source: String, type: SetType?, timed: Boolean)
+    fun setGroupCompleted(source: String, type: SetType?, exercises: Int)
+    fun setEdited(type: SetType?, timed: Boolean)
 
     // By the range's name, e.g. WEEK or LAST_12_MONTHS
     fun statisticsRangeModified(range: String)

@@ -1,7 +1,7 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.common.data.model.set.ELSetType
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.settings.data.MuscleGoal
@@ -38,11 +38,11 @@ internal class RealWorkoutLogSettings(private val settings: UserSettings) : Work
  * change and a rest's countdown every second; its buttons come back as broadcasts (WorkoutLogNotificationReceiver).
  */
 interface WorkoutLogNotification {
-    fun start(workout: ELWorkout, shown: ShownSet?)
+    fun start(workout: WorkoutDto, shown: ShownSet?)
 
     fun stop()
 
-    fun update(workout: ELWorkout, shown: ShownSet?)
+    fun update(workout: WorkoutDto, shown: ShownSet?)
 
     fun showRest(remainingPercent: Int, remainingSeconds: Int)
 }
@@ -59,13 +59,13 @@ interface WorkoutLogAnalytics {
     // Logged as the screen shows, before its other events, so they're credited to it
     fun screenViewed()
 
-    fun setCompleted(type: ELSetType?, timed: Boolean, fromNotification: Boolean)
+    fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean)
 
     // A superset's (or circuit's) round done
-    fun setGroupCompleted(type: ELSetType?, exercises: Int, fromNotification: Boolean)
+    fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean)
 
     // A done set undone
-    fun setEdited(type: ELSetType?, timed: Boolean)
+    fun setEdited(type: SetType?, timed: Boolean)
 
     fun exercisesAdded()
 

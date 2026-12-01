@@ -1,7 +1,7 @@
 package com.everlog.android.template.data.session
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.ELRoutine
+import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.session.RealSaveTemplateUseCase
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
@@ -12,7 +12,7 @@ import org.junit.Test
 
 class SaveTemplateUseCaseTest {
 
-    private val routine = ELRoutine(uuid = "push", name = "Push")
+    private val routine = RoutineDto(uuid = "push", name = "Push")
     private val plan = FakeOngoingPlan()
 
     @Test
@@ -38,12 +38,12 @@ class SaveTemplateUseCaseTest {
     }
 
     private class FakeOngoingPlan : OngoingPlanRepository {
-        val replaced = mutableListOf<ELRoutine>()
+        val replaced = mutableListOf<RoutineDto>()
 
-        override fun replaceRoutine(routine: ELRoutine) {
+        override fun replaceRoutine(routine: RoutineDto) {
             replaced += routine
         }
 
-        override fun removeRoutine(routine: ELRoutine) = Unit
+        override fun removeRoutine(routine: RoutineDto) = Unit
     }
 }

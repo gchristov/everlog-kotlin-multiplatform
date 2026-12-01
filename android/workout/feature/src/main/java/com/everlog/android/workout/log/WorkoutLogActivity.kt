@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.MvpBroadcasts
@@ -41,7 +41,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
             initializer {
                 val repository = graph.ongoingWorkoutRepository
                 @Suppress("DEPRECATION")
-                val launched = intent.getSerializableExtra(WorkoutExtras.WORKOUT) as ELWorkout
+                val launched = intent.getSerializableExtra(WorkoutExtras.WORKOUT) as WorkoutDto
                 val loaded = WorkoutLogViewModel.load(launched, repository)
                 WorkoutLogViewModel(
                     dispatcher = Dispatchers.Main,

@@ -8,11 +8,11 @@ import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
-import com.everlog.android.common.mvp.util.ELGlideModule
+import com.everlog.android.common.mvp.util.GlideImages
 import com.everlog.android.common.mvp.util.TextViewUtils
 import com.everlog.android.common.mvp.util.TouchableSpan
 import com.everlog.android.pro.R
-import com.everlog.android.pro.data.model.ELProSkuDetails
+import com.everlog.android.pro.data.model.ProSkuDetails
 import com.everlog.android.pro.databinding.ActivityProBinding
 import rx.Observable
 import rx.subjects.PublishSubject
@@ -66,15 +66,15 @@ class ProActivity : BaseActivity(), MvpViewPro {
         return mOnClickPrivacy
     }
 
-    override fun onClickSubMonth(): Observable<ELProSkuDetails> {
+    override fun onClickSubMonth(): Observable<ProSkuDetails> {
         return binding.subMonthBtn.onClickListener
     }
 
-    override fun onClickSubYear(): Observable<ELProSkuDetails> {
+    override fun onClickSubYear(): Observable<ProSkuDetails> {
         return binding.subYearBtn.onClickListener
     }
 
-    override fun showPurchaseDetails(monthSku: ELProSkuDetails, yearSku: ELProSkuDetails) {
+    override fun showPurchaseDetails(monthSku: ProSkuDetails, yearSku: ProSkuDetails) {
         binding.subMonthBtn.showSku(monthSku)
         binding.subYearBtn.showSku(yearSku)
     }
@@ -154,7 +154,7 @@ class ProActivity : BaseActivity(), MvpViewPro {
     }
 
     private fun setupBackgroundImage() {
-        ELGlideModule.loadImage(R.drawable.background_pro, findViewById(R.id.backgroundView))
+        GlideImages.loadImage(R.drawable.background_pro, findViewById(R.id.backgroundView))
     }
 
     private fun setupFreeTrial() {

@@ -11,8 +11,8 @@ import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.plan.ui.PlanDayAdapter
 import com.everlog.android.plan.ui.applyProLock
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.data.model.ELPlan
-import com.everlog.android.plan.data.model.ELPlanDay
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.plan.data.model.PlanDayDto
 
 class PresenterWeekDays(
     private val planProgress: PlanProgress,
@@ -22,10 +22,10 @@ class PresenterWeekDays(
 ) : BaseFragmentPresenter<MvpViewWeekDays>() {
 
 
-    private var mPlan: ELPlan? = null
+    private var mPlan: PlanDto? = null
     private var mWeekIndex = 0
     private val mAdapter = RecyclerAdapter()
-    private val mDataListManager = DataListManager<ELPlanDay>(mAdapter)
+    private val mDataListManager = DataListManager<PlanDayDto>(mAdapter)
 
     override fun init() {
         super.init()
@@ -61,7 +61,7 @@ class PresenterWeekDays(
     private fun setupListViews() {
         mAdapter.addDataManager(mDataListManager)
         mAdapter.registerBinder(PlanDayAdapter.Binder(analytics, navigator, session, object : PlanDayAdapter.OnPlanDayListener {
-            override fun onItemClicked(item: ELPlanDay, position: Int) {
+            override fun onItemClicked(item: PlanDayDto, position: Int) {
                 val routine = item.getRoutine()
                 if (routine != null) {
                     context?.let { navigator.open(it, TemplateDetails(routine, viewOnly = true)) }
@@ -70,13 +70,13 @@ class PresenterWeekDays(
                 }
             }
 
-            override fun onClickChooseRoutine(day: ELPlanDay, position: Int) {}
+            override fun onClickChooseRoutine(day: PlanDayDto, position: Int) {}
 
             override fun onDayEdited() {}
 
-            override fun onClickSkip(day: ELPlanDay) {}
+            override fun onClickSkip(day: PlanDayDto) {}
 
-            override fun onClickStart(day: ELPlanDay) {}
+            override fun onClickStart(day: PlanDayDto) {}
         }).setOngoing(planProgress.isOngoing(mvpView.getPlan())))
     }
 }

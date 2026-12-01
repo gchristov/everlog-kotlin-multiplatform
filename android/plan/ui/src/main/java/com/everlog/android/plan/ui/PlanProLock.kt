@@ -1,10 +1,10 @@
 package com.everlog.android.plan.ui
 
-import com.everlog.android.plan.data.model.ELPlanWeek
-import com.everlog.android.auth.data.model.ELUser
+import com.everlog.android.plan.data.model.PlanWeekDto
+import com.everlog.android.auth.data.model.UserDto
 
 // Before a week's days are shown: without a signed-in user nothing is locked
-fun ELPlanWeek.applyProLock(user: ELUser?) {
+fun PlanWeekDto.applyProLock(user: UserDto?) {
     lockDays(MAX_FREE_WEEK_DAYS, userIsPro = user?.isPro() != false)
 }
 

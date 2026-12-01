@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.everlog.android.common.mvp.R
-import com.imagepick.dialog.ELPickerDialog
+import com.imagepick.dialog.PickerDialog
 import com.yalantis.ucrop.UCrop
 import com.everlog.android.common.design.R as DesignR
 import java.io.File
@@ -114,7 +114,7 @@ class ImagePickerActivity : AppCompatActivity() {
         val title = if (options.titleResId != 0) options.titleResId else R.string.select_image
         val menu = if (options.allowRemove) R.menu.menu_image_source_remove else R.menu.menu_image_source
 
-        ELPickerDialog.withActivity(this)
+        PickerDialog.withActivity(this)
             .title(title)
             .menuLayout(menu)
             .actionListener { which ->

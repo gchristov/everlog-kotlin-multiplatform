@@ -10,10 +10,10 @@ import com.everlog.android.workout.R;
 import com.everlog.android.workout.WorkoutExtras;
 import com.everlog.android.workout.WorkoutScreenNames;
 import com.everlog.android.workout.databinding.ActivityWorkoutDetailsBinding;
-import com.everlog.android.common.data.model.workout.ELWorkout;
+import com.everlog.android.common.data.model.workout.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivity;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
-import com.everlog.android.common.mvp.util.ELGlideModule;
+import com.everlog.android.common.mvp.util.GlideImages;
 import com.google.android.material.appbar.AppBarLayout;
 
 import org.jetbrains.annotations.NotNull;
@@ -119,13 +119,13 @@ public class WorkoutDetailsActivity extends BaseActivity implements MvpViewWorko
     }
 
     @Override
-    public void loadItemDetails(ELWorkout workout) {
+    public void loadItemDetails(WorkoutDto workout) {
         invalidateOptionsMenu();
     }
 
     @Override
-    public ELWorkout getItemToEdit() {
-        return (ELWorkout) getIntent().getSerializableExtra(WorkoutExtras.WORKOUT);
+    public WorkoutDto getItemToEdit() {
+        return (WorkoutDto) getIntent().getSerializableExtra(WorkoutExtras.WORKOUT);
     }
 
     @Override
@@ -214,7 +214,7 @@ public class WorkoutDetailsActivity extends BaseActivity implements MvpViewWorko
         ((Toolbar) binding.getRoot().findViewById(R.id.toolbar)).setTitle(R.string.workout_details_title);
         setSupportActionBar(binding.getRoot().findViewById(R.id.toolbar));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ELGlideModule.loadImage(com.everlog.android.common.design.R.drawable.background_workout, binding.getRoot().findViewById(R.id.coverImage));
+        GlideImages.loadImage(com.everlog.android.common.design.R.drawable.background_workout, binding.getRoot().findViewById(R.id.coverImage));
     }
 
     private void setupListView() {

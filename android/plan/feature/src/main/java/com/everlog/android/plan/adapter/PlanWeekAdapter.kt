@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat
 import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.everlog.android.plan.R
-import com.everlog.android.plan.data.model.ELPlanWeek
+import com.everlog.android.plan.data.model.PlanWeekDto
 import com.everlog.android.plan.databinding.RowPlanWeekBinding
 import com.everlog.android.plan.ui.R as PlanUiR
 import com.everlog.android.common.mvp.list.OnListItemListener
@@ -18,22 +18,22 @@ import com.everlog.android.common.mvp.view.showPopupMenu
 
 class PlanWeekAdapter {
 
-    class Binder(private val listener: OnPlanWeekListener) : ItemBinder<ELPlanWeek, ViewHolder>() {
+    class Binder(private val listener: OnPlanWeekListener) : ItemBinder<PlanWeekDto, ViewHolder>() {
 
         override fun create(inflater: LayoutInflater, parent: ViewGroup): ViewHolder {
             return ViewHolder(inflater.inflate(R.layout.row_plan_week, parent, false), listener)
         }
 
         override fun canBindData(item: Any): Boolean {
-            return item is ELPlanWeek
+            return item is PlanWeekDto
         }
 
-        override fun bind(holder: ViewHolder, item: ELPlanWeek) {
+        override fun bind(holder: ViewHolder, item: PlanWeekDto) {
             holder.render()
         }
     }
 
-    class ViewHolder(itemView: View, private val listener: OnPlanWeekListener) : ItemViewHolder<ELPlanWeek>(itemView) {
+    class ViewHolder(itemView: View, private val listener: OnPlanWeekListener) : ItemViewHolder<PlanWeekDto>(itemView) {
 
         private val binding = RowPlanWeekBinding.bind(itemView)
 
@@ -68,8 +68,8 @@ class PlanWeekAdapter {
         }
     }
 
-    interface OnPlanWeekListener : OnListItemListener<ELPlanWeek> {
-        fun onClickDuplicate(week: ELPlanWeek, position: Int)
-        fun onClickDelete(week: ELPlanWeek, position: Int)
+    interface OnPlanWeekListener : OnListItemListener<PlanWeekDto> {
+        fun onClickDuplicate(week: PlanWeekDto, position: Int)
+        fun onClickDelete(week: PlanWeekDto, position: Int)
     }
 }

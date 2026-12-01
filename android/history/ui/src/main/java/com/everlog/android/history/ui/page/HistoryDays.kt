@@ -1,16 +1,16 @@
 package com.everlog.android.history.ui.page
 
-import com.everlog.android.common.data.model.workout.ELWorkout
+import com.everlog.android.common.data.model.workout.WorkoutDto
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.YearMonth
 import org.threeten.bp.ZoneId
 
 // One day of the history: its workouts, earliest first
-data class HistoryDay(val date: LocalDate, val workouts: List<ELWorkout>)
+data class HistoryDay(val date: LocalDate, val workouts: List<WorkoutDto>)
 
 // The workouts by the day they finished, oldest day first, so the newest sits at the bottom like a chat
-fun historyDays(workouts: List<ELWorkout>, zone: ZoneId = ZoneId.systemDefault()): List<HistoryDay> =
+fun historyDays(workouts: List<WorkoutDto>, zone: ZoneId = ZoneId.systemDefault()): List<HistoryDay> =
     workouts
         .sortedBy { it.completedDate }
         .groupBy { Instant.ofEpochMilli(it.completedDate).atZone(zone).toLocalDate() }

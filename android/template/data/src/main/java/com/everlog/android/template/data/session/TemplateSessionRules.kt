@@ -1,7 +1,7 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.exercise.ELExerciseGroup
-import com.everlog.android.common.data.model.set.ELSetType
+import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.ExerciseRef
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
@@ -23,7 +23,7 @@ val DefaultTimeSeconds = WorkoutBuilderDefaults.EXERCISE_TIME_SECONDS
  * Exercises picked for a template, which start with [NewExerciseSets] sets of [DefaultReps]. A group that already
  * has targets keeps them.
  */
-fun List<WorkoutBlock>.addTemplateGroups(groups: List<ELExerciseGroup>, ids: WorkoutBuilderIds): List<WorkoutBlock> =
+fun List<WorkoutBlock>.addTemplateGroups(groups: List<ExerciseGroupDto>, ids: WorkoutBuilderIds): List<WorkoutBlock> =
     this + groups.map { group ->
         val block = group.toTemplateBlock(ids)
         val empty = block.rounds.all { round -> round.sets.all { it.reps == null && it.timeSeconds == null } }
@@ -64,7 +64,7 @@ private fun List<WorkoutBlock>.updateExerciseSets(blockId: Long, exercise: Int, 
  * came from keep their other exercises, as a single when one is left. Picking the whole of one block only changes
  * its type.
  */
-fun List<WorkoutBlock>.groupExercises(picked: Collection<ExerciseRef>, type: ELSetType, ids: WorkoutBuilderIds): List<WorkoutBlock> {
+fun List<WorkoutBlock>.groupExercises(picked: Collection<ExerciseRef>, type: SetType, ids: WorkoutBuilderIds): List<WorkoutBlock> {
     val ordered = ordered(picked).ifEmpty { return this }
     val first = block(ordered.first().blockId) ?: return this
     if (ordered.all { it.blockId == first.id } && ordered.size == first.exercises.size) {
@@ -99,7 +99,7 @@ fun List<WorkoutBlock>.ungroupExercises(picked: Collection<ExerciseRef>, ids: Wo
         WorkoutBlock(
             id = ids.next(),
             uuid = UUID.randomUUID().toString(),
-            type = ELSetType.SINGLE.name,
+            type = SetType.SINGLE.name,
             restSeconds = block.restSeconds,
             exercises = listOf(block.exercises[index]),
             rounds = block.rounds.map { it.sets[index] }.filterNot { it.removed }.map { WorkoutRound(ids.next(), listOf(it)) },
@@ -129,6 +129,6 @@ private fun WorkoutBlock.without(indexes: Set<Int>): WorkoutBlock? {
     return copy(
         exercises = keep.map { exercises[it] },
         rounds = rounds,
-        type = if (keep.size == 1) ELSetType.SINGLE.name else type,
+        type = if (keep.size == 1) SetType.SINGLE.name else type,
     )
 }
