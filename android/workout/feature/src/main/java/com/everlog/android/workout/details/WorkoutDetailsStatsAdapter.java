@@ -1,5 +1,6 @@
 package com.everlog.android.workout.details;
 
+import com.everlog.android.workout.data.WorkoutStatsKt;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -104,16 +105,16 @@ public class WorkoutDetailsStatsAdapter {
 
         private void renderStats(WorkoutDto item) {
             // Duration
-            binding.totalTimeSummary.setSummary(StatsFormatUtils.Companion.formatTimeStatsLabel(item.getDurationMillis()), getContext().getString(com.everlog.android.common.kotlin.R.string.hour), getContext().getString(com.everlog.android.common.design.R.string.workout_details_duration));
+            binding.totalTimeSummary.setSummary(StatsFormatUtils.Companion.formatTimeStatsLabel(WorkoutStatsKt.getDurationMillis(item)), getContext().getString(com.everlog.android.common.kotlin.R.string.hour), getContext().getString(com.everlog.android.common.design.R.string.workout_details_duration));
             // Weight
-            float weight = item.getTotalWeight(mWeightUnit);
+            float weight = WorkoutStatsKt.getTotalWeight(item, mWeightUnit);
             binding.totalWeightSummary.setVisibility(weight > 0 ? View.VISIBLE : View.GONE);
             binding.totalWeightSummary.setSummary(StatsFormatUtils.Companion.formatWeightStatsLabel(weight), WeightFormatKt.weightUnitAbbreviation(mWeightUnit), getContext().getString(com.everlog.android.common.design.R.string.weight));
             binding.maxWeightSummary.setVisibility(weight > 0 ? View.VISIBLE : View.GONE);
-            binding.maxWeightSummary.setSummary(StatsFormatUtils.Companion.formatWeightStatsLabel(item.getMaxWeight(mWeightUnit)), WeightFormatKt.weightUnitAbbreviation(mWeightUnit), getContext().getString(com.everlog.android.common.design.R.string.workout_details_max_weight));
+            binding.maxWeightSummary.setSummary(StatsFormatUtils.Companion.formatWeightStatsLabel(WorkoutStatsKt.getMaxWeight(item, mWeightUnit)), WeightFormatKt.weightUnitAbbreviation(mWeightUnit), getContext().getString(com.everlog.android.common.design.R.string.workout_details_max_weight));
             // Exercises
             binding.exercisesSummary.setVisibility(weight > 0 ? View.GONE : View.VISIBLE);
-            binding.exercisesSummary.setSummary(item.getTotalExercises() + "", null, getContext().getString(com.everlog.android.common.design.R.string.exercises_title));
+            binding.exercisesSummary.setSummary(WorkoutStatsKt.getTotalExercises(item) + "", null, getContext().getString(com.everlog.android.common.design.R.string.exercises_title));
             // Separators
             binding.maxWeightSeparator.setVisibility(weight > 0 ? View.VISIBLE : View.GONE);
         }

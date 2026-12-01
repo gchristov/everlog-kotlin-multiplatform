@@ -12,6 +12,10 @@ import com.everlog.android.common.kotlin.format.StatsFormatUtils
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.mvp.util.ViewUtils
+import com.everlog.android.workout.data.getDurationMillis
+import com.everlog.android.workout.data.getTotalExercises
+import com.everlog.android.workout.data.getTotalSets
+import com.everlog.android.workout.data.getTotalWeight
 import com.imagepick.share.ImageShare
 import timber.log.Timber
 import com.everlog.android.common.kotlin.R as KotlinR

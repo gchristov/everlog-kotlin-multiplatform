@@ -6,6 +6,8 @@ import com.everlog.android.common.data.model.exercise.getTotalSetsCount
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.workout.data.getNextIncompleteState
+import com.everlog.android.workout.data.hasExercises
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.toBuilderSet
 import com.everlog.android.workout.data.notification.ShownSet

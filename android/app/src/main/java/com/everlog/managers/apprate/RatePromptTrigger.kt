@@ -1,6 +1,7 @@
 package com.everlog.managers.apprate
 
 import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.getDurationMillis
 import com.everlog.config.AppConfig
 import java.util.concurrent.TimeUnit
 

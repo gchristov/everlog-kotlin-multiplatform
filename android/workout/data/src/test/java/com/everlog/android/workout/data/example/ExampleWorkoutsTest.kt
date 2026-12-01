@@ -1,6 +1,8 @@
 package com.everlog.android.workout.data.example
 
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workout.data.getDurationMillis
+import com.everlog.android.workout.data.getMaxWeight
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.DayOfWeek

@@ -1,5 +1,6 @@
 package com.everlog.data.migration;
 
+import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.data.datastores.AppDatastore;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
 import com.everlog.android.common.data.model.RoutineDto;
@@ -96,7 +97,7 @@ public class MultiPartUpdateExercise implements Migration {
                             Timber.tag(TAG).i("Cancelled");
                             return;
                         }
-                        if (workout.updateExercise(changedExercise)) {
+                        if (WorkoutChangesKt.updateExercise(workout, changedExercise)) {
                             Timber.tag(TAG).d("Found matching history item, saving");
                             AppDatastore.workoutStore().create(workout, SetOptions.merge());
                         }

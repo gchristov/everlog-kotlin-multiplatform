@@ -21,6 +21,6 @@ class RoutineDecorator(private val lookup: ExerciseLookup = exerciseLookup.value
     }
 
     fun decorate(workout: WorkoutDto) {
-        workout.resolveExercises(lookup.find(workout.getExerciseUuids()))
+        workout.routine?.let { decorate(it) }
     }
 }

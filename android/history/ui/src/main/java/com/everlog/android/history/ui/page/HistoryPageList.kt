@@ -20,6 +20,9 @@ import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.format.workoutSummary
+import com.everlog.android.workout.data.getDurationMillis
+import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workout.data.hasWeight
 import org.threeten.bp.LocalDate
 
 /**

@@ -9,6 +9,7 @@ import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.clearPerformedStats
 import com.everlog.android.common.data.model.set.isWithoutData
 import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.findExercise
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.common.kotlin.WeightUnit
 import timber.log.Timber
