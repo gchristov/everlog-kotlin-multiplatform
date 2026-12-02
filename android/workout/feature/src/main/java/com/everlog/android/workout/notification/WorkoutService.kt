@@ -11,12 +11,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.kotlin.notification.AppNotifications
 import com.everlog.android.workout.R
-import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.WorkoutGraph
-import com.everlog.android.workout.data.getNextIncompleteState
-import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.model.WorkoutState
-import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import timber.log.Timber
 
@@ -35,12 +30,8 @@ class WorkoutService : Service() {
     // Whether the workout screen has started the service and not stopped it since
     private var mStarted = false
 
-    private var mWorkout: WorkoutDto? = null
-    // What the workout screen has selected, if it says
-    private var mShown: ShownSet? = null
-
-    // The set the notification shows, which its buttons act on
-    private var mNextState: WorkoutState? = null
+    // What the workout screen last sent: the set to do next, which the buttons act on, done or no exercises
+    private var mShown: WorkoutNotificationState? = null
     private var mRestTimer: WorkoutNotificationState.RestTimer? = null
 
     private var mReceiver: BroadcastReceiver? = null
@@ -64,12 +55,11 @@ class WorkoutService : Service() {
         private const val ACTION_SERVICE_START = "ACTION_SERVICE_START"
         private const val ACTION_SERVICE_STOP = "ACTION_SERVICE_STOP"
 
-        fun start(context: Context, workout: WorkoutDto, shown: ShownSet?) {
+        fun start(context: Context, shown: WorkoutNotificationState) {
             context.startService(
                 Intent(context, WorkoutService::class.java)
                     .setAction(ACTION_SERVICE_START)
-                    .putExtra(WorkoutExtras.WORKOUT, workout)
-                    .putExtra(WorkoutBroadcasts.EXTRA_SHOWN_SET, shown),
+                    .putExtra(WorkoutBroadcasts.EXTRA_NOTIFICATION, shown),
             )
         }
 
@@ -77,11 +67,9 @@ class WorkoutService : Service() {
             context.startService(Intent(context, WorkoutService::class.java).setAction(ACTION_SERVICE_STOP))
         }
 
-        fun update(context: Context, workout: WorkoutDto, shown: ShownSet?) {
+        fun update(context: Context, shown: WorkoutNotificationState) {
             LocalBroadcastManager.getInstance(context).sendBroadcast(
-                Intent(WorkoutBroadcasts.SERVICE_SET_UPDATED)
-                    .putExtra(WorkoutExtras.WORKOUT, workout)
-                    .putExtra(WorkoutBroadcasts.EXTRA_SHOWN_SET, shown),
+                Intent(WorkoutBroadcasts.SERVICE_SET_UPDATED).putExtra(WorkoutBroadcasts.EXTRA_NOTIFICATION, shown),
             )
         }
 
@@ -168,40 +156,40 @@ class WorkoutService : Service() {
     private fun handleWeightChange(increase: Boolean) {
         analytics.weightModified()
         val intent = Intent(if (increase) WorkoutBroadcasts.REQUEST_INCREASE_WEIGHT else WorkoutBroadcasts.REQUEST_DECREASE_WEIGHT)
-        intent.putExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE, mNextState)
+        intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
     }
 
     private fun handleRepsChange(increase: Boolean) {
         analytics.repsModified()
         val intent = Intent(if (increase) WorkoutBroadcasts.REQUEST_INCREASE_REPS else WorkoutBroadcasts.REQUEST_DECREASE_REPS)
-        intent.putExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE, mNextState)
+        intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
     }
 
     // Only the new workout screen shows these, and logs them itself
     private fun handleTimeChange(increase: Boolean) {
         val intent = Intent(if (increase) WorkoutBroadcasts.REQUEST_INCREASE_TIME else WorkoutBroadcasts.REQUEST_DECREASE_TIME)
-        intent.putExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE, mNextState)
+        intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
     }
 
     private fun handleStopExerciseTimer() {
         analytics.timerStoppedExercise()
         val intent = Intent(WorkoutBroadcasts.REQUEST_TIMER_EXERCISE_STOP)
-        intent.putExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE, mNextState)
+        intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
     }
 
     // The main button, which starts a timed set's timer first, like the workout screen's
     private fun handleComplete() {
-        if (mShown?.startsTimer == true) {
+        if ((mShown as? WorkoutNotificationState.NextSet)?.startsTimer == true) {
             analytics.timerStartedExercise()
         } else {
             analytics.nextExercise()
         }
         val intent = Intent(WorkoutBroadcasts.REQUEST_COMPLETE_SET)
-        intent.putExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE, mNextState)
+        intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
     }
 
@@ -221,8 +209,11 @@ class WorkoutService : Service() {
     }
 
     private fun buildNotification(): Notification {
-        val state = WorkoutNotificationState.from(mWorkout, mRestTimer, mShown)
-        return WorkoutNotificationBuilder(this, graph.userSettings.weightUnit()).build(notificationChannelId(), state, mWorkout)
+        val next = mShown as? WorkoutNotificationState.NextSet
+        val state = mRestTimer?.let { WorkoutNotificationState.Rest(it.remainingSeconds, it.remainingPercent, next) }
+            ?: mShown
+            ?: WorkoutNotificationState.NoExercises
+        return WorkoutNotificationBuilder(this, graph.userSettings.weightUnit()).build(notificationChannelId(), state)
     }
 
     // Notification channel
@@ -259,16 +250,14 @@ class WorkoutService : Service() {
 
     private fun setupWorkoutState(intent: Intent?) {
         if (intent?.hasExtra(WorkoutBroadcasts.EXTRA_REST_TIMER_PROGRESS) == true) {
-            // Rest timer updates don't carry the workout, so keep the last one we were sent.
+            // Rest timer updates don't carry the set, so keep the last one we were sent
             mRestTimer = WorkoutNotificationState.RestTimer(
                     remainingSeconds = intent.getIntExtra(WorkoutBroadcasts.EXTRA_REST_TIMER_REMAINING_SECONDS, 0),
                     remainingPercent = intent.getIntExtra(WorkoutBroadcasts.EXTRA_REST_TIMER_PROGRESS, 100))
         } else {
             mRestTimer = null
-            mWorkout = intent?.getSerializableExtra(WorkoutExtras.WORKOUT) as? WorkoutDto
-            // The old workout screen doesn't say which set to show
-            mShown = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_SHOWN_SET) as? ShownSet
-            mNextState = mShown?.position ?: mWorkout?.getNextIncompleteState()
+            @Suppress("DEPRECATION")
+            mShown = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_NOTIFICATION) as? WorkoutNotificationState
         }
     }
 }

@@ -43,7 +43,6 @@ import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
@@ -58,6 +57,7 @@ import com.everlog.android.workout.log.WorkoutLogNotificationReceiver
 import com.everlog.android.workout.log.WorkoutLogScreen
 import com.everlog.android.workout.log.WorkoutLogTags
 import com.everlog.android.workout.log.WorkoutLogViewModel
+import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
@@ -564,7 +564,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
     // A notification button, delivered on the main thread like WorkoutService's local broadcast, with the set the
     // notification shows
     private fun notificationButton(receiver: WorkoutLogNotificationReceiver, action: String) {
-        val intent = Intent(action).putExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE, notification.shownSet?.position)
+        val intent = Intent(action).putExtra(WorkoutBroadcasts.EXTRA_SET, notification.next?.ref)
         compose.runOnUiThread { receiver.onReceive(context, intent) }
         compose.waitForIdle()
     }
@@ -579,6 +579,8 @@ class WorkoutLogFeatureTest : FeatureTest() {
 
         override fun savedCopyOf(workout: WorkoutDto): WorkoutDto? = WorkoutManager.manager.savedCopyOf(workout)
 
+        override fun ongoing(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
+
         override fun saveOngoing(workout: WorkoutDto) = WorkoutManager.manager.setOngoingWorkout(workout)
 
         override fun clearOngoing() = WorkoutManager.manager.clearOngoingWorkout()
@@ -592,30 +594,25 @@ class WorkoutLogFeatureTest : FeatureTest() {
      * What the notification is sent, in place of WorkoutService.
      */
     private class RecordingNotification : WorkoutLogNotification {
-        // The workout it was last sent, and the set in it to show
-        var shown: WorkoutDto? = null
-        var shownSet: ShownSet? = null
+        // What it was last sent
+        var shown: WorkoutNotificationState? = null
 
-        override fun start(workout: WorkoutDto, shown: ShownSet?) {
-            this.shown = workout
-            shownSet = shown
+        val next: WorkoutNotificationState.NextSet? get() = shown as? WorkoutNotificationState.NextSet
+
+        override fun start(shown: WorkoutNotificationState) {
+            this.shown = shown
         }
 
         override fun stop() = Unit
 
-        override fun update(workout: WorkoutDto, shown: ShownSet?) {
-            this.shown = workout
-            shownSet = shown
+        override fun update(shown: WorkoutNotificationState) {
+            this.shown = shown
         }
 
         override fun showRest(remainingPercent: Int, remainingSeconds: Int) = Unit
 
         // The exercise of the set it shows
-        fun shownSetName(): String? {
-            val workout = shown ?: return null
-            val position = shownSet?.position ?: return null
-            return workout.getExerciseGroups()[position.groupIndex].getExercisesForSetIndex(position.setIndex)[position.exerciseIndex].getName()
-        }
+        fun shownSetName(): String? = next?.exerciseName
     }
 
     /**

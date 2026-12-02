@@ -13,8 +13,6 @@ import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.model.WorkoutState
-import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
@@ -32,6 +30,7 @@ import com.everlog.android.workout.log.WorkoutLogSettings
 import com.everlog.android.workout.log.WorkoutLogViewModel
 import com.everlog.android.workout.log.WorkoutTimer
 import com.everlog.android.workout.log.stopped
+import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
@@ -42,6 +41,7 @@ import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.model.SetType
+import com.everlog.android.workoutbuilder.data.refs
 import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.google.common.truth.Truth.assertThat
@@ -1219,10 +1219,10 @@ class WorkoutLogViewModelTest {
     fun `the notification starts and stops with the screen, and is sent every change`() {
         val viewModel = viewModel()
         viewModel.onScreenStarted()
-        assertThat(notification.started?.uuid).isEqualTo("workout")
+        assertThat(notification.started?.ref).isEqualTo(viewModel.ref(0, 0))
 
         viewModel.onTick(viewModel.ref(0, 0))
-        assertThat(notification.shown?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.isComplete()).isTrue()
+        assertThat(notification.next?.ref).isEqualTo(viewModel.ref(0, 1))
 
         viewModel.onScreenClosed()
         assertThat(notification.stopped).isTrue()
@@ -1234,7 +1234,7 @@ class WorkoutLogViewModelTest {
         viewModel.onCellTapped(CellFocus(viewModel.ref(0, 0), ValueField.Reps))
         viewModel.type("12")
 
-        assertThat(notification.shown?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.getReps()).isEqualTo(12)
+        assertThat(notification.next?.reps).isEqualTo(12)
     }
 
     @Test
@@ -1243,7 +1243,7 @@ class WorkoutLogViewModelTest {
         notification.shown = null
         viewModel.onResume()
 
-        assertThat(notification.shown?.uuid).isEqualTo("workout")
+        assertThat(notification.next?.ref).isEqualTo(viewModel.ref(0, 0))
     }
 
     @Test
@@ -1262,22 +1262,23 @@ class WorkoutLogViewModelTest {
         time = now + 10_000
         viewModel.tick()
 
-        assertThat(notification.shown?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.remainingTimeSeconds).isEqualTo(20)
+        assertThat(notification.next?.timeSeconds).isEqualTo(20)
+        assertThat(notification.next?.timerRunning).isTrue()
     }
 
     @Test
     fun `the notification shows the set selected on the screen, and the next one once it's done`() {
         val viewModel = viewModel()
         viewModel.onScreenStarted()
-        assertThat(notification.shownSet?.position).isEqualTo(position(0, 0, 0, exercises = 1))
+        assertThat(notification.next?.ref).isEqualTo(viewModel.ref(0, 0))
 
         viewModel.onCellTapped(CellFocus(viewModel.ref(1, 1, 1), ValueField.Weight))
         viewModel.onHideKeypad()
-        assertThat(notification.shownSet?.position).isEqualTo(position(1, 1, 1, exercises = 2))
+        assertThat(notification.next?.ref).isEqualTo(viewModel.ref(1, 1, 1))
 
-        viewModel.onNotificationMainAction(notification.shownSet!!.position)
+        viewModel.onNotificationMainAction(notification.next!!.ref)
         assertThat(viewModel.set(1, 1, 1).done).isTrue()
-        assertThat(notification.shownSet?.position).isEqualTo(position(0, 0, 0, exercises = 1))
+        assertThat(notification.next?.ref).isEqualTo(viewModel.ref(0, 0))
     }
 
     @Test
@@ -1287,14 +1288,14 @@ class WorkoutLogViewModelTest {
         viewModel.onModeSelected(SetMode.Time)
         viewModel.type("30")
         viewModel.onHideKeypad()
-        assertThat(notification.shownSet?.startsTimer).isTrue()
+        assertThat(notification.next?.startsTimer).isTrue()
 
-        viewModel.onNotificationMainAction(position(0, 0, 0))
+        viewModel.onNotificationMainAction(viewModel.ref(0, 0))
         assertThat(viewModel.state.value.isTiming(viewModel.ref(0, 0))).isTrue()
         assertThat(viewModel.set(0, 0).done).isFalse()
-        assertThat(notification.shownSet?.startsTimer).isFalse()
+        assertThat(notification.next?.startsTimer).isFalse()
 
-        viewModel.onNotificationMainAction(position(0, 0, 0))
+        viewModel.onNotificationMainAction(viewModel.ref(0, 0))
         assertThat(viewModel.set(0, 0).done).isTrue()
     }
 
@@ -1304,15 +1305,15 @@ class WorkoutLogViewModelTest {
         viewModel.onDeleteSet(viewModel.ref(1, 1, 0))
         viewModel.onCellTapped(CellFocus(viewModel.ref(1, 1, 1), ValueField.Reps))
 
-        assertThat(notification.shownSet?.position).isEqualTo(position(1, 1, 0, exercises = 1))
-        viewModel.onNotificationReps(notification.shownSet!!.position, 1)
+        assertThat(notification.next?.exercisePosition to notification.next?.exercisesInGroup).isEqualTo(1 to 1)
+        viewModel.onNotificationReps(notification.next!!.ref, 1)
         assertThat(viewModel.set(1, 1, 1).reps).isEqualTo(13)
     }
 
     @Test
     fun `the notification's button completes its set, logged as from the notification`() {
         val viewModel = viewModel()
-        viewModel.onNotificationMainAction(position(group = 0, set = 0, exercise = 0))
+        viewModel.onNotificationMainAction(viewModel.ref(0, 0))
 
         assertThat(viewModel.set(0, 0).done).isTrue()
         assertThat(viewModel.state.value.timer).isInstanceOf(WorkoutTimer.Rest::class.java)
@@ -1320,9 +1321,34 @@ class WorkoutLogViewModelTest {
     }
 
     @Test
-    fun `the notification's buttons point at a superset exercise by its place in the round`() {
+    fun `the notification shows the set's exercise, its place and values`() {
         val viewModel = viewModel()
-        viewModel.onNotificationMainAction(position(group = 1, set = 1, exercise = 1))
+        viewModel.onCellTapped(CellFocus(viewModel.ref(1, 1, 1), ValueField.Weight))
+        viewModel.onHideKeypad()
+
+        val next = notification.next!!
+        assertThat(next.exerciseName).isEqualTo(viewModel.state.value.blocks[1].exercises[1].exercise?.name)
+        assertThat(next.setType).isEqualTo("SUPER")
+        assertThat(next.exercisePosition to next.exercisesInGroup).isEqualTo(2 to 2)
+        assertThat(next.setNumber to next.totalSets).isEqualTo(2 to viewModel.state.value.blocks[1].rounds.size)
+        assertThat(next.timed).isFalse()
+        assertThat(next.reps).isEqualTo(viewModel.set(1, 1, 1).reps)
+    }
+
+    @Test
+    fun `the notification shows done once every set is, and no exercises for an empty workout`() {
+        val viewModel = viewModel()
+        viewModel.state.value.blocks.refs().forEach { viewModel.onTick(it) }
+        assertThat(notification.shown).isEqualTo(WorkoutNotificationState.Done)
+
+        viewModel(WorkoutDto(uuid = "empty", routine = RoutineDto(uuid = "r"), createdDate = now))
+        assertThat(notification.shown).isEqualTo(WorkoutNotificationState.NoExercises)
+    }
+
+    @Test
+    fun `the notification's buttons act on the set it showed, wherever it is`() {
+        val viewModel = viewModel()
+        viewModel.onNotificationMainAction(viewModel.ref(1, 1, 1))
 
         assertThat(viewModel.set(1, 1, 1).done).isTrue()
     }
@@ -1331,8 +1357,8 @@ class WorkoutLogViewModelTest {
     fun `the notification's ± change weight by the weight step and reps by one`() {
         settings.step = 2.5f
         val viewModel = viewModel()
-        viewModel.onNotificationWeight(position(0, 0, 0), 1)
-        viewModel.onNotificationReps(position(0, 0, 0), -1)
+        viewModel.onNotificationWeight(viewModel.ref(0, 0), 1)
+        viewModel.onNotificationReps(viewModel.ref(0, 0), -1)
 
         assertThat(viewModel.set(0, 0).weightKg).isEqualTo(2.5f)
         assertThat(viewModel.set(0, 0).reps).isEqualTo(7)
@@ -1342,12 +1368,12 @@ class WorkoutLogViewModelTest {
     @Test
     fun `the notification's time ± step it by 10s as the keypad's do, and change a running timer the same`() {
         val viewModel = timedSetRunning(seconds = "30")
-        viewModel.onNotificationTime(position(0, 0, 0), 1)
+        viewModel.onNotificationTime(viewModel.ref(0, 0), 1)
         assertThat(viewModel.set(0, 0).timeSeconds).isEqualTo(40)
         assertThat(viewModel.state.value.timer?.endsAt).isEqualTo(now + 40_000)
 
-        viewModel.onNotificationStopTimer(position(0, 0, 0))
-        viewModel.onNotificationTime(position(0, 0, 0), -1)
+        viewModel.onNotificationStopTimer(viewModel.ref(0, 0))
+        viewModel.onNotificationTime(viewModel.ref(0, 0), -1)
         assertThat(viewModel.set(0, 0).timeSeconds).isEqualTo(30)
         assertThat(analytics.events.last()).isEqualTo("time_modified 30.0")
     }
@@ -1355,12 +1381,13 @@ class WorkoutLogViewModelTest {
     @Test
     fun `a notification button for a set that's gone since does nothing`() {
         val viewModel = viewModel()
-        viewModel.onDeleteSet(viewModel.ref(0, 1))
+        val gone = viewModel.ref(0, 1)
+        viewModel.onDeleteSet(gone)
         val saved = store.ongoing
 
-        viewModel.onNotificationMainAction(position(0, 1, 0))
-        viewModel.onNotificationReps(position(0, 1, 0), 1)
-        viewModel.onNotificationWeight(position(5, 0, 0), 1)
+        viewModel.onNotificationMainAction(gone)
+        viewModel.onNotificationReps(gone, 1)
+        viewModel.onNotificationWeight(SetRef(blockId = -1, roundId = -1, index = 0), 1)
 
         assertThat(store.ongoing).isSameInstanceAs(saved)
         assertThat(analytics.events.filter { it.startsWith("set_completed") || "modified" in it }).isEmpty()
@@ -1374,9 +1401,9 @@ class WorkoutLogViewModelTest {
         viewModel.type("30")
         viewModel.onHideKeypad()
 
-        viewModel.onNotificationMainAction(position(0, 0, 0))
+        viewModel.onNotificationMainAction(viewModel.ref(0, 0))
         assertThat(viewModel.state.value.isTiming(viewModel.ref(0, 0))).isTrue()
-        viewModel.onNotificationStopTimer(position(0, 0, 0))
+        viewModel.onNotificationStopTimer(viewModel.ref(0, 0))
         assertThat(viewModel.state.value.timer).isNull()
 
         viewModel.onTick(viewModel.ref(0, 1))
@@ -1486,9 +1513,6 @@ class WorkoutLogViewModelTest {
         assertThat(store.savedReps()).isEqualTo(7)
     }
 
-    private fun position(group: Int, set: Int, exercise: Int, exercises: Int = 0) =
-        WorkoutState(groupIndex = group, setIndex = set, exerciseIndex = exercise, exercisesInGroup = exercises)
-
     // Bench press's first set switched to time and its timer running
     private fun timedSetRunning(seconds: String): WorkoutLogViewModel {
         val viewModel = viewModel()
@@ -1515,6 +1539,8 @@ class WorkoutLogViewModelTest {
         var finished: WorkoutDto? = null
 
         override fun savedCopyOf(workout: WorkoutDto): WorkoutDto? = saved?.takeIf { it.uuid == workout.uuid }
+
+        override fun ongoing(): WorkoutDto? = ongoing ?: saved
 
         override fun saveOngoing(workout: WorkoutDto) {
             ongoing = workout
@@ -1584,25 +1610,25 @@ class WorkoutLogViewModelTest {
     }
 
     private class FakeNotification : WorkoutLogNotification {
-        var started: WorkoutDto? = null
+        var started: WorkoutNotificationState.NextSet? = null
         var stopped = false
-        // The workout it was last sent, and the set in it to show
-        var shown: WorkoutDto? = null
-        var shownSet: ShownSet? = null
+        // What it was last sent
+        var shown: WorkoutNotificationState? = null
         var rest: Pair<Int, Int>? = null
 
-        override fun start(workout: WorkoutDto, shown: ShownSet?) {
-            started = workout
-            shownSet = shown
+        val next: WorkoutNotificationState.NextSet? get() = shown as? WorkoutNotificationState.NextSet
+
+        override fun start(shown: WorkoutNotificationState) {
+            started = shown as? WorkoutNotificationState.NextSet
+            this.shown = shown
         }
 
         override fun stop() {
             stopped = true
         }
 
-        override fun update(workout: WorkoutDto, shown: ShownSet?) {
-            this.shown = workout
-            shownSet = shown
+        override fun update(shown: WorkoutNotificationState) {
+            this.shown = shown
             rest = null
         }
 

@@ -40,8 +40,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
         viewModelFactory {
             initializer {
                 val repository = graph.ongoingWorkoutRepository
-                @Suppress("DEPRECATION")
-                val launched = intent.getSerializableExtra(WorkoutExtras.WORKOUT) as WorkoutDto
+                val launched = launchedWorkout() ?: error("canOpen checked there's a workout")
                 val loaded = WorkoutLogViewModel.load(launched, repository)
                 WorkoutLogViewModel(
                     dispatcher = Dispatchers.Main,
@@ -61,7 +60,12 @@ class WorkoutLogActivity : SignedInComposeActivity() {
         }
     }
 
-    override val requiredExtras = listOf(WorkoutExtras.WORKOUT)
+    // The workout it was started or resumed with, or the ongoing one it saved, e.g. from the notification
+    @Suppress("DEPRECATION")
+    private fun launchedWorkout(): WorkoutDto? =
+        intent.getSerializableExtra(WorkoutExtras.WORKOUT) as? WorkoutDto ?: graph.ongoingWorkoutRepository.ongoing()
+
+    override fun canOpen(): Boolean = super.canOpen() && launchedWorkout() != null
 
     private val notificationReceiver by lazy { WorkoutLogNotificationReceiver(viewModel) }
 

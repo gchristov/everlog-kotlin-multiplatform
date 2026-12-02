@@ -2,13 +2,12 @@ package com.everlog.application.features
 
 import android.content.Context
 import com.everlog.android.workout.WorkoutScreenNames
-import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.log.KeypadHiddenBy
 import com.everlog.android.workout.log.KeypadShownFrom
 import com.everlog.android.workout.log.WorkoutLogAlerts
 import com.everlog.android.workout.log.WorkoutLogAnalytics
 import com.everlog.android.workout.log.WorkoutLogNotification
+import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.model.SetType
@@ -23,11 +22,11 @@ import dev.zacsweers.metro.Inject
 @ContributesBinding(AppScope::class)
 @Inject
 class AppWorkoutLogNotification(private val context: Context) : WorkoutLogNotification {
-    override fun start(workout: WorkoutDto, shown: ShownSet?) = WorkoutService.start(context, workout, shown)
+    override fun start(shown: WorkoutNotificationState) = WorkoutService.start(context, shown)
 
     override fun stop() = WorkoutService.stop(context)
 
-    override fun update(workout: WorkoutDto, shown: ShownSet?) = WorkoutService.update(context, workout, shown)
+    override fun update(shown: WorkoutNotificationState) = WorkoutService.update(context, shown)
 
     override fun showRest(remainingPercent: Int, remainingSeconds: Int) =
         WorkoutService.showRest(context, remainingPercent, remainingSeconds)

@@ -4,8 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import com.everlog.android.workout.data.model.WorkoutState
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
+import com.everlog.android.workoutbuilder.data.SetRef
 
 /**
  * The notification's buttons, which WorkoutService sends as local broadcasts, each with the set it shows.
@@ -18,16 +18,16 @@ internal class WorkoutLogNotificationReceiver(private val viewModel: WorkoutLogV
             return
         }
         @Suppress("DEPRECATION")
-        val position = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_WORKOUT_STATE) as? WorkoutState ?: return
+        val shown = intent?.getSerializableExtra(WorkoutBroadcasts.EXTRA_SET) as? SetRef ?: return
         when (intent.action) {
-            WorkoutBroadcasts.REQUEST_COMPLETE_SET -> viewModel.onNotificationMainAction(position)
-            WorkoutBroadcasts.REQUEST_INCREASE_WEIGHT -> viewModel.onNotificationWeight(position, 1)
-            WorkoutBroadcasts.REQUEST_DECREASE_WEIGHT -> viewModel.onNotificationWeight(position, -1)
-            WorkoutBroadcasts.REQUEST_INCREASE_REPS -> viewModel.onNotificationReps(position, 1)
-            WorkoutBroadcasts.REQUEST_DECREASE_REPS -> viewModel.onNotificationReps(position, -1)
-            WorkoutBroadcasts.REQUEST_INCREASE_TIME -> viewModel.onNotificationTime(position, 1)
-            WorkoutBroadcasts.REQUEST_DECREASE_TIME -> viewModel.onNotificationTime(position, -1)
-            WorkoutBroadcasts.REQUEST_TIMER_EXERCISE_STOP -> viewModel.onNotificationStopTimer(position)
+            WorkoutBroadcasts.REQUEST_COMPLETE_SET -> viewModel.onNotificationMainAction(shown)
+            WorkoutBroadcasts.REQUEST_INCREASE_WEIGHT -> viewModel.onNotificationWeight(shown, 1)
+            WorkoutBroadcasts.REQUEST_DECREASE_WEIGHT -> viewModel.onNotificationWeight(shown, -1)
+            WorkoutBroadcasts.REQUEST_INCREASE_REPS -> viewModel.onNotificationReps(shown, 1)
+            WorkoutBroadcasts.REQUEST_DECREASE_REPS -> viewModel.onNotificationReps(shown, -1)
+            WorkoutBroadcasts.REQUEST_INCREASE_TIME -> viewModel.onNotificationTime(shown, 1)
+            WorkoutBroadcasts.REQUEST_DECREASE_TIME -> viewModel.onNotificationTime(shown, -1)
+            WorkoutBroadcasts.REQUEST_TIMER_EXERCISE_STOP -> viewModel.onNotificationStopTimer(shown)
         }
     }
 

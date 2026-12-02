@@ -14,6 +14,7 @@ import com.everlog.android.workout.notification.WorkoutNotificationState.Done
 import com.everlog.android.workout.notification.WorkoutNotificationState.NextSet
 import com.everlog.android.workout.notification.WorkoutNotificationState.NoExercises
 import com.everlog.android.workout.notification.WorkoutNotificationState.Rest
+import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Before
@@ -252,7 +253,7 @@ class WorkoutNotificationBuilderTest {
 
     // Helpers
 
-    private fun build(state: WorkoutNotificationState) = builder.build(channelId, state, null)
+    private fun build(state: WorkoutNotificationState) = builder.build(channelId, state)
 
     // A value as the expanded view shows it
     @Suppress("DEPRECATION")
@@ -275,6 +276,7 @@ class WorkoutNotificationBuilderTest {
                         reps: Int? = 8,
                         timeSeconds: Int? = null,
                         remainingSeconds: Int? = null) = NextSet(
+            ref = SetRef(blockId = 1, roundId = 2, index = 0),
             exerciseName = exerciseName,
             exercisePosition = exercisePosition,
             exercisesInGroup = exercisesInGroup,
@@ -285,9 +287,7 @@ class WorkoutNotificationBuilderTest {
             reps = reps,
             timeSeconds = remainingSeconds ?: timeSeconds,
             weightKg = weight.takeIf { it > 0 },
-            timerRunning = remainingSeconds != null,
-            set = SetDto(requiredReps = reps, reps = reps, weight = weight, requiredTimeSeconds = timeSeconds, timeSeconds = timeSeconds)
-                    .apply { remainingTimeSeconds = remainingSeconds })
+            timerRunning = remainingSeconds != null)
 
     private fun rest(remainingSeconds: Int = 45, remainingPercent: Int = 75) =
             Rest(remainingSeconds, remainingPercent, nextSet())

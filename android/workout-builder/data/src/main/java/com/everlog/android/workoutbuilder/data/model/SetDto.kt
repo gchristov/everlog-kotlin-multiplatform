@@ -19,10 +19,6 @@ data class SetDto (
         // Time
         private var requiredTimeSeconds: Int? = null,
         private var timeSeconds: Int? = null,
-
-        // Aux
-
-        var remainingTimeSeconds: Int? = null,
         // Deleted from one exercise in a superset or circuit's round during a workout, kept so the round's other
         // sets still line up with their exercises. Only the ongoing workout has these; finishing drops them.
         @get:Exclude @set:Exclude
@@ -97,7 +93,6 @@ data class SetDto (
             value <= 0 -> null
             else -> {
                 // Reps and time are separate
-                remainingTimeSeconds = null
                 clearTime()
                 clearRequiredTime()
                 value

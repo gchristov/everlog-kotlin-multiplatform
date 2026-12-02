@@ -3,8 +3,7 @@ package com.everlog.android.workout.log
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.data.UserSettings
-import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.notification.ShownSet
+import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.model.SetType
 
@@ -34,15 +33,15 @@ internal class RealWorkoutLogSettings(private val settings: UserSettings) : Work
 }
 
 /**
- * WorkoutService's notification, while the screen is open. It's sent the workout and the set it shows after every
- * change and a rest's countdown every second; its buttons come back as broadcasts (WorkoutLogNotificationReceiver).
+ * WorkoutService's notification, while the screen is open. It's sent what to show after every change and a rest's
+ * countdown every second; its buttons come back as broadcasts (WorkoutLogNotificationReceiver).
  */
 interface WorkoutLogNotification {
-    fun start(workout: WorkoutDto, shown: ShownSet?)
+    fun start(shown: WorkoutNotificationState)
 
     fun stop()
 
-    fun update(workout: WorkoutDto, shown: ShownSet?)
+    fun update(shown: WorkoutNotificationState)
 
     fun showRest(remainingPercent: Int, remainingSeconds: Int)
 }

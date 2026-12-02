@@ -5,10 +5,7 @@ import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.workout.data.OngoingWorkoutRepository
-import com.everlog.android.workout.data.clearRemainingTimes
 import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.model.WorkoutState
-import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
@@ -325,36 +322,36 @@ internal class WorkoutLogViewModel(
     fun onScreenStarted() {
         val state = state.value
         notified = shownTarget(state)
-        notification.start(workout.forNotification(state), shownSet(state))
+        notification.start(state.notificationState())
     }
 
     fun onScreenClosed() = notification.stop()
 
-    // The notification's buttons. [position] is the set it shows, in the workout it was last sent.
+    // The notification's buttons, each with the set it showed
 
     // The main button, which does what the screen's does for the set
-    fun onNotificationMainAction(position: WorkoutState) {
-        val ref = setAt(position) ?: return
+    fun onNotificationMainAction(shown: SetRef) {
+        val ref = inWorkout(shown) ?: return
         finishTyping()
         if (state.value.startsTimer(ref)) startSetTimer(ref, fromNotification = true) else complete(ref, fromNotification = true)
     }
 
-    fun onNotificationWeight(position: WorkoutState, direction: Int) {
-        setAt(position)?.let { step(CellFocus(it, ValueField.Weight), direction) }
+    fun onNotificationWeight(shown: SetRef, direction: Int) {
+        inWorkout(shown)?.let { step(CellFocus(it, ValueField.Weight), direction) }
     }
 
-    fun onNotificationReps(position: WorkoutState, direction: Int) {
-        setAt(position)?.let { step(CellFocus(it, ValueField.Reps), direction) }
+    fun onNotificationReps(shown: SetRef, direction: Int) {
+        inWorkout(shown)?.let { step(CellFocus(it, ValueField.Reps), direction) }
     }
 
     // While the set's timer runs, the keypad's ± change the timer instead
-    fun onNotificationTime(position: WorkoutState, direction: Int) {
-        val ref = setAt(position) ?: return
+    fun onNotificationTime(shown: SetRef, direction: Int) {
+        val ref = inWorkout(shown) ?: return
         if (state.value.isTiming(ref)) onTimerStep(direction) else step(CellFocus(ref, ValueField.Time), direction)
     }
 
-    fun onNotificationStopTimer(position: WorkoutState) {
-        val ref = setAt(position) ?: return
+    fun onNotificationStopTimer(shown: SetRef) {
+        val ref = inWorkout(shown) ?: return
         if (state.value.isTiming(ref)) endTimer(fromNotification = true)
     }
 
@@ -362,7 +359,8 @@ internal class WorkoutLogViewModel(
         if (state.value.timer is WorkoutTimer.Rest) endTimer(fromNotification = true)
     }
 
-    private fun setAt(position: WorkoutState): SetRef? = workout.setAt(state.value.blocks, position)
+    // A set deleted since the notification showed it is gone
+    private fun inWorkout(ref: SetRef): SetRef? = ref.takeIf { state.value.blocks.set(it) != null }
 
     private fun type(key: Char) {
         val state = state.value
@@ -639,15 +637,11 @@ internal class WorkoutLogViewModel(
     private fun notifyWorkout() {
         val state = state.value
         notified = shownTarget(state)
-        notification.update(workout.forNotification(state), shownSet(state))
+        notification.update(state.notificationState())
     }
 
     private fun shownTarget(state: WorkoutLogState) = state.target to state.targetStartsTimer
 
-    private fun shownSet(state: WorkoutLogState): ShownSet? {
-        val position = state.target?.let { workout.positionOf(state.blocks, it) } ?: return null
-        return ShownSet(position, state.targetStartsTimer)
-    }
 
     companion object {
         private const val TickMillis = 1000L
@@ -662,7 +656,6 @@ internal class WorkoutLogViewModel(
         fun load(launched: WorkoutDto, repository: OngoingWorkoutRepository): LoadedWorkout {
             val saved = repository.savedCopyOf(launched)
             if (saved != null) {
-                saved.clearRemainingTimes()
                 return LoadedWorkout(saved, resumed = true)
             }
             launched.prefillRequiredMetrics()

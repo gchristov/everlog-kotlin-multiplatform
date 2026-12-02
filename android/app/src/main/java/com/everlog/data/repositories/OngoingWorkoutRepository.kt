@@ -18,6 +18,8 @@ import java.util.Date
 class RealOngoingWorkoutRepository : OngoingWorkoutRepository {
     override fun savedCopyOf(workout: WorkoutDto): WorkoutDto? = WorkoutManager.manager.savedCopyOf(workout)
 
+    override fun ongoing(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
+
     override fun saveOngoing(workout: WorkoutDto) = WorkoutManager.manager.setOngoingWorkout(workout)
 
     override fun clearOngoing() = WorkoutManager.manager.clearOngoingWorkout()
