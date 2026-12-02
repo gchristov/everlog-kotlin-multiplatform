@@ -41,7 +41,7 @@ class ExercisePickerActivity : CommonComposeActivity() {
                     savedState = createSavedStateHandle(),
                     loadLibrary = graph.loadExerciseLibrary,
                     recentSearches = RealExercisePickerRecentSearches(),
-                    analytics = graph.pickerAnalytics,
+                    analytics = graph.analytics,
                     me = FilterValue(
                         id = CreatedByMe,
                         name = getString(R.string.exercise_picker_created_by_me),

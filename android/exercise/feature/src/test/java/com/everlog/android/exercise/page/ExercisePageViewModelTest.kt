@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import arrow.core.Either
 import com.everlog.android.common.kotlin.Load
@@ -70,11 +71,11 @@ class ExercisePageViewModelTest {
         viewModel.onRangePicked(ExerciseStatsRange.Last12Months)
 
         assertThat(viewModel.state.value.stats.timesPerformed).isEqualTo(2)
-        assertThat(analytics.ranges).containsExactly(ExerciseStatsRange.Last12Months)
+        assertThat(analytics.logged()).containsExactly("statistics_range_modified type=LAST_12_MONTHS")
 
         viewModel.onRangePicked(ExerciseStatsRange.Last12Months)
 
-        assertThat(analytics.ranges).hasSize(1)
+        assertThat(analytics.named("statistics_range_modified")).hasSize(1)
     }
 
     @Test
@@ -122,7 +123,7 @@ class ExercisePageViewModelTest {
         viewModel.onResume()
         viewModel.onTabShown(ExercisePageTab.Statistics)
 
-        assertThat(analytics.events).containsExactly("screen", "tab:Statistics").inOrder()
+        assertThat(analytics.screens).containsExactly("screen_exercise_details_v2", "screen_exercise_statistics_v2").inOrder()
     }
 
     // Medium importance
@@ -198,7 +199,7 @@ class ExercisePageViewModelTest {
         viewModel.onDeleteConfirmed()
 
         assertThat(deletes.deleted.map { it.name }).containsExactly("Landmine row")
-        assertThat(analytics.events).contains("deleted")
+        assertThat(analytics.names()).contains("exercise_deleted")
         assertThat(viewModel.state.value.closed).isTrue()
     }
 
@@ -225,7 +226,7 @@ class ExercisePageViewModelTest {
 
         assertThat(viewModel.state.value.deleteFailed).isTrue()
         assertThat(viewModel.state.value.closed).isFalse()
-        assertThat(analytics.events).doesNotContain("deleted")
+        assertThat(analytics.names()).doesNotContain("exercise_deleted")
 
         viewModel.onDeleteFailedShown()
 
@@ -349,27 +350,6 @@ class ExercisePageViewModelTest {
         completedDate = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
         exercise = RoutineExerciseDto(bench.uuid, bench, sets.toMutableList()).toGroupExercise(),
     )
-
-    private class FakeAnalytics : ExercisePageAnalytics {
-        val events = mutableListOf<String>()
-        val ranges = mutableListOf<ExerciseStatsRange>()
-
-        override fun screenViewed() {
-            events += "screen"
-        }
-
-        override fun tabViewed(tab: ExercisePageTab) {
-            events += "tab:${tab.name}"
-        }
-
-        override fun rangePicked(range: ExerciseStatsRange) {
-            ranges += range
-        }
-
-        override fun exerciseDeleted() {
-            events += "deleted"
-        }
-    }
 
     private class FakeGuides : LoadExerciseGuideUseCase {
         val guide = MutableStateFlow<Load<ExerciseGuide>>(Load.Loading)

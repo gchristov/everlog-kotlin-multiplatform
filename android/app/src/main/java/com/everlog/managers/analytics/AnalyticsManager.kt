@@ -336,18 +336,6 @@ class AnalyticsManager {
         )
     }
 
-    fun exerciseCreated() {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_CREATED)
-    }
-
-    fun exerciseModified() {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_MODIFIED)
-    }
-
-    fun exerciseDeleted() {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_DELETED)
-    }
-
     fun proBuyMonth() {
         logEvent(AnalyticsConstants.EVENT_PRO_BUY_MONTH)
     }
@@ -418,59 +406,5 @@ class AnalyticsManager {
 
     fun planDayComplete() {
         logEvent(AnalyticsConstants.EVENT_PLAN_DAY_COMPLETE)
-    }
-
-    fun exercisePickerFilterAdded(filter: String, value: String, source: String) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_ADDED, hashMapOf(
-            AnalyticsConstants.PROPERTY_FILTER to filter,
-            AnalyticsConstants.PROPERTY_VALUE to value,
-            AnalyticsConstants.PROPERTY_SOURCE to source,
-        ))
-    }
-
-    fun exercisePickerFilterRemoved(filter: String) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_REMOVED, hashMapOf(AnalyticsConstants.PROPERTY_FILTER to filter))
-    }
-
-    fun exercisePickerFilterOperatorChanged(filter: String, not: Boolean) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_OPERATOR_CHANGED, hashMapOf(
-            AnalyticsConstants.PROPERTY_FILTER to filter,
-            AnalyticsConstants.PROPERTY_NOT to if (not) 1L else 0L,
-        ))
-    }
-
-    fun exercisePickerSearched(words: Int, results: Int) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_SEARCHED, hashMapOf(
-            AnalyticsConstants.PROPERTY_WORDS to words.toLong(),
-            AnalyticsConstants.PROPERTY_RESULTS to results.toLong(),
-        ))
-    }
-
-    fun exercisePickerNoResults(text: String?, filters: Int) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_NO_RESULTS, hashMapOf(
-            // What people look for that the library lacks feeds the next import list; Firebase takes up to 100 characters
-            AnalyticsConstants.PROPERTY_TEXT to text?.trim()?.take(100),
-            AnalyticsConstants.PROPERTY_FILTERS to filters.toLong(),
-        ))
-    }
-
-    fun exercisePickerExercisePicked(section: String, position: Int) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_EXERCISE_PICKED, hashMapOf(
-            AnalyticsConstants.PROPERTY_SECTION to section,
-            AnalyticsConstants.PROPERTY_POSITION to position.toLong(),
-        ))
-    }
-
-    fun exercisePickerCreateTapped(source: String) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_CREATE_TAPPED, hashMapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
-    }
-
-    fun exercisePickerAdded(count: Int, setType: String, filters: Int, hadText: Boolean) {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_ADDED, hashMapOf(
-            AnalyticsConstants.PROPERTY_COUNT to count.toLong(),
-            AnalyticsConstants.PROPERTY_SET_TYPE to setType,
-            AnalyticsConstants.PROPERTY_FILTERS to filters.toLong(),
-            AnalyticsConstants.PROPERTY_HAD_TEXT to if (hadText) 1L else 0L,
-        ))
     }
 }

@@ -39,7 +39,7 @@ class ExercisePageActivity : SignedInComposeActivity() {
                     deleteExercise = graph.deleteExercise,
                     settings = graph.userSettings,
                     preferences = graph.exerciseStatsPreferences,
-                    analytics = graph.exercisePageAnalytics,
+                    analytics = graph.analytics,
                     feedback = { graph.navigator.canOpen(Feedback) },
                     // Named after the exercise's muscles and the splits it could be in, so the example looks like the user's
                     exampleNames = listOf(
