@@ -154,7 +154,7 @@ class ProActivity : BaseActivity(), MvpViewPro {
     }
 
     private fun setupBackgroundImage() {
-        GlideImages.loadImage(R.drawable.background_pro, findViewById(R.id.backgroundView))
+        GlideImages.loadImage(DesignR.drawable.background_pro, findViewById(R.id.backgroundView))
     }
 
     private fun setupFreeTrial() {

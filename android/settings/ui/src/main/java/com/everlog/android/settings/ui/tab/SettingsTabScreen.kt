@@ -170,7 +170,7 @@ internal fun SettingsTabContent(
                     add(SettingsRow("review") { ContactRow(R.string.settings_play_store_prompt, DesignR.drawable.ic_star_filled, actions.reviewOnPlay) })
                     add(SettingsRow("share") { ContactRow(R.string.settings_share, DesignR.drawable.ic_share, actions.share) })
                     if (state.account != null) {
-                        add(SettingsRow("logOut") { ContactRow(R.string.settings_logout, R.drawable.ic_logout, onLogOut) })
+                        add(SettingsRow("logOut") { ContactRow(R.string.settings_logout, DesignR.drawable.ic_logout, onLogOut) })
                     }
                 }
                 items(rows, key = { it.key }) { it.content() }

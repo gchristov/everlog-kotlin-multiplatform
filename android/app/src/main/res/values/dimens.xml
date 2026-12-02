@@ -3,13 +3,10 @@
 
 
 
-    <dimen name="toolbar_progress_height">3dp</dimen>
 
 
 
 
-    <dimen name="dialog_min_width">100dp</dimen>
-    <dimen name="dialog_picker_text_size">20sp</dimen>
 
 
 
@@ -21,8 +18,6 @@
 
 
 
-    <dimen name="share_workout_size">300dp</dimen>
 
-    <dimen name="exercise_group_set_button_size">38dp</dimen>
 
 </resources>

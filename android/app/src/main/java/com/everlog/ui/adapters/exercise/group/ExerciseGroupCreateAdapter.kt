@@ -317,14 +317,14 @@ class ExerciseGroupCreateAdapter {
             if (!builder.allowSetCompletion) {
                 myVH.binding.recyclerView.setBackgroundResource(DesignR.drawable.rounded_corners_exercise_group_full)
             } else {
-                myVH.binding.recyclerView.setBackgroundResource(if (builder.hasSelections()) DesignR.drawable.rounded_corners_exercise_group_full else R.drawable.rounded_corners_exercise_group)
+                myVH.binding.recyclerView.setBackgroundResource(if (builder.hasSelections()) DesignR.drawable.rounded_corners_exercise_group_full else DesignR.drawable.rounded_corners_exercise_group)
             }
         }
 
         private fun renderCompleteButtons(set: Int, myVH: SetViewHolder) {
             val complete = groupVH.item.setIsComplete(set)
             myVH.binding.completeBtn.text = String.format("%s Set %s", if (complete) "Edit" else "Complete", set + 1)
-            myVH.binding.completeBtn.setBackgroundResource(if (complete) R.drawable.rounded_corners_btn_set_edit else R.drawable.rounded_corners_btn_set_complete)
+            myVH.binding.completeBtn.setBackgroundResource(if (complete) DesignR.drawable.rounded_corners_btn_set_edit else DesignR.drawable.rounded_corners_btn_set_complete)
             myVH.binding.completeBtn.setTextColor(ContextCompat.getColor(myVH.view.context, if (complete) DesignR.color.main_accent else DesignR.color.background_base))
             myVH.binding.completeBtn.visibility = if (builder.allowSetCompletion && !builder.hasSelections()) View.VISIBLE else View.GONE
         }

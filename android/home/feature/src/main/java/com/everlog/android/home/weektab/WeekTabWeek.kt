@@ -115,7 +115,7 @@ internal fun WeekStatCards(
     ) {
         GoalCard(state = state, onClick = onGoalClick)
         StatCard(
-            icon = painterResource(R.drawable.ic_check_circle),
+            icon = painterResource(DesignR.drawable.ic_check_circle),
             label = stringResource(DesignR.string.home_week_workouts_completed),
             value = StatsFormatUtils.formatNumberStatsLabel(state.stats.workouts),
             onClick = onStatsClick,
@@ -136,7 +136,7 @@ internal fun WeekStatCards(
             onClick = onStatsClick,
         )
         StatCard(
-            icon = painterResource(R.drawable.ic_timelapse),
+            icon = painterResource(DesignR.drawable.ic_timelapse),
             label = stringResource(DesignR.string.home_week_average_time),
             value = StatsFormatUtils.formatTimeStatsLabel(state.stats.averageMillis),
             unit = hours,
@@ -319,7 +319,7 @@ private fun PlayIcon() {
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painter = painterResource(R.drawable.ic_play_triangle),
+            painter = painterResource(DesignR.drawable.ic_play_triangle),
             contentDescription = null,
             modifier = Modifier.size(WeekTabSizes.StartIcon / 2),
             colorFilter = ColorFilter.tint(Theme.contentColors.onAction),

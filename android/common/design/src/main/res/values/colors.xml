@@ -40,4 +40,8 @@
     <color name="pager_active">@color/main_accent</color>
     <color name="pager_inactive">@color/gray_4</color>
     <color name="background_toolbar">#0A0E09</color>
+    <color name="konfetti_lt_orange">#ff726d</color>
+    <color name="konfetti_lt_pink">#f4306d</color>
+    <color name="konfetti_lt_purple">#b48def</color>
+    <color name="konfetti_lt_yellow">#fce18a</color>
 </resources>
