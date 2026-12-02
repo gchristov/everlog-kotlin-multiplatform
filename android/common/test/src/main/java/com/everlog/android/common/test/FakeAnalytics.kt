@@ -16,9 +16,10 @@ class FakeAnalytics : Analytics {
 
     fun names(): List<String> = events.map { it.name }
 
-    // Each event as its name and parameters, e.g. "set_completed source=screen timed=false"
+    // Each event as its name and the parameters sent (nulls aren't), e.g. "set_completed source=screen timed=false"
     fun logged(): List<String> = events.map { event ->
-        (listOf(event.name) + event.params.map { (key, value) -> "$key=$value" }).joinToString(" ")
+        val sent = event.params.filterValues { it != null }
+        (listOf(event.name) + sent.map { (key, value) -> "$key=$value" }).joinToString(" ")
     }
 
     fun named(event: String): List<LoggedEvent> = events.filter { it.name == event }

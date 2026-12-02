@@ -420,57 +420,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_PLAN_DAY_COMPLETE)
     }
 
-    fun onboardingStepViewed(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_VIEWED, step)
-    }
-
-    fun onboardingStepCompleted(step: String, value: String?) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_COMPLETED, step, value)
-    }
-
-    fun onboardingStepSkipped(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_SKIPPED, step)
-    }
-
-    fun onboardingStepFailed(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_FAILED, step)
-    }
-
-    fun onboardingStepRetried(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_RETRIED, step)
-    }
-
-    fun onboardingQuestionReopened(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_QUESTION_REOPENED, step)
-    }
-
-    fun onboardingQuestionEdited(step: String, value: String?) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_QUESTION_EDITED, step, value)
-    }
-
-    fun onboardingSkipPromptShown(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_SKIP_PROMPT_SHOWN, step)
-    }
-
-    fun onboardingSkipPromptCancelled(step: String) {
-        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_SKIP_PROMPT_CANCELLED, step)
-    }
-
-    fun onboardingTemplateToggled(open: Boolean) {
-        val map = HashMap<String, Any?>()
-        // Firebase only takes String, Long and Double values
-        map[AnalyticsConstants.PROPERTY_OPEN] = if (open) 1L else 0L
-        logEvent(AnalyticsConstants.EVENT_ONBOARDING_TEMPLATE_TOGGLED, map)
-    }
-
-    fun onboardingFinished(outcome: String, step: String, routines: Int) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_OUTCOME] = outcome
-        map[AnalyticsConstants.PROPERTY_STEP] = step
-        map[AnalyticsConstants.PROPERTY_ROUTINES] = routines.toLong()
-        logEvent(AnalyticsConstants.EVENT_ONBOARDING_FINISHED, map)
-    }
-
     fun exercisePickerFilterAdded(filter: String, value: String, source: String) {
         logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_ADDED, hashMapOf(
             AnalyticsConstants.PROPERTY_FILTER to filter,
@@ -523,14 +472,5 @@ class AnalyticsManager {
             AnalyticsConstants.PROPERTY_FILTERS to filters.toLong(),
             AnalyticsConstants.PROPERTY_HAD_TEXT to if (hadText) 1L else 0L,
         ))
-    }
-
-    private fun logOnboardingStep(eventName: String, step: String, value: String? = null) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_STEP] = step
-        if (value != null) {
-            map[AnalyticsConstants.PROPERTY_VALUE] = value
-        }
-        logEvent(eventName, map)
     }
 }

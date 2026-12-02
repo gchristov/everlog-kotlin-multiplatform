@@ -1,6 +1,7 @@
 package com.everlog.android.onboarding
 
 import androidx.compose.ui.test.hasAnyAncestor
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -13,10 +14,8 @@ import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.onboarding.OnboardingAnalytics
 import com.everlog.android.onboarding.OnboardingScreen
 import com.everlog.android.onboarding.OnboardingSettings
-import com.everlog.android.onboarding.OnboardingStep
 import com.everlog.android.onboarding.OnboardingViewModel
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
@@ -153,7 +152,7 @@ class OnboardingFeatureTest : FeatureTest() {
                 }
             },
             settings = settings,
-            analytics = NoAnalytics,
+            analytics = FakeAnalytics(),
         )
         compose.setContent {
             Theme {
@@ -180,21 +179,6 @@ class OnboardingFeatureTest : FeatureTest() {
         override fun setWeeklyWorkoutsGoal(count: Int) {
             weeklyGoal = count
         }
-    }
-
-    private object NoAnalytics : OnboardingAnalytics {
-        override fun screenViewed(step: OnboardingStep) = Unit
-        override fun stepViewed(step: String) = Unit
-        override fun stepCompleted(step: String, value: String?) = Unit
-        override fun stepSkipped(step: String) = Unit
-        override fun stepFailed(step: String) = Unit
-        override fun stepRetried(step: String) = Unit
-        override fun questionReopened(step: String) = Unit
-        override fun questionEdited(step: String, value: String?) = Unit
-        override fun skipPromptShown(step: String) = Unit
-        override fun skipPromptCancelled(step: String) = Unit
-        override fun templateToggled(open: Boolean) = Unit
-        override fun finished(outcome: String, step: String, routines: Int) = Unit
     }
 
     private companion object {

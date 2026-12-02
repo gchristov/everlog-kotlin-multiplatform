@@ -1,5 +1,6 @@
 package com.everlog.android.onboarding
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
@@ -22,14 +23,14 @@ import timber.log.Timber
  * soon as they're given. If building or saving the routines fails, the user can try again or skip.
  *
  * Every step logs when it's first viewed and how it's left (completed, skipped, failed), and
- * [OnboardingAnalytics.finished] logs how the whole onboarding ended.
+ * onboarding_finished logs how the whole onboarding ended.
  */
 class OnboardingViewModel(
     dispatcher: CoroutineDispatcher,
     private val buildStarterRoutinesUseCase: BuildStarterRoutinesUseCase,
     private val saveStarterRoutinesUseCase: SaveStarterRoutinesUseCase,
     private val settings: OnboardingSettings,
-    private val analytics: OnboardingAnalytics,
+    private val analytics: Analytics,
     private val now: () -> Long = System::currentTimeMillis,
     questions: List<OnboardingQuestion> = OnboardingQuestions.all,
     firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY,
@@ -45,13 +46,13 @@ class OnboardingViewModel(
         logViewed(OnboardingAnalyticsValues.STEP_WELCOME)
     }
 
-    fun onScreenShown() = analytics.screenViewed(state.value.step)
+    fun onScreenShown() = analytics.screenViewed(state.value.step.screenName)
 
     // Let's go on the welcome
     fun onStart() {
         if (state.value.step != OnboardingStep.Welcome) return
         setState { copy(step = OnboardingStep.Questions) }
-        analytics.stepCompleted(OnboardingAnalyticsValues.STEP_WELCOME)
+        analytics.log("onboarding_step_completed", "step" to OnboardingAnalyticsValues.STEP_WELCOME)
         logNextQuestionViewed()
     }
 
@@ -85,9 +86,9 @@ class OnboardingViewModel(
         setState { answer(questionId, answer, skipped = false) }
         saveSetting(questionId, answer)
         if (currentState.isEditing) {
-            analytics.questionEdited(questionId, analyticsValue(answer))
+            analytics.log("onboarding_question_edited", "step" to questionId, "value" to analyticsValue(answer))
         } else {
-            analytics.stepCompleted(questionId, analyticsValue(answer))
+            analytics.log("onboarding_step_completed", "step" to questionId, "value" to analyticsValue(answer))
         }
         logNextQuestionViewed()
     }
@@ -97,21 +98,21 @@ class OnboardingViewModel(
         val skippedAnswer = OnboardingQuestions.skippedAnswer(questionId)
         setState { answer(questionId, skippedAnswer, skipped = true) }
         saveSetting(questionId, skippedAnswer)
-        analytics.stepSkipped(questionId)
+        analytics.log("onboarding_step_skipped", "step" to questionId)
         logNextQuestionViewed()
     }
 
     fun onNotNow() {
         val questionId = state.value.activeQuestionId ?: return
         setState { answer(questionId, Answer.RemindersOff, skipped = false) }
-        analytics.stepCompleted(questionId, analyticsValue(Answer.RemindersOff))
+        analytics.log("onboarding_step_completed", "step" to questionId, "value" to analyticsValue(Answer.RemindersOff))
         logNextQuestionViewed()
     }
 
     fun onEdit(questionId: String) {
         if (questionId !in state.value.answers) return
         setState { activate(questionId) }
-        analytics.questionReopened(questionId)
+        analytics.log("onboarding_question_reopened", "step" to questionId)
     }
 
     // Leaves an edit without changing the answer
@@ -124,14 +125,14 @@ class OnboardingViewModel(
         val currentState = state.value
         if (currentState.skipSetupPrompt || currentState.finished || (currentState.step != OnboardingStep.Welcome && currentState.step != OnboardingStep.Questions)) return
         setState { copy(skipSetupPrompt = true) }
-        analytics.skipPromptShown(currentState.analyticsStep)
+        analytics.log("onboarding_skip_prompt_shown", "step" to currentState.analyticsStep)
     }
 
     // Keep going on the skip setup prompt
     fun onKeepGoing() {
         if (!state.value.skipSetupPrompt) return
         setState { copy(skipSetupPrompt = false) }
-        analytics.skipPromptCancelled(state.value.analyticsStep)
+        analytics.log("onboarding_skip_prompt_cancelled", "step" to state.value.analyticsStep)
     }
 
     // Skip setup on the prompt: the screen closes with nothing set up beyond the answered settings and the device's unit
@@ -141,7 +142,7 @@ class OnboardingViewModel(
             saveSetting(OnboardingQuestions.Units, OnboardingQuestions.skippedAnswer(OnboardingQuestions.Units))
         }
         setState { copy(skipSetupPrompt = false, finished = true) }
-        analytics.finished(OnboardingAnalyticsValues.OUTCOME_SKIPPED, state.value.analyticsStep, routines = 0)
+        logFinished(OnboardingAnalyticsValues.OUTCOME_SKIPPED, state.value.analyticsStep, routines = 0)
     }
 
     fun onBuild() {
@@ -157,7 +158,7 @@ class OnboardingViewModel(
         val currentState = state.value
         if (currentState.step != OnboardingStep.Building || currentState.build != StarterRoutinesProgress.Failed) return
         setState { copy(build = StarterRoutinesProgress.InProgress, buildAttempt = buildAttempt + 1) }
-        analytics.stepRetried(OnboardingAnalyticsValues.STEP_BUILDING)
+        analytics.log("onboarding_step_retried", "step" to OnboardingAnalyticsValues.STEP_BUILDING)
         build(currentState.answers)
     }
 
@@ -165,8 +166,8 @@ class OnboardingViewModel(
     fun onSkipBuild() {
         if (state.value.step != OnboardingStep.Building || state.value.build != StarterRoutinesProgress.Failed) return
         setState { copy(finished = true) }
-        analytics.stepSkipped(OnboardingAnalyticsValues.STEP_BUILDING)
-        analytics.finished(OnboardingAnalyticsValues.OUTCOME_SKIPPED, OnboardingAnalyticsValues.STEP_BUILDING, routines = 0)
+        analytics.log("onboarding_step_skipped", "step" to OnboardingAnalyticsValues.STEP_BUILDING)
+        logFinished(OnboardingAnalyticsValues.OUTCOME_SKIPPED, OnboardingAnalyticsValues.STEP_BUILDING, routines = 0)
     }
 
     // The building screen has played the whole success animation
@@ -180,7 +181,7 @@ class OnboardingViewModel(
     fun onRoutineToggle(index: Int) {
         val open = index !in state.value.openRoutines
         setState { copy(openRoutines = if (open) openRoutines + index else openRoutines - index) }
-        analytics.templateToggled(open)
+        analytics.log("onboarding_template_toggled", "open" to open)
     }
 
     // Looks good on the reveal: saves the starter routines behind the saving screen
@@ -189,7 +190,11 @@ class OnboardingViewModel(
         val starter = currentState.starter ?: return
         if (currentState.step != OnboardingStep.Reveal) return
         setState { copy(step = OnboardingStep.Saving) }
-        analytics.stepCompleted(OnboardingAnalyticsValues.STEP_REVEAL, OnboardingAnalyticsValues.REVEAL_LOOKS_GOOD)
+        analytics.log(
+            "onboarding_step_completed",
+            "step" to OnboardingAnalyticsValues.STEP_REVEAL,
+            "value" to OnboardingAnalyticsValues.REVEAL_LOOKS_GOOD,
+        )
         logViewed(OnboardingAnalyticsValues.STEP_SAVING)
         save(starter.routines)
     }
@@ -199,7 +204,11 @@ class OnboardingViewModel(
     fun onBuildOwn() {
         if (state.value.step != OnboardingStep.Reveal) return
         setState { copy(openRoutineBuilder = true) }
-        analytics.stepCompleted(OnboardingAnalyticsValues.STEP_REVEAL, OnboardingAnalyticsValues.REVEAL_BUILD_OWN)
+        analytics.log(
+            "onboarding_step_completed",
+            "step" to OnboardingAnalyticsValues.STEP_REVEAL,
+            "value" to OnboardingAnalyticsValues.REVEAL_BUILD_OWN,
+        )
     }
 
     // The screen has opened the routine builder
@@ -211,7 +220,7 @@ class OnboardingViewModel(
     // death the screen starts over, but the routine is saved, so the user is done here.
     fun onOwnRoutineSaved() {
         setState { copy(finished = true) }
-        analytics.finished(OnboardingAnalyticsValues.OUTCOME_OWN_TEMPLATE, OnboardingAnalyticsValues.STEP_REVEAL, routines = 1)
+        logFinished(OnboardingAnalyticsValues.OUTCOME_OWN_TEMPLATE, OnboardingAnalyticsValues.STEP_REVEAL, routines = 1)
     }
 
     // Try again after saving failed. The routines keep their uuids, so a save that got through
@@ -221,7 +230,7 @@ class OnboardingViewModel(
         val starter = currentState.starter ?: return
         if (currentState.step != OnboardingStep.Saving || currentState.save != StarterRoutinesProgress.Failed) return
         setState { copy(save = StarterRoutinesProgress.InProgress, saveAttempt = saveAttempt + 1) }
-        analytics.stepRetried(OnboardingAnalyticsValues.STEP_SAVING)
+        analytics.log("onboarding_step_retried", "step" to OnboardingAnalyticsValues.STEP_SAVING)
         save(starter.routines)
     }
 
@@ -229,8 +238,8 @@ class OnboardingViewModel(
     fun onSkipSave() {
         if (state.value.step != OnboardingStep.Saving || state.value.save != StarterRoutinesProgress.Failed) return
         setState { copy(finished = true) }
-        analytics.stepSkipped(OnboardingAnalyticsValues.STEP_SAVING)
-        analytics.finished(OnboardingAnalyticsValues.OUTCOME_SKIPPED, OnboardingAnalyticsValues.STEP_SAVING, routines = 0)
+        analytics.log("onboarding_step_skipped", "step" to OnboardingAnalyticsValues.STEP_SAVING)
+        logFinished(OnboardingAnalyticsValues.OUTCOME_SKIPPED, OnboardingAnalyticsValues.STEP_SAVING, routines = 0)
     }
 
     // The saving screen has played the whole success animation
@@ -247,12 +256,12 @@ class OnboardingViewModel(
                 ifLeft = {
                     Timber.tag(TAG).e(it)
                     setState { copy(build = StarterRoutinesProgress.Failed) }
-                    analytics.stepFailed(OnboardingAnalyticsValues.STEP_BUILDING)
+                    analytics.log("onboarding_step_failed", "step" to OnboardingAnalyticsValues.STEP_BUILDING)
                 },
                 ifRight = { starter ->
                     Timber.tag(TAG).i("Built starter routines for %s: %s", profile, starter.routines.joinToString { "${it.name} (${it.getTotalExercises()} exercises)" })
                     setState { copy(build = StarterRoutinesProgress.Done, starter = starter) }
-                    analytics.stepCompleted(OnboardingAnalyticsValues.STEP_BUILDING)
+                    analytics.log("onboarding_step_completed", "step" to OnboardingAnalyticsValues.STEP_BUILDING)
                 },
             )
         }
@@ -265,13 +274,17 @@ class OnboardingViewModel(
                 ifLeft = {
                     Timber.tag(TAG).e(it)
                     setState { copy(save = StarterRoutinesProgress.Failed) }
-                    analytics.stepFailed(OnboardingAnalyticsValues.STEP_SAVING)
+                    analytics.log("onboarding_step_failed", "step" to OnboardingAnalyticsValues.STEP_SAVING)
                 },
                 ifRight = {
                     Timber.tag(TAG).i("Saved starter routines: %s", routines.joinToString { it.name.orEmpty() })
                     setState { copy(save = StarterRoutinesProgress.Done) }
-                    analytics.stepCompleted(OnboardingAnalyticsValues.STEP_SAVING)
-                    analytics.finished(OnboardingAnalyticsValues.OUTCOME_STARTER_TEMPLATES, OnboardingAnalyticsValues.STEP_SAVING, routines.size)
+                    analytics.log("onboarding_step_completed", "step" to OnboardingAnalyticsValues.STEP_SAVING)
+                    logFinished(
+                        OnboardingAnalyticsValues.OUTCOME_STARTER_TEMPLATES,
+                        OnboardingAnalyticsValues.STEP_SAVING,
+                        routines.size,
+                    )
                 },
             )
         }
@@ -295,7 +308,7 @@ class OnboardingViewModel(
     }
 
     private fun logViewed(step: String) {
-        if (viewedSteps.add(step)) analytics.stepViewed(step)
+        if (viewedSteps.add(step)) analytics.log("onboarding_step_viewed", "step" to step)
     }
 
     // An answer as a short analytics value, e.g. kg, 3 or gym
@@ -310,6 +323,10 @@ class OnboardingViewModel(
         if (questionId != state.value.activeQuestionId) return
         setState { copy(input = update(input)) }
     }
+
+    // How the onboarding ended, at which step, and how many templates it saved
+    private fun logFinished(outcome: String, step: String, routines: Int) =
+        analytics.log("onboarding_finished", "outcome" to outcome, "step" to step, "routines" to routines)
 
     private companion object {
         const val TAG = "OnboardingViewModel"

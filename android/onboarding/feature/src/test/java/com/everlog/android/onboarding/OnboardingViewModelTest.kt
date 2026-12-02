@@ -1,5 +1,6 @@
 package com.everlog.android.onboarding
 
+import com.everlog.android.common.test.FakeAnalytics
 import arrow.core.Either
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -24,7 +25,7 @@ import java.util.Locale
  */
 class OnboardingViewModelTest {
 
-    private val analytics = FakeOnboardingAnalytics()
+    private val analytics = FakeAnalytics()
     private val settings = FakeOnboardingSettings()
     private val exerciseRepository = FakeExerciseRepository()
     private val routineRepository = FakeRoutineRepository()
@@ -311,6 +312,6 @@ class OnboardingViewModelTest {
         viewModel.onStart()
         viewModel.onScreenShown()
 
-        assertThat(analytics.screens).containsExactly(OnboardingStep.Welcome, OnboardingStep.Questions).inOrder()
+        assertThat(analytics.screens).containsExactly("screen_onboarding_welcome", "screen_onboarding_questions").inOrder()
     }
 }

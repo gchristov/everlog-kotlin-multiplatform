@@ -1,6 +1,7 @@
 package com.everlog.android.onboarding
 
 import arrow.core.Either
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.onboarding.data.RealBuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.RealSaveStarterRoutinesUseCase
@@ -16,7 +17,7 @@ import java.io.IOException
 
 class OnboardingViewModelAnalyticsTest {
 
-    private val analytics = FakeOnboardingAnalytics()
+    private val analytics = FakeAnalytics()
     private val exerciseRepository = FakeExerciseRepository()
     private val routineRepository = FakeRoutineRepository()
 
@@ -58,19 +59,19 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onStart()
         viewModel.answerAll()
 
-        assertThat(analytics.events).containsExactly(
-            "viewed welcome",
-            "completed welcome null",
-            "viewed units",
-            "completed units kg",
-            "viewed days",
-            "completed days 3",
-            "viewed where",
-            "completed where gym",
-            "viewed experience",
-            "skipped experience",
-            "viewed goal",
-            "completed goal muscle",
+        assertThat(analytics.logged()).containsExactly(
+            "onboarding_step_viewed step=welcome",
+            "onboarding_step_completed step=welcome",
+            "onboarding_step_viewed step=units",
+            "onboarding_step_completed step=units value=kg",
+            "onboarding_step_viewed step=days",
+            "onboarding_step_completed step=days value=3",
+            "onboarding_step_viewed step=where",
+            "onboarding_step_completed step=where value=gym",
+            "onboarding_step_viewed step=experience",
+            "onboarding_step_skipped step=experience",
+            "onboarding_step_viewed step=goal",
+            "onboarding_step_completed step=goal value=muscle",
         ).inOrder()
     }
 
@@ -86,7 +87,7 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onOptionSelect(OnboardingQuestions.Units, OnboardingQuestions.Pounds)
         viewModel.onSubmit()
 
-        assertThat(analytics.events).containsExactly("reopened units", "edited units lb").inOrder()
+        assertThat(analytics.logged()).containsExactly("onboarding_question_reopened step=units", "onboarding_question_edited step=units value=lb").inOrder()
     }
 
     @Test
@@ -98,14 +99,14 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onSkipSetup()
         viewModel.onConfirmSkipSetup()
 
-        assertThat(analytics.events).containsExactly(
-            "viewed welcome",
-            "prompt shown welcome",
-            "prompt cancelled welcome",
-            "completed welcome null",
-            "viewed units",
-            "prompt shown units",
-            "finished skipped units 0",
+        assertThat(analytics.logged()).containsExactly(
+            "onboarding_step_viewed step=welcome",
+            "onboarding_skip_prompt_shown step=welcome",
+            "onboarding_skip_prompt_cancelled step=welcome",
+            "onboarding_step_completed step=welcome",
+            "onboarding_step_viewed step=units",
+            "onboarding_skip_prompt_shown step=units",
+            "onboarding_finished outcome=skipped step=units routines=0",
         ).inOrder()
         assertThat(viewModel.state.value.finished).isTrue()
     }
@@ -123,15 +124,15 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onRoutineToggle(1)
         viewModel.onLooksGood()
 
-        assertThat(analytics.events).containsExactly(
-            "viewed building",
-            "completed building null",
-            "viewed reveal",
-            "toggled true",
-            "completed reveal looks_good",
-            "viewed saving",
-            "completed saving null",
-            "finished starter_templates saving 3",
+        assertThat(analytics.logged()).containsExactly(
+            "onboarding_step_viewed step=building",
+            "onboarding_step_completed step=building",
+            "onboarding_step_viewed step=reveal",
+            "onboarding_template_toggled open=true",
+            "onboarding_step_completed step=reveal value=looks_good",
+            "onboarding_step_viewed step=saving",
+            "onboarding_step_completed step=saving",
+            "onboarding_finished outcome=starter_templates step=saving routines=3",
         ).inOrder()
     }
 
@@ -149,9 +150,9 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onRoutineBuilderOpened()
         viewModel.onOwnRoutineSaved()
 
-        assertThat(analytics.events).containsExactly(
-            "completed reveal build_own",
-            "finished own_template reveal 1",
+        assertThat(analytics.logged()).containsExactly(
+            "onboarding_step_completed step=reveal value=build_own",
+            "onboarding_finished outcome=own_template step=reveal routines=1",
         ).inOrder()
     }
 
@@ -167,13 +168,13 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onRetryBuild()
         viewModel.onSkipBuild()
 
-        assertThat(analytics.events).containsExactly(
-            "viewed building",
-            "failed building",
-            "retried building",
-            "failed building",
-            "skipped building",
-            "finished skipped building 0",
+        assertThat(analytics.logged()).containsExactly(
+            "onboarding_step_viewed step=building",
+            "onboarding_step_failed step=building",
+            "onboarding_step_retried step=building",
+            "onboarding_step_failed step=building",
+            "onboarding_step_skipped step=building",
+            "onboarding_finished outcome=skipped step=building routines=0",
         ).inOrder()
     }
 
@@ -192,14 +193,14 @@ class OnboardingViewModelAnalyticsTest {
         viewModel.onRetrySave()
         viewModel.onSkipSave()
 
-        assertThat(analytics.events).containsExactly(
-            "completed reveal looks_good",
-            "viewed saving",
-            "failed saving",
-            "retried saving",
-            "failed saving",
-            "skipped saving",
-            "finished skipped saving 0",
+        assertThat(analytics.logged()).containsExactly(
+            "onboarding_step_completed step=reveal value=looks_good",
+            "onboarding_step_viewed step=saving",
+            "onboarding_step_failed step=saving",
+            "onboarding_step_retried step=saving",
+            "onboarding_step_failed step=saving",
+            "onboarding_step_skipped step=saving",
+            "onboarding_finished outcome=skipped step=saving routines=0",
         ).inOrder()
     }
 }
