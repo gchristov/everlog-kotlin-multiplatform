@@ -41,12 +41,17 @@ import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.WorkoutManager
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.RealWorkoutSetPrefill
+import com.everlog.android.workout.data.session.WorkoutDraft
+import com.everlog.android.workout.data.session.toDraft
+import com.everlog.android.workout.data.session.toOngoingDto
 import com.everlog.android.workout.log.KeypadHiddenBy
 import com.everlog.android.workout.log.KeypadShownFrom
 import com.everlog.android.workout.log.WorkoutLogAlerts
@@ -60,6 +65,7 @@ import com.everlog.android.workout.log.WorkoutLogViewModel
 import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
 import com.everlog.android.workoutbuilder.data.getName
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
@@ -343,7 +349,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         assertThat(bench[1].getTimeSeconds()).isEqualTo(110)
         assertThat(finished.getExerciseGroups().map { it.exercises.first().exercise?.name }).containsExactly("Cable fly", "Bench press").inOrder()
         assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
-        assertThat(exit).isEqualTo(WorkoutLogExit.Finished(finished))
+        assertThat((exit as WorkoutLogExit.Finished).workout.toDto().asMap()).isEqualTo(finished.asMap())
         assertThat(analytics.events.last()).isEqualTo("workout_completed")
     }
 
@@ -498,8 +504,10 @@ class WorkoutLogFeatureTest : FeatureTest() {
     }
 
     private fun viewModel(launched: WorkoutDto): WorkoutLogViewModel {
-        val loaded = WorkoutLogViewModel.load(launched, store)
+        val ids = WorkoutBuilderIds()
+        val loaded = WorkoutLogViewModel.load(launched, store, ids)
         return WorkoutLogViewModel(
+            ids = ids,
             dispatcher = Dispatchers.Main,
             workout = loaded.workout,
             resumed = loaded.resumed,
@@ -577,16 +585,17 @@ class WorkoutLogFeatureTest : FeatureTest() {
     private class AppStore : OngoingWorkoutRepository {
         var finished: WorkoutDto? = null
 
-        override fun savedCopyOf(workout: WorkoutDto): WorkoutDto? = WorkoutManager.manager.savedCopyOf(workout)
+        override fun savedCopyOf(uuid: String, ids: WorkoutBuilderIds): WorkoutDraft? =
+            WorkoutManager.manager.ongoingWorkout()?.takeIf { it.uuid == uuid }?.toDraft(ids)
 
         override fun ongoing(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
 
-        override fun saveOngoing(workout: WorkoutDto) = WorkoutManager.manager.setOngoingWorkout(workout)
+        override fun saveOngoing(draft: WorkoutDraft) = WorkoutManager.manager.setOngoingWorkout(draft.toOngoingDto())
 
         override fun clearOngoing() = WorkoutManager.manager.clearOngoingWorkout()
 
-        override fun saveFinished(workout: WorkoutDto, fromPlan: Boolean) {
-            finished = workout
+        override fun saveFinished(workout: Workout, fromPlan: Boolean) {
+            finished = workout.toDto()
         }
     }
 

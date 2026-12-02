@@ -11,11 +11,16 @@ import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.OngoingWorkoutRepository
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
+import com.everlog.android.workout.data.session.WorkoutDraft
+import com.everlog.android.workout.data.session.toDraft
+import com.everlog.android.workout.data.session.toOngoingDto
 import com.everlog.android.workout.log.KeypadHiddenBy
 import com.everlog.android.workout.log.KeypadMainKey
 import com.everlog.android.workout.log.KeypadShownFrom
@@ -35,6 +40,7 @@ import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.isComplete
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
@@ -76,8 +82,10 @@ class WorkoutLogViewModelTest {
     )
 
     private fun viewModel(launched: WorkoutDto = template()): WorkoutLogViewModel {
-        val loaded = WorkoutLogViewModel.load(launched, store)
+        val ids = WorkoutBuilderIds()
+        val loaded = WorkoutLogViewModel.load(launched, store, ids)
         return WorkoutLogViewModel(
+            ids = ids,
             dispatcher = FakeCoroutineDispatcher,
             workout = loaded.workout,
             resumed = loaded.resumed,
@@ -1463,7 +1471,7 @@ class WorkoutLogViewModelTest {
         assertThat(finished.completedDate).isEqualTo(now)
         assertThat(finished.getExerciseGroups().first().exercises.first().sets.first().isComplete()).isTrue()
         assertThat(store.ongoing).isNull()
-        assertThat(viewModel.state.value.exit).isEqualTo(WorkoutLogExit.Finished(finished))
+        assertThat((viewModel.state.value.exit as WorkoutLogExit.Finished).workout.toDto().asMap()).isEqualTo(finished.asMap())
         assertThat(analytics.events.last()).isEqualTo("workout_completed")
     }
 
@@ -1532,26 +1540,29 @@ class WorkoutLogViewModelTest {
         restTimeSeconds = 90,
     )
 
+    // Keeps what it's sent as the app stores it: the ongoing workout as saved on the phone, the finished one as in
+    // Firestore
     private class FakeStore : OngoingWorkoutRepository {
         // The ongoing workout as saved before the screen opened, if it's being resumed
         var saved: WorkoutDto? = null
         var ongoing: WorkoutDto? = null
         var finished: WorkoutDto? = null
 
-        override fun savedCopyOf(workout: WorkoutDto): WorkoutDto? = saved?.takeIf { it.uuid == workout.uuid }
+        override fun savedCopyOf(uuid: String, ids: WorkoutBuilderIds): WorkoutDraft? =
+            saved?.takeIf { it.uuid == uuid }?.toDraft(ids)
 
         override fun ongoing(): WorkoutDto? = ongoing ?: saved
 
-        override fun saveOngoing(workout: WorkoutDto) {
-            ongoing = workout
+        override fun saveOngoing(draft: WorkoutDraft) {
+            ongoing = draft.toOngoingDto()
         }
 
         override fun clearOngoing() {
             ongoing = null
         }
 
-        override fun saveFinished(workout: WorkoutDto, fromPlan: Boolean) {
-            finished = workout
+        override fun saveFinished(workout: Workout, fromPlan: Boolean) {
+            finished = workout.toDto()
         }
     }
 

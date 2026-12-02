@@ -26,9 +26,11 @@ import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.workout.R
 import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.WorkoutGraph
+import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.navigation.WorkoutDetails
 import com.everlog.android.workout.data.prefill.RealWorkoutSetPrefill
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker
 import kotlinx.coroutines.Dispatchers
 
@@ -41,7 +43,8 @@ class WorkoutLogActivity : SignedInComposeActivity() {
             initializer {
                 val repository = graph.ongoingWorkoutRepository
                 val launched = launchedWorkout() ?: error("canOpen checked there's a workout")
-                val loaded = WorkoutLogViewModel.load(launched, repository)
+                val ids = WorkoutBuilderIds()
+                val loaded = WorkoutLogViewModel.load(launched, repository, ids)
                 WorkoutLogViewModel(
                     dispatcher = Dispatchers.Main,
                     workout = loaded.workout,
@@ -55,6 +58,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
                     loadPrefillSources = graph.loadPrefillSources,
                     prefill = RealWorkoutSetPrefill(graph.userSettings),
                     ownExerciseUpdates = graph.exerciseRepository::ownExerciseUpdates,
+                    ids = ids,
                 )
             }
         }
@@ -129,7 +133,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
 
     private fun exit(exit: WorkoutLogExit) {
         if (exit is WorkoutLogExit.Finished) {
-            navigator.open(this, WorkoutDetails(exit.workout, justFinished = true, fromPlan = intent.getBooleanExtra(WorkoutExtras.FROM_PLAN, false)))
+            navigator.open(this, WorkoutDetails(exit.workout.toDto(), justFinished = true, fromPlan = intent.getBooleanExtra(WorkoutExtras.FROM_PLAN, false)))
         }
         finish()
     }
