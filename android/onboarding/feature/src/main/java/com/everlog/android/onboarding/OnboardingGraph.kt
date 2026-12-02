@@ -1,5 +1,6 @@
 package com.everlog.android.onboarding
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.onboarding.data.BuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
@@ -18,7 +19,7 @@ interface OnboardingGraph {
 
     val onboardingSettings: OnboardingSettings
 
-    val onboardingAnalytics: OnboardingAnalytics
+    val analytics: Analytics
 
     val navigator: Navigator
 }

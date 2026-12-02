@@ -59,7 +59,7 @@ class OnboardingActivity : CommonComposeActivity() {
                 buildStarterRoutinesUseCase = graph.buildStarterRoutines,
                 saveStarterRoutinesUseCase = graph.saveStarterRoutines,
                 settings = graph.onboardingSettings,
-                analytics = graph.onboardingAnalytics,
+                analytics = graph.analytics,
                 firstDayOfWeek = graph.userSettings.firstDayOfWeek(),
             )
         }

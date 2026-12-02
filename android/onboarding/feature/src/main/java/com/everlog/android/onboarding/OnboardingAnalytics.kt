@@ -1,44 +1,5 @@
 package com.everlog.android.onboarding
 
-
-/**
- * The onboarding's analytics events, so the view-model can be tested without Firebase. A step is
- * the welcome, a question (by its id), building, the reveal or saving.
- */
-interface OnboardingAnalytics {
-    // Each time a step's screen shows, unlike stepViewed
-    fun screenViewed(step: OnboardingStep)
-
-    // The first time a step shows
-    fun stepViewed(step: String)
-
-    // Let's go, a question's Next (with its answer), building or saving done, or a reveal button
-    fun stepCompleted(step: String, value: String? = null)
-
-    // A question's Skip, or Skip after building or saving failed
-    fun stepSkipped(step: String)
-
-    fun stepFailed(step: String)
-
-    fun stepRetried(step: String)
-
-    // An answered question's summary row tapped to change it
-    fun questionReopened(step: String)
-
-    // Done on a reopened question, with the new answer
-    fun questionEdited(step: String, value: String?)
-
-    fun skipPromptShown(step: String)
-
-    fun skipPromptCancelled(step: String)
-
-    // A template's card on the reveal opened or closed
-    fun templateToggled(open: Boolean)
-
-    // How the onboarding ended, at which step, and how many templates it saved
-    fun finished(outcome: String, step: String, routines: Int)
-}
-
 // The values the onboarding's analytics events carry
 object OnboardingAnalyticsValues {
     // Onboarding steps, besides the questions, which are their question's id (e.g. units, days)
@@ -66,3 +27,12 @@ object OnboardingScreenNames {
     const val REVEAL = "screen_onboarding_reveal"
     const val SAVING = "screen_onboarding_saving"
 }
+
+internal val OnboardingStep.screenName: String
+    get() = when (this) {
+        OnboardingStep.Welcome -> OnboardingScreenNames.WELCOME
+        OnboardingStep.Questions -> OnboardingScreenNames.QUESTIONS
+        OnboardingStep.Building -> OnboardingScreenNames.BUILDING
+        OnboardingStep.Reveal -> OnboardingScreenNames.REVEAL
+        OnboardingStep.Saving -> OnboardingScreenNames.SAVING
+    }

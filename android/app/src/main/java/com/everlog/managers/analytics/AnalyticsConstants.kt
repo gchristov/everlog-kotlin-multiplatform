@@ -133,19 +133,8 @@ class AnalyticsConstants {
         const val EVENT_PLAN_COMPLETED = "plan_completed"
         const val EVENT_PLAN_DAY_COMPLETE = "plan_day_complete"
 
-        // Onboarding
+        // Exercise picker
 
-        const val EVENT_ONBOARDING_STEP_VIEWED = "onboarding_step_viewed"
-        const val EVENT_ONBOARDING_STEP_COMPLETED = "onboarding_step_completed"
-        const val EVENT_ONBOARDING_STEP_SKIPPED = "onboarding_step_skipped"
-        const val EVENT_ONBOARDING_STEP_FAILED = "onboarding_step_failed"
-        const val EVENT_ONBOARDING_STEP_RETRIED = "onboarding_step_retried"
-        const val EVENT_ONBOARDING_QUESTION_REOPENED = "onboarding_question_reopened"
-        const val EVENT_ONBOARDING_QUESTION_EDITED = "onboarding_question_edited"
-        const val EVENT_ONBOARDING_SKIP_PROMPT_SHOWN = "onboarding_skip_prompt_shown"
-        const val EVENT_ONBOARDING_SKIP_PROMPT_CANCELLED = "onboarding_skip_prompt_cancelled"
-        const val EVENT_ONBOARDING_TEMPLATE_TOGGLED = "onboarding_template_toggled"
-        const val EVENT_ONBOARDING_FINISHED = "onboarding_finished"
         const val EVENT_EXERCISE_PICKER_FILTER_ADDED = "exercise_picker_filter_added"
         const val EVENT_EXERCISE_PICKER_FILTER_REMOVED = "exercise_picker_filter_removed"
         const val EVENT_EXERCISE_PICKER_FILTER_OPERATOR_CHANGED = "exercise_picker_filter_operator_changed"
@@ -169,10 +158,7 @@ class AnalyticsConstants {
         const val PROPERTY_TIMED = "timed"
         const val PROPERTY_SETS_COMPLETED = "sets_completed"
         const val PROPERTY_EXERCISES = "exercises"
-        const val PROPERTY_STEP = "step"
         const val PROPERTY_OUTCOME = "outcome"
-        const val PROPERTY_ROUTINES = "routines"
-        const val PROPERTY_OPEN = "open"
         const val PROPERTY_FILTER = "filter"
         const val PROPERTY_NOT = "not"
         const val PROPERTY_WORDS = "words"
