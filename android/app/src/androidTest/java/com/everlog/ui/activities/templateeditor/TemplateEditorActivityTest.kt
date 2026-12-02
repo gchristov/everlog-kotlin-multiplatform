@@ -88,7 +88,7 @@ class TemplateEditorActivityTest {
     @After
     fun tearDown() {
         details?.let(instrumentation::removeMonitor)
-        AppDatastore.routineStore().delete(routine)
+        E2EAccount.deleteTemplate(routine.uuid!!)
     }
 
     @Test
