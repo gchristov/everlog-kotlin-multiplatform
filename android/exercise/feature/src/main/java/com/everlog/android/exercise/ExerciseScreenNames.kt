@@ -1,11 +1,5 @@
 package com.everlog.android.exercise
 
-interface ExerciseAnalytics {
-    fun exerciseCreated()
-    fun exerciseModified()
-    fun exerciseDeleted()
-}
-
 // The names analytics already has for the exercise screens
 object ExerciseScreenNames {
     const val CREATE = "screen_create_exercise"
@@ -17,4 +11,8 @@ object ExerciseScreenNames {
     const val DETAILS_V2 = "screen_exercise_details_v2"
     const val STATISTICS_V2 = "screen_exercise_statistics_v2"
     const val HISTORY_V2 = "screen_exercise_history_v2"
+
+    // The exercise picker's, named apart from the old list's screen_exercises and screen_exercise_picker
+    const val EXERCISES_V2 = "screen_exercises_v2"
+    const val PICKER_V2 = "screen_exercise_picker_v2"
 }

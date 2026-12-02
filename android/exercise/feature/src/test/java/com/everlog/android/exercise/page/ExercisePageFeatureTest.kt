@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -51,7 +52,7 @@ class ExercisePageFeatureTest : FeatureTest() {
     private val reads = mutableListOf<YearsBack>()
     private val ownExercises = MutableSharedFlow<List<LibraryExercise>>(replay = 1)
     private val deleted = mutableListOf<ExerciseDto>()
-    private val ranges = mutableListOf<ExerciseStatsRange>()
+    private val analytics = FakeAnalytics()
     private var edited: ExerciseDto? = null
     private var feedbackSent = 0
     private var closed = false
@@ -69,8 +70,8 @@ class ExercisePageFeatureTest : FeatureTest() {
         waitUntil(WaitMillis) { exists("times performed") }
         compose.onNodeWithTag(ExercisePageTags.Range).performClick()
         compose.onNodeWithText("Last 12 months").performClick()
-        waitUntil(WaitMillis) { ranges.isNotEmpty() }
-        assertThat(ranges).containsExactly(ExerciseStatsRange.Last12Months)
+        waitUntil(WaitMillis) { analytics.events.isNotEmpty() }
+        assertThat(analytics.logged()).containsExactly("statistics_range_modified type=LAST_12_MONTHS")
         compose.onNodeWithTag(ExercisePageTags.Tiles).assertExists()
         compose.onNodeWithText("2").assertExists()
 
@@ -191,14 +192,7 @@ class ExercisePageFeatureTest : FeatureTest() {
                 override fun range() = ExerciseStatsRange.Month
                 override fun setRange(range: ExerciseStatsRange) = Unit
             },
-            analytics = object : ExercisePageAnalytics {
-                override fun screenViewed() = Unit
-                override fun tabViewed(tab: ExercisePageTab) = Unit
-                override fun rangePicked(range: ExerciseStatsRange) {
-                    ranges += range
-                }
-                override fun exerciseDeleted() = Unit
-            },
+            analytics = analytics,
             feedback = { true },
             exampleNames = listOf("Chest", "Upper body", "Full body"),
             today = { today },

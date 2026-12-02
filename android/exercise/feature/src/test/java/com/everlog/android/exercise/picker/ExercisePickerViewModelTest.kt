@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.picker
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -22,7 +23,7 @@ class ExercisePickerViewModelTest {
 
     private val library = MutableStateFlow<Load<ExerciseLibrary>>(Load.Loading)
     private val recent = FakeRecentSearches()
-    private val analytics = RecordingAnalytics()
+    private val analytics = FakeAnalytics()
     // Loads that fail before one succeeds
     private var failures = 0
 
@@ -143,7 +144,7 @@ class ExercisePickerViewModelTest {
         viewModel().onResume()
         viewModel(mode = PickerMode.Browse).onResume()
 
-        assertThat(analytics.events).containsExactly("screen Pick", "screen Browse").inOrder()
+        assertThat(analytics.screens).containsExactly("screen_exercise_picker_v2", "screen_exercises_v2").inOrder()
     }
 
     @Test
@@ -155,7 +156,7 @@ class ExercisePickerViewModelTest {
         viewModel.onAdd(SetType.SINGLE)
 
         assertThat(viewModel.state.value.result).isNull()
-        assertThat(analytics.events.filter { it.startsWith("added") }).isEmpty()
+        assertThat(analytics.named("exercise_picker_added")).isEmpty()
     }
 
     @Test
@@ -164,7 +165,7 @@ class ExercisePickerViewModelTest {
         viewModel.tap(barbellBench)
 
         assertThat(viewModel.state.value.picked).isEmpty()
-        assertThat(analytics.events).contains("picked movement 0")
+        assertThat(analytics.logged()).contains("exercise_picker_exercise_picked section=movement position=0")
     }
 
     @Test
@@ -204,12 +205,12 @@ class ExercisePickerViewModelTest {
         viewModel.onRecent(listOf(FilterToken(FilterKey.Muscle, listOf("chest"))))
         viewModel.onClearAll()
 
-        assertThat(analytics.events.filter { it.startsWith("filter") }).containsExactly(
-            "filter_added equipment barbell chip",
-            "filter_operator equipment true",
-            "filter_removed equipment",
-            "filter_added muscle chest recent",
-            "filter_removed muscle",
+        assertThat(analytics.logged().filter { it.startsWith("exercise_picker_filter") }).containsExactly(
+            "exercise_picker_filter_added filter=equipment value=barbell source=chip",
+            "exercise_picker_filter_operator_changed filter=equipment not=true",
+            "exercise_picker_filter_removed filter=equipment",
+            "exercise_picker_filter_added filter=muscle value=chest source=recent",
+            "exercise_picker_filter_removed filter=muscle",
         ).inOrder()
     }
 
@@ -221,7 +222,8 @@ class ExercisePickerViewModelTest {
         viewModel.onToggleValue(FilterKey.Muscle, "legs")
         viewModel.onToggleShowAll()
 
-        assertThat(analytics.events.filter { it.startsWith("no_results") }).containsExactly("no_results null 2")
+        assertThat(analytics.logged().filter { it.startsWith("exercise_picker_no_results") })
+            .containsExactly("exercise_picker_no_results filters=2")
     }
 
     private class FakeRecentSearches : ExercisePickerRecentSearches {
@@ -231,46 +233,6 @@ class ExercisePickerViewModelTest {
 
         override fun save(searches: List<List<FilterToken>>) {
             saved = searches
-        }
-    }
-
-    private class RecordingAnalytics : ExercisePickerAnalytics {
-        val events = mutableListOf<String>()
-
-        override fun screenViewed(mode: PickerMode) {
-            events += "screen $mode"
-        }
-
-        override fun filterAdded(filter: String, value: String, source: String) {
-            events += "filter_added $filter $value $source"
-        }
-
-        override fun filterRemoved(filter: String) {
-            events += "filter_removed $filter"
-        }
-
-        override fun filterOperatorChanged(filter: String, not: Boolean) {
-            events += "filter_operator $filter $not"
-        }
-
-        override fun searched(words: Int, results: Int) {
-            events += "searched $words $results"
-        }
-
-        override fun noResults(text: String?, filters: Int) {
-            events += "no_results $text $filters"
-        }
-
-        override fun exercisePicked(section: String, position: Int) {
-            events += "picked $section $position"
-        }
-
-        override fun createTapped(source: String) {
-            events += "create $source"
-        }
-
-        override fun added(count: Int, setType: String, filters: Int, hadText: Boolean) {
-            events += "added $count $setType"
         }
     }
 }

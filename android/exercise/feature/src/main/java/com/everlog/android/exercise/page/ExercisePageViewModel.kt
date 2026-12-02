@@ -1,5 +1,7 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.common.analytics.Analytics
+import com.everlog.android.exercise.ExerciseScreenNames
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
@@ -41,7 +43,7 @@ class ExercisePageViewModel(
     private val deleteExercise: DeleteExerciseUseCase,
     private val settings: UserSettings,
     private val preferences: ExerciseStatsPreferences,
-    private val analytics: ExercisePageAnalytics,
+    private val analytics: Analytics,
     private val feedback: () -> Boolean,
     private val exampleNames: List<String>,
     private val today: () -> LocalDate,
@@ -57,16 +59,32 @@ class ExercisePageViewModel(
     }
 
     fun onResume() {
-        analytics.screenViewed()
+        // Before the page's other events, so they're credited to it
+        analytics.screenViewed(ExerciseScreenNames.DETAILS_V2)
         setState { copy(weightUnit = settings.weightUnit(), feedback = feedback()) }
         show()
     }
 
-    fun onTabShown(tab: ExercisePageTab) = analytics.tabViewed(tab)
+    fun onTabShown(tab: ExercisePageTab) = analytics.screenViewed(
+        when (tab) {
+            ExercisePageTab.Info -> ExerciseScreenNames.INFO_V2
+            ExercisePageTab.Statistics -> ExerciseScreenNames.STATISTICS_V2
+            ExercisePageTab.History -> ExerciseScreenNames.HISTORY_V2
+        },
+    )
 
     fun onRangePicked(range: ExerciseStatsRange) {
         if (range == state.value.range) return
-        analytics.rangePicked(range)
+        // By the names the Activity tab logs its ranges with
+        analytics.log(
+            "statistics_range_modified",
+            "type" to when (range) {
+                ExerciseStatsRange.Today -> "TODAY"
+                ExerciseStatsRange.Week -> "WEEK"
+                ExerciseStatsRange.Month -> "MONTH"
+                ExerciseStatsRange.Last12Months -> "LAST_12_MONTHS"
+            },
+        )
         preferences.setRange(range)
         setState { copy(range = range) }
         show()
@@ -99,7 +117,7 @@ class ExercisePageViewModel(
                     setState { copy(deleteFailed = true) }
                 },
                 {
-                    analytics.exerciseDeleted()
+                    analytics.log("exercise_deleted")
                     setState { copy(closed = true) }
                 },
             )

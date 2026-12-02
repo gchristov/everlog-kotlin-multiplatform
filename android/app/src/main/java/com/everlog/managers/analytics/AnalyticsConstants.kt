@@ -9,9 +9,6 @@ class AnalyticsConstants {
         const val SCREEN_SPLASH = "screen_splash"
         const val SCREEN_EXERCISE_GROUPS_CREATE = "screen_create_exercise_groups"
         const val SCREEN_WEB_VIEW = "screen_web_view"
-        // The exercise picker, named apart from the old list's screen_exercises and screen_exercise_picker
-        const val SCREEN_EXERCISES_V2 = "screen_exercises_v2"
-        const val SCREEN_EXERCISE_PICKER_V2 = "screen_exercise_picker_v2"
 
         // Remote Config
 
@@ -41,12 +38,6 @@ class AnalyticsConstants {
         const val EVENT_USER_REGISTER = "user_registered"
         const val EVENT_USER_LOGIN = "user_logged_in"
         const val EVENT_USER_LOGOUT = "user_logout"
-
-        // Exercises
-
-        const val EVENT_EXERCISE_CREATED = "exercise_created"
-        const val EVENT_EXERCISE_MODIFIED = "exercise_modified"
-        const val EVENT_EXERCISE_DELETED = "exercise_deleted"
 
         // Routines
 
@@ -133,17 +124,6 @@ class AnalyticsConstants {
         const val EVENT_PLAN_COMPLETED = "plan_completed"
         const val EVENT_PLAN_DAY_COMPLETE = "plan_day_complete"
 
-        // Exercise picker
-
-        const val EVENT_EXERCISE_PICKER_FILTER_ADDED = "exercise_picker_filter_added"
-        const val EVENT_EXERCISE_PICKER_FILTER_REMOVED = "exercise_picker_filter_removed"
-        const val EVENT_EXERCISE_PICKER_FILTER_OPERATOR_CHANGED = "exercise_picker_filter_operator_changed"
-        const val EVENT_EXERCISE_PICKER_SEARCHED = "exercise_picker_searched"
-        const val EVENT_EXERCISE_PICKER_NO_RESULTS = "exercise_picker_no_results"
-        const val EVENT_EXERCISE_PICKER_EXERCISE_PICKED = "exercise_picker_exercise_picked"
-        const val EVENT_EXERCISE_PICKER_CREATE_TAPPED = "exercise_picker_create_tapped"
-        const val EVENT_EXERCISE_PICKER_ADDED = "exercise_picker_added"
-
         // Properties
 
         const val PROPERTY_USER_ID = "userId"
@@ -159,16 +139,6 @@ class AnalyticsConstants {
         const val PROPERTY_SETS_COMPLETED = "sets_completed"
         const val PROPERTY_EXERCISES = "exercises"
         const val PROPERTY_OUTCOME = "outcome"
-        const val PROPERTY_FILTER = "filter"
-        const val PROPERTY_NOT = "not"
-        const val PROPERTY_WORDS = "words"
-        const val PROPERTY_RESULTS = "results"
-        const val PROPERTY_TEXT = "text"
-        const val PROPERTY_FILTERS = "filters"
-        const val PROPERTY_SECTION = "section"
-        const val PROPERTY_POSITION = "position"
-        const val PROPERTY_COUNT = "count"
-        const val PROPERTY_HAD_TEXT = "had_text"
         const val PROPERTY_DURATION_MS = "duration_ms"
         const val PROPERTY_COLLECTION = "collection"
         const val PROPERTY_WORK = "work"

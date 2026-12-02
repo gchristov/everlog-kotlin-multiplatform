@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.picker
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -133,17 +134,7 @@ class ExercisePickerFeatureTest : FeatureTest() {
                 override fun load(): List<List<FilterToken>> = emptyList()
                 override fun save(searches: List<List<FilterToken>>) = Unit
             },
-            analytics = object : ExercisePickerAnalytics {
-                override fun screenViewed(mode: PickerMode) = Unit
-                override fun filterAdded(filter: String, value: String, source: String) = Unit
-                override fun filterRemoved(filter: String) = Unit
-                override fun filterOperatorChanged(filter: String, not: Boolean) = Unit
-                override fun searched(words: Int, results: Int) = Unit
-                override fun noResults(text: String?, filters: Int) = Unit
-                override fun exercisePicked(section: String, position: Int) = Unit
-                override fun createTapped(source: String) = Unit
-                override fun added(count: Int, setType: String, filters: Int, hadText: Boolean) = Unit
-            },
+            analytics = FakeAnalytics(),
             me = FilterValue(id = CreatedByMe, name = "Me"),
             maxPicks = 10,
         )

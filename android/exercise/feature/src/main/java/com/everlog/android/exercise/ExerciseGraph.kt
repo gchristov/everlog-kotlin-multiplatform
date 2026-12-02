@@ -1,8 +1,8 @@
 package com.everlog.android.exercise
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
 import com.everlog.android.exercise.data.ExerciseRepository
-import com.everlog.android.exercise.page.ExercisePageAnalytics
 import com.everlog.android.workout.data.WorkoutRepository
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsPreferences
 
@@ -12,7 +12,6 @@ import com.everlog.android.exercise.data.ExerciseCopies
 import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.exercise.data.LoadExerciseGuideUseCase
 import com.everlog.android.exercise.data.LoadExerciseLibraryUseCase
-import com.everlog.android.exercise.picker.ExercisePickerAnalytics
 import com.everlog.android.settings.data.UserSettings
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
@@ -32,10 +31,6 @@ interface ExerciseGraph {
 
     val loadExerciseGuide: LoadExerciseGuideUseCase
 
-    val exerciseAnalytics: ExerciseAnalytics
-
-    val pickerAnalytics: ExercisePickerAnalytics
-
     val navigator: Navigator
 
     val workoutRepository: WorkoutRepository
@@ -44,7 +39,7 @@ interface ExerciseGraph {
 
     val deleteExercise: DeleteExerciseUseCase
 
-    val exercisePageAnalytics: ExercisePageAnalytics
-
     val exerciseStatsPreferences: ExerciseStatsPreferences
+
+    val analytics: Analytics
 }

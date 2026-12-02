@@ -2,7 +2,7 @@ package com.everlog.android.exercise.create;
 
 import com.everlog.android.common.navigation.AppSettingsPrompt;
 import com.everlog.android.common.navigation.Navigator;
-import com.everlog.android.exercise.ExerciseAnalytics;
+import com.everlog.android.common.analytics.Analytics;
 import android.content.Intent;
 import android.content.DialogInterface;
 import android.net.Uri;
@@ -35,14 +35,14 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
     private final ExerciseRepository repository;
     private final ExerciseImageStorage imageStorage;
     private final ExerciseCopies copies;
-    private final ExerciseAnalytics analytics;
+    private final Analytics analytics;
     private final Navigator navigator;
     private ExerciseDto toEdit;
     private boolean mInitialDataSet = false;
     private boolean mEditMode = false;
     private Uri mPickedImageUri;
 
-    public PresenterCreateExercise(UserSession session, ExerciseRepository repository, ExerciseImageStorage imageStorage, ExerciseCopies copies, ExerciseAnalytics analytics, Navigator navigator) {
+    public PresenterCreateExercise(UserSession session, ExerciseRepository repository, ExerciseImageStorage imageStorage, ExerciseCopies copies, Analytics analytics, Navigator navigator) {
         this.session = session;
         this.repository = repository;
         this.imageStorage = imageStorage;
@@ -140,9 +140,9 @@ public class PresenterCreateExercise extends BaseActivityPresenter<MvpViewCreate
                 repository.saveOwnExercise(toSave);
                 getMvpView().showToast(R.string.create_exercise_saved);
                 if (mEditMode) {
-                    analytics.exerciseModified();
+                    analytics.log("exercise_modified");
                 } else {
-                    analytics.exerciseCreated();
+                    analytics.log("exercise_created");
                 }
                 // Upload image.
                 if (mPickedImageUri != null) {

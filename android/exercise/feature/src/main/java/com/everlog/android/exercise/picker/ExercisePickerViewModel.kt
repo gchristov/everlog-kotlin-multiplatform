@@ -1,5 +1,7 @@
 package com.everlog.android.exercise.picker
 
+import com.everlog.android.exercise.ExerciseScreenNames
+import com.everlog.android.common.analytics.Analytics
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
@@ -67,7 +69,9 @@ internal class ExercisePickerViewModel(
     // As it changes while the picker is open, e.g. an exercise of the user's just created
     private val loadLibrary: LoadExerciseLibraryUseCase,
     private val recentSearches: ExercisePickerRecentSearches,
-    private val analytics: ExercisePickerAnalytics,
+    // Filters and sections go by the names BigQuery has: muscle, equipment, created_by…; most_used, recently_done,
+    // movement, yours. The screen view says the mode.
+    private val analytics: Analytics,
     // Created by's only value, named for the screen
     private val me: FilterValue,
     private val maxPicks: Int,
@@ -97,7 +101,9 @@ internal class ExercisePickerViewModel(
     }
 
     // Before any of the screen's events, so they're credited to it
-    fun onResume() = analytics.screenViewed(state.value.mode)
+    fun onResume() = analytics.screenViewed(
+        if (state.value.mode == PickerMode.Pick) ExerciseScreenNames.PICKER_V2 else ExerciseScreenNames.EXERCISES_V2,
+    )
 
     fun onRetry() = load()
 
@@ -120,16 +126,16 @@ internal class ExercisePickerViewModel(
         val current = state.value
         val token = current.tokens.find { it.key == key }
         if (token != null && value in token.values) {
-            analytics.filterRemoved(key.analyticsName)
+            logFilterRemoved(key)
         } else {
-            analytics.filterAdded(key.analyticsName, value, (current.menu as? PickerMenu.Values)?.source ?: "menu")
+            logFilterAdded(key, value, (current.menu as? PickerMenu.Values)?.source ?: "menu")
         }
         update { copy(tokens = tokens.toggle(key, value)) }
     }
 
     // A suggestion while typing: the word being typed becomes the filter
     fun onPickSuggestion(key: FilterKey, value: String) {
-        analytics.filterAdded(key.analyticsName, value, "typed")
+        logFilterAdded(key, value, "typed")
         update {
             val words = text.trim().split(Regex("\\s+"))
             copy(tokens = tokens.add(key, value), text = words.dropLast(1).joinToString(" "))
@@ -138,22 +144,22 @@ internal class ExercisePickerViewModel(
 
     fun onToggleOperator(key: FilterKey) {
         val token = state.value.tokens.find { it.key == key } ?: return
-        analytics.filterOperatorChanged(key.analyticsName, !token.not)
+        analytics.log("exercise_picker_filter_operator_changed", "filter" to key.analyticsName, "not" to !token.not)
         update { copy(tokens = tokens.map { if (it.key == key) it.copy(not = !it.not) else it }) }
     }
 
     fun onRemoveToken(key: FilterKey) {
-        analytics.filterRemoved(key.analyticsName)
+        logFilterRemoved(key)
         update { copy(tokens = tokens.filter { it.key != key }) }
     }
 
     fun onClearAll() {
-        state.value.tokens.forEach { analytics.filterRemoved(it.key.analyticsName) }
+        state.value.tokens.forEach { logFilterRemoved(it.key) }
         update { copy(tokens = emptyList(), text = "") }
     }
 
     fun onRecent(search: List<FilterToken>) {
-        search.forEach { token -> token.values.forEach { analytics.filterAdded(token.key.analyticsName, it, "recent") } }
+        search.forEach { token -> token.values.forEach { logFilterAdded(token.key, it, "recent") } }
         update { copy(tokens = search, text = "", menu = PickerMenu.Closed) }
     }
 
@@ -163,18 +169,18 @@ internal class ExercisePickerViewModel(
     fun onExerciseTapped(uuid: String, section: String, position: Int) {
         val current = state.value
         when {
-            current.mode == PickerMode.Browse -> analytics.exercisePicked(section, position)
+            current.mode == PickerMode.Browse -> logPicked(section, position)
             uuid in current.picked -> update { copy(picked = picked - uuid) }
             current.picked.size >= maxPicks -> setState { copy(message = PickerMessage.TooMany(maxPicks)) }
             else -> {
-                analytics.exercisePicked(section, position)
+                logPicked(section, position)
                 update { copy(picked = picked + uuid) }
             }
         }
     }
 
     // source: menu (Create in the app bar's ⋮) or search (Create "…" when nothing matches)
-    fun onCreateTapped(source: String) = analytics.createTapped(source)
+    fun onCreateTapped(source: String) = analytics.log("exercise_picker_create_tapped", "source" to source)
 
     fun onAdd(setType: SetType) {
         val current = state.value
@@ -184,7 +190,13 @@ internal class ExercisePickerViewModel(
         }
         val exercises = current.picked.mapNotNull { uuid -> index.exercises.find { it.uuid == uuid } }
         if (exercises.isEmpty()) return
-        analytics.added(exercises.size, setType.name.lowercase(), current.tokens.size, current.text.isNotBlank())
+        analytics.log(
+            "exercise_picker_added",
+            "count" to exercises.size,
+            "set_type" to setType.name.lowercase(),
+            "filters" to current.tokens.size,
+            "had_text" to current.text.isNotBlank(),
+        )
         update { copy(result = PickerResult(exercises = exercises, setType = setType), recent = remember(current.tokens, recent)) }
     }
 
@@ -275,18 +287,35 @@ internal class ExercisePickerViewModel(
         }
     }
 
+    // source: chip, menu, token, typed or recent
+    private fun logFilterAdded(key: FilterKey, value: String, source: String) =
+        analytics.log("exercise_picker_filter_added", "filter" to key.analyticsName, "value" to value, "source" to source)
+
+    private fun logFilterRemoved(key: FilterKey) =
+        analytics.log("exercise_picker_filter_removed", "filter" to key.analyticsName)
+
+    private fun logPicked(section: String, position: Int) =
+        analytics.log("exercise_picker_exercise_picked", "section" to section, "position" to position)
+
     // Once per search that settles, not per letter
     private fun logSearch(state: ExercisePickerState, content: PickerContent) {
         val text = state.text.trim()
         val words = searchWords(text)
         if (words.isNotEmpty() && text != lastSearchLogged) {
             lastSearchLogged = text
-            analytics.searched(words.size, content.resultCount)
+            // How many words, never the text
+            analytics.log("exercise_picker_searched", "words" to words.size, "results" to content.resultCount)
         }
         val searched = state.tokens to text
         if (content.resultCount == 0 && (state.tokens.isNotEmpty() || text.isNotEmpty()) && searched != lastNoResultsLogged) {
             lastNoResultsLogged = searched
-            analytics.noResults(text.ifEmpty { null }, state.tokens.size)
+            analytics.log(
+                "exercise_picker_no_results",
+                // What people look for that the library lacks feeds the next import list. Firebase takes up to
+                // 100 characters.
+                "text" to text.ifEmpty { null }?.take(100),
+                "filters" to state.tokens.size,
+            )
         }
     }
 

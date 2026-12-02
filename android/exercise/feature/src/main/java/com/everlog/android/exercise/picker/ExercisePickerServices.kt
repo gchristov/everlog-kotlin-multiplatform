@@ -5,35 +5,6 @@ import com.everlog.android.exercise.data.model.picker.StoredFilterToken
 import com.google.gson.Gson
 import timber.log.Timber
 
-/**
- * The picker's analytics events, so the view-model can be tested without Firebase. Filters and
- * sections are named for BigQuery: muscle, equipment, created_by…; most_used, recently_done,
- * movement, yours. The screen view (screen_exercises_v2 or screen_exercise_picker_v2) says the mode.
- */
-interface ExercisePickerAnalytics {
-    fun screenViewed(mode: PickerMode)
-
-    // source: chip, menu, token, typed or recent
-    fun filterAdded(filter: String, value: String, source: String)
-
-    fun filterRemoved(filter: String)
-
-    fun filterOperatorChanged(filter: String, not: Boolean)
-
-    // Once typing settles, never the text
-    fun searched(words: Int, results: Int)
-
-    // The search text, to find what the library lacks
-    fun noResults(text: String?, filters: Int)
-
-    fun exercisePicked(section: String, position: Int)
-
-    // source: menu (the app bar's ⋮) or search
-    fun createTapped(source: String)
-
-    fun added(count: Int, setType: String, filters: Int, hadText: Boolean)
-}
-
 // The picker's recent searches, kept on the device
 internal interface ExercisePickerRecentSearches {
     fun load(): List<List<FilterToken>>
