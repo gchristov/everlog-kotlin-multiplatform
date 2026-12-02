@@ -4,8 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.workout.data.getCompletedSetsCount
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.completedSets
 import kotlinx.coroutines.CoroutineDispatcher
 
 /**
@@ -57,13 +56,13 @@ class HomeViewModel(
         val workout = services.ongoingWorkout()
         return when (reopen.onHomeShown(workout != null)) {
             OngoingWorkoutAction.Reopen -> {
-                analytics.workoutResumedOnLaunch(workout!!.getCompletedSetsCount())
-                HomeResume.Reopen(workout)
+                analytics.workoutResumedOnLaunch(workout!!.completedSets())
+                HomeResume.Reopen
             }
             OngoingWorkoutAction.Prompt -> {
                 // Still open from before the app went to the back
                 if (state.value.prompt == null) {
-                    analytics.ongoingWorkoutPromptShown(workout!!.getCompletedSetsCount())
+                    analytics.ongoingWorkoutPromptShown(workout!!.completedSets())
                     setState { copy(prompt = HomePrompt.OngoingWorkout(workout)) }
                 }
                 HomeResume.Nothing
@@ -77,12 +76,12 @@ class HomeViewModel(
         services.onPaused()
     }
 
-    // The workout to open again
-    fun onResumeWorkout(): WorkoutDto? {
-        val prompt = state.value.prompt as? HomePrompt.OngoingWorkout ?: return null
+    // Whether there's a workout to open again
+    fun onResumeWorkout(): Boolean {
+        if (state.value.prompt !is HomePrompt.OngoingWorkout) return false
         analytics.ongoingWorkoutPromptCancelled()
         setState { copy(prompt = null) }
-        return prompt.workout
+        return true
     }
 
     fun onDiscardWorkout() {

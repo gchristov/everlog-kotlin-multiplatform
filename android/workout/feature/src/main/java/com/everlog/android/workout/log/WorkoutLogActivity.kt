@@ -26,7 +26,6 @@ import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.workout.R
 import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.WorkoutGraph
-import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.navigation.WorkoutDetails
 import com.everlog.android.workout.data.prefill.RealWorkoutSetPrefill
@@ -67,7 +66,9 @@ class WorkoutLogActivity : SignedInComposeActivity() {
     // The workout it was started or resumed with, or the ongoing one it saved, e.g. from the notification
     @Suppress("DEPRECATION")
     private fun launchedWorkout(): WorkoutDto? =
-        intent.getSerializableExtra(WorkoutExtras.WORKOUT) as? WorkoutDto ?: graph.ongoingWorkoutRepository.ongoing()
+        (intent.getSerializableExtra(WorkoutExtras.WORKOUT) as? WorkoutDto ?: graph.ongoingWorkoutRepository.ongoing())
+            // Every workout gets a uuid as it starts; one without can't be saved or resumed
+            ?.takeIf { it.uuid != null }
 
     override fun canOpen(): Boolean = super.canOpen() && launchedWorkout() != null
 
@@ -133,7 +134,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
 
     private fun exit(exit: WorkoutLogExit) {
         if (exit is WorkoutLogExit.Finished) {
-            navigator.open(this, WorkoutDetails(exit.workout.toDto(), justFinished = true, fromPlan = intent.getBooleanExtra(WorkoutExtras.FROM_PLAN, false)))
+            navigator.open(this, WorkoutDetails(exit.workout, justFinished = true, fromPlan = intent.getBooleanExtra(WorkoutExtras.FROM_PLAN, false)))
         }
         finish()
     }

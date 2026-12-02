@@ -46,6 +46,7 @@ class HomeFeatureTest : FeatureTest() {
     private lateinit var viewModel: HomeViewModel
 
     private val leftGoing: WorkoutDto = workout(1_000L, ExerciseDto(uuid = "bench", name = "Bench press") to listOf(SetDto(reps = 8, completedDate = 1_000L)))
+        .apply { uuid = "ongoing" }
 
     // Main journeys
 
@@ -156,7 +157,7 @@ class HomeFeatureTest : FeatureTest() {
         waitUntil(WaitMillis) { shows("You have an ongoing workout with 1 completed set. Discarding deletes it.") }
         compose.onNodeWithTag(HomeTags.Resume).performClick()
 
-        waitUntil(WaitMillis) { opened == listOf("resume ${leftGoing.uuid}") }
+        waitUntil(WaitMillis) { opened == listOf("resume") }
         assertThat(services.ongoing).isNotNull()
     }
 
@@ -203,7 +204,7 @@ class HomeFeatureTest : FeatureTest() {
                     startEmpty = { opened += "empty workout" },
                     newTemplate = { opened += "new template" },
                     newPlan = { opened += "new plan" },
-                    resume = { opened += "resume ${it.uuid}" },
+                    resume = { opened += "resume" },
                 ),
                 onRestartForUpdate = { restarts++ },
                 tab = { tab, _, links -> StandIn(tab, links) },

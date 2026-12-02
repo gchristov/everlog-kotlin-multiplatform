@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import com.everlog.android.home.HomeAnalytics
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.model.WorkoutDto
 
 internal class FakeHomeServices : HomeServices {
@@ -13,7 +14,8 @@ internal class FakeHomeServices : HomeServices {
     var paused = 0
     var discarded = 0
 
-    override fun ongoingWorkout() = ongoing
+    // Read as the app reads the saved workout
+    override fun ongoingWorkout() = ongoing?.takeIf { it.uuid != null }?.toWorkout()
 
     override fun discardOngoingWorkout() {
         discarded++

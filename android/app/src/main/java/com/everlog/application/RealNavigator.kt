@@ -60,12 +60,14 @@ import com.everlog.android.template.data.navigation.TemplateDestination
 import com.everlog.android.template.data.navigation.TemplateDetails
 import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.navigation.TemplatePicker
+import com.everlog.android.template.data.toDto
 import com.everlog.android.template.details.RoutineDetailsActivity
 import com.everlog.android.template.editor.TemplateEditorActivity
 import com.everlog.android.template.perform.PerformRoutineActivity
 import com.everlog.android.template.picker.RoutinePickerActivity
 import com.everlog.android.template.settype.SetTypePickerActivity
 import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.navigation.RatePrompt
 import com.everlog.android.workout.data.navigation.ResumeWorkout
@@ -180,28 +182,29 @@ class RealNavigator(
     }
 
     private fun templateIntent(context: Context, destination: TemplateDestination): Intent = when (destination) {
-        is TemplateDetails -> RoutineDetailsActivity.launchIntent(context, destination.routine, destination.viewOnly)
+        is TemplateDetails -> RoutineDetailsActivity.launchIntent(context, destination.routine.toDto(), destination.viewOnly)
         TemplatePicker -> Intent(context, RoutinePickerActivity::class.java)
         is TemplateEditor -> TemplateEditorActivity.launchIntent(context, destination.routine?.uuid, destination.showDetailsOnSuccess)
     }
 
     private fun openWorkout(context: Context, destination: WorkoutDestination) {
         when (destination) {
-            is StartWorkout -> startWorkout(context, destination.routine, fromRoutine = true, fromPlan = destination.fromPlan)
-            is ResumeWorkout -> openWorkout(context, destination.workout, fromPlan = null)
+            is StartWorkout -> startWorkout(context, destination.routine.toDto(), fromRoutine = true, fromPlan = destination.fromPlan)
+            // The workout screen opens on the ongoing workout it saved
+            ResumeWorkout -> openWorkout(context, workout = null, fromPlan = null)
             is StartWorkoutConfirmation -> context.startActivity(
                 Intent(context, PerformRoutineActivity::class.java)
-                    .putExtra(AppConstants.EXTRA_ROUTINE, destination.routine)
+                    .putExtra(AppConstants.EXTRA_ROUTINE, destination.routine.toDto())
                     .putExtra(WorkoutExtras.FROM_PLAN, destination.fromPlan),
             )
             is WorkoutDetails -> context.startActivity(
                 Intent(context, WorkoutDetailsActivity::class.java)
-                    .putExtra(WorkoutExtras.WORKOUT, destination.workout)
+                    .putExtra(WorkoutExtras.WORKOUT, destination.workout.toDto())
                     .putExtra(WorkoutExtras.JUST_FINISHED, destination.justFinished)
                     .putExtra(WorkoutExtras.FROM_PLAN, destination.fromPlan),
             )
-            is ShareWorkout -> shareWorkout(context as Activity, destination.workout, userSettings.weightUnit())
-            is RatePrompt -> requestRatePrompt(context, RatePromptTrigger.WorkoutCompleted(destination.workout), destination.delayMillis)
+            is ShareWorkout -> shareWorkout(context as Activity, destination.workout.toDto(), userSettings.weightUnit())
+            is RatePrompt -> requestRatePrompt(context, RatePromptTrigger.WorkoutCompleted(destination.workout.toDto()), destination.delayMillis)
         }
     }
 
@@ -227,10 +230,10 @@ class RealNavigator(
     }
 
     // A resumed workout already knows whether it came from a plan, so it's opened without
-    private fun openWorkout(context: Context, workout: WorkoutDto, fromPlan: Boolean?) {
+    private fun openWorkout(context: Context, workout: WorkoutDto?, fromPlan: Boolean?) {
         val intent = Intent(context, WorkoutLogActivity::class.java)
             .setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            .putExtra(WorkoutExtras.WORKOUT, workout)
+        workout?.let { intent.putExtra(WorkoutExtras.WORKOUT, it) }
         fromPlan?.let { intent.putExtra(WorkoutExtras.FROM_PLAN, it) }
         context.startActivity(intent)
     }

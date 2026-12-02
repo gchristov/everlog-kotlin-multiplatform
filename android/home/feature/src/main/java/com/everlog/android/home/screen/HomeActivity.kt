@@ -64,7 +64,7 @@ class HomeActivity : SignedInComposeActivity() {
                 startEmpty = { navigate(StartEmptyWorkout) },
                 newTemplate = { navigate(TemplateEditor()) },
                 newPlan = { navigate(NewPlan) },
-                resume = { navigate(ResumeWorkout(it)) },
+                resume = { navigate(ResumeWorkout) },
             ),
             onRestartForUpdate = { appUpdates?.restart() },
         )
@@ -75,7 +75,7 @@ class HomeActivity : SignedInComposeActivity() {
         if (!isOpened) return
         CommonMvp.dependencies.screenViewed(HomeScreenNames.HOME)
         when (val resume = viewModel.onResumed()) {
-            is HomeResume.Reopen -> navigate(ResumeWorkout(resume.workout))
+            HomeResume.Reopen -> navigate(ResumeWorkout)
             HomeResume.CheckForUpdate -> appUpdates?.check()
             HomeResume.Nothing -> Unit
         }

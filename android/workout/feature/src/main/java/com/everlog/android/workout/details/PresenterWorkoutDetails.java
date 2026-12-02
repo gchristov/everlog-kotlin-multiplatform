@@ -1,5 +1,6 @@
 package com.everlog.android.workout.details;
 
+import com.everlog.android.workout.data.domain.WorkoutMapperKt;
 import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.android.exercise.data.navigation.ExerciseDetails;
@@ -122,7 +123,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                         Utils.runWithDelay(() -> {
                             handleCheckWeeklyGoalComplete();
                         }, 500);
-                        navigator.open(getMvpView().getActivity(), new RatePrompt(toEdit, RATE_PROMPT_DELAY_MILLIS));
+                        navigator.open(getMvpView().getActivity(), new RatePrompt(WorkoutMapperKt.toWorkout(toEdit), RATE_PROMPT_DELAY_MILLIS));
                     }
                 }
                 mLoadedItemOnce = true;
@@ -141,7 +142,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                 .compose(applyUISchedulers())
                 .subscribe(action -> {
                     analytics.shared();
-                    navigator.open(getMvpView().getActivity(), new ShareWorkout(toEdit));
+                    navigator.open(getMvpView().getActivity(), new ShareWorkout(WorkoutMapperKt.toWorkout(toEdit)));
                 }, throwable -> handleError(throwable)));
     }
 

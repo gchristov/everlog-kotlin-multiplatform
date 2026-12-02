@@ -5,6 +5,7 @@ import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.workout
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -22,7 +23,7 @@ class HomeViewModelTest {
 
     private val bench = ExerciseDto(uuid = "bench")
     private fun doneSet() = SetDto(reps = 8, weight = 60f, completedDate = 1_000L)
-    private val twoSetsDone = workout(1_000L, bench to listOf(doneSet(), doneSet(), SetDto()))
+    private val twoSetsDone = workout(1_000L, bench to listOf(doneSet(), doneSet(), SetDto())).apply { uuid = "ongoing" }
 
     // Tabs
 
@@ -124,7 +125,7 @@ class HomeViewModelTest {
         services.ongoing = twoSetsDone
         val viewModel = viewModel()
 
-        assertThat(viewModel.onResumed()).isEqualTo(HomeResume.Reopen(twoSetsDone))
+        assertThat(viewModel.onResumed()).isEqualTo(HomeResume.Reopen)
         assertThat(analytics.resumedOnLaunch).containsExactly(2)
     }
 
@@ -137,7 +138,7 @@ class HomeViewModelTest {
         assertThat(viewModel.onResumed()).isEqualTo(HomeResume.Nothing)
         viewModel.onResumed()
 
-        assertThat(viewModel.state.value.prompt).isEqualTo(HomePrompt.OngoingWorkout(twoSetsDone))
+        assertThat(viewModel.state.value.prompt).isEqualTo(HomePrompt.OngoingWorkout(twoSetsDone.toWorkout()))
         assertThat(analytics.promptsShown).containsExactly(2)
     }
 
@@ -148,7 +149,7 @@ class HomeViewModelTest {
         viewModel.onResumed()
         viewModel.onResumed()
 
-        assertThat(viewModel.onResumeWorkout()).isEqualTo(twoSetsDone)
+        assertThat(viewModel.onResumeWorkout()).isTrue()
         assertThat(viewModel.state.value.prompt).isNull()
         assertThat(analytics.promptsCancelled).isEqualTo(1)
     }

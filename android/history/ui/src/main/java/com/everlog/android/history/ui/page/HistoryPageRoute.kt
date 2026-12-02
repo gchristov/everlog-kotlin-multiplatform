@@ -19,6 +19,7 @@ import com.everlog.android.common.mvp.MvpBroadcasts
 import com.everlog.android.history.ui.HistoryGraph
 import com.everlog.android.history.ui.HistoryScreenNames
 import com.everlog.android.history.ui.R
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.navigation.WorkoutDetails
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
@@ -59,7 +60,7 @@ fun HistoryPageRoute(shown: Boolean, tabShown: Boolean, bottomPadding: Dp) {
     LocalBroadcastEffect(MvpBroadcasts.PREFERENCES_CHANGED) { viewModel.refresh() }
     HistoryPageScreen(
         viewModel = viewModel,
-        onWorkout = { workout -> graph.navigator.open(context, WorkoutDetails(workout, justFinished = false, fromPlan = false)) },
+        onWorkout = { workout -> graph.navigator.open(context, WorkoutDetails(workout.toWorkout(), justFinished = false, fromPlan = false)) },
         bottomPadding = bottomPadding,
     )
 }
