@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.exercise.data.domain.Exercise
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,7 +46,6 @@ import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.formatClock
-import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.R
 import com.everlog.android.workoutbuilder.data.SetMode
@@ -65,7 +65,7 @@ private val NoWeights = WeightUnit.KILOGRAM
 internal fun TemplateEditorScreen(
     viewModel: TemplateEditorViewModel,
     onAddExercise: () -> Unit,
-    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
+    onOpenExercise: (Exercise, ExerciseTab) -> Unit,
     onExit: (TemplateEditorExit) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()

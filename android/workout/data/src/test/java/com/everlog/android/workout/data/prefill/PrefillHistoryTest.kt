@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.testfixtures.read
 import arrow.core.Either
@@ -89,7 +90,7 @@ class PrefillHistoryTest {
         val error = IOException("offline")
         done(now - 7 * day, bench)
 
-        val result = prefillHistory(listOf(squat), now) { _, until ->
+        val result = prefillHistory(listOf(squat.toExercise()), now) { _, until ->
             if (until == null) Either.Right(history.toList()) else Either.Left(error)
         }
 
@@ -126,8 +127,8 @@ class PrefillHistoryTest {
             }
             val asked = exercises.shuffled(random).take(random.nextInt(1, 4))
 
-            val fromScan = prefillSources(asked, scan(*asked.toTypedArray()), now, WeightUnit.KILOGRAM)
-            val fromAll = prefillSources(asked, history, now, WeightUnit.KILOGRAM)
+            val fromScan = prefillSources(asked.map { it.toExercise() }, scan(*asked.toTypedArray()), now, WeightUnit.KILOGRAM)
+            val fromAll = prefillSources(asked.map { it.toExercise() }, history, now, WeightUnit.KILOGRAM)
 
             asked.forEach { exercise ->
                 val scanned = fromScan.getValue(exercise.uuid!!)
@@ -140,7 +141,7 @@ class PrefillHistoryTest {
 
     private suspend fun scan(vararg exercises: ExerciseDto): List<Workout> {
         reads.clear()
-        return prefillHistory(exercises.toList(), now) { from, until ->
+        return prefillHistory(exercises.map { it.toExercise() }, now) { from, until ->
             reads += from to until
             Either.Right(history.filter { it.createdDate >= from && (until == null || it.createdDate < until) })
         }.getOrNull()!!

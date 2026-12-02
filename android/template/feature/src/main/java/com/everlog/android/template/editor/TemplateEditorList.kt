@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.exercise.data.domain.Exercise
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,7 +29,6 @@ import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.formatClock
-import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.R
 
@@ -42,7 +42,7 @@ internal fun TemplateEditorList(
     state: TemplateEditorState,
     viewModel: TemplateEditorViewModel,
     contentPadding: PaddingValues,
-    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
+    onOpenExercise: (Exercise, ExerciseTab) -> Unit,
 ) {
     val scroll = rememberScrollState()
     val bottom = contentPadding.calculateBottomPadding()

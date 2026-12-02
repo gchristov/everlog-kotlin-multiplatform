@@ -1,5 +1,7 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.exercise.data.domain.toExercise
+import com.everlog.android.exercise.data.domain.Exercise
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -91,7 +93,7 @@ import kotlin.math.roundToInt
 internal fun WorkoutLogScreen(
     viewModel: WorkoutLogViewModel,
     onAddExercise: () -> Unit,
-    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
+    onOpenExercise: (Exercise, ExerciseTab) -> Unit,
     onOpenSetSuggestions: () -> Unit,
     onExit: (WorkoutLogExit) -> Unit,
     // Null when there's no feedback form, which leaves it out of the options
@@ -129,7 +131,7 @@ internal fun WorkoutLogScreen(
             override fun onStartTimer(ref: SetRef) = viewModel.onStartSetTimer(ref)
             override fun onAddSet(blockId: Long) = viewModel.onAddSet(blockId)
             override fun onDeleteSet(ref: SetRef) = viewModel.onDeleteSet(ref)
-            override fun onOpenExercise(exercise: ExerciseDto, tab: ExerciseTab) = onOpenExercise(exercise, tab)
+            override fun onOpenExercise(exercise: Exercise, tab: ExerciseTab) = onOpenExercise(exercise, tab)
             override fun onDeleteExercise(blockId: Long) = viewModel.onDeleteExercise(blockId)
         }
     }
@@ -335,7 +337,7 @@ private fun EmptyTable(contentPadding: PaddingValues, unit: WeightUnit) {
                 uuid = null,
                 type = null,
                 restSeconds = 0,
-                exercises = listOf(WorkoutExercise(null, ExerciseDto(name = name))),
+                exercises = listOf(WorkoutExercise(null, ExerciseDto(name = name).toExercise())),
                 rounds = listOf(
                     WorkoutRound(-2, listOf(set.copy(completedDate = 1))),
                     WorkoutRound(-3, listOf(set)),

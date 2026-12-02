@@ -1,6 +1,6 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup
 import com.everlog.android.workoutbuilder.data.domain.toDto
 import com.everlog.android.workoutbuilder.data.model.SetType
@@ -182,6 +182,6 @@ fun List<WorkoutBlock>.withRestSeconds(seconds: Int): List<WorkoutBlock> = map {
  * The exercises as they are now, e.g. renamed since the workout started, by uuid. Exercises not in [current] stay as
  * they are, and equal blocks come back when nothing differs.
  */
-fun List<WorkoutBlock>.withExercises(current: Map<String, ExerciseDto>): List<WorkoutBlock> = map { block ->
+fun List<WorkoutBlock>.withExercises(current: Map<String, Exercise>): List<WorkoutBlock> = map { block ->
     block.copy(exercises = block.exercises.map { item -> current[item.exercise?.uuid]?.let { item.copy(exercise = it) } ?: item })
 }

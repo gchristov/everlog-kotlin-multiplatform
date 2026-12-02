@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.testfixtures.read
 import arrow.core.Either
@@ -37,7 +38,7 @@ class RealLoadPrefillSourcesUseCaseTest {
         val longAgo = workout(at(2026, 3, 14), bench to listOf(loggedSet(8, 60f))).apply { createdDate = completedDate; uuid = "long-ago" }
         repository.history += longAgo
 
-        val sources = useCase(listOf(bench)).getOrNull()!!
+        val sources = useCase(listOf(bench.toExercise())).getOrNull()!!
 
         assertThat(sources.getValue("bench").lastSession?.workoutUuid).isEqualTo("long-ago")
         assertThat(repository.reads).hasSize(2)
@@ -47,7 +48,7 @@ class RealLoadPrefillSourcesUseCaseTest {
     fun `an exercise done lately reads only the last months`() = runBlocking<Unit> {
         repository.history += workout(at(2026, 9, 29), bench to listOf(loggedSet(8, 60f))).apply { createdDate = completedDate }
 
-        useCase(listOf(bench))
+        useCase(listOf(bench.toExercise()))
 
         assertThat(repository.reads).hasSize(1)
     }
@@ -57,7 +58,7 @@ class RealLoadPrefillSourcesUseCaseTest {
         val synced = CompletableDeferred<Unit>()
         repository.beforeRead = { synced.await() }
         repository.history += workout(at(2026, 9, 29), bench to listOf(loggedSet(8, 60f))).apply { createdDate = completedDate }
-        val loading = async { useCase(listOf(bench)) }
+        val loading = async { useCase(listOf(bench.toExercise())) }
         yield()
         assertThat(loading.isCompleted).isFalse()
 
@@ -71,7 +72,7 @@ class RealLoadPrefillSourcesUseCaseTest {
         val error = IOException("offline")
         repository.failure = error
 
-        assertThat(useCase(listOf(bench)).leftOrNull()).isSameInstanceAs(error)
+        assertThat(useCase(listOf(bench.toExercise())).leftOrNull()).isSameInstanceAs(error)
     }
 
     private class FakeWorkoutRepository : WorkoutRepository {

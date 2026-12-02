@@ -22,7 +22,6 @@ import com.everlog.android.common.navigation.FeedbackSource
 import com.everlog.android.common.navigation.SetSuggestions
 import com.everlog.android.common.navigation.launcher
 import com.everlog.android.common.navigation.openForResult
-import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.workout.R
 import com.everlog.android.workout.WorkoutExtras
@@ -121,7 +120,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
     override fun Content() = WorkoutLogScreen(
         viewModel = viewModel,
         onAddExercise = { navigator.openForResult(this, ExercisePicker) },
-        onOpenExercise = { exercise, tab -> navigator.open(this, ExerciseDetails(exercise.toExercise(), tab)) },
+        onOpenExercise = { exercise, tab -> navigator.open(this, ExerciseDetails(exercise, tab)) },
         onOpenSetSuggestions = { navigator.open(this, SetSuggestions) },
         onSendFeedback = sendFeedback,
         onExit = ::exit,

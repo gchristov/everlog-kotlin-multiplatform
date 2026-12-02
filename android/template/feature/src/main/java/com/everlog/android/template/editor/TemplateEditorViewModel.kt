@@ -1,10 +1,10 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
-import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.template.data.session.LoadTemplateUseCase
 import com.everlog.android.template.data.session.SaveTemplateUseCase
 import com.everlog.android.template.data.session.TemplateDraft
@@ -89,7 +89,7 @@ internal class TemplateEditorViewModel(
     private fun followOwnExercises() {
         launchCoroutine {
             ownExerciseUpdates().collect { own ->
-                val current = own.associate { it.uuid to it.toELExercise() }
+                val current = own.associate { it.uuid to it.toExercise() }
                 setState { copy(blocks = blocks.withExercises(current)) }
             }
         }

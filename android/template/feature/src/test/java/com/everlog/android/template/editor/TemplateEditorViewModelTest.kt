@@ -299,10 +299,10 @@ class TemplateEditorViewModelTest {
         viewModel.onDeleteSet(viewModel.ref(0, 0))
         viewModel.onDeleteSet(viewModel.ref(0, 0))
 
-        assertThat(viewModel.blocks.map { it.exercises.single().exercise }).containsExactly(plank)
+        assertThat(viewModel.blocks.map { it.exercises.single().exercise?.uuid }).containsExactly("plank")
         assertThat(viewModel.state.value.deletionRemovedExercise()).isTrue()
         viewModel.onUndoDelete()
-        assertThat(viewModel.blocks.map { it.exercises.single().exercise }).containsExactly(bench, plank).inOrder()
+        assertThat(viewModel.blocks.map { it.exercises.single().exercise?.uuid }).containsExactly("bench", "plank").inOrder()
     }
 
     @Test
@@ -314,7 +314,7 @@ class TemplateEditorViewModelTest {
 
         val superset = viewModel.blocks.single()
         assertThat(superset.setType).isEqualTo(SetType.SUPER)
-        assertThat(superset.exercises.map { it.exercise }).containsExactly(bench, plank).inOrder()
+        assertThat(superset.exercises.map { it.exercise?.uuid }).containsExactly("bench", "plank").inOrder()
         assertThat(superset.rounds.map { round -> round.sets.map { it.reps to it.timeSeconds } }).containsExactly(
             listOf(10 to null, null to 30), listOf(8 to null, null to 30), listOf(8 to null, null to 30),
         ).inOrder()
@@ -336,7 +336,7 @@ class TemplateEditorViewModelTest {
         viewModel.onJoinWithNext(viewModel.blocks[0].id)
         val circuit = viewModel.blocks.single()
         assertThat(circuit.setType).isEqualTo(SetType.CIRCUIT)
-        assertThat(circuit.exercises.map { it.exercise }).containsExactly(bench, plank, squat).inOrder()
+        assertThat(circuit.exercises.map { it.exercise?.uuid }).containsExactly("bench", "plank", "squat").inOrder()
     }
 
     @Test
@@ -347,7 +347,7 @@ class TemplateEditorViewModelTest {
         viewModel.onSplitGroup(viewModel.blocks.single().id)
 
         assertThat(viewModel.blocks.map { it.setType }).containsExactly(SetType.SINGLE, SetType.SINGLE)
-        assertThat(viewModel.blocks.map { it.exercises.single().exercise }).containsExactly(bench, plank).inOrder()
+        assertThat(viewModel.blocks.map { it.exercises.single().exercise?.uuid }).containsExactly("bench", "plank").inOrder()
         assertThat(viewModel.blocks[0].rounds.map { it.sets.single().reps }).containsExactly(10, 8, 8).inOrder()
         assertThat(analytics.events).contains("setType:SINGLE")
         // A single has nothing to split
@@ -365,7 +365,7 @@ class TemplateEditorViewModelTest {
             viewModel.onDeleteSet(SetRef(superset.id, superset.rounds.first { !it.sets[1].removed }.id, 1))
         }
 
-        assertThat(viewModel.blocks.single().exercises.map { it.exercise }).containsExactly(bench)
+        assertThat(viewModel.blocks.single().exercises.map { it.exercise?.uuid }).containsExactly("bench")
         assertThat(viewModel.state.value.deletionRemovedExercise()).isTrue()
     }
 
@@ -378,7 +378,7 @@ class TemplateEditorViewModelTest {
         assertThat(viewModel.state.value.focus).isNull()
         viewModel.onMoveExercise(0, 1)
 
-        assertThat(viewModel.blocks.map { it.exercises.single().exercise }).containsExactly(plank, bench).inOrder()
+        assertThat(viewModel.blocks.map { it.exercises.single().exercise?.uuid }).containsExactly("plank", "bench").inOrder()
         assertThat(viewModel.state.value.hasChanges()).isTrue()
         viewModel.onMoveExercise(1, 0)
         assertThat(viewModel.state.value.hasChanges()).isFalse()

@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.exercise.data.domain.Exercise
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,7 +46,6 @@ import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.setTypeTitle
-import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.R
 import com.everlog.android.workoutbuilder.data.SetMode
@@ -91,7 +91,7 @@ internal fun TemplateExercise(
     lifted: Boolean,
     grip: Modifier,
     keepClear: Float,
-    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
+    onOpenExercise: (Exercise, ExerciseTab) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         ExerciseHeader(block, grip, collapsed, lifted, onOpenExercise)
@@ -136,7 +136,7 @@ private fun ExerciseHeader(
     grip: Modifier,
     collapsed: Boolean,
     lifted: Boolean,
-    onOpenExercise: (ExerciseDto, ExerciseTab) -> Unit,
+    onOpenExercise: (Exercise, ExerciseTab) -> Unit,
 ) {
     val context = LocalContext.current
     val group = block.exercises.size > 1

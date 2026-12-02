@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data.prefill
 
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.data.domain.estimated1RM
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
@@ -29,7 +29,7 @@ data class PrefillSource(val lastSession: ExerciseSession?, val orm: Float)
  * What each exercise would be filled in from, by exercise uuid. Looks at the last year of [history] rather than a
  * calendar range, so filling in doesn't reset when a new month starts.
  */
-fun prefillSources(exercises: List<ExerciseDto>, history: List<Workout>, now: Long, weightUnit: WeightUnit): Map<String, PrefillSource> {
+fun prefillSources(exercises: List<Exercise>, history: List<Workout>, now: Long, weightUnit: WeightUnit): Map<String, PrefillSource> {
     // The repository orders by created date, which can differ from when the workout was completed
     val newestFirst = history.sortedByDescending { it.completedDate }
     return exercises.mapNotNull { it.uuid }.associateWith { prefillSource(it, newestFirst, now, weightUnit) }

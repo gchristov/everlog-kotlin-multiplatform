@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.model.WorkoutDto
@@ -83,7 +84,7 @@ class PrefillSourcesTest {
     fun `there's a source for each exercise asked for, with or without history`() {
         val history = listOf(workout(at(2026, 9, 28), bench to listOf(loggedSet(10, 60f))).read())
 
-        val sources = prefillSources(listOf(bench, squat), history, now, WeightUnit.KILOGRAM)
+        val sources = prefillSources(listOf(bench, squat).map { it.toExercise() }, history, now, WeightUnit.KILOGRAM)
 
         assertThat(sources.keys).containsExactly("bench", "squat")
         assertThat(sources.getValue("bench").lastSession).isNotNull()
@@ -135,5 +136,5 @@ class PrefillSourcesTest {
     }
 
     private fun source(exercise: ExerciseDto, vararg history: WorkoutDto): PrefillSource =
-        prefillSources(listOf(exercise), history.map { it.read() }, now, WeightUnit.KILOGRAM).getValue(exercise.uuid!!)
+        prefillSources(listOf(exercise.toExercise()), history.map { it.read() }, now, WeightUnit.KILOGRAM).getValue(exercise.uuid!!)
 }

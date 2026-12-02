@@ -1,5 +1,7 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.exercise.data.domain.toDto
+import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.prefill.PrefillSource
@@ -634,11 +636,11 @@ class WorkoutLogFeatureTest : FeatureTest() {
         // History arrives once this completes, if set
         var held: CompletableDeferred<Unit>? = null
 
-        override suspend fun invoke(exercises: List<ExerciseDto>): Either<Throwable, Map<String, PrefillSource>> {
+        override suspend fun invoke(exercises: List<Exercise>): Either<Throwable, Map<String, PrefillSource>> {
             held?.await()
             val bench = exercises.firstOrNull { it.uuid == "Bench press" } ?: return emptyMap<String, PrefillSource>().right()
             val sets = MutableList(2) { SetDto(reps = 8, weight = UnitUtils.lbToKg(100f)) }
-            val last = ExerciseSession("last", null, 0, RoutineExerciseDto(bench.uuid, bench, sets).toGroupExercise())
+            val last = ExerciseSession("last", null, 0, RoutineExerciseDto(bench.uuid, bench.toDto(), sets).toGroupExercise())
             return mapOf(bench.uuid!! to PrefillSource(last, orm = 0f)).right()
         }
     }

@@ -1,11 +1,11 @@
 package com.everlog.android.workoutbuilder.ui.exercisetable
 
+import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.EmptyValue
 import com.everlog.android.common.kotlin.format.displayWeight
 import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.formatWeight
-import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
@@ -128,7 +128,7 @@ interface ExerciseTableActions {
 
     fun onDeleteSet(ref: SetRef) = Unit
 
-    fun onOpenExercise(exercise: ExerciseDto, tab: ExerciseTab) = Unit
+    fun onOpenExercise(exercise: Exercise, tab: ExerciseTab) = Unit
 
     fun onDeleteExercise(blockId: Long) = Unit
 }

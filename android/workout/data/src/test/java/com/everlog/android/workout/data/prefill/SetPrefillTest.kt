@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.settings.data.MuscleGoal
@@ -43,7 +44,7 @@ class SetPrefillTest {
 
     @Test
     fun `sets stay empty without history`() {
-        val source = prefillSources(listOf(bench), emptyList(), now, WeightUnit.KILOGRAM).getValue("bench")
+        val source = prefillSources(listOf(bench.toExercise()), emptyList(), now, WeightUnit.KILOGRAM).getValue("bench")
 
         assertThat(planned.filledFrom(source, 0, settings)).isEqualTo(planned)
     }
@@ -235,7 +236,7 @@ class SetPrefillTest {
 
     @Test
     fun `an added set can switch from reps to time`() {
-        val source = prefillSources(listOf(plank), listOf(workout(at(2026, 9, 28), plank to listOf(SetDto(reps = 10), SetDto(timeSeconds = 45))).read()), now, WeightUnit.KILOGRAM)
+        val source = prefillSources(listOf(plank.toExercise()), listOf(workout(at(2026, 9, 28), plank to listOf(SetDto(reps = 10), SetDto(timeSeconds = 45))).read()), now, WeightUnit.KILOGRAM)
             .getValue("plank")
 
         val set = WorkoutSet(reps = 10).addedFilledFrom(source, 1, settings)
@@ -267,12 +268,12 @@ class SetPrefillTest {
     private fun benchHistory(vararg sets: SetDto): List<WorkoutDto> = listOf(workout(at(2026, 9, 29), bench to sets.toList()))
 
     private fun benchSource(vararg sets: SetDto): PrefillSource =
-        prefillSources(listOf(bench), benchHistory(*sets).map { it.read() }, now, WeightUnit.KILOGRAM).getValue("bench")
+        prefillSources(listOf(bench.toExercise()), benchHistory(*sets).map { it.read() }, now, WeightUnit.KILOGRAM).getValue("bench")
 
     // The sets filled in from the history of the only exercise in it
     private fun filled(history: List<WorkoutDto>, vararg sets: WorkoutSet): List<WorkoutSet> {
         val exercise = history.first().getExerciseGroups().first().exercises.first().exercise!!
-        val source = prefillSources(listOf(exercise), history.map { it.read() }, now, settings.weightUnit).getValue(exercise.uuid!!)
+        val source = prefillSources(listOf(exercise.toExercise()), history.map { it.read() }, now, settings.weightUnit).getValue(exercise.uuid!!)
         return sets.mapIndexed { index, set -> set.filledFrom(source, index, settings) }
     }
 }
