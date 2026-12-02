@@ -19,7 +19,7 @@ import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.home.R
-import com.everlog.android.workout.data.domain.completedSets
+import com.everlog.android.workout.data.domain.getCompletedSetsCount
 
 // What the start and new menus and the prompt open
 class HomeSheetActions(
@@ -55,7 +55,7 @@ internal fun HomeSheets(state: HomeState, viewModel: HomeViewModel, actions: Hom
     }
     when (val prompt = state.prompt) {
         is HomePrompt.OngoingWorkout -> {
-            val sets = prompt.workout.completedSets()
+            val sets = prompt.workout.getCompletedSetsCount()
             AppConfirmSheet(
                 title = stringResource(R.string.home_ongoing_title),
                 body = if (sets > 0) {

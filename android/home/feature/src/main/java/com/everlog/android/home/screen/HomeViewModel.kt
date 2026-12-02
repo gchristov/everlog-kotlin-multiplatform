@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.workout.data.domain.completedSets
+import com.everlog.android.workout.data.domain.getCompletedSetsCount
 import kotlinx.coroutines.CoroutineDispatcher
 
 /**
@@ -56,13 +56,13 @@ class HomeViewModel(
         val workout = services.ongoingWorkout()
         return when (reopen.onHomeShown(workout != null)) {
             OngoingWorkoutAction.Reopen -> {
-                analytics.workoutResumedOnLaunch(workout!!.completedSets())
+                analytics.workoutResumedOnLaunch(workout!!.getCompletedSetsCount())
                 HomeResume.Reopen
             }
             OngoingWorkoutAction.Prompt -> {
                 // Still open from before the app went to the back
                 if (state.value.prompt == null) {
-                    analytics.ongoingWorkoutPromptShown(workout!!.completedSets())
+                    analytics.ongoingWorkoutPromptShown(workout!!.getCompletedSetsCount())
                     setState { copy(prompt = HomePrompt.OngoingWorkout(workout)) }
                 }
                 HomeResume.Nothing
