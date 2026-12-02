@@ -1,12 +1,11 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.template.data.Routine
-import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.plan.data.PlanNextStep
 import com.everlog.android.plan.data.currentWeek
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.nextStep
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
 
 // The card on top of the Workouts tab
 sealed interface WorkoutsTabCard {
@@ -46,5 +45,5 @@ private fun PlanDto.planNext(): WorkoutsTabCard.PlanNext? {
     val step = nextStep() as? PlanNextStep.Workout ?: return null
     val week = currentWeek() ?: return null
     val day = week.nextDay ?: return null
-    return WorkoutsTabCard.PlanNext(this, step.routine.toRoutine(WorkoutBuilderIds()), week.index + 1, day + 1)
+    return WorkoutsTabCard.PlanNext(this, step.routine.toRoutine(), week.index + 1, day + 1)
 }

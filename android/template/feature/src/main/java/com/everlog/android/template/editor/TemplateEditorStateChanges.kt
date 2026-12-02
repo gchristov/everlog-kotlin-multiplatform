@@ -1,33 +1,34 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.session.TemplateDraft
+import com.everlog.android.template.data.session.toRoutine
 import com.everlog.android.template.data.toDto
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.block
 import com.everlog.android.workoutbuilder.data.refs
 import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.everlog.android.workoutbuilder.ui.exercisetable.countField
 
-internal fun TemplateEditorState.opened(routine: Routine, defaultName: String): TemplateEditorState {
+internal fun TemplateEditorState.opened(draft: TemplateDraft, defaultName: String): TemplateEditorState {
     val opened = copy(
         load = TemplateLoad.Ready,
-        routine = routine,
-        name = routine.name?.takeIf { it.isNotBlank() } ?: defaultName,
-        restSeconds = routine.restSeconds,
-        blocks = routine.blocks,
+        draft = draft,
+        name = draft.name?.takeIf { it.isNotBlank() } ?: defaultName,
+        restSeconds = draft.restSeconds,
+        blocks = draft.blocks,
     )
     return opened.copy(opened = opened.content())
 }
 
 // The template as saving would write it
-internal fun TemplateEditorState.edited(): Routine? = routine?.copy(name = name, restSeconds = restSeconds, blocks = blocks)
+internal fun TemplateEditorState.edited(): TemplateDraft? = draft?.copy(name = name, restSeconds = restSeconds, blocks = blocks)
 
-internal fun TemplateEditorState.content(): TemplateContent? = edited()?.toDto()?.let { routine ->
+internal fun TemplateEditorState.content(): TemplateContent? = edited()?.toRoutine()?.toDto()?.let { routine ->
     TemplateContent(
         name = routine.name.orEmpty(),
         restSeconds = restSeconds,

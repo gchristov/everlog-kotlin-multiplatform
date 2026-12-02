@@ -1,6 +1,5 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.template.data.Routine
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
@@ -17,6 +16,7 @@ import com.everlog.android.common.compose.elements.AppSecondaryButton
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.kotlin.format.setTypeTitle
 import com.everlog.android.home.R
+import com.everlog.android.template.data.Routine
 import org.threeten.bp.LocalDate
 
 // A template: its name over when it was last done and its first exercises; open, every exercise, Details and Start
@@ -63,14 +63,14 @@ internal fun WorkoutsTabTemplateCard(
 @Composable
 internal fun exerciseGroups(routine: Routine): List<AppExpandableCardGroup> {
     val context = LocalContext.current
-    return routine.blocks.map { block ->
+    return routine.groups.map { group ->
         AppExpandableCardGroup(
-            label = block.type?.takeIf { block.exercises.size > 1 }?.let { setTypeTitle(context, it) },
-            rows = block.exercises.mapIndexed { index, exercise ->
+            label = group.type?.takeIf { group.exercises.size > 1 }?.let { setTypeTitle(context, it) },
+            rows = group.exercises.map { exercise ->
                 AppExpandableCardRow(
                     title = exercise.exercise?.name.orEmpty(),
                     imageUrl = exercise.exercise?.imageUrl,
-                    trailing = setsTargetText(setsTarget(block.rounds.map { it.sets[index] }.filterNot { it.removed })),
+                    trailing = setsTargetText(setsTarget(exercise.sets)),
                 )
             },
         )

@@ -23,7 +23,6 @@ import com.everlog.android.onboarding.data.SaveStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.StarterRoutineGenerator
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test
@@ -143,7 +142,7 @@ class OnboardingFeatureTest : FeatureTest() {
                     if (buildFailures-- > 0) return IOException("Offline").left()
                     val week = StarterRoutineGenerator.generate(dto.profile)
                     val library = week.routines.flatMap { it.exercises }.map { ExerciseDto(uuid = it.exerciseId, name = it.exerciseId) }
-                    return week.toRoutines(library, dto.createdDate).map { routines -> BuildStarterRoutinesUseCase.Result(week, routines.map { it.toRoutine(WorkoutBuilderIds()) }) }
+                    return week.toRoutines(library, dto.createdDate).map { routines -> BuildStarterRoutinesUseCase.Result(week, routines.map { it.toRoutine() }) }
                 }
             },
             saveStarterRoutinesUseCase = object : SaveStarterRoutinesUseCase {

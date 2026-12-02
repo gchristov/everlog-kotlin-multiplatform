@@ -8,7 +8,6 @@ import com.everlog.android.onboarding.data.StarterRoutinesEmptyException
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.toRoutine
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.runBlocking
@@ -18,7 +17,7 @@ import java.io.IOException
 class RealSaveStarterRoutinesUseCaseTest {
 
     private val dtos = listOf(RoutineDto(uuid = "upper", name = "Upper"), RoutineDto(uuid = "lower", name = "Lower"))
-    private val routines = dtos.map { it.toRoutine(WorkoutBuilderIds()) }
+    private val routines = dtos.map { it.toRoutine() }
     private val repository = FakeRoutineRepository()
 
     @Test

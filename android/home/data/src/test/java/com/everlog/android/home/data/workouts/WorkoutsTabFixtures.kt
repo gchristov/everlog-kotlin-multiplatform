@@ -4,12 +4,11 @@ import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 
 internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = RoutineDto(uuid = uuid, name = name, createdDate = createdDate)
 
 // The template as the tab gets it
-internal fun RoutineDto.domain(): Routine = toRoutine(WorkoutBuilderIds())
+internal fun RoutineDto.domain(): Routine = toRoutine()
 
 // A workout started from each template in turn, a day apart
 internal fun workoutsFrom(vararg templates: String): List<WorkoutDto> = templates.mapIndexed { day, uuid ->
