@@ -16,8 +16,8 @@ import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
-import com.everlog.android.common.kotlin.format.exerciseSummary
-import com.everlog.android.common.kotlin.format.setSummary
+import com.everlog.android.workoutbuilder.ui.format.exerciseSummary
+import com.everlog.android.workoutbuilder.ui.format.setSummary
 import com.everlog.android.common.mvp.R
 import com.everlog.android.common.mvp.R as MvpR
 import com.everlog.android.exercise.data.model.ExerciseDto

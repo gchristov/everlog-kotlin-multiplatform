@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.kotlin.format.SetValues
+import com.everlog.android.workoutbuilder.data.SetValues
 import com.everlog.android.workoutbuilder.data.isRepBased
 import com.everlog.android.workoutbuilder.data.isRepsEntered
 import com.everlog.android.workoutbuilder.data.isTimeBased

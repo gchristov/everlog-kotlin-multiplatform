@@ -14,7 +14,7 @@ import com.everlog.android.common.compose.elements.AppExpandableCardGroup
 import com.everlog.android.common.compose.elements.AppExpandableCardRow
 import com.everlog.android.common.compose.elements.AppSecondaryButton
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.kotlin.format.setTypeTitle
+import com.everlog.android.workoutbuilder.ui.format.setTypeTitle
 import com.everlog.android.home.R
 import com.everlog.android.template.data.Routine
 import org.threeten.bp.LocalDate

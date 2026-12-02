@@ -1,4 +1,4 @@
-package com.everlog.android.common.kotlin
+package com.everlog.android.workout.data.domain
 
 import kotlin.math.max
 
