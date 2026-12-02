@@ -2,6 +2,7 @@ package com.everlog.android.workout.data
 
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.model.ongoing.OngoingWorkoutJson
 import com.google.gson.Gson
 
 class WorkoutManager : PreferencesManager() {
@@ -52,5 +53,15 @@ class WorkoutManager : PreferencesManager() {
 
     fun setOngoingWorkout(workout: WorkoutDto) {
         savePreference(Gson().toJson(workout), PreferenceKeys.ONGOING_WORKOUT.name)
+    }
+
+    // The same saved workout as the workout screen keeps it, with its removed sets and suggestions
+    fun ongoingSnapshot(): OngoingWorkoutJson? {
+        val json = getPreference(PreferenceKeys.ONGOING_WORKOUT.name, "")
+        return if (json.isNullOrEmpty()) null else Gson().fromJson(json, OngoingWorkoutJson::class.java)
+    }
+
+    fun setOngoingSnapshot(snapshot: OngoingWorkoutJson) {
+        savePreference(Gson().toJson(snapshot), PreferenceKeys.ONGOING_WORKOUT.name)
     }
 }

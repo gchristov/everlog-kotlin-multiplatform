@@ -1,7 +1,6 @@
 package com.everlog.android.workoutbuilder.data.model
 
 import com.everlog.android.common.data.model.FirestoreDto
-import com.google.firebase.firestore.Exclude
 import java.io.Serializable
 import java.util.*
 
@@ -19,19 +18,6 @@ data class SetDto (
         // Time
         private var requiredTimeSeconds: Int? = null,
         private var timeSeconds: Int? = null,
-        // Deleted from one exercise in a superset or circuit's round during a workout, kept so the round's other
-        // sets still line up with their exercises. Only the ongoing workout has these; finishing drops them.
-        @get:Exclude @set:Exclude
-        var removed: Boolean = false,
-        // The values the Compose workout screen filled in from history, weight in kg, until they're changed or
-        // the set done: they show as suggestions. Only the ongoing workout has them.
-        @get:Exclude @set:Exclude
-        var suggestedWeight: Float? = null,
-        @get:Exclude @set:Exclude
-        var suggestedReps: Int? = null,
-        @get:Exclude @set:Exclude
-        var suggestedTimeSeconds: Int? = null
-
 ) : Serializable, FirestoreDto {
 
     override fun documentId(): String {
