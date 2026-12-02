@@ -1,7 +1,7 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
 import com.everlog.android.template.data.Routine

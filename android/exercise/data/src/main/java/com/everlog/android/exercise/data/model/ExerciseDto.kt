@@ -1,4 +1,4 @@
-package com.everlog.android.common.data.model.exercise
+package com.everlog.android.exercise.data.model
 
 import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.firebase.FirestoreFields

@@ -20,7 +20,7 @@ import androidx.test.espresso.Espresso
 import com.everlog.android.common.compose.elements.AppButton
 import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.plan.data.PlanBroadcasts
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress

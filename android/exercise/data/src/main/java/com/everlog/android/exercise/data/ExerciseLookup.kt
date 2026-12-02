@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.data
 
 import android.os.Looper
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.IoDispatcher
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.toELExercise
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding

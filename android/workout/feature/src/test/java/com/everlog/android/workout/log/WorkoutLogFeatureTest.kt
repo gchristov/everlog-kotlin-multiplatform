@@ -31,9 +31,9 @@ import arrow.core.Either
 import arrow.core.right
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.UnitUtils
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.settings.data.MuscleGoal

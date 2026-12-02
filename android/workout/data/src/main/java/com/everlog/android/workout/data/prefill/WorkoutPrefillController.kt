@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.estimated1RM
 import com.everlog.android.workout.data.findExercise
 import com.everlog.android.workout.data.getSetsWithData

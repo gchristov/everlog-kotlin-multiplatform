@@ -1,7 +1,7 @@
 package com.everlog.android.onboarding.data
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.onboarding.data.StarterProfile.Experience
 import com.everlog.android.onboarding.data.StarterProfile.Goal
 import com.everlog.android.onboarding.data.StarterRoutine.Target

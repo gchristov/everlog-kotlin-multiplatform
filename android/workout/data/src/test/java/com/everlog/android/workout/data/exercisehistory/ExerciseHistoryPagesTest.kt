@@ -1,9 +1,9 @@
 package com.everlog.android.workout.data.exercisehistory
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.getSetsWithData
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.loggedSet

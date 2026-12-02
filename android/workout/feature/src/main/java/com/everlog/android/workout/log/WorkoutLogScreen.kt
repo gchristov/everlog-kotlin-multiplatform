@@ -52,7 +52,6 @@ import com.everlog.android.common.compose.elements.keypad.AppKeypadTimer
 import com.everlog.android.common.compose.elements.keypad.AppKeypadTimerStyle
 import com.everlog.android.common.compose.elements.keypad.AppKeypadToggle
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.UnitUtils
 import com.everlog.android.common.kotlin.WeightUnit
@@ -61,6 +60,7 @@ import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.formatWeight
 import com.everlog.android.common.kotlin.format.unitLabel
 import com.everlog.android.common.kotlin.format.unitName
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.workout.R
 import com.everlog.android.workout.setsuggestions.SetSuggestion

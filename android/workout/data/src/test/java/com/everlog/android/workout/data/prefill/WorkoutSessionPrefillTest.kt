@@ -1,13 +1,13 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
+import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
-import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

@@ -11,5 +11,6 @@ android {
 
 dependencies {
     api(projects.android.onboarding.data)
+    api(projects.android.exercise.data)
     api(projects.android.common.test)
 }

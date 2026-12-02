@@ -1,9 +1,9 @@
 package com.everlog.android.statistics.ui.page
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.statistics.data.StatisticsPreferences
 import com.everlog.android.statistics.data.StatsPeriod

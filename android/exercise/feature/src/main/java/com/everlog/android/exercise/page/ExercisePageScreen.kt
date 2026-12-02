@@ -29,10 +29,10 @@ import com.everlog.android.common.compose.elements.AppOverflowMenu
 import com.everlog.android.common.compose.elements.AppScreen
 import com.everlog.android.common.compose.elements.AppSheetAction
 import com.everlog.android.common.compose.elements.AppSnackbarHost
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.exercise.R
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.statistics.ui.R as StatisticsR
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
 import kotlinx.coroutines.launch

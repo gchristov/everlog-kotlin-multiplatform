@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.getExerciseUuids
 import com.everlog.android.template.data.getTotalExercises
 import com.everlog.android.workout.data.getBestSet

@@ -1,12 +1,12 @@
 package com.everlog.android.exercise.page
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
 import com.everlog.android.exercise.data.LoadExerciseGuideUseCase
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.ExerciseGuide
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.settings.testfixtures.FakeUserSettings

@@ -1,6 +1,6 @@
 package com.everlog.android.onboarding.testfixtures
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.onboarding.data.StarterWeek
 
 /**

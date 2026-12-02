@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.testfixtures
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.ExerciseRepository
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.ExerciseRegistry
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import kotlinx.coroutines.flow.Flow

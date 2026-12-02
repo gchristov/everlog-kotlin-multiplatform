@@ -1,11 +1,11 @@
 package com.everlog.android.exercise.page
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
 import com.everlog.android.exercise.data.LoadExerciseGuideUseCase
 import com.everlog.android.exercise.data.isEditable
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistory

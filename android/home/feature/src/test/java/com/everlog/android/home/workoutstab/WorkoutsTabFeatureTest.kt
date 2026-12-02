@@ -9,8 +9,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.home.data.workouts.TemplateHistory
 import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.plan.data.PlanWithRoutines

@@ -24,8 +24,8 @@ import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.history.ui.R as HistoryR
 import com.everlog.android.history.ui.page.HistoryPageTags
 import com.everlog.android.home.screen.HomeActivity

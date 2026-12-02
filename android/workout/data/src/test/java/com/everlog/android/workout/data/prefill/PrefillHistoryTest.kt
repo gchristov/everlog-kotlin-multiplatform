@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.prefill
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.at
 import com.everlog.android.workout.testfixtures.loggedSet

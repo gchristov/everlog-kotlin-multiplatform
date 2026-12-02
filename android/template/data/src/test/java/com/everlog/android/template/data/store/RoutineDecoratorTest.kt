@@ -1,7 +1,7 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.exercise.data.ExerciseLookup
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
