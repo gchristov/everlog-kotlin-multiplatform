@@ -20,7 +20,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.home.screen.HomeActivity
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.WorkoutManager

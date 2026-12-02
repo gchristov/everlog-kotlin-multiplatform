@@ -1,7 +1,7 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.mvvm.CommonViewModel
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.workout.data.OngoingWorkoutRepository

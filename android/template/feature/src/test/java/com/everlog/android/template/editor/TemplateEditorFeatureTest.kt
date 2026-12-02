@@ -22,9 +22,9 @@ import androidx.test.espresso.Espresso
 import arrow.core.Either
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.map
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.data.Routine

@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.content.DialogInterface;
 import android.net.Uri;
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto;
+import com.everlog.android.exercise.data.model.ExerciseDto;
 import com.everlog.android.auth.data.UserSession;
 import com.everlog.android.auth.data.UserSessionKt;
 import com.everlog.android.exercise.data.ExerciseImageStorage;

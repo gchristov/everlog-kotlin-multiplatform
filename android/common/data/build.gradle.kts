@@ -4,9 +4,6 @@ plugins {
 
 android {
     namespace = "com.everlog.android.common.data"
-    defaultConfig {
-        consumerProguardFiles("consumer-rules.pro")
-    }
 }
 
 dependencies {

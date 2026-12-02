@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.data.findExercise

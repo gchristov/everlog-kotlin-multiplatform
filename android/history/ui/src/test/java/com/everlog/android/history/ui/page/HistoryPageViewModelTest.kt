@@ -1,9 +1,9 @@
 package com.everlog.android.history.ui.page
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.history.data.HistoryPreferences
 import com.everlog.android.history.data.HistoryView
 import com.everlog.android.settings.testfixtures.FakeUserSettings

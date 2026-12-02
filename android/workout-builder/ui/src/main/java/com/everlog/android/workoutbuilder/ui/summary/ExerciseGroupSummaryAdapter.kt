@@ -12,7 +12,6 @@ import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.common.kotlin.WeightUnit
@@ -21,6 +20,7 @@ import com.everlog.android.common.kotlin.format.exerciseSummary
 import com.everlog.android.common.kotlin.format.setSummary
 import com.everlog.android.common.mvp.R
 import com.everlog.android.common.mvp.R as MvpR
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.getTotalReps
 import com.everlog.android.workout.data.getTotalTimeSeconds
 import com.everlog.android.workout.data.getTotalWeight

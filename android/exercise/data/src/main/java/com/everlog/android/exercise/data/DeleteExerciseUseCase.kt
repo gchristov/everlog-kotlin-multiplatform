@@ -5,7 +5,7 @@ import arrow.core.raise.either
 import arrow.core.raise.ensureNotNull
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject

@@ -6,15 +6,15 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.SignedInComposeActivity
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
-import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.exercise.ExerciseExtras
 import com.everlog.android.exercise.ExerciseGraph
 import com.everlog.android.exercise.R
 import com.everlog.android.exercise.create.CreateExerciseActivity
+import com.everlog.android.exercise.data.model.ExerciseDto
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
 

@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.data.navigation
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.navigation.Destination
+import com.everlog.android.exercise.data.model.ExerciseDto
 
 // The exercise screens other features open
 sealed interface ExerciseDestination : Destination

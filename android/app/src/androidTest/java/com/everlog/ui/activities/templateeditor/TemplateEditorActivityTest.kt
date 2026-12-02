@@ -12,7 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.details.RoutineDetailsActivity

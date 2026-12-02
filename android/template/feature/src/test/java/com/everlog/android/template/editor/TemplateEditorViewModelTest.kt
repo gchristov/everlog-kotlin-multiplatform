@@ -1,13 +1,13 @@
 package com.everlog.android.template.editor
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.map
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.common.test.InMemorySharedPreferences
 import com.everlog.android.common.test.install
 import com.everlog.android.common.test.uninstall
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.model.RoutineDto

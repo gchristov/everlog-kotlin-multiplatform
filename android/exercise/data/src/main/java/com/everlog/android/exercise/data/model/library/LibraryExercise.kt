@@ -1,6 +1,6 @@
 package com.everlog.android.exercise.data.model.library
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 
 /**
  * An exercise as the library describes it, with the fields `ExerciseDto` doesn't read: its family,

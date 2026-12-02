@@ -3,7 +3,7 @@ package com.everlog.android.exercise.data
 import android.net.Uri
 import arrow.core.Either
 import com.everlog.android.auth.testfixtures.FakeUserSession
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking

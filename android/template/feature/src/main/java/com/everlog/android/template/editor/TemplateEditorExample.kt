@@ -1,6 +1,5 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.design.R as DesignR
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +13,8 @@ import androidx.compose.ui.res.stringResource
 import com.everlog.android.common.compose.elements.AppExample
 import com.everlog.android.common.compose.elements.AppExampleLabel
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound

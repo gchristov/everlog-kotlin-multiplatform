@@ -1,8 +1,8 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap

@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.ArrayAdapter;
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto;
+import com.everlog.android.exercise.data.model.ExerciseDto;
 import com.everlog.android.common.mvp.activity.BaseActivity;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.exercise.ExerciseExtras;

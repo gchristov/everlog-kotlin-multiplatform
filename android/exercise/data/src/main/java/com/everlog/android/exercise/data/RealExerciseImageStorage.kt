@@ -1,8 +1,8 @@
 package com.everlog.android.exercise.data
 
 import android.net.Uri
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.persistence.PreferencesManager
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.google.android.gms.tasks.Task
 import com.google.firebase.storage.FirebaseStorage
 import com.google.firebase.storage.StorageReference
@@ -13,8 +13,8 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
-import java.util.*
 import timber.log.Timber
+import java.util.*
 
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<ExerciseImageStorage>())

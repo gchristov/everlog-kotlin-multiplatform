@@ -1,6 +1,6 @@
 package com.everlog.android.workout.testfixtures
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto

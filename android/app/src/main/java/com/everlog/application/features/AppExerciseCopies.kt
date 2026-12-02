@@ -1,7 +1,7 @@
 package com.everlog.application.features
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.exercise.data.ExerciseCopies
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.data.migration.MultiPartUpdateExercise
 import com.everlog.managers.firebase.FirestorePathManager
 import dev.zacsweers.metro.AppScope

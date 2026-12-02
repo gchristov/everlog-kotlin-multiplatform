@@ -1,6 +1,6 @@
 package com.everlog.android.exercise.create;
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto;
+import com.everlog.android.exercise.data.model.ExerciseDto;
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView;
 import com.imagepick.ImagePickerOptions;
 import com.imagepick.ImagePickerResult;

@@ -42,10 +42,10 @@ import com.everlog.android.common.compose.elements.keypad.AppKeypadInput
 import com.everlog.android.common.compose.elements.keypad.AppKeypadNote
 import com.everlog.android.common.compose.elements.keypad.AppKeypadToggle
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.formatClock
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.R
 import com.everlog.android.workoutbuilder.data.SetMode

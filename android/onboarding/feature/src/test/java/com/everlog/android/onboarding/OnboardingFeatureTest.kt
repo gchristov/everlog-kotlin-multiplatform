@@ -11,8 +11,8 @@ import arrow.core.Either
 import arrow.core.left
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.onboarding.OnboardingAnalytics
 import com.everlog.android.onboarding.OnboardingScreen
 import com.everlog.android.onboarding.OnboardingSettings

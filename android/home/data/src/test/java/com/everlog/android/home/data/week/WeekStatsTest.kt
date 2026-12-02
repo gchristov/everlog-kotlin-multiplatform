@@ -1,7 +1,7 @@
 package com.everlog.android.home.data.week
 
-import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.loggedSet
 import com.everlog.android.workout.testfixtures.workout
