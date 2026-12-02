@@ -40,7 +40,7 @@ class AppAnalytics(context: Context) : Analytics {
     }
 
     override fun log(event: String, vararg params: Pair<String, Any?>) {
-        Timber.tag(TAG).i("%s %s", event, params.joinToString { (key, value) -> "$key=$value" })
+        Timber.tag(TAG).i("%s", (listOf(event) + params.map { (key, value) -> "$key=$value" }).joinToString(" "))
         if (canLog()) firebase.logEvent(event, bundleOf(params))
     }
 
