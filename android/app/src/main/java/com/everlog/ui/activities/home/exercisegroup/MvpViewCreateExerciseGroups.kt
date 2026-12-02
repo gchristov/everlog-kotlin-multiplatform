@@ -1,7 +1,7 @@
 package com.everlog.ui.activities.home.exercisegroup
 
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.ui.dialog.AppDialogs.DurationPickerDialogType
 import com.everlog.ui.onboarding.ExerciseGroupsOnboardingController
 import rx.Observable

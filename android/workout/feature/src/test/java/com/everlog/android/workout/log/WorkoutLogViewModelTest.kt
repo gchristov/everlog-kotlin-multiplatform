@@ -4,10 +4,6 @@ import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.displayWeight
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -42,6 +38,10 @@ import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.isComplete
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.google.common.truth.Truth.assertThat

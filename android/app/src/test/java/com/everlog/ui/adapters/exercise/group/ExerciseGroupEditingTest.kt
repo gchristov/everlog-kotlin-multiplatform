@@ -1,11 +1,11 @@
 package com.everlog.ui.adapters.exercise.group
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.isComplete
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

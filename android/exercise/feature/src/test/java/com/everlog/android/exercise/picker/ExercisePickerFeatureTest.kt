@@ -12,12 +12,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.espresso.Espresso
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.LoadExerciseLibraryUseCase
 import com.everlog.android.exercise.data.model.library.ExerciseLibrary
 import com.everlog.android.exercise.data.model.library.ExerciseRegistry
 import com.everlog.android.exercise.data.model.library.LibraryExercise
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

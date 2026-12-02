@@ -1,6 +1,5 @@
 package com.everlog.ui.adapters.exercise.group
 
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workoutbuilder.data.clearWeight
 import com.everlog.android.workoutbuilder.data.getWeight
@@ -9,6 +8,7 @@ import com.everlog.android.workoutbuilder.data.isRepBased
 import com.everlog.android.workoutbuilder.data.isRepsEntered
 import com.everlog.android.workoutbuilder.data.isTimeBased
 import com.everlog.android.workoutbuilder.data.isWeightEntered
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.updateWeight
 
 // The exercise groups editor's − and + buttons. Stepping up from nothing starts at 1; down to zero or below clears it.

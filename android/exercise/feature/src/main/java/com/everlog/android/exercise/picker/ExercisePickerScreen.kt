@@ -59,10 +59,10 @@ import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.elements.list.items
 import com.everlog.android.common.compose.elements.search.AppSearchBar
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.exercise.data.model.library.LibraryExercise
-import com.everlog.android.exercise.R
 import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.exercise.R
+import com.everlog.android.exercise.data.model.library.LibraryExercise
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 @Composable
 internal fun ExercisePickerScreen(

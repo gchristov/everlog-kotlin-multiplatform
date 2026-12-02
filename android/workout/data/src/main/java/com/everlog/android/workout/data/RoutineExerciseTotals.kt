@@ -1,14 +1,14 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workoutbuilder.data.getWeight
 import com.everlog.android.workoutbuilder.data.isBetterThan
 import com.everlog.android.workoutbuilder.data.isRepsEntered
 import com.everlog.android.workoutbuilder.data.isTimeBased
 import com.everlog.android.workoutbuilder.data.isWeightEntered
 import com.everlog.android.workoutbuilder.data.isWithoutData
-import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
 
 // The sets with reps or a time done, leaving out the ones saved as skipped
 fun RoutineExerciseDto.getSetsWithData(): List<SetDto> = sets.filter { !it.isWithoutData() }

@@ -1,6 +1,5 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.model.WorkoutState
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
@@ -8,6 +7,7 @@ import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 import com.everlog.android.workoutbuilder.data.isComplete
 import com.everlog.android.workoutbuilder.data.isRepsEntered
 import com.everlog.android.workoutbuilder.data.isRequiredRepsEntered
+import com.everlog.android.workoutbuilder.data.model.SetDto
 
 /**
  * The next set to perform: the first incomplete one after the most recently completed set, so

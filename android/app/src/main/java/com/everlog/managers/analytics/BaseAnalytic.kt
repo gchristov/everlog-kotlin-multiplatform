@@ -1,8 +1,8 @@
 package com.everlog.managers.analytics
 
 import android.os.Bundle
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.settings.data.MuscleGoal
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.managers.appupdate.AppUpdateController
 import com.everlog.utils.device.DeviceUtils
 import org.json.JSONObject

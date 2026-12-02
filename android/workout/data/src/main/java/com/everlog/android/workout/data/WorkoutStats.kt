@@ -1,7 +1,6 @@
 package com.everlog.android.workout.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.template.data.getExerciseUuids
 import com.everlog.android.template.data.getTotalExercises
@@ -13,6 +12,7 @@ import com.everlog.android.workoutbuilder.data.findExercise
 import com.everlog.android.workoutbuilder.data.getCategory
 import com.everlog.android.workoutbuilder.data.getWeight
 import com.everlog.android.workoutbuilder.data.isComplete
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.ZoneId

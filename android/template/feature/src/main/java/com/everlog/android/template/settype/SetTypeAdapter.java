@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
 import com.everlog.android.template.R;
-import com.everlog.android.common.data.model.set.SetType;
+import com.everlog.android.workoutbuilder.data.model.SetType;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 import com.everlog.android.template.settype.SetTypeSummaryView;
 

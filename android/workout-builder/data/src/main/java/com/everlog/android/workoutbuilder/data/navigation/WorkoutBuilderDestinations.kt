@@ -1,13 +1,13 @@
 package com.everlog.android.workoutbuilder.data.navigation
 
 import android.content.Intent
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.NavigationExtras
 import com.everlog.android.common.navigation.ResultDestination
 import com.everlog.android.common.navigation.ScreenResult
 import com.everlog.android.common.navigation.serializable
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 // The screens other features open to pick or edit a workout's exercises
 sealed interface WorkoutBuilderDestination : Destination

@@ -1,11 +1,11 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 import com.everlog.android.workoutbuilder.data.isRepsEntered
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 // Maps exercise groups and sets to and from the builder's blocks. A round is the sets at the same index
 // across a group's exercises. An exercise with fewer sets than the others has removed sets in the rounds it's

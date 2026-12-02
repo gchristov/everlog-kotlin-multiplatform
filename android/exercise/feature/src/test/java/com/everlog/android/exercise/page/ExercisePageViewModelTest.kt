@@ -2,8 +2,6 @@ package com.everlog.android.exercise.page
 
 import arrow.core.Either
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -18,6 +16,8 @@ import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
 import com.everlog.android.workout.testfixtures.FakeExerciseStatsPreferences
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
 import com.everlog.android.workout.testfixtures.loggedSet
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow

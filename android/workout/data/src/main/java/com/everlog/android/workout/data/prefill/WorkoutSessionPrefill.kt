@@ -1,13 +1,13 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.settings.data.UserSettings
+import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutSet
-import com.everlog.android.workoutbuilder.data.toELSet
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.toBuilderSet
-import com.everlog.android.settings.data.UserSettings
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
+import com.everlog.android.workoutbuilder.data.toELSet
 
 /**
  * Fills sets in from the user's history: the 1RM target for the muscle goal in Settings, or else each set's value

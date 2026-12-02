@@ -3,8 +3,8 @@ package com.everlog.config
 import androidx.core.content.ContextCompat
 import com.everlog.BuildConfig
 import com.everlog.R
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
 import com.everlog.managers.analytics.AnalyticsManager

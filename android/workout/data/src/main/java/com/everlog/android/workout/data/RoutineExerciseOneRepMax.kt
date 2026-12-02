@@ -1,10 +1,10 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.workoutbuilder.data.getWeight
-import com.everlog.android.workoutbuilder.data.isWeightEntered
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.estimate1RM
+import com.everlog.android.workoutbuilder.data.getWeight
+import com.everlog.android.workoutbuilder.data.isWeightEntered
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 
 // 1RM formulas are only reliable up to ~10 reps, beyond that they wildly overestimate
 private const val ORM_MAX_REPS = 10

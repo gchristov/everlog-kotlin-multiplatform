@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.page
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.LocalDate

@@ -1,9 +1,9 @@
 package com.everlog.application.features
 
-import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.template.TemplateScreenNames
 import com.everlog.android.template.editor.TemplateEditorAnalytics
+import com.everlog.android.workoutbuilder.data.ValueField
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.managers.analytics.AnalyticsManager
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding

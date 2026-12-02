@@ -4,7 +4,6 @@ import android.app.Activity.RESULT_OK
 import android.content.Intent
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -18,6 +17,7 @@ import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.settype.Footer
 import com.everlog.android.template.settype.FooterAdapter
 import com.everlog.android.template.settype.SetTypeAdapter
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 class PresenterSetTypePicker(
     private val analytics: TemplateAnalytics,

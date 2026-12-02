@@ -4,6 +4,9 @@ plugins {
 
 android {
     namespace = "com.everlog.android.workoutbuilder.data"
+    defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+    }
 }
 
 dependencies {

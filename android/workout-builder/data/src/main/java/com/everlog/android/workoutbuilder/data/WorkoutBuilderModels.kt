@@ -1,7 +1,7 @@
 package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 // A workout being built, as the workout screen and the template editor hold it: immutable, so a view-model's state
 // can hold it, and mapped to and from WorkoutDto (WorkoutBuilderMapper), which stays what's saved, sent to the

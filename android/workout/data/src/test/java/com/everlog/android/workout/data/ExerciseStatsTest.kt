@@ -1,19 +1,19 @@
 package com.everlog.android.workout.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workoutbuilder.data.findExercise
 import com.everlog.android.workoutbuilder.data.getExerciseUuids
+import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
+import com.everlog.android.workoutbuilder.data.getName
+import com.everlog.android.workoutbuilder.data.getTotalSetsCount
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.resolveExercises
 import com.everlog.android.workoutbuilder.data.updateExercise
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
-import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
-import com.everlog.android.workoutbuilder.data.getName
-import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 
 class ExerciseStatsTest {
 

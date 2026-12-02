@@ -7,7 +7,7 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 
 import com.everlog.android.template.R;
-import com.everlog.android.common.data.model.set.SetType;
+import com.everlog.android.workoutbuilder.data.model.SetType;
 import com.everlog.android.common.kotlin.format.SetTypeFormatKt;
 import com.everlog.android.template.databinding.ViewSetTypeSummaryBinding;
 

@@ -1,9 +1,5 @@
 package com.everlog.ui.adapters.exercise.group
 
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.NumberUtils
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workoutbuilder.data.clearWeight
@@ -12,6 +8,10 @@ import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 import com.everlog.android.workoutbuilder.data.isComplete
 import com.everlog.android.workoutbuilder.data.isRepBased
 import com.everlog.android.workoutbuilder.data.isTimeBased
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.data.updateWeight
 import org.apache.commons.lang3.SerializationUtils
 import java.util.Date

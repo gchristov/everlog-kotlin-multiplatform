@@ -14,8 +14,6 @@ import arrow.core.Either
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
 import com.everlog.android.exercise.data.LoadExerciseGuideUseCase
@@ -27,8 +25,9 @@ import com.everlog.android.workout.data.exercisehistory.ExerciseHistoryRead
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsPreferences
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -37,6 +36,7 @@ import kotlinx.coroutines.flow.flowOf
 import org.junit.Test
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
+import java.io.IOException
 
 /**
  * An exercise's page driven as a user would, with the real view-model over a fake history. A few journeys rather than
