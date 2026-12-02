@@ -48,17 +48,10 @@ class AnalyticsConstants {
         const val EVENT_SET_COMPLETED = "set_completed"
         const val EVENT_SET_GROUP_COMPLETED = "set_group_completed"
 
-        // Statistics
-
-        const val EVENT_STATISTICS_RANGE_MODIFIED = "statistics_range_modified"
-
         // Settings
 
-        const val EVENT_SETTINGS_WEIGHT_MODIFIED = "settings_weight_modified"
         const val EVENT_SETTINGS_WEEKLY_GOAL_MODIFIED = "settings_weekly_goal_modified"
         const val EVENT_SETTINGS_WEIGHT_UNIT_MODIFIED = "settings_weight_unit_modified"
-        const val EVENT_SETTINGS_FIRST_WEEK_DAY_MODIFIED = "settings_first_week_day_modified"
-        const val EVENT_SETTINGS_KEEP_SCREEN_ON_MODIFIED = "settings_keep_screen_on_modified"
 
         // App update
 
@@ -76,25 +69,10 @@ class AnalyticsConstants {
 
         // Pro
 
-        const val EVENT_PRO_BUY_MONTH = "pro_buy_month"
-        const val EVENT_PRO_BUY_YEAR = "pro_buy_year"
-        const val EVENT_PRO_BUY_PURCHASED = "pro_buy_purchased"
-        const val EVENT_PRO_BUY_CANCELLED = "pro_buy_cancelled"
-        const val EVENT_PRO_BUY_ALREADY_OWNED = "pro_buy_already_owned"
-        const val EVENT_PRO_BUY_RESTORE = "pro_buy_restore"
         const val EVENT_PRO_MANAGE_SUBSCRIPTION = "pro_manage_subscription"
 
         // Plans
 
-        const val EVENT_PLAN_CREATED = "plan_created"
-        const val EVENT_PLAN_MODIFIED = "plan_modified"
-        const val EVENT_PLAN_DELETED = "plan_deleted"
-        const val EVENT_PLAN_WEEK_ADDED = "plan_week_added"
-        const val EVENT_PLAN_WEEK_DELETED = "plan_week_deleted"
-        const val EVENT_PLAN_WEEK_DAY_SET_ROUTINE = "plan_week_day_set_routine"
-        const val EVENT_PLAN_WEEK_DAY_SET_REST = "plan_week_day_set_rest"
-        const val EVENT_PLAN_STARTED = "plan_started"
-        const val EVENT_PLAN_STOPPED = "plan_stopped"
         const val EVENT_PLAN_DAY_COMPLETE = "plan_day_complete"
 
         // Properties
