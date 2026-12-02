@@ -7,6 +7,7 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
+import com.everlog.utils.device.DeviceUtils
 import com.everlog.application.EverlogApplication
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestoreSettings
@@ -81,6 +82,10 @@ class AppConfig {
     }
 
     private fun configureAnalytics() {
-        EverlogApplication.graph.appAnalytics.initialize()
+        // Only release builds send analytics, except nightlies
+        EverlogApplication.graph.realAnalytics.initialize(
+            enabled = BuildConfig.BUILD_TYPE == "release" && !BuildConfig.VERSION_NAME.contains("-nightly"),
+            isTestLabRun = DeviceUtils::isFirebaseTestLabRun,
+        )
     }
 }
