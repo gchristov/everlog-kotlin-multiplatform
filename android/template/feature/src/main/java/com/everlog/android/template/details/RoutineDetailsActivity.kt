@@ -149,7 +149,7 @@ open class RoutineDetailsActivity : BaseActivity(), MvpViewRoutineDetails {
 
     override fun setupPresenter() {
         val graph = appGraph<TemplateGraph>()
-        mPresenter = PresenterRoutineDetails(graph.userSettings, graph.templateAnalytics, graph.navigator, graph.ongoingPlanRepository)
+        mPresenter = PresenterRoutineDetails(graph.userSettings, graph.analytics, graph.navigator, graph.ongoingPlanRepository)
     }
 
     private fun setupTopBar() {

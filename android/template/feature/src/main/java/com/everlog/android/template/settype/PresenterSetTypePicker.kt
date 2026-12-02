@@ -1,5 +1,6 @@
 package com.everlog.android.template.settype
 
+import com.everlog.android.common.analytics.Analytics
 import android.app.Activity.RESULT_OK
 import android.content.Intent
 import com.ahamed.multiviewadapter.DataListManager
@@ -12,7 +13,6 @@ import com.everlog.android.common.navigation.FeedbackSource
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.launcher
 import com.everlog.android.template.R
-import com.everlog.android.template.TemplateAnalytics
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.settype.Footer
 import com.everlog.android.template.settype.FooterAdapter
@@ -20,7 +20,7 @@ import com.everlog.android.template.settype.SetTypeAdapter
 import com.everlog.android.workoutbuilder.data.model.SetType
 
 class PresenterSetTypePicker(
-    private val analytics: TemplateAnalytics,
+    private val analytics: Analytics,
     private val navigator: Navigator,
 ) : BaseActivityPresenter<MvpViewSetTypePicker>() {
 
@@ -60,7 +60,7 @@ class PresenterSetTypePicker(
 
     private fun handleSetTypeSelected(type: SetType) {
         if (type.canBeSelected(mvpView.getSelectedExercisesCount())) {
-            analytics.setTypeSelected(type)
+            analytics.log("set_type_selected", "type" to type?.name)
             val i = Intent()
             i.putExtra(TemplateExtras.SET_TYPE, type)
             mvpView.setViewResult(RESULT_OK, i)

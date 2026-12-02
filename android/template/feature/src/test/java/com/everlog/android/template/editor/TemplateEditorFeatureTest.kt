@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -34,7 +35,6 @@ import com.everlog.android.template.data.session.SaveTemplateUseCase
 import com.everlog.android.template.data.session.TemplateNotFoundException
 import com.everlog.android.template.data.toDto
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.template.editor.TemplateEditorAnalytics
 import com.everlog.android.template.editor.TemplateEditorExit
 import com.everlog.android.template.editor.TemplateEditorScreen
 import com.everlog.android.template.editor.TemplateEditorTags
@@ -431,7 +431,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
         defaultName = "My template",
         loadTemplate = load,
         saveTemplate = save,
-        analytics = NoAnalytics,
+        analytics = FakeAnalytics(),
         ownExerciseUpdates = { ownUpdates },
     )
 
@@ -528,23 +528,6 @@ class TemplateEditorFeatureTest : FeatureTest() {
 
         override suspend fun invoke(routine: Routine): Either<Throwable, Unit> = result.onRight { routines += routine }
     }
-
-    private object NoAnalytics : TemplateEditorAnalytics {
-        override fun screenViewed() = Unit
-        override fun templateSaved(isNew: Boolean) = Unit
-        override fun exercisesAdded() = Unit
-        override fun setAdded() = Unit
-        override fun setDeleted() = Unit
-        override fun restChanged(seconds: Int) = Unit
-        override fun timeForAllSets(seconds: Int) = Unit
-        override fun setTypeChanged(type: SetType) = Unit
-        override fun valueChanged(field: ValueField, value: Int?) = Unit
-        override fun leavePromptShown() = Unit
-        override fun leavePromptSaved() = Unit
-        override fun leavePromptDiscarded() = Unit
-        override fun leavePromptCancelled() = Unit
-    }
-
     private companion object {
         const val TIMEOUT = 5_000L
     }

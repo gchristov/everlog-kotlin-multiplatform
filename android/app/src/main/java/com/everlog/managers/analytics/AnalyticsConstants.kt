@@ -32,18 +32,10 @@ class AnalyticsConstants {
 
         // Routines
 
-        const val EVENT_ROUTINE_CREATED = "routine_created"
-        const val EVENT_ROUTINE_MODIFIED = "routine_modified"
-        const val EVENT_ROUTINE_DELETED = "routine_deleted"
         const val EVENT_ROUTINE_EXERCISE_GROUP_ADDED = "routine_exercise_group_added"
-        const val EVENT_ROUTINE_LEAVE_PROMPT_SHOWN = "routine_leave_prompt_shown"
-        const val EVENT_ROUTINE_LEAVE_PROMPT_SAVED = "routine_leave_prompt_saved"
-        const val EVENT_ROUTINE_LEAVE_PROMPT_DISCARDED = "routine_leave_prompt_discarded"
-        const val EVENT_ROUTINE_LEAVE_PROMPT_CANCELLED = "routine_leave_prompt_cancelled"
 
         // Sets
 
-        const val EVENT_SET_TYPE_SELECTED = "set_type_selected"
         const val EVENT_SET_WEIGHT_MODIFIED = "set_weight_modified"
         const val EVENT_SET_REQUIRED_REPS_MODIFIED = "set_required_reps_modified"
         const val EVENT_SET_REPS_MODIFIED = "set_reps_modified"
