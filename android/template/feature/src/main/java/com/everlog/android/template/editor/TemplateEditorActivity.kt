@@ -35,7 +35,7 @@ class TemplateEditorActivity : SignedInComposeActivity() {
                     defaultName = getString(R.string.template_editor_default_name),
                     loadTemplate = graph.loadTemplate,
                     saveTemplate = graph.saveTemplate,
-                    analytics = graph.templateEditorAnalytics,
+                    analytics = graph.analytics,
                     ownExerciseUpdates = graph.exerciseRepository::ownExerciseUpdates,
                 )
             }

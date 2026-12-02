@@ -1,5 +1,6 @@
 package com.everlog.android.template.details
 
+import com.everlog.android.common.analytics.Analytics
 import android.content.DialogInterface
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
@@ -11,7 +12,6 @@ import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.R
-import com.everlog.android.template.TemplateAnalytics
 import com.everlog.android.template.data.canBePerformed
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.navigation.TemplateEditor
@@ -26,7 +26,7 @@ import org.greenrobot.eventbus.ThreadMode
 
 open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     private val settings: UserSettings,
-    private val analytics: TemplateAnalytics,
+    private val analytics: Analytics,
     private val navigator: Navigator,
     private val ongoingPlan: OngoingPlanRepository,
 ) : BaseActivityPresenter<T>() {
@@ -146,7 +146,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
 
     private fun handleDeleteRoutine(routine: RoutineDto) {
         TemplateStores.routineStore().delete(routine)
-        analytics.routineDeleted()
+        analytics.log("routine_deleted")
         // Replace routine for ongoing plan
         ongoingPlan.removeRoutine(routine)
         mvpView?.closeScreen()

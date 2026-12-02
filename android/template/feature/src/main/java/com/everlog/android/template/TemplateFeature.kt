@@ -1,11 +1,5 @@
 package com.everlog.android.template
 
-import com.everlog.android.workoutbuilder.data.model.SetType
-
-interface TemplateAnalytics {
-    fun routineDeleted()
-    fun setTypeSelected(type: SetType?)
-}
 
 // What the template screens are opened with and hand back. The app reads the same names.
 object TemplateExtras {

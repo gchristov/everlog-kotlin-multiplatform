@@ -76,42 +76,8 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_USER_LOGOUT)
     }
 
-    fun routineCreated() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_CREATED)
-    }
-
-    fun routineModified() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_MODIFIED)
-    }
-
-    fun routineLeavePromptShown() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_SHOWN)
-    }
-
-    fun routineLeavePromptSaved() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_SAVED)
-    }
-
-    fun routineLeavePromptDiscarded() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_DISCARDED)
-    }
-
-    fun routineLeavePromptCancelled() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_CANCELLED)
-    }
-
-    fun routineDeleted() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_DELETED)
-    }
-
     fun routineExerciseGroupAdded() {
         logEvent(AnalyticsConstants.EVENT_ROUTINE_EXERCISE_GROUP_ADDED)
-    }
-
-    fun setTypeSelected(type: SetType?) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_TYPE] = type?.name
-        logEvent(AnalyticsConstants.EVENT_SET_TYPE_SELECTED, map)
     }
 
     fun setWeightModified(value: Float?) {

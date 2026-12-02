@@ -1,12 +1,12 @@
 package com.everlog.android.template
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.exercise.data.ExerciseRepository
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.data.session.LoadTemplateUseCase
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.session.SaveTemplateUseCase
-import com.everlog.android.template.editor.TemplateEditorAnalytics
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 
@@ -24,9 +24,8 @@ interface TemplateGraph {
 
     val ongoingPlanRepository: OngoingPlanRepository
 
-    val templateAnalytics: TemplateAnalytics
+    val analytics: Analytics
 
-    val templateEditorAnalytics: TemplateEditorAnalytics
 
     val navigator: Navigator
 }

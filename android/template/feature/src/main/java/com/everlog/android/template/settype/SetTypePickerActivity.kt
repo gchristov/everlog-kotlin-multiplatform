@@ -72,7 +72,7 @@ class SetTypePickerActivity : BaseActivity(), MvpViewSetTypePicker {
 
     override fun setupPresenter() {
         val graph = appGraph<TemplateGraph>()
-        mPresenter = PresenterSetTypePicker(graph.templateAnalytics, graph.navigator)
+        mPresenter = PresenterSetTypePicker(graph.analytics, graph.navigator)
     }
 
     private fun setupTopBar() {

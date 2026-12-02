@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.common.test.FakeAnalytics
 import arrow.core.Either
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.map
@@ -16,7 +17,6 @@ import com.everlog.android.template.data.session.SaveTemplateUseCase
 import com.everlog.android.template.data.session.TemplateNotFoundException
 import com.everlog.android.template.data.toDto
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.template.editor.TemplateEditorAnalytics
 import com.everlog.android.template.editor.TemplateEditorDialog
 import com.everlog.android.template.editor.TemplateEditorExit
 import com.everlog.android.template.editor.TemplateEditorMessage
@@ -139,7 +139,7 @@ class TemplateEditorViewModelTest {
         assertThat(saved.targets(0)).containsExactly(10 to 0, 8 to 0, 10 to 0).inOrder()
         assertThat(saved.exerciseGroups.single().restTimeSeconds).isEqualTo(ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS)
         assertThat(viewModel.state.value.exit).isEqualTo(TemplateEditorExit.Saved(save.routines.single(), isNew = true))
-        assertThat(analytics.events).containsAtLeast("exercisesAdded", "saved:new").inOrder()
+        assertThat(analytics.names()).containsAtLeast("routine_exercise_group_added", "routine_created").inOrder()
     }
 
     @Test
@@ -159,7 +159,7 @@ class TemplateEditorViewModelTest {
         assertThat(saved.targets(1)).containsExactly(0 to 30, 0 to 30, 0 to 30).inOrder()
         assertThat(saved.exerciseGroups.map { it.restTimeSeconds }).containsExactly(90, 90)
         assertThat(viewModel.state.value.exit).isEqualTo(TemplateEditorExit.Saved(save.routines.single(), isNew = false))
-        assertThat(analytics.events).contains("saved:edited")
+        assertThat(analytics.names()).contains("routine_modified")
     }
 
     @Test
@@ -218,7 +218,7 @@ class TemplateEditorViewModelTest {
         viewModel.onTimeForAllSets()
         assertThat((0..2).map { viewModel.set(1, it).timeSeconds }).containsExactly(45, 45, 45)
         assertThat(viewModel.state.value.timeForAllSets()).isNull()
-        assertThat(analytics.events).contains("timeForAllSets:45")
+        assertThat(analytics.logged()).contains("set_required_time_modified value=45")
     }
 
     @Test
@@ -319,7 +319,7 @@ class TemplateEditorViewModelTest {
             listOf(10 to null, null to 30), listOf(8 to null, null to 30), listOf(8 to null, null to 30),
         ).inOrder()
         assertThat(viewModel.state.value.focus).isNull()
-        assertThat(analytics.events).contains("setType:SUPER")
+        assertThat(analytics.logged()).contains("set_type_selected type=SUPER")
         assertThat(viewModel.state.value.hasChanges()).isTrue()
     }
 
@@ -349,7 +349,7 @@ class TemplateEditorViewModelTest {
         assertThat(viewModel.blocks.map { it.setType }).containsExactly(SetType.SINGLE, SetType.SINGLE)
         assertThat(viewModel.blocks.map { it.exercises.single().exercise?.uuid }).containsExactly("bench", "plank").inOrder()
         assertThat(viewModel.blocks[0].rounds.map { it.sets.single().reps }).containsExactly(10, 8, 8).inOrder()
-        assertThat(analytics.events).contains("setType:SINGLE")
+        assertThat(analytics.logged()).contains("set_type_selected type=SINGLE")
         // A single has nothing to split
         viewModel.onSplitGroup(viewModel.blocks[0].id)
         assertThat(viewModel.blocks).hasSize(2)
@@ -403,7 +403,7 @@ class TemplateEditorViewModelTest {
 
         viewModel.onCellTapped(CellFocus(viewModel.ref(0, 0), ValueField.Reps))
         viewModel.type("12")
-        assertThat(analytics.events.filter { it.startsWith("value") }).isEmpty()
+        assertThat(analytics.logged().filter { it.startsWith("set_required") }).isEmpty()
         viewModel.onMainKey()
         viewModel.onStep(1)
         viewModel.onMainKey()
@@ -411,8 +411,11 @@ class TemplateEditorViewModelTest {
         viewModel.type("45")
         viewModel.onHideKeypad()
 
-        assertThat(analytics.events.filter { it.startsWith("value") })
-            .containsExactly("value:Reps:12", "value:Reps:9", "value:Time:45").inOrder()
+        assertThat(analytics.logged().filter { it.startsWith("set_required") }).containsExactly(
+            "set_required_reps_modified value=12",
+            "set_required_reps_modified value=9",
+            "set_required_time_modified value=45",
+        ).inOrder()
     }
 
     // Leaving
@@ -431,8 +434,12 @@ class TemplateEditorViewModelTest {
         viewModel.onDiscard()
         assertThat(viewModel.state.value.exit).isEqualTo(TemplateEditorExit.Closed)
         assertThat(save.saved).isEmpty()
-        assertThat(analytics.events.filter { it.startsWith("leave") })
-            .containsExactly("leave:shown", "leave:cancelled", "leave:shown", "leave:discarded").inOrder()
+        assertThat(analytics.names().filter { it.startsWith("routine_leave") }).containsExactly(
+            "routine_leave_prompt_shown",
+            "routine_leave_prompt_cancelled",
+            "routine_leave_prompt_shown",
+            "routine_leave_prompt_discarded",
+        ).inOrder()
     }
 
     @Test
@@ -444,7 +451,8 @@ class TemplateEditorViewModelTest {
         viewModel.onSave()
 
         assertThat(save.saved).hasSize(1)
-        assertThat(analytics.events).containsAtLeast("leave:shown", "leave:saved", "saved:edited").inOrder()
+        assertThat(analytics.names())
+            .containsAtLeast("routine_leave_prompt_shown", "routine_leave_prompt_saved", "routine_modified").inOrder()
     }
 
     @Test
@@ -456,7 +464,7 @@ class TemplateEditorViewModelTest {
         assertThat(viewModel.state.value.dialog).isNull()
         assertThat(viewModel.state.value.exit).isEqualTo(TemplateEditorExit.Closed)
         assertThat(save.saved).isEmpty()
-        assertThat(analytics.events.filter { it.startsWith("leave") }).isEmpty()
+        assertThat(analytics.names().filter { it.startsWith("routine_leave") }).isEmpty()
     }
 
     @Test
@@ -570,7 +578,7 @@ class TemplateEditorViewModelTest {
         assertThat(viewModel.state.value.message).isEqualTo(TemplateEditorMessage.SaveFailed)
         assertThat(viewModel.state.value.exit).isNull()
         assertThat(viewModel.state.value.saving).isFalse()
-        assertThat(analytics.events).doesNotContain("saved:edited")
+        assertThat(analytics.names()).doesNotContain("routine_modified")
     }
 
     @Test
@@ -610,61 +618,5 @@ class TemplateEditorViewModelTest {
         val saved get() = routines.map { it.toDto() }
 
         override suspend fun invoke(routine: Routine): Either<Throwable, Unit> = result.onRight { routines += routine }
-    }
-
-    private class FakeAnalytics : TemplateEditorAnalytics {
-        val events = mutableListOf<String>()
-
-        override fun screenViewed() {
-            events += "screen"
-        }
-
-        override fun templateSaved(isNew: Boolean) {
-            events += if (isNew) "saved:new" else "saved:edited"
-        }
-
-        override fun exercisesAdded() {
-            events += "exercisesAdded"
-        }
-
-        override fun setAdded() {
-            events += "setAdded"
-        }
-
-        override fun setDeleted() {
-            events += "setDeleted"
-        }
-
-        override fun restChanged(seconds: Int) {
-            events += "rest:$seconds"
-        }
-
-        override fun timeForAllSets(seconds: Int) {
-            events += "timeForAllSets:$seconds"
-        }
-
-        override fun setTypeChanged(type: SetType) {
-            events += "setType:${type.name}"
-        }
-
-        override fun valueChanged(field: ValueField, value: Int?) {
-            events += "value:${field.name}:$value"
-        }
-
-        override fun leavePromptShown() {
-            events += "leave:shown"
-        }
-
-        override fun leavePromptSaved() {
-            events += "leave:saved"
-        }
-
-        override fun leavePromptDiscarded() {
-            events += "leave:discarded"
-        }
-
-        override fun leavePromptCancelled() {
-            events += "leave:cancelled"
-        }
     }
 }

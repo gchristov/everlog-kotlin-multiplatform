@@ -1,5 +1,8 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.template.TemplateScreenNames
+import com.everlog.android.common.analytics.Analytics
+import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
@@ -57,7 +60,7 @@ internal class TemplateEditorViewModel(
     private val defaultName: String,
     private val loadTemplate: LoadTemplateUseCase,
     private val saveTemplate: SaveTemplateUseCase,
-    private val analytics: TemplateEditorAnalytics,
+    private val analytics: Analytics,
     private val ownExerciseUpdates: () -> Flow<List<LibraryExercise>>,
     private val clock: () -> Long = System::currentTimeMillis,
     private val ids: WorkoutBuilderIds = WorkoutBuilderIds(),
@@ -95,7 +98,8 @@ internal class TemplateEditorViewModel(
         }
     }
 
-    fun onResume() = analytics.screenViewed()
+    // Before the screen's other events, so they're credited to it
+    fun onResume() = analytics.screenViewed(TemplateScreenNames.EDITOR)
 
     // The template as it is when it opens. Changes made elsewhere while it's open don't replace the edits.
     private fun load(uuid: String) {
@@ -168,7 +172,7 @@ internal class TemplateEditorViewModel(
         val set = state.blocks.set(cell.ref) ?: return
         val value = steppedValue(set, cell.field, NoWeights, weightStep = 0f, direction)
         change { copy(blocks = blocks.setValue(cell.ref, cell.field, value), reveal = reveal + 1) }
-        analytics.valueChanged(cell.field, value.toInt())
+        logValueChanged(cell.field, value.toInt())
     }
 
     // Moving on keeps what was typed: there's nothing to save until Save
@@ -176,7 +180,7 @@ internal class TemplateEditorViewModel(
         val state = state.value
         val cell = state.focus
         val typed = state.typed ?: return
-        if (cell != null) analytics.valueChanged(cell.field, parse(cell.field, typed)?.toInt())
+        if (cell != null) logValueChanged(cell.field, parse(cell.field, typed)?.toInt())
         setState { copy(typed = null) }
     }
 
@@ -202,7 +206,7 @@ internal class TemplateEditorViewModel(
         val ref = state.focus?.ref ?: return
         val seconds = state.timeForAllSets() ?: return
         change { copy(blocks = blocks.withTimeForAllSets(ref.blockId, ref.index, seconds)) }
-        analytics.timeForAllSets(seconds)
+        analytics.log("set_required_time_modified", "value" to seconds)
     }
 
     fun onAddSet(blockId: Long) {
@@ -212,14 +216,14 @@ internal class TemplateEditorViewModel(
             return
         }
         change { copy(blocks = blocks.addRound(blockId, ids)) }
-        analytics.setAdded()
+        analytics.log("set_added")
     }
 
     fun onDeleteSet(ref: SetRef) {
         finishTyping()
         val (blocks, deleted) = state.value.blocks.deleteSet(ref) ?: return
         change(keepUndo = true) { copy(blocks = blocks, deletion = deleted).withoutGoneSets() }
-        analytics.setDeleted()
+        analytics.log("set_deleted")
     }
 
     fun onUndoDelete() {
@@ -251,7 +255,7 @@ internal class TemplateEditorViewModel(
         val type = first.setType?.takeIf { first.exercises.size > 1 && it.canBeSelected(exercises.size) }
             ?: if (exercises.size == 2) SetType.SUPER else SetType.CIRCUIT
         change { focusOn(null).copy(blocks = blocks.groupExercises(exercises, type, ids)).withoutGoneSets() }
-        analytics.setTypeChanged(type)
+        analytics.log("set_type_selected", "type" to type.name)
     }
 
     // Every exercise of a group on its own again, in the group's order
@@ -260,13 +264,13 @@ internal class TemplateEditorViewModel(
         val block = state.value.blocks.block(blockId)?.takeIf { it.exercises.size > 1 } ?: return
         val out = block.exercises.indices.drop(1).map { ExerciseRef(blockId, it) }
         change { focusOn(null).copy(blocks = blocks.ungroupExercises(out, ids)).withoutGoneSets() }
-        analytics.setTypeChanged(SetType.SINGLE)
+        analytics.log("set_type_selected", "type" to SetType.SINGLE.name)
     }
 
     fun onExercisesPicked(groups: List<ExerciseGroup>) {
         if (groups.isEmpty()) return
         change { copy(blocks = blocks.addTemplateGroups(groups, ids)) }
-        analytics.exercisesAdded()
+        analytics.log("routine_exercise_group_added")
     }
 
     fun onNameTapped() {
@@ -291,11 +295,11 @@ internal class TemplateEditorViewModel(
     fun onRestPicked(seconds: Int) {
         if (seconds == state.value.restSeconds) return
         change { copy(restSeconds = seconds) }
-        analytics.restChanged(seconds)
+        analytics.log("set_rest_time_modified", "value" to seconds)
     }
 
     fun onDialogDismissed() {
-        if (state.value.dialog == TemplateEditorDialog.Leave) analytics.leavePromptCancelled()
+        if (state.value.dialog == TemplateEditorDialog.Leave) analytics.log("routine_leave_prompt_cancelled")
         setState { copy(dialog = null) }
     }
 
@@ -303,7 +307,7 @@ internal class TemplateEditorViewModel(
         finishTyping()
         val state = state.value
         if (state.saving) return
-        if (state.dialog == TemplateEditorDialog.Leave) analytics.leavePromptSaved()
+        if (state.dialog == TemplateEditorDialog.Leave) analytics.log("routine_leave_prompt_saved")
         // A new template saves even untouched, as the old editor's did; an existing one only when it differs
         if (!state.hasChanges() && !state.isNew) return setState { copy(dialog = null, exit = TemplateEditorExit.Closed) }
         val edited = state.edited()?.toRoutine() ?: return
@@ -312,7 +316,7 @@ internal class TemplateEditorViewModel(
             saveTemplate(edited).fold(
                 { setState { copy(saving = false, dialog = null, message = TemplateEditorMessage.SaveFailed) } },
                 {
-                    analytics.templateSaved(state.isNew)
+                    analytics.log(if (state.isNew) "routine_created" else "routine_modified")
                     setState { copy(saving = false, dialog = null, exit = TemplateEditorExit.Saved(edited, state.isNew)) }
                 },
             )
@@ -324,11 +328,12 @@ internal class TemplateEditorViewModel(
         finishTyping()
         if (!state.value.hasChanges()) return setState { copy(exit = TemplateEditorExit.Closed) }
         setState { copy(dialog = TemplateEditorDialog.Leave) }
-        analytics.leavePromptShown()
+        // Save your changes?, asked on leaving with unsaved changes
+        analytics.log("routine_leave_prompt_shown")
     }
 
     fun onDiscard() {
-        analytics.leavePromptDiscarded()
+        analytics.log("routine_leave_prompt_discarded")
         setState { copy(dialog = null, exit = TemplateEditorExit.Closed) }
     }
 
@@ -336,6 +341,12 @@ internal class TemplateEditorViewModel(
     private fun change(keepUndo: Boolean = false, reducer: TemplateEditorState.() -> TemplateEditorState) = setState {
         reducer().let { if (keepUndo) it else it.copy(deletion = null) }
     }
+
+    // A set's reps, or its time in seconds, once typed or stepped
+    private fun logValueChanged(field: ValueField, value: Int?) = analytics.log(
+        if (field == ValueField.Time) "set_required_time_modified" else "set_required_reps_modified",
+        "value" to value,
+    )
 
     companion object {
         private val MaxSets = WorkoutBuilderDefaults.MAX_EXERCISE_SETS
