@@ -18,7 +18,7 @@ class SetSuggestionsViewModel(
     fun onPick(option: SetSuggestion) {
         if (option == state.value.selected) return
         settings.setMuscleGoal(option.goal)
-        // The same event as the Settings screen's
+        // A settings event, as the option is stored as the muscle goal setting
         analytics.log("settings_muscle_goal_modified", "value" to option.goal.name)
         setState { copy(selected = option) }
     }
