@@ -1,5 +1,6 @@
 package com.everlog.android.pro
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
@@ -9,7 +10,7 @@ import dev.zacsweers.metro.ContributesTo
 interface ProGraph {
     val proPurchases: ProPurchases
 
-    val proAnalytics: ProAnalytics
+    val analytics: Analytics
 
     val navigator: Navigator
 }

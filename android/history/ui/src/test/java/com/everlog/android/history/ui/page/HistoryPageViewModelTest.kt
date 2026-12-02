@@ -1,5 +1,6 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.workout.data.domain.getTotalWeight
 import com.everlog.android.workout.data.domain.Workout
@@ -31,7 +32,7 @@ class HistoryPageViewModelTest {
 
     private val preferences = FakeHistoryPreferences()
 
-    private val analytics = FakeHistoryAnalytics()
+    private val analytics = FakeAnalytics()
 
     private fun viewModel() = HistoryPageViewModel(FakeCoroutineDispatcher, workouts, settings, preferences, analytics, listOf("Legs", "Push", "Pull")) { today }
 
@@ -53,7 +54,7 @@ class HistoryPageViewModelTest {
 
         viewModel.onShown()
 
-        assertThat(analytics.viewed).isEqualTo(1)
+        assertThat(analytics.screens).containsExactly("screen_history_v2")
     }
 
     @Test

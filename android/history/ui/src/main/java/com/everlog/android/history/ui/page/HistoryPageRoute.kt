@@ -38,7 +38,7 @@ fun HistoryPageRoute(shown: Boolean, tabShown: Boolean, bottomPadding: Dp) {
                     workouts = graph.workoutRepository,
                     settings = graph.userSettings,
                     preferences = graph.historyPreferences,
-                    analytics = graph.historyAnalytics,
+                    analytics = graph.analytics,
                     exampleNames = ExampleNames.map(context::getString),
                     today = { LocalDate.now() },
                 )

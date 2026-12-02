@@ -1,5 +1,6 @@
 package com.everlog.android.settings.ui.tab
 
+import com.everlog.android.common.test.FakeAnalytics
 import android.content.Context
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
@@ -15,7 +16,6 @@ import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.settings.ui.SetSuggestionText
-import com.everlog.android.settings.ui.SettingsAnalytics
 import com.everlog.android.settings.ui.SettingsConfig
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
@@ -144,7 +144,7 @@ class SettingsTabFeatureTest : FeatureTest() {
             settings = settings,
             session = session,
             config = Config,
-            analytics = Analytics,
+            analytics = FakeAnalytics(),
             canSendFeedback = { true },
             showDeveloper = false,
             onSettingsChanged = { changes++ },
@@ -180,16 +180,6 @@ class SettingsTabFeatureTest : FeatureTest() {
         override fun setSuggestionText(context: Context, goal: MuscleGoal): SetSuggestionText? = null
         override fun appInfo() = "everlog 2.24.0"
     }
-
-    private object Analytics : SettingsAnalytics {
-        override fun screenViewed() = Unit
-        override fun weightIncreaseModified(value: Float) = Unit
-        override fun weeklyGoalModified(value: Int) = Unit
-        override fun keepScreenOnModified(value: Boolean) = Unit
-        override fun weightUnitModified(unit: String) = Unit
-        override fun firstWeekDayModified(day: String) = Unit
-    }
-
     private companion object {
         const val WaitMillis = 5_000L
     }

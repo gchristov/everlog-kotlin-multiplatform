@@ -1,12 +1,13 @@
 package com.everlog.android.settings.ui.tab
 
+import com.everlog.android.settings.ui.SettingsScreenNames
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.getFirstName
 import com.everlog.android.auth.data.isAnonymous
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.settings.data.UserSettings
-import com.everlog.android.settings.ui.SettingsAnalytics
 import com.everlog.android.settings.ui.SettingsConfig
 import kotlinx.coroutines.CoroutineDispatcher
 import org.threeten.bp.DayOfWeek
@@ -24,7 +25,7 @@ class SettingsTabViewModel(
     private val settings: UserSettings,
     private val session: UserSession,
     private val config: SettingsConfig,
-    private val analytics: SettingsAnalytics,
+    private val analytics: Analytics,
     private val canSendFeedback: () -> Boolean,
     private val showDeveloper: Boolean,
     private val onSettingsChanged: () -> Unit,
@@ -32,7 +33,7 @@ class SettingsTabViewModel(
 
     fun onShown() {
         refresh()
-        analytics.screenViewed()
+        analytics.screenViewed(SettingsScreenNames.HOME_V2)
     }
 
     fun refresh() {
@@ -44,7 +45,7 @@ class SettingsTabViewModel(
     fun onFirstDayOfWeekPicked(day: DayOfWeek) {
         settings.setFirstDayOfWeek(day)
         changed()
-        analytics.firstWeekDayModified(day.name)
+        analytics.log("settings_first_week_day_modified", "value" to day.name)
     }
 
     fun onWeightUnitTapped() = show(SettingsTabSheet.WeightUnit)
@@ -52,7 +53,7 @@ class SettingsTabViewModel(
     fun onWeightUnitPicked(unit: WeightUnit) {
         settings.setWeightUnit(unit)
         changed()
-        analytics.weightUnitModified(unit.name)
+        analytics.log("settings_weight_unit_modified", "value" to unit.name)
     }
 
     fun onWeeklyGoalTapped() = show(SettingsTabSheet.WeeklyGoal(settings.weeklyWorkoutsGoal().coerceIn(SettingsTabLimits.WeeklyGoals)))
@@ -65,7 +66,7 @@ class SettingsTabViewModel(
     fun onWeeklyGoalSaved(value: Int) {
         settings.setWeeklyWorkoutsGoal(value)
         changed()
-        analytics.weeklyGoalModified(value)
+        analytics.log("settings_weekly_goal_modified", "value" to value)
     }
 
     fun onWeightIncreaseTapped() = show(SettingsTabSheet.WeightIncrease(weightIncreaseQuarters(settings.weightIncrease())))
@@ -79,14 +80,14 @@ class SettingsTabViewModel(
         val value = quarters / 4f
         settings.setWeightIncrease(value)
         dismissAndRead()
-        analytics.weightIncreaseModified(value)
+        analytics.log("settings_weight_modified", "value" to value)
     }
 
     fun onKeepScreenOnTapped() {
         val value = !settings.keepScreenOn()
         settings.setKeepScreenOn(value)
         dismissAndRead()
-        analytics.keepScreenOnModified(value)
+        analytics.log("settings_keep_screen_on_modified", "value" to value)
     }
 
     fun onLogOutTapped() = show(SettingsTabSheet.Logout)

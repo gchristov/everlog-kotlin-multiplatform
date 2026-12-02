@@ -1,5 +1,6 @@
 package com.everlog.android.pro
 
+import com.everlog.android.common.analytics.Analytics
 import android.content.Intent
 import androidx.recyclerview.widget.RecyclerView
 import com.ahamed.multiviewadapter.DataListManager
@@ -23,7 +24,7 @@ import timber.log.Timber
 
 class PresenterPro(
     private val proPurchases: ProPurchases,
-    private val analytics: ProAnalytics,
+    private val analytics: Analytics,
     private val navigator: Navigator,
 ) : BaseActivityPresenter<MvpViewPro>() {
 
@@ -85,7 +86,7 @@ class PresenterPro(
         subscriptions.add(BillingManager.manager.onPurchaseCancelled()
                 .compose(applyUISchedulers())
                 .subscribe({
-                    analytics.cancelled()
+                    analytics.log("pro_buy_cancelled")
                 }, { throwable -> handleError(throwable) }))
     }
 
@@ -101,7 +102,7 @@ class PresenterPro(
         subscriptions.add(mvpView.onClickSubMonth()
                 .compose(applyUISchedulers())
                 .subscribe({sku ->
-                    analytics.buyMonth()
+                    analytics.log("pro_buy_month")
                     handleStartPurchaseFlow(sku)
                 }, { throwable -> handleError(throwable) }))
     }
@@ -110,7 +111,7 @@ class PresenterPro(
         subscriptions.add(mvpView.onClickSubYear()
                 .compose(applyUISchedulers())
                 .subscribe({sku ->
-                    analytics.buyYear()
+                    analytics.log("pro_buy_year")
                     handleStartPurchaseFlow(sku)
                 }, { throwable -> handleError(throwable) }))
     }
@@ -200,7 +201,7 @@ class PresenterPro(
     // Handlers
 
     private fun handleRestoreMembership() {
-        analytics.restore()
+        analytics.log("pro_buy_restore")
         mvpView.toggleLoadingOverlay(true)
         proPurchases.restorePurchases(object : BillingManager.OnPurchasesRestoredListener() {
             override fun onPurchasesRestored() {
@@ -256,7 +257,7 @@ class PresenterPro(
 
     private fun handlePurchaseAlreadyOwned() {
         if (isAttachedToView) {
-            analytics.alreadyOwned()
+            analytics.log("pro_buy_already_owned")
             sendBroadcast(Intent(AppBroadcasts.PRO_CHANGED))
             mvpView.closeScreen()
         }
@@ -264,7 +265,7 @@ class PresenterPro(
 
     private fun handlePurchasesCompleted(purchases: List<Purchase>) {
         if (isAttachedToView) {
-            analytics.purchased()
+            analytics.log("pro_buy_purchased")
             proPurchases.processPurchaseCompleted(purchases, mSelectedSku)
             if (mSelectedSku != null) {
                 purchases.forEach {

@@ -1,5 +1,6 @@
 package com.everlog.android.statistics.ui.page
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -7,7 +8,6 @@ import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.statistics.data.StatisticsPreferences
 import com.everlog.android.statistics.data.StatsPeriod
-import com.everlog.android.statistics.ui.StatisticsAnalytics
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
 import com.everlog.android.workout.testfixtures.loggedSet
@@ -54,7 +54,7 @@ class StatisticsPageViewModelTest {
 
         viewModel.onShown()
 
-        assertThat(analytics.viewed).isEqualTo(1)
+        assertThat(analytics.screens).containsExactly("screen_statistics_v2")
     }
 
     @Test
@@ -93,7 +93,7 @@ class StatisticsPageViewModelTest {
         year.value = Load.Ready(history)
         assertThat(viewModel.state.value.loading).isFalse()
         assertThat(viewModel.state.value.stats.workouts).isEqualTo(3)
-        assertThat(analytics.picked).containsExactly(StatsPeriod.Last12Months)
+        assertThat(analytics.logged()).containsExactly("statistics_range_modified type=LAST_12_MONTHS")
     }
 
     @Test
@@ -138,7 +138,7 @@ class StatisticsPageViewModelTest {
 
         viewModel.onPeriodPicked(StatsPeriod.Week)
 
-        assertThat(analytics.picked).isEmpty()
+        assertThat(analytics.events).isEmpty()
     }
 
     @Test
@@ -259,20 +259,6 @@ class StatisticsPageViewModelTest {
 
         override fun setPeriod(period: StatsPeriod) {
             saved = period
-        }
-    }
-
-    private class FakeAnalytics : StatisticsAnalytics {
-        val picked = mutableListOf<StatsPeriod>()
-        var viewed = 0
-
-        override fun screenViewed() {
-            viewed++
-        }
-
-
-        override fun statisticsPeriodPicked(period: StatsPeriod) {
-            picked += period
         }
     }
 }

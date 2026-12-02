@@ -1,5 +1,6 @@
 package com.everlog.android.plan.details
 
+import com.everlog.android.common.analytics.Analytics
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.auth.data.UserSession
@@ -9,7 +10,6 @@ import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.plan.data.model.PlanDayDto
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.mvp.BaseFragmentPresenter
-import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.plan.ui.PlanDayAdapter
 import com.everlog.android.plan.ui.applyProLock
 import com.everlog.android.template.data.navigation.TemplateDetails
@@ -18,7 +18,7 @@ import com.everlog.android.template.data.toRoutine
 class PresenterWeekDays(
     private val planProgress: PlanProgress,
     private val session: UserSession,
-    private val analytics: PlanAnalytics,
+    private val analytics: Analytics,
     private val navigator: Navigator,
 ) : BaseFragmentPresenter<MvpViewWeekDays>() {
 

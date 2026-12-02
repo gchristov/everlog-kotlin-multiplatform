@@ -1,9 +1,9 @@
 package com.everlog.android.plan
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.ui.PlanAnalytics
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 
@@ -14,7 +14,7 @@ interface PlanGraph {
 
     val userSession: UserSession
 
-    val planAnalytics: PlanAnalytics
+    val analytics: Analytics
 
     val navigator: Navigator
 }

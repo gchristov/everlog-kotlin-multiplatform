@@ -1,5 +1,6 @@
 package com.everlog.android.statistics.ui.page
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -15,7 +16,6 @@ import com.everlog.android.common.kotlin.Load
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.statistics.data.StatisticsPreferences
 import com.everlog.android.statistics.data.StatsPeriod
-import com.everlog.android.statistics.ui.StatisticsAnalytics
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
 import com.google.common.truth.Truth.assertThat
@@ -36,7 +36,7 @@ class StatisticsPageFeatureTest : FeatureTest() {
     private val today = LocalDate.now()
     private val workouts = FakeWorkoutRepository()
     private val year = MutableStateFlow<Load<List<WorkoutDto>>>(Load.Loading).also { workouts.byMonths[12] = it }
-    private val picked = mutableListOf<StatsPeriod>()
+    private val analytics = FakeAnalytics()
     private var feedbackOpened = false
 
     @Test
@@ -56,7 +56,7 @@ class StatisticsPageFeatureTest : FeatureTest() {
 
         compose.onNodeWithTag(StatisticsPageTags.Feedback).performScrollTo().performClick()
         assertThat(feedbackOpened).isTrue()
-        assertThat(picked).containsExactly(StatsPeriod.Month)
+        assertThat(analytics.logged()).containsExactly("statistics_range_modified type=MONTH")
     }
 
     @Test
@@ -112,7 +112,7 @@ class StatisticsPageFeatureTest : FeatureTest() {
     }
 
     private fun show() {
-        val viewModel = StatisticsPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), Analytics(picked), Preferences(), { true }) { today }
+        val viewModel = StatisticsPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), analytics, Preferences(), { true }) { today }
         compose.setContent {
             Theme {
                 StatisticsPageScreen(viewModel = viewModel, onFeedback = { feedbackOpened = true }, bottomPadding = 120.dp)
@@ -136,15 +136,6 @@ class StatisticsPageFeatureTest : FeatureTest() {
             this.period = period
         }
     }
-
-    private class Analytics(private val picked: MutableList<StatsPeriod>) : StatisticsAnalytics {
-        override fun screenViewed() = Unit
-
-        override fun statisticsPeriodPicked(period: StatsPeriod) {
-            picked += period
-        }
-    }
-
     private companion object {
         const val WaitMillis = 5_000L
     }

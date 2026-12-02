@@ -43,7 +43,7 @@ fun SettingsTabRoute(shown: Boolean, bottomPadding: Dp) {
                     settings = graph.userSettings,
                     session = graph.userSession,
                     config = graph.settingsConfig,
-                    analytics = graph.settingsAnalytics,
+                    analytics = graph.analytics,
                     canSendFeedback = { graph.navigator.canOpen(FeedbackForm(FeedbackSource.SETTINGS)) },
                     showDeveloper = appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
                     onSettingsChanged = {

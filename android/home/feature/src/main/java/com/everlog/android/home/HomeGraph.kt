@@ -8,7 +8,6 @@ import com.everlog.android.home.data.workouts.LoadTemplateHistoryUseCase
 import com.everlog.android.home.data.workouts.LoadWorkoutsTabListsUseCase
 import com.everlog.android.home.screen.HomeServices
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.workout.data.WorkoutRepository
 import dev.zacsweers.metro.AppScope
@@ -28,8 +27,6 @@ interface HomeGraph {
     val homeConfig: HomeConfig
 
     val analytics: Analytics
-
-    val planAnalytics: PlanAnalytics
 
     val navigator: Navigator
 

@@ -1,5 +1,6 @@
 package com.everlog.android.settings.ui.tab
 
+import com.everlog.android.common.test.FakeAnalytics
 import android.content.Context
 import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.testfixtures.FakeUserSession
@@ -8,7 +9,6 @@ import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.settings.ui.SetSuggestionText
-import com.everlog.android.settings.ui.SettingsAnalytics
 import com.everlog.android.settings.ui.SettingsConfig
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -19,7 +19,7 @@ class SettingsTabViewModelTest {
     private val settings = FakeUserSettings(workoutsGoal = 3, weightStep = 2.5f, screenOn = true)
     private val session = FakeUserSession(UserDto(id = "user", displayName = "Alex Smith", email = "alex@example.com", photoUrl = "https://example.com/alex.jpg"))
     private val config = FakeSettingsConfig()
-    private val analytics = FakeSettingsAnalytics()
+    private val analytics = FakeAnalytics()
     private var feedback = true
     private var changes = 0
 
@@ -42,7 +42,7 @@ class SettingsTabViewModelTest {
 
         viewModel.onShown()
 
-        assertThat(analytics.events).containsExactly("viewed")
+        assertThat(analytics.screens).containsExactly("screen_settings_v2")
     }
 
     @Test
@@ -113,7 +113,7 @@ class SettingsTabViewModelTest {
         assertThat(viewModel.state.value.firstDayOfWeek).isEqualTo(DayOfWeek.SUNDAY)
         assertThat(viewModel.state.value.sheet).isNull()
         assertThat(changes).isEqualTo(1)
-        assertThat(analytics.events).containsExactly("firstWeekDay SUNDAY")
+        assertThat(analytics.logged()).containsExactly("settings_first_week_day_modified value=SUNDAY")
     }
 
     @Test
@@ -127,7 +127,7 @@ class SettingsTabViewModelTest {
         assertThat(viewModel.state.value.weightUnit).isEqualTo(WeightUnit.POUND)
         assertThat(viewModel.state.value.sheet).isNull()
         assertThat(changes).isEqualTo(1)
-        assertThat(analytics.events).containsExactly("weightUnit POUND")
+        assertThat(analytics.logged()).containsExactly("settings_weight_unit_modified value=POUND")
     }
 
     // Weekly goal
@@ -147,7 +147,7 @@ class SettingsTabViewModelTest {
         assertThat(viewModel.state.value.weeklyGoal).isEqualTo(7)
         assertThat(viewModel.state.value.sheet).isNull()
         assertThat(changes).isEqualTo(1)
-        assertThat(analytics.events).containsExactly("weeklyGoal 7")
+        assertThat(analytics.logged()).containsExactly("settings_weekly_goal_modified value=7")
     }
 
     @Test
@@ -212,7 +212,7 @@ class SettingsTabViewModelTest {
         assertThat(viewModel.state.value.sheet).isNull()
         // Only the workout screen reads it, when a workout starts
         assertThat(changes).isEqualTo(0)
-        assertThat(analytics.events).containsExactly("weightIncrease 1.25")
+        assertThat(analytics.logged()).containsExactly("settings_weight_modified value=1.25")
     }
 
     @Test
@@ -244,7 +244,7 @@ class SettingsTabViewModelTest {
 
         assertThat(settings.keepScreenOn()).isFalse()
         assertThat(viewModel.state.value.keepScreenOn).isFalse()
-        assertThat(analytics.events).containsExactly("keepScreenOn false")
+        assertThat(analytics.logged()).containsExactly("settings_keep_screen_on_modified value=false")
     }
 
     // Log out
@@ -262,14 +262,4 @@ class SettingsTabViewModelTest {
 private class FakeSettingsConfig : SettingsConfig {
     override fun setSuggestionText(context: Context, goal: MuscleGoal): SetSuggestionText? = null
     override fun appInfo() = "everlog 2.24.0"
-}
-
-private class FakeSettingsAnalytics : SettingsAnalytics {
-    val events = mutableListOf<String>()
-    override fun screenViewed() { events += "viewed" }
-    override fun weightIncreaseModified(value: Float) { events += "weightIncrease $value" }
-    override fun weeklyGoalModified(value: Int) { events += "weeklyGoal $value" }
-    override fun keepScreenOnModified(value: Boolean) { events += "keepScreenOn $value" }
-    override fun weightUnitModified(unit: String) { events += "weightUnit $unit" }
-    override fun firstWeekDayModified(day: String) { events += "firstWeekDay $day" }
 }
