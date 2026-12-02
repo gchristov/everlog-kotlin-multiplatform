@@ -37,7 +37,6 @@ import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workout.data.WorkoutManager
-import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogTags
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
@@ -94,7 +93,6 @@ class CoreLoopTest {
             ),
         ),
     )
-    private var workout: WorkoutDto? = null
 
     @Before
     fun setUp() {
@@ -109,8 +107,8 @@ class CoreLoopTest {
     @After
     fun tearDown() {
         WorkoutManager.manager.clearOngoingWorkout()
-        AppDatastore.routineStore().delete(template)
-        workout?.let { AppDatastore.workoutStore().delete(it) }
+        E2EAccount.deleteTemplate(templateId)
+        E2EAccount.deleteWorkoutsFrom(templateId)
     }
 
     @Test
@@ -142,7 +140,7 @@ class CoreLoopTest {
         // A set logged, then finished, which asks first as the other sets aren't ticked
         compose.onNodeWithTag(ExerciseTableTags.Table).performScrollToNode(hasTestTag(ExerciseTableTags.tick(ExerciseTableTags.set(0, 0, 0))))
         compose.onNodeWithTag(ExerciseTableTags.tick(ExerciseTableTags.set(0, 0, 0))).performClick()
-        compose.waitUntil(WaitMillis) { WorkoutManager.manager.ongoingWorkout()?.let { workout = it } != null }
+        compose.waitUntil(WaitMillis) { WorkoutManager.manager.ongoingWorkout() != null }
         compose.onNode(hasText("Finish") and !hasAnyAncestor(isDialog())).performClick()
         compose.waitUntil(WaitMillis) { exists(hasText("Finish") and hasAnyAncestor(isDialog())) }
         compose.onNode(hasText("Finish") and hasAnyAncestor(isDialog())).performClick()
