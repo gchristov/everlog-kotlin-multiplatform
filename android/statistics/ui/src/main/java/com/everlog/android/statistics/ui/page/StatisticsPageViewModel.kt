@@ -1,5 +1,7 @@
 package com.everlog.android.statistics.ui.page
 
+import com.everlog.android.statistics.ui.StatisticsScreenNames
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
@@ -8,7 +10,6 @@ import com.everlog.android.statistics.data.StatisticsPreferences
 import com.everlog.android.statistics.data.StatsPeriod
 import com.everlog.android.statistics.data.UserStats
 import com.everlog.android.statistics.data.userStats
-import com.everlog.android.statistics.ui.StatisticsAnalytics
 import com.everlog.android.workout.data.WorkoutRepository
 import com.everlog.android.workout.data.domain.Workout
 import kotlinx.coroutines.CoroutineDispatcher
@@ -41,7 +42,7 @@ class StatisticsPageViewModel(
     dispatcher: CoroutineDispatcher,
     private val workouts: WorkoutRepository,
     private val settings: UserSettings,
-    private val analytics: StatisticsAnalytics,
+    private val analytics: Analytics,
     private val preferences: StatisticsPreferences,
     private val feedback: () -> Boolean,
     private val today: () -> LocalDate,
@@ -69,7 +70,7 @@ class StatisticsPageViewModel(
 
     fun onShown() {
         refresh()
-        analytics.screenViewed()
+        analytics.screenViewed(StatisticsScreenNames.STATISTICS_V2)
     }
 
     fun refresh() {
@@ -79,7 +80,15 @@ class StatisticsPageViewModel(
 
     fun onPeriodPicked(period: StatsPeriod) {
         if (period == state.value.period) return
-        analytics.statisticsPeriodPicked(period)
+        // By the names the exercise page logs its ranges with
+        analytics.log(
+            "statistics_range_modified",
+            "type" to when (period) {
+                StatsPeriod.Week -> "WEEK"
+                StatsPeriod.Month -> "MONTH"
+                StatsPeriod.Last12Months -> "LAST_12_MONTHS"
+            },
+        )
         preferences.setPeriod(period)
         setState { copy(period = period) }
         if (period == StatsPeriod.Last12Months) readYear() else dropYear()

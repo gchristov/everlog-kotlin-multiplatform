@@ -32,7 +32,7 @@ fun StatisticsPageRoute(shown: Boolean, bottomPadding: Dp) {
                     dispatcher = Dispatchers.Main,
                     workouts = graph.workoutRepository,
                     settings = graph.userSettings,
-                    analytics = graph.statisticsAnalytics,
+                    analytics = graph.analytics,
                     preferences = graph.statisticsPreferences,
                     feedback = { graph.navigator.canOpen(Feedback) },
                     today = { LocalDate.now() },

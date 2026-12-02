@@ -1,5 +1,6 @@
 package com.everlog.android.history.ui
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.history.data.HistoryPreferences
 import com.everlog.android.settings.data.UserSettings
@@ -18,5 +19,5 @@ interface HistoryGraph {
 
     val historyPreferences: HistoryPreferences
 
-    val historyAnalytics: HistoryAnalytics
+    val analytics: Analytics
 }

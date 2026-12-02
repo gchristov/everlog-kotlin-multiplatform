@@ -1,5 +1,6 @@
 package com.everlog.android.plan.ui
 
+import com.everlog.android.common.analytics.Analytics
 import android.content.Context
 import android.graphics.Typeface
 import android.view.LayoutInflater
@@ -20,7 +21,7 @@ import com.everlog.android.plan.ui.databinding.RowPlanDayBinding
 class PlanDayAdapter {
 
     class Binder(
-        private val analytics: PlanAnalytics,
+        private val analytics: Analytics,
         private val navigator: Navigator,
         private val session: UserSession,
         private val mListener: OnPlanDayListener,
@@ -55,7 +56,7 @@ class PlanDayAdapter {
     class ViewHolder(itemView: View,
                      private val ongoing: Boolean,
                      private val edit: Boolean,
-                     private val analytics: PlanAnalytics,
+                     private val analytics: Analytics,
                      private val navigator: Navigator,
                      private val session: UserSession,
                      private val listener: OnPlanDayListener) : ItemViewHolder<PlanDayDto>(itemView) {
@@ -82,7 +83,7 @@ class PlanDayAdapter {
                     R.id.action_rest -> {
                         item.setRest(true)
                         listener.onDayEdited()
-                        analytics.daySetToRest()
+                        analytics.log("plan_week_day_set_rest")
                         renderDay()
                     }
                 }

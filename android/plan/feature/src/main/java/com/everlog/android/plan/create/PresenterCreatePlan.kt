@@ -1,5 +1,6 @@
 package com.everlog.android.plan.create
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.template.data.toDto
 import android.app.Activity
 import android.app.Activity.RESULT_OK
@@ -22,7 +23,6 @@ import com.everlog.android.plan.duplicatePreviousWeek
 import com.everlog.android.plan.duplicateWeek
 import com.everlog.android.plan.hasWeeksWithWorkouts
 import com.everlog.android.plan.removeWeek
-import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.plan.PlanExtras
 import com.everlog.android.plan.PlanRequestCodes
 import com.everlog.android.plan.R
@@ -47,7 +47,7 @@ import org.greenrobot.eventbus.ThreadMode
 class PresenterCreatePlan(
     private val planProgress: PlanProgress,
     private val session: UserSession,
-    private val analytics: PlanAnalytics,
+    private val analytics: Analytics,
     private val navigator: Navigator,
 ) : BaseActivityPresenter<MvpViewCreatePlan>() {
 
@@ -293,9 +293,9 @@ class PresenterCreatePlan(
                 sendBroadcast(Intent(PlanBroadcasts.CURRENT_PLAN_CHANGED))
             }
             if (mEditMode) {
-                analytics.modified()
+                analytics.log("plan_modified")
             } else {
-                analytics.created()
+                analytics.log("plan_created")
                 toEdit?.let { plan -> mvpView?.getActivity()?.let { it.startActivity(PlanDetailsActivity.launchIntent(it, plan)) } }
             }
         }
@@ -349,7 +349,7 @@ class PresenterCreatePlan(
         toEdit!!.weeks[mSelectedWeek!!].getDays()[mSelectedDay!!].setRoutine(routine)
         refreshInfo()
         refreshLists()
-        analytics.daySetToTemplate()
+        analytics.log("plan_week_day_set_routine")
     }
 
     private fun showPanel(flow: CreatePlanActivity.Flow, weekNumber: Int = -1) {
@@ -360,7 +360,7 @@ class PresenterCreatePlan(
     private fun addWeek(week: PlanWeekDto?) {
         if (week != null) {
             mWeeksDataListManager.add(week)
-            analytics.weekAdded()
+            analytics.log("plan_week_added")
         } else {
             mvpView?.showToast(R.string.create_plan_error_max_weeks)
         }
@@ -370,7 +370,7 @@ class PresenterCreatePlan(
     private fun deleteWeek(index: Int) {
         toEdit?.removeWeek(index)
         mWeeksDataListManager.remove(index)
-        analytics.weekDeleted()
+        analytics.log("plan_week_deleted")
         mvpView?.showToast(R.string.create_plan_week_deleted)
         refreshInfo()
         Utils.runWithDelay({

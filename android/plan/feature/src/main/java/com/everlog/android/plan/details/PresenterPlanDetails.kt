@@ -1,5 +1,6 @@
 package com.everlog.android.plan.details
 
+import com.everlog.android.common.analytics.Analytics
 import android.content.DialogInterface
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -9,7 +10,6 @@ import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Home
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.plan.hasWeeksWithWorkouts
-import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.plan.R
 import com.everlog.android.plan.create.CreatePlanActivity
 import com.everlog.android.plan.data.PlanBroadcasts
@@ -22,7 +22,7 @@ import org.greenrobot.eventbus.ThreadMode
 
 class PresenterPlanDetails(
     private val planProgress: PlanProgress,
-    private val analytics: PlanAnalytics,
+    private val analytics: Analytics,
     private val navigator: Navigator,
 ) : BaseActivityPresenter<MvpViewPlanDetails>() {
 
@@ -126,7 +126,7 @@ class PresenterPlanDetails(
                         planProgress.clearOngoingPlan()
                         toEdit = mRealPlan
                         loadViewData()
-                        analytics.stopped()
+                        analytics.log("plan_stopped")
                     }
                 }, { throwable -> handleError(throwable) }))
     }
@@ -205,7 +205,7 @@ class PresenterPlanDetails(
 
     private fun handleStartPlan() {
         planProgress.setOngoingPlan(toEdit)
-        analytics.started()
+        analytics.log("plan_started")
         LocalBroadcastManager.getInstance(mvpView.context).sendBroadcast(Intent(PlanBroadcasts.CURRENT_PLAN_STARTED))
         mvpView?.getActivity()?.let { navigator.open(it, Home) }
     }
@@ -213,7 +213,7 @@ class PresenterPlanDetails(
     private fun handleDeletePlan(plan: PlanDto) {
         // Delete plan from database
         PlanStores.planStore().delete(plan)
-        analytics.deleted()
+        analytics.log("plan_deleted")
         // If local plan is the same, clear it too
         if (planProgress.isOngoing(plan)) {
             planProgress.clearOngoingPlan()

@@ -1,5 +1,6 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.workout.data.domain.Workout
 import androidx.compose.ui.test.SemanticsMatcher
@@ -198,7 +199,7 @@ class HistoryPageFeatureTest : FeatureTest() {
     }
 
     private fun show(): HistoryPageViewModel {
-        val viewModel = HistoryPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), preferences, FakeHistoryAnalytics(), listOf("Legs", "Push", "Pull")) { today }
+        val viewModel = HistoryPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), preferences, FakeAnalytics(), listOf("Legs", "Push", "Pull")) { today }
         compose.setContent {
             Theme {
                 HistoryPageScreen(viewModel = viewModel, onWorkout = { opened += it.name.orEmpty() }, bottomPadding = 120.dp)

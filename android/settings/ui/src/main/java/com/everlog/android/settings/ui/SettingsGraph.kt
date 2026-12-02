@@ -1,5 +1,6 @@
 package com.everlog.android.settings.ui
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.settings.data.UserSettings
@@ -13,7 +14,7 @@ interface SettingsGraph {
 
     val userSession: UserSession
 
-    val settingsAnalytics: SettingsAnalytics
+    val analytics: Analytics
 
     val navigator: Navigator
 

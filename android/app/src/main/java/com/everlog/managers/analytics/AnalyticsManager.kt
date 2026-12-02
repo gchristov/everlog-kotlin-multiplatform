@@ -148,19 +148,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_SET_EDITED, map)
     }
 
-    fun statisticsRangeModified(range: String) {
-        val map = HashMap<String, Any?>()
-        // A name, as analytics drops a parameter that isn't text or a number
-        map[AnalyticsConstants.PROPERTY_TYPE] = range
-        logEvent(AnalyticsConstants.EVENT_STATISTICS_RANGE_MODIFIED, map)
-    }
-
-    fun settingsWeightModified(value: Float?) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_VALUE] = value
-        logEvent(AnalyticsConstants.EVENT_SETTINGS_WEIGHT_MODIFIED, map)
-    }
-
     fun settingsWeeklyGoalModified(value: Int?) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_VALUE] = value
@@ -171,18 +158,6 @@ class AnalyticsManager {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_VALUE] = value
         logEvent(AnalyticsConstants.EVENT_SETTINGS_WEIGHT_UNIT_MODIFIED, map)
-    }
-
-    fun settingsFirstWeekDayModified(value: String?) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_VALUE] = value
-        logEvent(AnalyticsConstants.EVENT_SETTINGS_FIRST_WEEK_DAY_MODIFIED, map)
-    }
-
-    fun settingsKeepScreenOnModified(value: Boolean) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_VALUE] = if (value) 1 else 0
-        logEvent(AnalyticsConstants.EVENT_SETTINGS_KEEP_SCREEN_ON_MODIFIED, map)
     }
 
     fun appUpdatePromptShown(versionCode: Int) {
@@ -236,68 +211,8 @@ class AnalyticsManager {
         )
     }
 
-    fun proBuyMonth() {
-        logEvent(AnalyticsConstants.EVENT_PRO_BUY_MONTH)
-    }
-
-    fun proBuyYear() {
-        logEvent(AnalyticsConstants.EVENT_PRO_BUY_YEAR)
-    }
-
-    fun proBuyPurchased() {
-        logEvent(AnalyticsConstants.EVENT_PRO_BUY_PURCHASED)
-    }
-
-    fun proBuyCancelled() {
-        logEvent(AnalyticsConstants.EVENT_PRO_BUY_CANCELLED)
-    }
-
-    fun proBuyAlreadyOwned() {
-        logEvent(AnalyticsConstants.EVENT_PRO_BUY_ALREADY_OWNED)
-    }
-
-    fun proBuyRestore() {
-        logEvent(AnalyticsConstants.EVENT_PRO_BUY_RESTORE)
-    }
-
     fun proManageSubscription() {
         logEvent(AnalyticsConstants.EVENT_PRO_MANAGE_SUBSCRIPTION)
-    }
-
-    fun planCreated() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_CREATED)
-    }
-
-    fun planModified() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_MODIFIED)
-    }
-
-    fun planDeleted() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_DELETED)
-    }
-
-    fun planWeekAdded() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_ADDED)
-    }
-
-    fun planWeekDeleted() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_DELETED)
-    }
-
-    fun planWeekDaySetRoutine() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_DAY_SET_ROUTINE)
-    }
-
-    fun planWeekDaySetRest() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_DAY_SET_REST)
-    }
-
-    fun planStarted() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_STARTED)
-    }
-
-    fun planStopped() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_STOPPED)
     }
 
     fun planDayComplete() {
