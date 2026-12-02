@@ -2,51 +2,6 @@ package com.everlog.android.home
 
 import com.everlog.android.home.data.model.HomeNotification
 
-interface HomeAnalytics {
-    fun homeViewed()
-
-    fun weekTabViewed()
-
-    fun workoutsTabViewed()
-
-    fun activityTabViewed()
-
-    fun planDayCompleted()
-
-    fun planCompleted()
-
-    fun notificationShown(title: String?)
-
-    fun notificationDismissed(title: String?)
-
-    fun notificationTapped(title: String?)
-
-    // The Workouts tab's card on top showed, by its kind (plan, suggested, start_here, get_started)
-    fun workoutsCardShown(kind: String)
-
-    /**
-     * A workout started from the Workouts tab.
-     *
-     * @param from Where on the tab: the card on top or a template's card.
-     * @param card The kind of card on top then, null without one.
-     * @param suggested Whether it was the template the card suggested.
-     */
-    fun workoutsTabStarted(from: String, card: String?, suggested: Boolean)
-
-    // Home's Start workout button, or the empty week's own
-    fun startWorkoutTapped(fromEmptyWeek: Boolean)
-
-    // The workout left going, opened again as Home came back
-    fun workoutResumedOnLaunch(setsCompleted: Int)
-
-    // The prompt to resume or discard the workout left going
-    fun ongoingWorkoutPromptShown(setsCompleted: Int)
-
-    fun ongoingWorkoutPromptCancelled()
-
-    fun ongoingWorkoutDiscarded()
-}
-
 interface HomeConfig {
     // The banner Remote Config sets for Home, if any
     fun notification(): HomeNotification?

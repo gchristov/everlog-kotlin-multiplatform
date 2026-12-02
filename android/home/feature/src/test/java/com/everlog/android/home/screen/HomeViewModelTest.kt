@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.ExerciseDto
@@ -16,7 +17,7 @@ class HomeViewModelTest {
 
     private val services = FakeHomeServices()
     private val planProgress = FakePlanProgress()
-    private val analytics = FakeHomeAnalytics()
+    private val analytics = FakeAnalytics()
     private var savedState = SavedStateHandle()
 
     private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, planProgress, analytics)
@@ -34,7 +35,7 @@ class HomeViewModelTest {
         viewModel.onResumed()
         viewModel.onActivityTabShown()
 
-        assertThat(analytics.viewed).containsExactly("home", "activity").inOrder()
+        assertThat(analytics.screens).containsExactly("screen_home", "screen_activity").inOrder()
     }
 
     @Test
@@ -110,7 +111,7 @@ class HomeViewModelTest {
 
         viewModel.onButtonTapped()
         assertThat(viewModel.state.value.sheet).isEqualTo(HomeSheet.Start)
-        assertThat(analytics.startTaps).containsExactly(false)
+        assertThat(analytics.names()).containsExactly("home_add_fab_tapped")
 
         viewModel.onSheetClosed()
         viewModel.onTabSelected(HomeTab.Workouts)
@@ -125,7 +126,7 @@ class HomeViewModelTest {
         viewModel.onStartFromEmptyWeek()
 
         assertThat(viewModel.state.value.sheet).isEqualTo(HomeSheet.Start)
-        assertThat(analytics.startTaps).containsExactly(true)
+        assertThat(analytics.names()).containsExactly("home_add_week_empty_state_tapped")
     }
 
     // A workout left going
@@ -136,7 +137,7 @@ class HomeViewModelTest {
         val viewModel = viewModel()
 
         assertThat(viewModel.onResumed()).isEqualTo(HomeResume.Reopen)
-        assertThat(analytics.resumedOnLaunch).containsExactly(2)
+        assertThat(analytics.logged()).containsExactly("workout_resumed source=launch sets_completed=2")
     }
 
     @Test
@@ -149,7 +150,8 @@ class HomeViewModelTest {
         viewModel.onResumed()
 
         assertThat(viewModel.state.value.prompt).isEqualTo(HomePrompt.OngoingWorkout(twoSetsDone.toWorkout()))
-        assertThat(analytics.promptsShown).containsExactly(2)
+        assertThat(analytics.logged().filter { it.startsWith("workout_discard_prompt_shown") })
+            .containsExactly("workout_discard_prompt_shown source=home sets_completed=2")
     }
 
     @Test
@@ -161,7 +163,7 @@ class HomeViewModelTest {
 
         assertThat(viewModel.onResumeWorkout()).isTrue()
         assertThat(viewModel.state.value.prompt).isNull()
-        assertThat(analytics.promptsCancelled).isEqualTo(1)
+        assertThat(analytics.logged()).contains("workout_discard_prompt_cancelled source=home")
     }
 
     @Test
@@ -174,7 +176,7 @@ class HomeViewModelTest {
         viewModel.onDiscardWorkout()
 
         assertThat(services.discarded).isEqualTo(1)
-        assertThat(analytics.discarded).isEqualTo(1)
+        assertThat(analytics.names()).contains("workout_stopped")
         assertThat(viewModel.state.value.prompt).isNull()
     }
 
@@ -188,7 +190,7 @@ class HomeViewModelTest {
         viewModel.onPromptDismissed()
 
         assertThat(services.discarded).isEqualTo(0)
-        assertThat(analytics.promptsCancelled).isEqualTo(1)
+        assertThat(analytics.logged()).contains("workout_discard_prompt_cancelled source=home")
     }
 
     // App updates and the app's jobs

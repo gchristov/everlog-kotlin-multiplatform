@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.common.test.FakeAnalytics
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,7 +41,7 @@ class HomeFeatureTest : FeatureTest() {
 
     private val services = FakeHomeServices()
     private val planProgress = FakePlanProgress()
-    private val analytics = FakeHomeAnalytics()
+    private val analytics = FakeAnalytics()
     private val opened = mutableListOf<String>()
     private var restarts = 0
     private lateinit var viewModel: HomeViewModel
@@ -81,7 +82,7 @@ class HomeFeatureTest : FeatureTest() {
         compose.onNodeWithTag(HomeTags.Button).performClick()
         compose.onNodeWithTag(HomeTags.StartEmpty).performClick()
         waitUntil(WaitMillis) { opened.last() == "empty workout" }
-        assertThat(analytics.startTaps).containsExactly(false, false)
+        assertThat(analytics.names()).containsExactly("home_add_fab_tapped", "home_add_fab_tapped")
     }
 
     @Test
@@ -106,7 +107,7 @@ class HomeFeatureTest : FeatureTest() {
 
         compose.onNodeWithText("Week: start a workout").performClick()
         waitUntil(WaitMillis) { shows("From your templates") }
-        assertThat(analytics.startTaps).containsExactly(true)
+        assertThat(analytics.names()).containsExactly("home_add_week_empty_state_tapped")
     }
 
     @Test

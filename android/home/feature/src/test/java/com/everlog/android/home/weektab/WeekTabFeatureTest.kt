@@ -1,5 +1,6 @@
 package com.everlog.android.home.weektab
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -9,7 +10,6 @@ import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.kotlin.Load
-import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
@@ -168,7 +168,7 @@ class WeekTabFeatureTest : FeatureTest() {
     }
 
     private fun show() {
-        val viewModel = WeekTabViewModel(Dispatchers.Main, workouts, settings, planProgress, notifications, config, Analytics) { today }
+        val viewModel = WeekTabViewModel(Dispatchers.Main, workouts, settings, planProgress, notifications, config, FakeAnalytics()) { today }
         compose.setContent {
             Theme {
                 WeekTabScreen(
@@ -211,41 +211,6 @@ class WeekTabFeatureTest : FeatureTest() {
 
         override val appVersionCode = Int.MAX_VALUE
     }
-
-    private object Analytics : HomeAnalytics {
-    override fun homeViewed() = Unit
-
-    override fun weekTabViewed() = Unit
-
-    override fun workoutsTabViewed() = Unit
-
-    override fun activityTabViewed() = Unit
-
-        override fun planDayCompleted() = Unit
-
-        override fun planCompleted() = Unit
-
-        override fun notificationShown(title: String?) = Unit
-
-        override fun notificationDismissed(title: String?) = Unit
-
-        override fun notificationTapped(title: String?) = Unit
-
-        override fun workoutsCardShown(kind: String) = Unit
-
-        override fun workoutsTabStarted(from: String, card: String?, suggested: Boolean) = Unit
-
-        override fun startWorkoutTapped(fromEmptyWeek: Boolean) = Unit
-
-        override fun workoutResumedOnLaunch(setsCompleted: Int) = Unit
-
-        override fun ongoingWorkoutPromptShown(setsCompleted: Int) = Unit
-
-        override fun ongoingWorkoutPromptCancelled() = Unit
-
-        override fun ongoingWorkoutDiscarded() = Unit
-    }
-
     private companion object {
         const val WaitMillis = 5_000L
 

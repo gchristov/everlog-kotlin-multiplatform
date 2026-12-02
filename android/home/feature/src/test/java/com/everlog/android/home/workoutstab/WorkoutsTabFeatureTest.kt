@@ -1,5 +1,6 @@
 package com.everlog.android.home.workoutstab
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
@@ -65,7 +66,8 @@ class WorkoutsTabFeatureTest : FeatureTest() {
         compose.onNodeWithTag(WorkoutsTabTags.templateStart("push")).performScrollTo().performClick()
         compose.onNodeWithTag(WorkoutsTabTags.templateDetails("push")).performClick()
         assertThat(opened).containsExactly("start push", "details push").inOrder()
-        assertThat(analytics.starts.single()).isEqualTo(Triple("template", "suggested", false))
+        assertThat(analytics.named("workouts_tab_started").single().params)
+            .isEqualTo(mapOf("from" to "template", "card" to "suggested", "suggested" to false))
     }
 
     @Test
@@ -77,7 +79,8 @@ class WorkoutsTabFeatureTest : FeatureTest() {
         compose.onNodeWithText("Start").performClick()
 
         assertThat(opened).containsExactly("start pull")
-        assertThat(analytics.starts.single()).isEqualTo(Triple("card", "suggested", true))
+        assertThat(analytics.named("workouts_tab_started").single().params)
+            .isEqualTo(mapOf("from" to "card", "card" to "suggested", "suggested" to true))
     }
 
     @Test
