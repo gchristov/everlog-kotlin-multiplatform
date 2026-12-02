@@ -3,7 +3,8 @@ package com.everlog.android.home.weektab
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
-import com.everlog.android.home.HomeAnalytics
+import com.everlog.android.common.analytics.Analytics
+import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
@@ -36,7 +37,7 @@ class WeekTabViewModel(
     private val planProgress: PlanProgress,
     private val notifications: HomeNotifications,
     private val config: HomeConfig,
-    private val analytics: HomeAnalytics,
+    private val analytics: Analytics,
     private val today: () -> LocalDate,
 ) : CommonViewModel<WeekTabState>(dispatcher, initialState(settings, today())) {
 
@@ -61,7 +62,7 @@ class WeekTabViewModel(
 
     fun onShown() {
         refresh()
-        analytics.weekTabViewed()
+        analytics.screenViewed(HomeScreenNames.WEEK_V2)
     }
 
     fun refresh() {
@@ -90,12 +91,12 @@ class WeekTabViewModel(
             is PlanNextStep.Workout -> WeekTabPlanStart.Workout(step.routine)
             PlanNextStep.RestDay -> {
                 save(plan.withNextRestDayDone())
-                analytics.planDayCompleted()
+                analytics.log("plan_day_complete")
                 WeekTabPlanStart.Nothing
             }
             PlanNextStep.Finish -> {
                 planProgress.clearOngoingPlan()
-                analytics.planCompleted()
+                analytics.log("plan_completed")
                 refreshPlan()
                 WeekTabPlanStart.Finished
             }
@@ -110,14 +111,14 @@ class WeekTabViewModel(
 
     fun onBannerClosed() {
         val shown = notification ?: return
-        analytics.notificationDismissed(shown.title)
+        analytics.log("notification_home_dismissed", "title" to shown.title)
         hideBanner(shown)
     }
 
     // What the tap opens, for the screen to open it
     fun onBannerTapped(): HomeNotificationTap {
         val shown = notification ?: return HomeNotificationTap.Nothing
-        analytics.notificationTapped(shown.title)
+        analytics.log("notification_home_tapped", "title" to shown.title)
         val tap = shown.tap(config.appVersionCode)
         // The user acted on it, or it had nothing to do, so it doesn't show again; one asking for an update stays
         if (tap != HomeNotificationTap.UpdateApp) hideBanner(shown)
@@ -171,7 +172,7 @@ class WeekTabViewModel(
         // A refresh shows the same banner again, so only its first showing counts
         if (current != null && current.dismissalId() != shownBannerId) {
             shownBannerId = current.dismissalId()
-            analytics.notificationShown(current.title)
+            analytics.log("notification_home_shown", "title" to current.title)
         }
     }
 

@@ -1,5 +1,6 @@
 package com.everlog.android.home.workoutstab
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
@@ -37,7 +38,7 @@ class WorkoutsTabViewModelTest {
 
         viewModel.onShown()
 
-        assertThat(analytics.viewed).containsExactly("workouts")
+        assertThat(analytics.screens).containsExactly("screen_workouts_v2")
     }
 
     @Test
@@ -60,7 +61,9 @@ class WorkoutsTabViewModelTest {
 
         assertThat(viewModel.state.value.card).isEqualTo(WorkoutsTabCard.Suggested(pull.domain(), afterName = "Push day", times = 3, of = 3))
         assertThat(viewModel.onCardStart()).isEqualTo(WorkoutsTabStart(pull.domain(), fromPlan = false))
-        assertThat(analytics.starts).containsExactly(Triple("card", "suggested", true))
+        assertThat(analytics.named("workouts_tab_started").map { it.params }).containsExactly(
+            mapOf("from" to "card", "card" to "suggested", "suggested" to true),
+        )
     }
 
     @Test
@@ -84,9 +87,9 @@ class WorkoutsTabViewModelTest {
         assertThat(viewModel.onTemplateStart(pull.domain())).isEqualTo(WorkoutsTabStart(pull.domain(), fromPlan = false))
         viewModel.onTemplateStart(legs.domain())
 
-        assertThat(analytics.starts).containsExactly(
-            Triple("template", "suggested", true),
-            Triple("template", "suggested", false),
+        assertThat(analytics.logged()).containsExactly(
+            "workouts_tab_started from=template card=suggested suggested=true",
+            "workouts_tab_started from=template card=suggested suggested=false",
         ).inOrder()
     }
 
@@ -121,7 +124,7 @@ class WorkoutsTabViewModelTest {
 
         assertThat(viewModel.state.value.card).isEqualTo(WorkoutsTabCard.GetStarted)
         assertThat(viewModel.onCardStart()).isNull()
-        assertThat(analytics.starts).isEmpty()
+        assertThat(analytics.named("workouts_tab_started")).isEmpty()
     }
 
     @Test
@@ -201,15 +204,15 @@ class WorkoutsTabViewModelTest {
         val viewModel = viewModel()
         ready(push, pull, legs)
         recent.history.value = Load.Ready(rotation)
-        assertThat(analytics.cardsShown).isEmpty()
+        assertThat(analytics.named("workouts_card_shown")).isEmpty()
 
         viewModel.onShown()
         viewModel.onTemplateToggled("push")
-        assertThat(analytics.cardsShown).containsExactly("suggested")
+        assertThat(analytics.named("workouts_card_shown").map { it.params["card"] }).containsExactly("suggested")
 
         viewModel.onHidden()
         viewModel.onShown()
-        assertThat(analytics.cardsShown).containsExactly("suggested", "suggested")
+        assertThat(analytics.named("workouts_card_shown").map { it.params["card"] }).containsExactly("suggested", "suggested")
     }
 
     @Test
@@ -217,10 +220,10 @@ class WorkoutsTabViewModelTest {
         val viewModel = viewModel()
         viewModel.onShown()
         ready(push, pull, legs)
-        assertThat(analytics.cardsShown).isEmpty()
+        assertThat(analytics.named("workouts_card_shown")).isEmpty()
 
         recent.history.value = Load.Ready(rotation)
 
-        assertThat(analytics.cardsShown).containsExactly("suggested")
+        assertThat(analytics.named("workouts_card_shown").map { it.params["card"] }).containsExactly("suggested")
     }
 }

@@ -2,7 +2,6 @@ package com.everlog.android.home.workoutstab
 
 import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.common.kotlin.Load
-import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.data.workouts.LoadTemplateHistoryUseCase
 import com.everlog.android.home.data.workouts.LoadWorkoutsTabListsUseCase
 import com.everlog.android.home.data.workouts.TemplateHistory
@@ -27,50 +26,6 @@ internal class FakeHistory : LoadTemplateHistoryUseCase {
 
     override fun invoke() = history
 }
-
-internal class FakeAnalytics : HomeAnalytics {
-    val viewed = mutableListOf<String>()
-
-    override fun homeViewed() { viewed += "home" }
-
-    override fun weekTabViewed() { viewed += "week" }
-
-    override fun workoutsTabViewed() { viewed += "workouts" }
-
-    override fun activityTabViewed() { viewed += "activity" }
-
-    val cardsShown = mutableListOf<String>()
-    val starts = mutableListOf<Triple<String, String?, Boolean>>()
-
-    override fun planDayCompleted() = Unit
-
-    override fun planCompleted() = Unit
-
-    override fun notificationShown(title: String?) = Unit
-
-    override fun notificationDismissed(title: String?) = Unit
-
-    override fun notificationTapped(title: String?) = Unit
-
-    override fun startWorkoutTapped(fromEmptyWeek: Boolean) = Unit
-
-    override fun workoutResumedOnLaunch(setsCompleted: Int) = Unit
-
-    override fun ongoingWorkoutPromptShown(setsCompleted: Int) = Unit
-
-    override fun ongoingWorkoutPromptCancelled() = Unit
-
-    override fun ongoingWorkoutDiscarded() = Unit
-
-    override fun workoutsCardShown(kind: String) {
-        cardsShown += kind
-    }
-
-    override fun workoutsTabStarted(from: String, card: String?, suggested: Boolean) {
-        starts += Triple(from, card, suggested)
-    }
-}
-
 internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = RoutineDto(uuid = uuid, name = name, createdDate = createdDate)
 
 // The template as the tab gets it

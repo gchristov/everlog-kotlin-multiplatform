@@ -24,40 +24,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_REMOTE_CONFIG_FETCHED)
     }
 
-    fun notificationHomeShown(title: String?) {
-        logEvent(AnalyticsConstants.EVENT_NOTIFICATION_HOME_SHOWN, notificationHomeParams(title))
-    }
-
-    fun notificationHomeTapped(title: String?) {
-        logEvent(AnalyticsConstants.EVENT_NOTIFICATION_HOME_TAPPED, notificationHomeParams(title))
-    }
-
-    fun notificationHomeDismissed(title: String?) {
-        logEvent(AnalyticsConstants.EVENT_NOTIFICATION_HOME_DISMISSED, notificationHomeParams(title))
-    }
-
-    fun workoutsCardShown(kind: String) {
-        logEvent(AnalyticsConstants.EVENT_WORKOUTS_CARD_SHOWN, mapOf(AnalyticsConstants.PROPERTY_CARD to kind))
-    }
-
-    fun workoutsTabStarted(from: String, card: String?, suggested: Boolean) {
-        logEvent(
-            AnalyticsConstants.EVENT_WORKOUTS_TAB_STARTED,
-            mapOf(
-                AnalyticsConstants.PROPERTY_FROM to from,
-                AnalyticsConstants.PROPERTY_CARD to card,
-                // Firebase has no booleans in event parameters
-                AnalyticsConstants.PROPERTY_SUGGESTED to if (suggested) 1L else 0L,
-            ),
-        )
-    }
-
-    private fun notificationHomeParams(title: String?): Map<String, Any?> {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_TITLE] = title
-        return map
-    }
-
     fun appUsageReminderShown(attempt: Int, title: String?) {
         logEvent(AnalyticsConstants.EVENT_APP_USAGE_REMINDER_SHOWN, appUsageReminderParams(attempt, title))
     }
@@ -253,14 +219,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_SETTINGS_KEEP_SCREEN_ON_MODIFIED, map)
     }
 
-    fun homeAddFabTapped() {
-        logEvent(AnalyticsConstants.EVENT_HOME_ADD_FAB_TAPPED)
-    }
-
-    fun homeAddWeekEmptyStateTapped() {
-        logEvent(AnalyticsConstants.EVENT_HOME_ADD_WEEK_EMPTY_STATE_TAPPED)
-    }
-
     fun appUpdatePromptShown(versionCode: Int) {
         logEvent(AnalyticsConstants.EVENT_APP_UPDATE_PROMPT_SHOWN, appUpdateParams(versionCode))
     }
@@ -297,30 +255,6 @@ class AnalyticsManager {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_SOURCE] = source
         logEvent(AnalyticsConstants.EVENT_WORKOUT_STARTED, map)
-    }
-
-    fun workoutStopped() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_STOPPED)
-    }
-
-    fun workoutDiscardPromptShown(source: String, setsCompleted: Int) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_SOURCE] = source
-        map[AnalyticsConstants.PROPERTY_SETS_COMPLETED] = setsCompleted
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_SHOWN, map)
-    }
-
-    fun workoutDiscardPromptCancelled(source: String) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_SOURCE] = source
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_CANCELLED, map)
-    }
-
-    fun workoutResumed(source: String, setsCompleted: Int) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_SOURCE] = source
-        map[AnalyticsConstants.PROPERTY_SETS_COMPLETED] = setsCompleted
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_RESUMED, map)
     }
 
     fun dataSynced(collection: String, work: String, documents: Int, durationMillis: Long, outcome: String) {
@@ -398,10 +332,6 @@ class AnalyticsManager {
 
     fun planStopped() {
         logEvent(AnalyticsConstants.EVENT_PLAN_STOPPED)
-    }
-
-    fun planCompleted() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_COMPLETED)
     }
 
     fun planDayComplete() {

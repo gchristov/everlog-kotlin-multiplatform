@@ -1,5 +1,6 @@
 package com.everlog.android.home
 
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.home.data.HomeNotifications
@@ -26,7 +27,7 @@ interface HomeGraph {
 
     val homeConfig: HomeConfig
 
-    val homeAnalytics: HomeAnalytics
+    val analytics: Analytics
 
     val planAnalytics: PlanAnalytics
 

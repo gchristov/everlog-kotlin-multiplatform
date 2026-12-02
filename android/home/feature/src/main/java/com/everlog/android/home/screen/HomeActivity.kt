@@ -32,7 +32,7 @@ class HomeActivity : SignedInComposeActivity() {
                     savedState = createSavedStateHandle(),
                     services = graph.homeServices,
                     planProgress = graph.planProgress,
-                    analytics = graph.homeAnalytics,
+                    analytics = graph.analytics,
                 )
             }
         }

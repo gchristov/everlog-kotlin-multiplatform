@@ -1,8 +1,9 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.common.analytics.Analytics
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.mvvm.CommonViewModel
-import com.everlog.android.home.HomeAnalytics
+import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.workout.data.domain.getCompletedSetsCount
 import kotlinx.coroutines.CoroutineDispatcher
@@ -16,7 +17,7 @@ class HomeViewModel(
     private val savedState: SavedStateHandle,
     private val services: HomeServices,
     private val planProgress: PlanProgress,
-    private val analytics: HomeAnalytics,
+    private val analytics: Analytics,
 ) : CommonViewModel<HomeState>(
     dispatcher,
     HomeState(tab = savedState.get<String>(TabKey)?.let(HomeTab::valueOf) ?: HomeTab.Week, planOngoing = planProgress.hasOngoingPlan()),
@@ -51,19 +52,28 @@ class HomeViewModel(
     }
 
     fun onResumed(): HomeResume {
-        analytics.homeViewed()
+        analytics.screenViewed(HomeScreenNames.HOME)
         services.onResumed()
         setState { copy(planOngoing = planProgress.hasOngoingPlan()) }
         val workout = services.ongoingWorkout()
         return when (reopen.onHomeShown(workout != null)) {
             OngoingWorkoutAction.Reopen -> {
-                analytics.workoutResumedOnLaunch(workout!!.getCompletedSetsCount())
+                // The workout left going, opened again as Home came back
+                analytics.log(
+                    "workout_resumed",
+                    "source" to "launch",
+                    "sets_completed" to workout!!.getCompletedSetsCount(),
+                )
                 HomeResume.Reopen
             }
             OngoingWorkoutAction.Prompt -> {
                 // Still open from before the app went to the back
                 if (state.value.prompt == null) {
-                    analytics.ongoingWorkoutPromptShown(workout!!.getCompletedSetsCount())
+                    analytics.log(
+                        "workout_discard_prompt_shown",
+                        "source" to PROMPT_SOURCE,
+                        "sets_completed" to workout!!.getCompletedSetsCount(),
+                    )
                     setState { copy(prompt = HomePrompt.OngoingWorkout(workout)) }
                 }
                 HomeResume.Nothing
@@ -78,32 +88,32 @@ class HomeViewModel(
     }
 
     // Whether there's a workout to open again
-    fun onActivityTabShown() = analytics.activityTabViewed()
+    fun onActivityTabShown() = analytics.screenViewed(HomeScreenNames.ACTIVITY)
 
     fun onResumeWorkout(): Boolean {
         if (state.value.prompt !is HomePrompt.OngoingWorkout) return false
-        analytics.ongoingWorkoutPromptCancelled()
+        analytics.log("workout_discard_prompt_cancelled", "source" to PROMPT_SOURCE)
         setState { copy(prompt = null) }
         return true
     }
 
     fun onDiscardWorkout() {
         services.discardOngoingWorkout()
-        analytics.ongoingWorkoutDiscarded()
+        analytics.log("workout_stopped")
         setState { copy(prompt = null) }
     }
 
     // Closed with back: the workout stays for next time
     fun onPromptDismissed() {
         if (state.value.prompt == null) return
-        analytics.ongoingWorkoutPromptCancelled()
+        analytics.log("workout_discard_prompt_cancelled", "source" to PROMPT_SOURCE)
         setState { copy(prompt = null) }
     }
 
     fun onButtonTapped() {
         when (state.value.button) {
             HomeButton.StartWorkout -> {
-                analytics.startWorkoutTapped(fromEmptyWeek = false)
+                analytics.log("home_add_fab_tapped")
                 setState { copy(sheet = HomeSheet.Start) }
             }
             HomeButton.New -> setState { copy(sheet = HomeSheet.New) }
@@ -113,7 +123,7 @@ class HomeViewModel(
 
     // The empty week's own button opens the same menu
     fun onStartFromEmptyWeek() {
-        analytics.startWorkoutTapped(fromEmptyWeek = true)
+        analytics.log("home_add_week_empty_state_tapped")
         setState { copy(sheet = HomeSheet.Start) }
     }
 
@@ -138,5 +148,8 @@ class HomeViewModel(
 
     private companion object {
         const val TabKey = "tab"
+
+        // Where the prompt to discard the workout left going showed, as the workout screen's is "workout"
+        const val PROMPT_SOURCE = "home"
     }
 }

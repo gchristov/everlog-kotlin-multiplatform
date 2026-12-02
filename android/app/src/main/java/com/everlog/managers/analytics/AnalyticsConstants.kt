@@ -14,17 +14,8 @@ class AnalyticsConstants {
 
         const val EVENT_REMOTE_CONFIG_FETCHED = "remote_config_fetched"
 
-        // Notifications
+        // App usage reminders
 
-        const val EVENT_NOTIFICATION_HOME_SHOWN = "notification_home_shown"
-        const val EVENT_NOTIFICATION_HOME_TAPPED = "notification_home_tapped"
-        const val EVENT_NOTIFICATION_HOME_DISMISSED = "notification_home_dismissed"
-        // The Workouts tab's card on top, and workouts started from the tab
-        const val EVENT_WORKOUTS_CARD_SHOWN = "workouts_card_shown"
-        const val EVENT_WORKOUTS_TAB_STARTED = "workouts_tab_started"
-        const val PROPERTY_CARD = "card"
-        const val PROPERTY_FROM = "from"
-        const val PROPERTY_SUGGESTED = "suggested"
         const val EVENT_APP_USAGE_REMINDER_SHOWN = "app_usage_reminder_shown"
         const val EVENT_APP_USAGE_REMINDER_OPENED = "app_usage_reminder_opened"
 
@@ -77,11 +68,6 @@ class AnalyticsConstants {
         const val EVENT_SETTINGS_FIRST_WEEK_DAY_MODIFIED = "settings_first_week_day_modified"
         const val EVENT_SETTINGS_KEEP_SCREEN_ON_MODIFIED = "settings_keep_screen_on_modified"
 
-        // Home
-
-        const val EVENT_HOME_ADD_FAB_TAPPED = "home_add_fab_tapped"
-        const val EVENT_HOME_ADD_WEEK_EMPTY_STATE_TAPPED = "home_add_week_empty_state_tapped"
-
         // App update
 
         const val EVENT_APP_UPDATE_PROMPT_SHOWN = "app_update_prompt_shown"
@@ -94,10 +80,6 @@ class AnalyticsConstants {
         // Workouts
 
         const val EVENT_WORKOUT_STARTED = "workout_started"
-        const val EVENT_WORKOUT_STOPPED = "workout_stopped"
-        const val EVENT_WORKOUT_DISCARD_PROMPT_SHOWN = "workout_discard_prompt_shown"
-        const val EVENT_WORKOUT_DISCARD_PROMPT_CANCELLED = "workout_discard_prompt_cancelled"
-        const val EVENT_WORKOUT_RESUMED = "workout_resumed"
         const val EVENT_DATA_SYNCED = "data_synced"
 
         // Pro
@@ -121,7 +103,6 @@ class AnalyticsConstants {
         const val EVENT_PLAN_WEEK_DAY_SET_REST = "plan_week_day_set_rest"
         const val EVENT_PLAN_STARTED = "plan_started"
         const val EVENT_PLAN_STOPPED = "plan_stopped"
-        const val EVENT_PLAN_COMPLETED = "plan_completed"
         const val EVENT_PLAN_DAY_COMPLETE = "plan_day_complete"
 
         // Properties
@@ -136,7 +117,6 @@ class AnalyticsConstants {
         const val PROPERTY_METHOD = "method"
         const val PROPERTY_SET_TYPE = "set_type"
         const val PROPERTY_TIMED = "timed"
-        const val PROPERTY_SETS_COMPLETED = "sets_completed"
         const val PROPERTY_EXERCISES = "exercises"
         const val PROPERTY_OUTCOME = "outcome"
         const val PROPERTY_DURATION_MS = "duration_ms"
@@ -155,11 +135,5 @@ class AnalyticsConstants {
         const val WORKOUT_SOURCE_ROUTINE = "routine"
 
         const val SET_COMPLETED_SOURCE_SCREEN = "screen"
-
-        // Home's resume prompt, after the app was closed mid-workout, as the workout screen's is "workout"
-        const val DISCARD_PROMPT_SOURCE_HOME = "home"
-
-        // The app opened on the home screen with a workout ongoing, e.g. after it was swiped away mid-workout
-        const val WORKOUT_RESUMED_SOURCE_LAUNCH = "launch"
     }
 }

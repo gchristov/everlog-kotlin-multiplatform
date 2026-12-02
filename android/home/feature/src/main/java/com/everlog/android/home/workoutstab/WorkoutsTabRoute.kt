@@ -36,7 +36,7 @@ fun WorkoutsTabRoute(shown: Boolean, bottomPadding: Dp) {
                     lists = graph.loadWorkoutsTabLists,
                     history = graph.loadTemplateHistory,
                     planProgress = graph.planProgress,
-                    analytics = graph.homeAnalytics,
+                    analytics = graph.analytics,
                     today = { LocalDate.now() },
                 )
             }

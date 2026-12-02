@@ -1,9 +1,9 @@
 package com.everlog.android.home.weektab
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
@@ -36,7 +36,7 @@ class WeekTabViewModelTest {
     private val settings = FakeUserSettings(workoutsGoal = 3)
     private val notifications = FakeHomeNotifications()
     private val config = FakeHomeConfig()
-    private val analytics = FakeHomeAnalytics()
+    private val analytics = FakeAnalytics()
     private val planProgress = FakePlanProgress()
 
     private fun viewModel() = WeekTabViewModel(FakeCoroutineDispatcher, workouts, settings, planProgress, notifications, config, analytics) { today }
@@ -56,7 +56,7 @@ class WeekTabViewModelTest {
 
         viewModel.onShown()
 
-        assertThat(analytics.viewed).containsExactly("week")
+        assertThat(analytics.screens).containsExactly("screen_week_v2")
     }
 
     @Test
@@ -150,7 +150,7 @@ class WeekTabViewModelTest {
         viewModel.refresh()
 
         assertThat(viewModel.state.value.banner).isEqualTo(WeekTabBanner("Tell us", "Two minutes", imageUrl = null, updateRequired = false))
-        assertThat(analytics.shown).containsExactly("Tell us")
+        assertThat(analytics.logged()).containsExactly("notification_home_shown title=Tell us")
     }
 
     @Test
@@ -180,7 +180,7 @@ class WeekTabViewModelTest {
 
         assertThat(viewModel.state.value.banner).isNull()
         assertThat(notifications.dismissedIds).containsExactly("survey")
-        assertThat(analytics.dismissed).containsExactly("Tell us")
+        assertThat(analytics.logged()).contains("notification_home_dismissed title=Tell us")
     }
 
     @Test
@@ -193,7 +193,7 @@ class WeekTabViewModelTest {
         assertThat(tap).isEqualTo(HomeNotificationTap.OpenUrl("https://example.com"))
         assertThat(viewModel.state.value.banner).isNull()
         assertThat(notifications.dismissedIds).containsExactly("survey")
-        assertThat(analytics.tapped).containsExactly("Tell us")
+        assertThat(analytics.logged()).contains("notification_home_tapped title=Tell us")
     }
 
     @Test
@@ -212,7 +212,7 @@ class WeekTabViewModelTest {
     @Test
     fun `tapping with no banner does nothing`() {
         assertThat(viewModel().onBannerTapped()).isEqualTo(HomeNotificationTap.Nothing)
-        assertThat(analytics.tapped).isEmpty()
+        assertThat(analytics.named("notification_home_tapped")).isEmpty()
     }
 
     // Plan
@@ -310,7 +310,7 @@ class WeekTabViewModelTest {
 
         assertThat(planProgress.plan!!.weeks[0].getDays()[1].complete).isTrue()
         assertThat(viewModel.state.value.plan!!.days.single { it.next }.number).isEqualTo(3)
-        assertThat(analytics.planDaysCompleted).isEqualTo(1)
+        assertThat(analytics.names()).containsExactly("plan_day_complete")
     }
 
     @Test
@@ -323,7 +323,7 @@ class WeekTabViewModelTest {
 
         assertThat(planProgress.plan).isNull()
         assertThat(viewModel.state.value.plan).isNull()
-        assertThat(analytics.plansCompleted).isEqualTo(1)
+        assertThat(analytics.names()).contains("plan_completed")
     }
 
     @Test
@@ -358,57 +358,5 @@ class WeekTabViewModelTest {
         override fun notification() = banner
 
         override val appVersionCode = 2_240_000
-    }
-
-    private class FakeHomeAnalytics : HomeAnalytics {
-        val viewed = mutableListOf<String>()
-
-        override fun homeViewed() { viewed += "home" }
-
-        override fun weekTabViewed() { viewed += "week" }
-
-        override fun workoutsTabViewed() { viewed += "workouts" }
-
-        override fun activityTabViewed() { viewed += "activity" }
-
-        val shown = mutableListOf<String?>()
-        val dismissed = mutableListOf<String?>()
-        val tapped = mutableListOf<String?>()
-        var planDaysCompleted = 0
-        var plansCompleted = 0
-
-        override fun planDayCompleted() {
-            planDaysCompleted++
-        }
-
-        override fun planCompleted() {
-            plansCompleted++
-        }
-
-        override fun notificationShown(title: String?) {
-            shown += title
-        }
-
-        override fun notificationDismissed(title: String?) {
-            dismissed += title
-        }
-
-        override fun notificationTapped(title: String?) {
-            tapped += title
-        }
-
-        override fun workoutsCardShown(kind: String) = Unit
-
-        override fun workoutsTabStarted(from: String, card: String?, suggested: Boolean) = Unit
-
-        override fun startWorkoutTapped(fromEmptyWeek: Boolean) = Unit
-
-        override fun workoutResumedOnLaunch(setsCompleted: Int) = Unit
-
-        override fun ongoingWorkoutPromptShown(setsCompleted: Int) = Unit
-
-        override fun ongoingWorkoutPromptCancelled() = Unit
-
-        override fun ongoingWorkoutDiscarded() = Unit
     }
 }
