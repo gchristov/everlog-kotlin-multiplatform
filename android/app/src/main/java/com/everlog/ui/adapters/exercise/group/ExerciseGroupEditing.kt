@@ -86,12 +86,7 @@ internal fun ExerciseGroupDto.setUpdateTimeFromInput(exercise: RoutineExerciseDt
     val set = exercise.sets[setIndex]
     when {
         !useTemplate && input.isEmpty() -> set.clearTime()
-        !useTemplate -> {
-            set.updateTimeSeconds(value)
-            if (set.remainingTimeSeconds != null) {
-                set.remainingTimeSeconds = value
-            }
-        }
+        !useTemplate -> set.updateTimeSeconds(value)
         input.isEmpty() -> set.clearRequiredTime()
         else -> set.updateRequiredTimeSeconds(value)
     }

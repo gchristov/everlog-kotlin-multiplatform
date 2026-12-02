@@ -9,6 +9,9 @@ interface OngoingWorkoutRepository {
     // Null unless it's the ongoing workout
     fun savedCopyOf(workout: WorkoutDto): WorkoutDto?
 
+    // The workout in progress, if there is one
+    fun ongoing(): WorkoutDto?
+
     fun saveOngoing(workout: WorkoutDto)
 
     fun clearOngoing()

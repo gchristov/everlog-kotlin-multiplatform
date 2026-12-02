@@ -79,7 +79,6 @@ class WorkoutPrefillController {
             // Copied from the previous set, it isn't a template target for this one
             addedSet.clearRequiredReps()
             addedSet.clearRequiredTime()
-            addedSet.remainingTimeSeconds = null
             prefillSet(source, addedSet, setIndex, settings)
             return true
         }

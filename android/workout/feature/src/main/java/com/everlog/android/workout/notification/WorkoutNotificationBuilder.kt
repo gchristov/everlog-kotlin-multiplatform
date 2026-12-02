@@ -17,15 +17,14 @@ import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.formatWeight
 import com.everlog.android.common.kotlin.format.unitLabel
 import com.everlog.android.workout.R
-import com.everlog.android.workout.WorkoutExtras
-import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogActivity
 import com.everlog.android.workout.notification.WorkoutNotificationState.Done
 import com.everlog.android.workout.notification.WorkoutNotificationState.NextSet
 import com.everlog.android.workout.notification.WorkoutNotificationState.NoExercises
 import com.everlog.android.workout.notification.WorkoutNotificationState.Rest
+import com.everlog.android.workoutbuilder.data.SetMode
+import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.model.SetType
-import com.everlog.android.workoutbuilder.data.toBuilderSet
 import com.everlog.android.workoutbuilder.ui.exercisetable.lastTimeText
 
 /**
@@ -55,7 +54,7 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
                 WorkoutService.ACTION_INCREASE_TIME)
     }
 
-    fun build(channelId: String, state: WorkoutNotificationState, workout: WorkoutDto?): Notification {
+    fun build(channelId: String, state: WorkoutNotificationState): Notification {
         val builder = NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(DesignR.drawable.ic_notification)
                 .setColor(ContextCompat.getColor(context, DesignR.color.main_accent))
@@ -66,7 +65,7 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
                 .setShowWhen(false)
                 // API 31+ can otherwise delay showing a foreground service notification by up to 10s
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-                .setContentIntent(openWorkoutIntent(workout))
+                .setContentIntent(openWorkoutIntent())
         when (state) {
             is NextSet -> renderNextSet(builder, state)
             is Rest -> renderRest(builder, state)
@@ -189,7 +188,8 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
      * e.g. "Set 1/1 • Tap to edit".
      */
     private fun setSummary(state: NextSet, promptIfEmpty: Boolean = true): String {
-        val set = state.set.toBuilderSet().copy(timeSeconds = state.timeSeconds)
+        val mode = if (state.timed) SetMode.Time else SetMode.Reps
+        val set = WorkoutSet(mode = mode, reps = state.reps, timeSeconds = state.timeSeconds, weightKg = state.weightKg)
         val values = lastTimeText(set, weightUnit, unitLabel(weightUnit))
                 ?: if (promptIfEmpty) context.getString(R.string.workout_notification_tap_to_edit) else null
         return listOfNotNull(setLabel(state), values).joinToString(" • ")
@@ -197,9 +197,9 @@ class WorkoutNotificationBuilder(private val context: Context, private val weigh
 
     // Intents
 
-    private fun openWorkoutIntent(workout: WorkoutDto?): PendingIntent {
+    // The workout screen opens on the ongoing workout it saved
+    private fun openWorkoutIntent(): PendingIntent {
         val intent = Intent(context, WorkoutLogActivity::class.java)
-        intent.putExtra(WorkoutExtras.WORKOUT, workout)
         intent.action = WorkoutService.ACTION_OPEN_WORKOUT
         return PendingIntent.getActivity(context, REQUEST_OPEN_WORKOUT, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }

@@ -2,6 +2,7 @@ package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetType
+import java.io.Serializable
 
 // A workout being built, as the workout screen and the template editor hold it: immutable, so a view-model's state
 // can hold it, and mapped to and from WorkoutDto (WorkoutBuilderMapper), which stays what's saved, sent to the
@@ -97,7 +98,7 @@ data class SetRef(
     val blockId: Long,
     val roundId: Long,
     val index: Int,
-)
+) : Serializable
 
 /**
  * One exercise of a block, e.g. ticked in the edit list. [index] is its place in the block.

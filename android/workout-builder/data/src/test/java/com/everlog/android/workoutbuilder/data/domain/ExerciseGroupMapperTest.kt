@@ -48,12 +48,11 @@ class ExerciseGroupMapperTest {
     }
 
     @Test
-    fun `the ongoing workout's state isn't part of a set`() {
+    fun `the ongoing workout's screen state isn't part of a set`() {
         val set = SetDto(reps = 8).apply {
             removed = true
             suggestedWeight = 60f
             suggestedReps = 8
-            remainingTimeSeconds = 30
         }
 
         val back = set.toExerciseSet().toDto()
@@ -61,7 +60,6 @@ class ExerciseGroupMapperTest {
         assertThat(back.removed).isFalse()
         assertThat(back.suggestedWeight).isNull()
         assertThat(back.suggestedReps).isNull()
-        assertThat(back.remainingTimeSeconds).isNull()
         assertThat(back.asMap()).isEqualTo(set.asMap())
     }
 }
