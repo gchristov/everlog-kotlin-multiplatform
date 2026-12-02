@@ -31,7 +31,6 @@ import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.model.SetType
-import com.everlog.constants.AppConstants
 import com.everlog.testutil.E2EAccount
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
@@ -87,7 +86,8 @@ class OngoingWorkoutLaunchTest {
         launchFromLauncher()
 
         val opened = awaitOpened(workoutScreen)
-        assertThat((opened.intent.getSerializableExtra(AppConstants.EXTRA_WORKOUT) as WorkoutDto).uuid).isEqualTo(workout.uuid)
+        // It opens on the saved workout, which it keeps saving as it goes
+        assertThat(WorkoutManager.manager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
         assertThat(home.hits).isEqualTo(1)
         compose.onNodeWithText("Bench press").assertExists()
         compose.waitUntil(TIMEOUT) { workoutNotificationShows() }
@@ -114,7 +114,8 @@ class OngoingWorkoutLaunchTest {
         launchFromLauncher()
 
         val opened = awaitOpened(workoutScreen)
-        assertThat((opened.intent.getSerializableExtra(AppConstants.EXTRA_WORKOUT) as WorkoutDto).uuid).isEqualTo(workout.uuid)
+        // It opens on the saved workout, which it keeps saving as it goes
+        assertThat(WorkoutManager.manager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
         compose.onNodeWithText("Bench press").assertExists()
         assertThat(WorkoutManager.manager.ongoingWorkout()?.getCompletedSetsCount()).isEqualTo(1)
     }
