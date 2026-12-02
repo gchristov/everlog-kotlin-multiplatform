@@ -6,7 +6,6 @@ import arrow.core.raise.ensure
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
-import com.everlog.android.template.data.toDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -40,7 +39,7 @@ class RealSaveStarterRoutinesUseCase(
     ): Either<Throwable, Unit> = withContext(dispatcher) {
         either {
             ensure(dto.routines.isNotEmpty()) { StarterRoutinesEmptyException() }
-            routineRepository.saveRoutines(dto.routines.map { it.toDto() }).bind()
+            routineRepository.saveRoutines(dto.routines).bind()
         }
     }
 }

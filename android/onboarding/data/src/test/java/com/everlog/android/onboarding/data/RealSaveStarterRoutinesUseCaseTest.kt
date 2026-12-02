@@ -25,7 +25,7 @@ class RealSaveStarterRoutinesUseCaseTest {
         val result = useCase(SaveStarterRoutinesUseCase.Dto(routines))
 
         assertThat(result).isEqualTo(Either.Right(Unit))
-        assertThat(repository.saved).containsExactly(dtos)
+        assertThat(repository.saved).containsExactly(routines)
     }
 
     @Test

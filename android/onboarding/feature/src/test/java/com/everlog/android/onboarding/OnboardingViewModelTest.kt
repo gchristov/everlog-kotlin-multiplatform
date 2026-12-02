@@ -13,7 +13,6 @@ import com.everlog.android.onboarding.data.RealBuildStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.RealSaveStarterRoutinesUseCase
 import com.everlog.android.onboarding.data.StarterRoutineGenerator
 import com.everlog.android.onboarding.testfixtures.exerciseLibrary
-import com.everlog.android.template.data.toDto
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -269,7 +268,7 @@ class OnboardingViewModelTest {
 
         viewModel.onLooksGood()
         assertThat(viewModel.current.step).isEqualTo(OnboardingStep.Saving)
-        assertThat(routineRepository.saved).containsExactly(routines.map { it.toDto() })
+        assertThat(routineRepository.saved).containsExactly(routines)
         assertThat(viewModel.current.finished).isFalse()
 
         viewModel.onSaveShown()

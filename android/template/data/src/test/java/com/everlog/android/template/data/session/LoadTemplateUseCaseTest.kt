@@ -9,6 +9,7 @@ import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.session.RealLoadTemplateUseCase
 import com.everlog.android.template.data.session.TemplateNotFoundException
 import com.everlog.android.template.data.session.templateOf
+import com.everlog.android.template.data.toRoutine
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
@@ -23,7 +24,7 @@ import org.junit.Test
 class LoadTemplateUseCaseTest {
 
     private val error = IllegalStateException("offline")
-    private val routine = RoutineDto(
+    private val stored = RoutineDto(
         uuid = "push",
         name = "Push",
         exerciseGroups = mutableListOf(
@@ -32,6 +33,7 @@ class LoadTemplateUseCaseTest {
             ExerciseGroupDto(uuid = "g3", type = "SINGLE", exercises = mutableListOf(item("deleted", "Deleted exercise"))),
         ),
     )
+    private val routine = stored.toRoutine()
     private val library = listOf(LibraryExercise(uuid = "bench", name = "Barbell Bench Press"))
     private val own = listOf(LibraryExercise(uuid = "mine", name = "My curl"))
 
@@ -40,14 +42,14 @@ class LoadTemplateUseCaseTest {
         val template = templateOf(Load.Ready(routine), Load.Ready(library), Load.Ready(own))
 
         assertThat(names(template)).containsExactly("Barbell Bench Press", "My curl", "Deleted exercise").inOrder()
-        assertThat((template as Load.Ready).value.exerciseGroups[0].exercises.single().sets.single().getRequiredReps()).isEqualTo(10)
+        assertThat((template as Load.Ready).value.groups[0].exercises.single().sets.single().requiredReps).isEqualTo(10)
     }
 
     @Test
     fun `the cached routine isn't changed`() {
         templateOf(Load.Ready(routine), Load.Ready(library), Load.Ready(own))
 
-        assertThat(routine.exerciseGroups[0].exercises.single().exercise?.name).isEqualTo("Bench press (old name)")
+        assertThat(routine.groups[0].exercises.single().exercise?.name).isEqualTo("Bench press (old name)")
     }
 
     @Test
@@ -88,6 +90,6 @@ class LoadTemplateUseCaseTest {
     private fun groupNames(template: Load<Routine>) =
         (template as Load.Ready).value.groups.map { it.exercises.single().exercise?.name }
 
-    private fun names(template: Load<RoutineDto>) =
-        (template as Load.Ready).value.exerciseGroups.map { it.exercises.single().exercise?.name }
+    private fun names(template: Load<Routine>) =
+        (template as Load.Ready).value.groups.map { it.exercises.single().exercise?.name }
 }

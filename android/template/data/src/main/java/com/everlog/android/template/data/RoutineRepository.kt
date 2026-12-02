@@ -15,6 +15,7 @@ import com.everlog.android.datasync.FirestoreCollection
 import com.everlog.android.datasync.FirestoreDocument
 import com.everlog.android.datasync.SyncPlan
 import com.everlog.android.template.data.model.RoutineDto
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import dev.zacsweers.metro.AppScope
@@ -34,13 +35,13 @@ interface RoutineRepository {
      * One of the user's routines as it changes, read from the cache, or null once it's known not to exist, e.g.
      * deleted on another phone. Null without a signed-in user.
      */
-    fun routine(uuid: String): Flow<Load<RoutineDto?>>
+    fun routine(uuid: String): Flow<Load<Routine?>>
 
     /**
      * All of the user's routines (workout templates) as they change, in no particular order, once they've synced
      * from the server at least once. Empty without a signed-in user.
      */
-    fun routines(): Flow<Load<List<RoutineDto>>>
+    fun routines(): Flow<Load<List<Routine>>>
 
     /**
      * Saves the routines to the user's routines in one write, so either all of them are saved or
@@ -50,7 +51,7 @@ interface RoutineRepository {
      * away and sends it when back online. So if the server hasn't confirmed it within
      * [ServerTimeout], it counts as saved. It fails if the write is rejected, e.g. with no user.
      */
-    suspend fun saveRoutines(routines: List<RoutineDto>): Either<Throwable, Unit>
+    suspend fun saveRoutines(routines: List<Routine>): Either<Throwable, Unit>
 
     /**
      * How many of the user's routines (workout templates) use each exercise, by the exercise's
@@ -77,38 +78,36 @@ class RealRoutineRepository(
 ) : RoutineRepository {
 
     // Its own document: the routines' cache may hold only some of them, so missing from it doesn't mean deleted
-    override fun routine(uuid: String): Flow<Load<RoutineDto?>> {
+    override fun routine(uuid: String): Flow<Load<Routine?>> {
         val userId = session.user()?.id ?: return flowOf(Load.Ready(null))
         return dataSync.observe(
-            DocumentSource("routine/$uuid", userId, FirestoreDocument(FirestorePaths.routines(userId).document(uuid), dispatcher) {
-                it.toObject(RoutineDto::class.java)
-            }),
+            DocumentSource("routine/$uuid", userId, FirestoreDocument(FirestorePaths.routines(userId).document(uuid), dispatcher, ::parseRoutine)),
         )
     }
 
-    override fun routines(): Flow<Load<List<RoutineDto>>> {
+    override fun routines(): Flow<Load<List<Routine>>> {
         val userId = session.user()?.id ?: return flowOf(Load.Ready(emptyList()))
         return dataSync.observe(
             CollectionSource(
                 "routines",
                 userId,
                 SyncPlan.Whole,
-                FirestoreCollection(FirestorePaths.routines(userId), dispatcher = dispatcher) { it.toObject(RoutineDto::class.java) },
+                FirestoreCollection(FirestorePaths.routines(userId), dispatcher = dispatcher, parse = ::parseRoutine),
                 // The routine screens cache single routines (UserRoutineStore), and counts need all of them
                 completeOnly = true,
             ),
         )
     }
 
-    override suspend fun saveRoutines(routines: List<RoutineDto>): Either<Throwable, Unit> = withContext(dispatcher) {
+    override suspend fun saveRoutines(routines: List<Routine>): Either<Throwable, Unit> = withContext(dispatcher) {
         Either.catch {
             if (CommonData.dependencies.isTestLabRun()) {
-                routines.forEach { testLabRoutines().create(it, SetOptions.merge()) }
+                routines.forEach { testLabRoutines().create(it.toDto(), SetOptions.merge()) }
                 return@catch
             }
             val collection = FirestorePaths.routines(session.requireUserId())
             val batch = FirebaseFirestore.getInstance().batch()
-            routines.forEach { batch.set(collection.document(it.documentId()), it.asMap(), SetOptions.merge()) }
+            routines.forEach { batch.set(collection.document(it.uuid), it.toDto().asMap(), SetOptions.merge()) }
             // commit() completes with null, so a plain await() can't tell a confirmed write from a timeout
             val confirmed = withTimeoutOrNull(RoutineRepository.ServerTimeout) { batch.commit().await(); true }
             if (confirmed == null) Timber.tag(TAG).w("Saved %d routines offline, they sync once back online", routines.size)
@@ -128,8 +127,12 @@ class RealRoutineRepository(
 }
 
 // How many of the routines use each exercise, by the exercise's uuid. An exercise in a routine twice counts once.
-internal fun exerciseTemplateCounts(routines: List<RoutineDto>): Map<String, Int> =
+internal fun exerciseTemplateCounts(routines: List<Routine>): Map<String, Int> =
     routines
-        .flatMap { routine -> routine.exerciseGroups.flatMap { group -> group.exercises.mapNotNull { it.exercise?.uuid } }.toSet() }
+        .flatMap { routine -> routine.groups.flatMap { group -> group.exercises.mapNotNull { it.exercise?.uuid } }.toSet() }
         .groupingBy { it }
         .eachCount()
+
+// Every template is written with its uuid, which is also its document's id
+private fun parseRoutine(document: DocumentSnapshot): Routine? =
+    document.toObject(RoutineDto::class.java)?.apply { if (uuid == null) uuid = document.id }?.toRoutine()
