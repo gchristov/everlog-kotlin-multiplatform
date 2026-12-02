@@ -1,5 +1,6 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.exercise.data.domain.toDto
 import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
@@ -58,7 +59,6 @@ import com.everlog.android.workout.data.session.toSnapshot
 import com.everlog.android.workout.log.KeypadHiddenBy
 import com.everlog.android.workout.log.KeypadShownFrom
 import com.everlog.android.workout.log.WorkoutLogAlerts
-import com.everlog.android.workout.log.WorkoutLogAnalytics
 import com.everlog.android.workout.log.WorkoutLogExit
 import com.everlog.android.workout.log.WorkoutLogNotification
 import com.everlog.android.workout.log.WorkoutLogNotificationReceiver
@@ -95,7 +95,7 @@ import org.junit.Test
 class WorkoutLogFeatureTest : FeatureTest() {
 
     private val store = AppStore()
-    private val analytics = RecordingAnalytics()
+    private val analytics = FakeAnalytics()
     private val notification = RecordingNotification()
     private var exit: WorkoutLogExit? = null
     // The exercise whose details were opened, and on which tab
@@ -168,8 +168,8 @@ class WorkoutLogFeatureTest : FeatureTest() {
         key("Start timer").performClick()
         compose.onNodeWithText("SET TIMER").assertExists()
         // Each value is logged once, as the keypad leaves it, in lb
-        assertThat(analytics.events.filter { "modified" in it })
-            .containsExactly("reps_modified 10.0", "weight_modified 135.0", "time_modified 90.0").inOrder()
+        assertThat(analytics.logged().filter { "modified" in it })
+            .containsExactly("set_reps_modified value=10", "set_weight_modified value=135.0", "set_time_modified value=90").inOrder()
 
         // +10s adds to its time, as does the notification's +, and Stop leaves the set to be completed, which starts
         // its rest
@@ -227,7 +227,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         key("Complete set").performClick()
         tick(1, 0, 0).assertContentDescriptionEquals("Undo set")
         tick(1, 0, 1).assertContentDescriptionEquals("Undo set")
-        assertThat(analytics.events).contains("set_group_completed SUPER 2")
+        assertThat(analytics.logged()).contains("set_group_completed source=screen set_type=SUPER exercises=2")
 
         // A tick undoes a done set
         tick(1, 0, 1).performClick()
@@ -238,11 +238,11 @@ class WorkoutLogFeatureTest : FeatureTest() {
         assertThat(notification.shownSetName()).isEqualTo("Raise")
         notificationButton(receiver, WorkoutBroadcasts.REQUEST_INCREASE_REPS)
         cell(1, 0, 1, "count").assertTextEquals("13")
-        assertThat(analytics.events.last()).isEqualTo("reps_modified 13.0")
+        assertThat(analytics.logged().last()).isEqualTo("set_reps_modified value=13")
         notificationButton(receiver, WorkoutBroadcasts.REQUEST_COMPLETE_SET)
         tick(1, 0, 1).assertContentDescriptionEquals("Undo set")
         compose.onNodeWithText("REST").assertExists()
-        assertThat(analytics.events).contains("set_completed SUPER notification")
+        assertThat(analytics.logged()).contains("set_completed source=notification set_type=SUPER timed=false")
         notificationButton(receiver, WorkoutBroadcasts.REQUEST_TIMER_REST_STOP)
         compose.onNodeWithText("REST").assertDoesNotExist()
 
@@ -285,7 +285,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         row(0, 2, 0).assertExists().performTouchInput { swipeLeft() }
         deleteSet(0, 2, 0)
         row(0, 2, 0).assertDoesNotExist()
-        assertThat(analytics.events).containsAtLeast("set_added", "set_deleted", "set_deleted").inOrder()
+        assertThat(analytics.logged()).containsAtLeast("set_added", "set_deleted", "set_deleted").inOrder()
 
         // An exercise added at the end, which may be below the screen
         key("Add exercise").performClick()
@@ -322,7 +322,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         compose.onNodeWithText("Rest timer").performClick()
         waitUntil(5_000L) { compose.onAllNodes(hasText("10 s")).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("10 s").performClick()
-        waitUntil(5_000L) { "rest_changed 70" in analytics.events }
+        waitUntil(5_000L) { "set_rest_time_modified value=70" in analytics.logged() }
         compose.onNode(hasText("Done") and hasAnyAncestor(isDialog())).performClick()
         waitUntil(5_000L) { compose.onAllNodes(hasText("Done") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithContentDescription("Workout options").performClick()
@@ -354,7 +354,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         assertThat(finished.getExerciseGroups().map { it.exercises.first().exercise?.name }).containsExactly("Cable fly", "Bench press").inOrder()
         assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
         assertThat((exit as WorkoutLogExit.Finished).workout.toDto().asMap()).isEqualTo(finished.asMap())
-        assertThat(analytics.events.last()).isEqualTo("workout_completed")
+        assertThat(analytics.logged().last()).isEqualTo("workout_completed")
     }
 
     @Test
@@ -382,7 +382,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         compose.onNodeWithText("REST").assertDoesNotExist()
         tick(0, 2, 0).performClick()
         compose.onNodeWithText("REST").assertExists()
-        assertThat(analytics.events.count { it == "rest_started" }).isEqualTo(3)
+        assertThat(analytics.logged().count { it == "workout_timer_started_rest" }).isEqualTo(3)
     }
 
     @Test
@@ -406,7 +406,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         compose.onNodeWithText("✦ Suggested from last time").assertExists()
         compose.onNode(hasText("Change") and hasAnyAncestor(hasTestTag(WorkoutLogTags.SuggestionNote))).performClick()
         assertThat(setSuggestionsOpened).isEqualTo(1)
-        assertThat(analytics.events).contains("set_suggestions_opened")
+        assertThat(analytics.logged()).contains("workout_change_muscle_goal")
         compose.onNodeWithContentDescription("Hide keypad").performClick()
 
         // So does Workout options, which shows what fills sets in. With no feedback form, it has no Send feedback
@@ -462,7 +462,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         compose.waitForIdle()
         assertThat(exit).isEqualTo(WorkoutLogExit.Discarded)
         assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
-        assertThat(analytics.events).contains("workout_stopped")
+        assertThat(analytics.logged()).contains("workout_stopped")
 
         // A set done: Keep going leaves the workout as it was, and Finish saves it without asking again
         exit = null
@@ -642,94 +642,6 @@ class WorkoutLogFeatureTest : FeatureTest() {
             val sets = MutableList(2) { SetDto(reps = 8, weight = UnitUtils.lbToKg(100f)) }
             val last = ExerciseSession("last", null, 0, RoutineExerciseDto(bench.uuid, bench.toDto(), sets).toGroupExercise())
             return mapOf(bench.uuid!! to PrefillSource(last, orm = 0f)).right()
-        }
-    }
-
-    private class RecordingAnalytics : WorkoutLogAnalytics {
-        val events = mutableListOf<String>()
-
-        override fun screenViewed() = Unit
-
-        override fun historyLoaded(exercises: Int, durationMillis: Long, failed: Boolean) = Unit
-
-        override fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean) {
-            events += "set_completed $type" + if (fromNotification) " notification" else ""
-        }
-
-        override fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean) {
-            events += "set_group_completed $type $exercises"
-        }
-
-        override fun setEdited(type: SetType?, timed: Boolean) {
-            events += "set_edited $type"
-        }
-
-        override fun exercisesAdded() {
-            events += "exercises_added"
-        }
-
-        override fun setAdded() {
-            events += "set_added"
-        }
-
-        override fun setDeleted() {
-            events += "set_deleted"
-        }
-
-        override fun restChanged(seconds: Int) {
-            events += "rest_changed $seconds"
-        }
-
-        override fun setSuggestionsOpened() {
-            events += "set_suggestions_opened"
-        }
-
-        override fun keypadShown(source: KeypadShownFrom) {
-            events += "keypad_shown ${source.id}"
-        }
-
-        override fun keypadHidden(source: KeypadHiddenBy) {
-            events += "keypad_hidden ${source.id}"
-        }
-
-        override fun valueChanged(field: ValueField, value: Float?) {
-            events += "${field.name.lowercase()}_modified $value"
-        }
-
-        override fun restStarted() {
-            events += "rest_started"
-        }
-
-        override fun restStopped() {
-            events += "rest_stopped"
-        }
-
-        override fun setTimerStarted() {
-            events += "set_timer_started"
-        }
-
-        override fun setTimerStopped() {
-            events += "set_timer_stopped"
-        }
-
-        override fun workoutCompleted() {
-            events += "workout_completed"
-        }
-
-        override fun workoutStopped() {
-            events += "workout_stopped"
-        }
-
-        override fun discardPromptShown(setsCompleted: Int) {
-            events += "discard_prompt_shown $setsCompleted"
-        }
-
-        override fun discardPromptFinished() {
-            events += "discard_prompt_finished"
-        }
-
-        override fun discardPromptCancelled() {
-            events += "discard_prompt_cancelled"
         }
     }
 }

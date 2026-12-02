@@ -142,10 +142,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_ROUTINE_EXERCISE_GROUP_ADDED)
     }
 
-    fun routineExerciseModified() {
-        logEvent(AnalyticsConstants.EVENT_ROUTINE_EXERCISE_MODIFIED)
-    }
-
     fun setTypeSelected(type: SetType?) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_TYPE] = type?.name
@@ -227,12 +223,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_STATISTICS_RANGE_MODIFIED, map)
     }
 
-    fun settingsMuscleGoalModified(value: MuscleGoal?) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_VALUE] = value?.name
-        logEvent(AnalyticsConstants.EVENT_SETTINGS_MUSCLE_GOAL_MODIFIED, map)
-    }
-
     fun settingsWeightModified(value: Float?) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_VALUE] = value
@@ -243,12 +233,6 @@ class AnalyticsManager {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_VALUE] = value
         logEvent(AnalyticsConstants.EVENT_SETTINGS_WEEKLY_GOAL_MODIFIED, map)
-    }
-
-    fun settingsRestTimeModified(value: Int?) {
-        val map = HashMap<String, Any?>()
-        map[AnalyticsConstants.PROPERTY_VALUE] = value
-        logEvent(AnalyticsConstants.EVENT_SETTINGS_REST_TIME_MODIFIED, map)
     }
 
     fun settingsWeightUnitModified(value: String?) {
@@ -319,19 +303,11 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_WORKOUT_STOPPED)
     }
 
-    fun workoutCompleted() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_COMPLETED)
-    }
-
     fun workoutDiscardPromptShown(source: String, setsCompleted: Int) {
         val map = HashMap<String, Any?>()
         map[AnalyticsConstants.PROPERTY_SOURCE] = source
         map[AnalyticsConstants.PROPERTY_SETS_COMPLETED] = setsCompleted
         logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_SHOWN, map)
-    }
-
-    fun workoutDiscardPromptFinished() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_FINISHED)
     }
 
     fun workoutDiscardPromptCancelled(source: String) {
@@ -347,81 +323,6 @@ class AnalyticsManager {
         logEvent(AnalyticsConstants.EVENT_WORKOUT_RESUMED, map)
     }
 
-    fun workoutNextExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_NEXT_EXERCISE)
-    }
-
-    fun workoutPrevExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_PREV_EXERCISE)
-    }
-
-    fun workoutRepsModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_REPS_MODIFIED)
-    }
-
-    fun workoutTimeModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIME_MODIFIED)
-    }
-
-    fun workoutWeightModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_WEIGHT_MODIFIED)
-    }
-
-    fun workoutServiceNextExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_NEXT_EXERCISE)
-    }
-
-    fun workoutServicePrevExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_PREV_EXERCISE)
-    }
-
-    fun workoutServiceRepsModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_REPS_MODIFIED)
-    }
-
-    fun workoutServiceWeightModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_WEIGHT_MODIFIED)
-    }
-
-    fun workoutServiceWorkoutCompleted() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_WORKOUT_COMPLETED)
-    }
-
-    fun workoutServiceTimerStartedExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_TIMER_STARTED_EXERCISE)
-    }
-
-    fun workoutServiceTimerStoppedExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_TIMER_STOPPED_EXERCISE)
-    }
-
-    fun workoutServiceTimerStoppedRest() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_TIMER_STOPPED_REST)
-    }
-
-    fun workoutChangeMuscleGoal() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_CHANGE_MUSCLE_GOAL)
-    }
-
-    fun workoutKeypadShown(source: String) {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_KEYPAD_SHOWN, mapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
-    }
-
-    fun workoutKeypadHidden(source: String) {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_KEYPAD_HIDDEN, mapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
-    }
-
-    fun workoutHistoryLoaded(exercises: Int, durationMillis: Long, outcome: String) {
-        logEvent(
-            AnalyticsConstants.EVENT_WORKOUT_HISTORY_LOADED,
-            mapOf(
-                AnalyticsConstants.PROPERTY_EXERCISES to exercises.toLong(),
-                AnalyticsConstants.PROPERTY_DURATION_MS to durationMillis,
-                AnalyticsConstants.PROPERTY_OUTCOME to outcome,
-            ),
-        )
-    }
-
     fun dataSynced(collection: String, work: String, documents: Int, durationMillis: Long, outcome: String) {
         logEvent(
             AnalyticsConstants.EVENT_DATA_SYNCED,
@@ -435,56 +336,8 @@ class AnalyticsManager {
         )
     }
 
-    fun workoutTimerStartedExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STARTED_EXERCISE)
-    }
-
-    fun workoutTimerStoppedExercise() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STOPPED_EXERCISE)
-    }
-
-    fun workoutTimerStartedRest() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STARTED_REST)
-    }
-
-    fun workoutTimerStoppedRest() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STOPPED_REST)
-    }
-
-    fun workoutDetailsNameModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_NAME_MODIFIED)
-    }
-
-    fun workoutDetailsDateModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_DATE_MODIFIED)
-    }
-
-    fun workoutDetailsNotesModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_NOTES_MODIFIED)
-    }
-
-    fun workoutDetailsExercisesModified() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_EXERCISES_MODIFIED)
-    }
-
-    fun workoutDetailsShared() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_SHARED)
-    }
-
-    fun workoutDetailsSavedAsRoutine() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_SAVED_AS_ROUTINE)
-    }
-
-    fun workoutDetailsDeleted() {
-        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_DELETED)
-    }
-
     fun exerciseCreated() {
         logEvent(AnalyticsConstants.EVENT_EXERCISE_CREATED)
-    }
-
-    fun exerciseCreatedSuggestion() {
-        logEvent(AnalyticsConstants.EVENT_EXERCISE_CREATED_SUGGESTION)
     }
 
     fun exerciseModified() {
@@ -565,10 +418,6 @@ class AnalyticsManager {
 
     fun planDayComplete() {
         logEvent(AnalyticsConstants.EVENT_PLAN_DAY_COMPLETE)
-    }
-
-    fun planCoverModified() {
-        logEvent(AnalyticsConstants.EVENT_PLAN_COVER_MODIFIED)
     }
 
     fun onboardingStepViewed(step: String) {
@@ -674,10 +523,6 @@ class AnalyticsManager {
             AnalyticsConstants.PROPERTY_FILTERS to filters.toLong(),
             AnalyticsConstants.PROPERTY_HAD_TEXT to if (hadText) 1L else 0L,
         ))
-    }
-
-    fun setSuggestionsHowOpened() {
-        logEvent(AnalyticsConstants.EVENT_SET_SUGGESTIONS_HOW_OPENED)
     }
 
     private fun logOnboardingStep(eventName: String, step: String, value: String? = null) {

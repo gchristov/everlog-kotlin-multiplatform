@@ -1,18 +1,10 @@
 package com.everlog.application.features
 
 import android.content.Context
-import com.everlog.android.workout.WorkoutScreenNames
-import com.everlog.android.workout.log.KeypadHiddenBy
-import com.everlog.android.workout.log.KeypadShownFrom
 import com.everlog.android.workout.log.WorkoutLogAlerts
-import com.everlog.android.workout.log.WorkoutLogAnalytics
 import com.everlog.android.workout.log.WorkoutLogNotification
 import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workout.notification.WorkoutService
-import com.everlog.android.workoutbuilder.data.ValueField
-import com.everlog.android.workoutbuilder.data.model.SetType
-import com.everlog.managers.analytics.AnalyticsConstants
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.utils.SoundUtils
 import com.everlog.utils.VibrationUtils
 import dev.zacsweers.metro.AppScope
@@ -39,66 +31,4 @@ class AppWorkoutLogAlerts(private val context: Context) : WorkoutLogAlerts {
         SoundUtils.playTimerSound(context)
         VibrationUtils.vibrate(context)
     }
-}
-
-@ContributesBinding(AppScope::class)
-@Inject
-class AppWorkoutLogAnalytics : WorkoutLogAnalytics {
-    private val analytics = AnalyticsManager.manager
-
-    override fun screenViewed() = analytics.screenName(WorkoutScreenNames.LOG)
-
-    override fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean) =
-        analytics.setCompleted(source(fromNotification), type, timed)
-
-    override fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean) =
-        analytics.setGroupCompleted(source(fromNotification), type, exercises)
-
-    private fun source(fromNotification: Boolean) =
-        if (fromNotification) AnalyticsConstants.SET_COMPLETED_SOURCE_NOTIFICATION else AnalyticsConstants.SET_COMPLETED_SOURCE_SCREEN
-
-    override fun setEdited(type: SetType?, timed: Boolean) = analytics.setEdited(type, timed)
-
-    override fun exercisesAdded() = analytics.routineExerciseGroupAdded()
-
-    override fun setAdded() = analytics.setAdded()
-
-    override fun setDeleted() = analytics.setDeleted()
-
-    override fun restChanged(seconds: Int) = analytics.setRestTimeModified(seconds)
-
-    override fun valueChanged(field: ValueField, value: Float?) = when (field) {
-        ValueField.Weight -> analytics.setWeightModified(value)
-        ValueField.Reps -> analytics.setRepsModified(value?.toInt())
-        ValueField.Time -> analytics.setTimeModified(value?.toInt())
-    }
-
-    override fun restStarted() = analytics.workoutTimerStartedRest()
-
-    override fun restStopped() = analytics.workoutTimerStoppedRest()
-
-    override fun setTimerStarted() = analytics.workoutTimerStartedExercise()
-
-    override fun setTimerStopped() = analytics.workoutTimerStoppedExercise()
-
-    override fun workoutCompleted() = analytics.workoutCompleted()
-
-    override fun workoutStopped() = analytics.workoutStopped()
-
-    override fun discardPromptShown(setsCompleted: Int) =
-        analytics.workoutDiscardPromptShown(AnalyticsConstants.DISCARD_PROMPT_SOURCE_WORKOUT, setsCompleted)
-
-    override fun discardPromptFinished() = analytics.workoutDiscardPromptFinished()
-
-    override fun discardPromptCancelled() = analytics.workoutDiscardPromptCancelled(AnalyticsConstants.DISCARD_PROMPT_SOURCE_WORKOUT)
-
-    // The old workout screen's event for its muscle goal button
-    override fun setSuggestionsOpened() = analytics.workoutChangeMuscleGoal()
-
-    override fun keypadShown(source: KeypadShownFrom) = analytics.workoutKeypadShown(source.id)
-
-    override fun keypadHidden(source: KeypadHiddenBy) = analytics.workoutKeypadHidden(source.id)
-
-    override fun historyLoaded(exercises: Int, durationMillis: Long, failed: Boolean) =
-        analytics.workoutHistoryLoaded(exercises, durationMillis, if (failed) "failed" else "loaded")
 }

@@ -1,5 +1,6 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.exercise.data.domain.toDto
 import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
@@ -30,7 +31,6 @@ import com.everlog.android.workout.log.KeypadMainKey
 import com.everlog.android.workout.log.KeypadShownFrom
 import com.everlog.android.workout.log.SuggestionNote
 import com.everlog.android.workout.log.WorkoutLogAlerts
-import com.everlog.android.workout.log.WorkoutLogAnalytics
 import com.everlog.android.workout.log.WorkoutLogDialog
 import com.everlog.android.workout.log.WorkoutLogExit
 import com.everlog.android.workout.log.WorkoutLogMessage
@@ -68,7 +68,7 @@ class WorkoutLogViewModelTest {
     private var time = now
     private val store = FakeStore()
     private val settings = FakeSettings()
-    private val analytics = RecordingAnalytics()
+    private val analytics = FakeAnalytics()
     private val alerts = CountingAlerts()
     private val notification = FakeNotification()
     private val prefill = FakePrefill()
@@ -108,6 +108,9 @@ class WorkoutLogViewModelTest {
             tickMillis = null,
         )
     }
+
+    // The events of what the user did, without the history loading as the screen opens
+    private fun actions() = analytics.logged().filterNot { it.startsWith("workout_history_loaded") }
 
     private val WorkoutLogViewModel.blocks get() = state.value.blocks
 
@@ -187,7 +190,7 @@ class WorkoutLogViewModelTest {
         viewModel.onStep(1)
 
         assertThat(viewModel.set(0, 0).reps).isEqualTo(8)
-        assertThat(analytics.events.filter { "modified" in it }).isEmpty()
+        assertThat(analytics.logged().filter { "modified" in it }).isEmpty()
     }
 
     @Test
@@ -231,13 +234,13 @@ class WorkoutLogViewModelTest {
         val viewModel = viewModel()
         viewModel.onCellTapped(CellFocus(viewModel.ref(0, 0), ValueField.Reps))
         viewModel.type("12")
-        assertThat(analytics.events.filter { "modified" in it }).isEmpty()
+        assertThat(analytics.logged().filter { "modified" in it }).isEmpty()
 
         viewModel.onMainKey()
         viewModel.type("40")
         viewModel.onHideKeypad()
 
-        assertThat(analytics.events.filter { "modified" in it }).containsExactly("reps_modified 12.0", "weight_modified 40.0").inOrder()
+        assertThat(analytics.logged().filter { "modified" in it }).containsExactly("set_reps_modified value=12", "set_weight_modified value=40.0").inOrder()
     }
 
     @Test
@@ -249,7 +252,7 @@ class WorkoutLogViewModelTest {
         viewModel.onStep(1)
         viewModel.onHideKeypad()
 
-        assertThat(analytics.events.filter { "modified" in it }).containsExactly("reps_modified 9.0", "reps_modified 10.0").inOrder()
+        assertThat(analytics.logged().filter { "modified" in it }).containsExactly("set_reps_modified value=9", "set_reps_modified value=10").inOrder()
     }
 
     @Test
@@ -263,8 +266,8 @@ class WorkoutLogViewModelTest {
         viewModel.type("45")
         viewModel.onFinish()
 
-        assertThat(analytics.events.filter { "modified" in it }).containsExactly("weight_modified 20.0", "time_modified 45.0").inOrder()
-        assertThat(analytics.events.indexOf("weight_modified 20.0")).isLessThan(analytics.events.indexOfFirst { it.startsWith("set_completed") })
+        assertThat(analytics.logged().filter { "modified" in it }).containsExactly("set_weight_modified value=20.0", "set_time_modified value=45").inOrder()
+        assertThat(analytics.logged().indexOf("set_weight_modified value=20.0")).isLessThan(analytics.logged().indexOfFirst { it.startsWith("set_completed") })
     }
 
     @Test
@@ -291,8 +294,8 @@ class WorkoutLogViewModelTest {
         viewModel.onShowKeypad()
         viewModel.onBack()
 
-        assertThat(analytics.events.filter { it.startsWith("keypad") })
-            .containsExactly("keypad_shown cell", "keypad_hidden collapse", "keypad_shown button", "keypad_hidden back").inOrder()
+        assertThat(analytics.logged().filter { it.startsWith("workout_keypad") })
+            .containsExactly("workout_keypad_shown source=cell", "workout_keypad_hidden source=collapse", "workout_keypad_shown source=button", "workout_keypad_hidden source=back").inOrder()
         assertThat(viewModel.state.value.focus).isNull()
     }
 
@@ -304,7 +307,7 @@ class WorkoutLogViewModelTest {
         viewModel.onEditWorkout()
 
         assertThat(viewModel.state.value.focus).isNull()
-        assertThat(analytics.events.filter { it.startsWith("keypad") }).containsExactly("keypad_shown button")
+        assertThat(analytics.logged().filter { it.startsWith("workout_keypad") }).containsExactly("workout_keypad_shown source=button")
     }
 
     @Test
@@ -317,7 +320,7 @@ class WorkoutLogViewModelTest {
         viewModel.onShowKeypad()
 
         assertThat(viewModel.state.value.focus).isEqualTo(focus)
-        assertThat(analytics.events.filter { it.startsWith("keypad") }).containsExactly("keypad_shown button")
+        assertThat(analytics.logged().filter { it.startsWith("workout_keypad") }).containsExactly("workout_keypad_shown source=button")
     }
 
     // The keypad's main key
@@ -387,7 +390,7 @@ class WorkoutLogViewModelTest {
         viewModel.onTick(viewModel.ref(0, 0))
         assertThat(viewModel.set(0, 0).done).isFalse()
         assertThat(viewModel.set(0, 0).reps).isEqualTo(8)
-        assertThat(analytics.events).containsExactly("set_completed SINGLE", "rest_started", "set_edited SINGLE").inOrder()
+        assertThat(actions()).containsExactly("set_completed source=screen set_type=SINGLE timed=false", "workout_timer_started_rest", "set_edited set_type=SINGLE timed=false").inOrder()
     }
 
     @Test
@@ -400,8 +403,12 @@ class WorkoutLogViewModelTest {
 
         viewModel.onCompleteTarget()
         assertThat(viewModel.state.value.current).isEqualTo(viewModel.ref(1, 1, 0))
-        assertThat(analytics.events.filter { it.startsWith("set_") }.takeLast(3))
-            .containsExactly("set_completed SUPER", "set_completed SUPER", "set_group_completed SUPER 2").inOrder()
+        assertThat(analytics.logged().filter { it.startsWith("set_completed") || it.startsWith("set_group") }.takeLast(3))
+            .containsExactly(
+                "set_completed source=screen set_type=SUPER timed=false",
+                "set_completed source=screen set_type=SUPER timed=false",
+                "set_group_completed source=screen set_type=SUPER exercises=2",
+            ).inOrder()
     }
 
     @Test
@@ -422,7 +429,7 @@ class WorkoutLogViewModelTest {
         viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)).toExerciseGroups())
 
         assertThat(viewModel.state.value.selected).isEqualTo(viewModel.ref(0, 0))
-        assertThat(analytics.events).contains("exercises_added")
+        assertThat(analytics.logged()).contains("routine_exercise_group_added")
     }
 
     // Timers
@@ -478,7 +485,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.state.value.timer).isNull()
         assertThat(alerts.count).isEqualTo(0)
-        assertThat(analytics.events.last()).isEqualTo("rest_stopped")
+        assertThat(analytics.logged().last()).isEqualTo("workout_timer_stopped_rest")
     }
 
     @Test
@@ -496,7 +503,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.state.value.timer).isEqualTo(WorkoutTimer.Rest(endsAt = now + 90_000, totalSeconds = 90))
         assertThat(viewModel.state.value.current).isEqualTo(viewModel.ref(0, 1))
-        assertThat(analytics.events).contains("rest_started")
+        assertThat(analytics.logged()).contains("workout_timer_started_rest")
     }
 
     @Test
@@ -605,7 +612,7 @@ class WorkoutLogViewModelTest {
         assertThat(viewModel.state.value.timer).isNull()
         assertThat(viewModel.set(0, 0).done).isTrue()
         assertThat(alerts.count).isEqualTo(0)
-        assertThat(analytics.events.last()).isEqualTo("set_timer_stopped")
+        assertThat(analytics.logged().last()).isEqualTo("workout_timer_stopped_exercise")
     }
 
     @Test
@@ -652,7 +659,7 @@ class WorkoutLogViewModelTest {
         assertThat(viewModel.set(0, 0).timeSeconds).isEqualTo(30)
         assertThat(viewModel.state.value.targetStartsTimer).isFalse()
         assertThat(alerts.count).isEqualTo(0)
-        assertThat(analytics.events).containsAtLeast("set_timer_started", "set_timer_stopped").inOrder()
+        assertThat(analytics.logged()).containsAtLeast("workout_timer_started_exercise", "workout_timer_stopped_exercise").inOrder()
     }
 
     @Test
@@ -676,7 +683,7 @@ class WorkoutLogViewModelTest {
         assertThat(viewModel.set(0, 0).done).isFalse()
         assertThat(viewModel.state.value.startsTimer(viewModel.ref(0, 0))).isTrue()
         assertThat(alerts.count).isEqualTo(0)
-        assertThat(analytics.events.last()).isEqualTo("set_timer_stopped")
+        assertThat(analytics.logged().last()).isEqualTo("workout_timer_stopped_exercise")
     }
 
     @Test
@@ -723,7 +730,7 @@ class WorkoutLogViewModelTest {
         viewModel.onExercisesPicked(emptyList())
 
         assertThat(store.ongoingSnapshot).isSameInstanceAs(saved)
-        assertThat(analytics.events).doesNotContain("exercises_added")
+        assertThat(analytics.logged()).doesNotContain("routine_exercise_group_added")
     }
 
     @Test
@@ -735,7 +742,7 @@ class WorkoutLogViewModelTest {
         assertThat(viewModel.blocks[0].rounds).hasSize(3)
         assertThat(viewModel.set(0, 2).reps).isEqualTo(8)
         assertThat(viewModel.set(0, 2).done).isFalse()
-        assertThat(analytics.events).contains("set_added")
+        assertThat(analytics.logged()).contains("set_added")
     }
 
     @Test
@@ -755,7 +762,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.blocks[0].rounds).hasSize(1)
         assertThat(viewModel.state.value.current).isEqualTo(viewModel.ref(0, 0))
-        assertThat(analytics.events).contains("set_deleted")
+        assertThat(analytics.logged()).contains("set_deleted")
 
         viewModel.onUndoDelete()
         assertThat(viewModel.blocks[0].rounds).hasSize(2)
@@ -902,11 +909,11 @@ class WorkoutLogViewModelTest {
         viewModel.onRestPicked(100)
         assertThat(viewModel.state.value.restSeconds).isEqualTo(100)
         assertThat(viewModel.blocks.map { it.restSeconds }).containsExactly(100, 100)
-        assertThat(analytics.events.last()).isEqualTo("rest_changed 100")
+        assertThat(analytics.logged().last()).isEqualTo("set_rest_time_modified value=100")
 
-        val events = analytics.events.size
+        val events = analytics.logged().size
         viewModel.onRestPicked(100)
-        assertThat(analytics.events).hasSize(events)
+        assertThat(analytics.logged()).hasSize(events)
     }
 
     // Filling in from history
@@ -1056,7 +1063,7 @@ class WorkoutLogViewModelTest {
 
         viewModel.onSetSuggestionsTapped()
 
-        assertThat(analytics.events).contains("set_suggestions")
+        assertThat(analytics.logged()).contains("workout_change_muscle_goal")
         assertThat(viewModel.state.value.typed).isNull()
         assertThat(viewModel.set(0, 0).weightKg).isEqualTo(50f)
     }
@@ -1162,7 +1169,18 @@ class WorkoutLogViewModelTest {
         prefill.lastWeightKg = 60f
         viewModel()
 
-        assertThat(analytics.historyLoads).containsExactly("3")
+        assertThat(analytics.named("workout_history_loaded").map { it.params["exercises"] to it.params["outcome"] })
+            .containsExactly(3 to "loaded")
+    }
+
+    @Test
+    fun `each time the screen shows it's logged as a screen view`() {
+        val viewModel = viewModel()
+
+        viewModel.onResume()
+        viewModel.onResume()
+
+        assertThat(analytics.screens).containsExactly("screen_workout_v2", "screen_workout_v2")
     }
 
     @Test
@@ -1170,7 +1188,8 @@ class WorkoutLogViewModelTest {
         prefill.fails = true
         viewModel()
 
-        assertThat(analytics.historyLoads).containsExactly("3 failed")
+        assertThat(analytics.named("workout_history_loaded").map { it.params["exercises"] to it.params["outcome"] })
+            .containsExactly(3 to "failed")
     }
 
     @Test
@@ -1331,7 +1350,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.set(0, 0).done).isTrue()
         assertThat(viewModel.state.value.timer).isInstanceOf(WorkoutTimer.Rest::class.java)
-        assertThat(analytics.events.first()).isEqualTo("set_completed SINGLE notification")
+        assertThat(actions().first()).isEqualTo("set_completed source=notification set_type=SINGLE timed=false")
     }
 
     @Test
@@ -1376,7 +1395,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.set(0, 0).weightKg).isEqualTo(2.5f)
         assertThat(viewModel.set(0, 0).reps).isEqualTo(7)
-        assertThat(analytics.events).containsAtLeast("weight_modified 2.5", "reps_modified 7.0").inOrder()
+        assertThat(analytics.logged()).containsAtLeast("set_weight_modified value=2.5", "set_reps_modified value=7").inOrder()
     }
 
     @Test
@@ -1389,7 +1408,7 @@ class WorkoutLogViewModelTest {
         viewModel.onNotificationStopTimer(viewModel.ref(0, 0))
         viewModel.onNotificationTime(viewModel.ref(0, 0), -1)
         assertThat(viewModel.set(0, 0).timeSeconds).isEqualTo(30)
-        assertThat(analytics.events.last()).isEqualTo("time_modified 30.0")
+        assertThat(analytics.logged().last()).isEqualTo("set_time_modified value=30")
     }
 
     @Test
@@ -1404,7 +1423,7 @@ class WorkoutLogViewModelTest {
         viewModel.onNotificationWeight(SetRef(blockId = -1, roundId = -1, index = 0), 1)
 
         assertThat(store.ongoingSnapshot).isSameInstanceAs(saved)
-        assertThat(analytics.events.filter { it.startsWith("set_completed") || "modified" in it }).isEmpty()
+        assertThat(analytics.logged().filter { it.startsWith("set_completed") || "modified" in it }).isEmpty()
     }
 
     @Test
@@ -1423,7 +1442,7 @@ class WorkoutLogViewModelTest {
         viewModel.onTick(viewModel.ref(0, 1))
         viewModel.onNotificationRestStop()
         assertThat(viewModel.state.value.timer).isNull()
-        assertThat(analytics.events).containsNoneOf("set_timer_started", "set_timer_stopped", "rest_stopped")
+        assertThat(analytics.logged()).containsNoneOf("workout_timer_started_exercise", "workout_timer_stopped_exercise", "workout_timer_stopped_rest")
     }
 
     // Leaving and finishing
@@ -1449,7 +1468,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.state.value.dialog).isNull()
         assertThat(viewModel.state.value.exit).isNull()
-        assertThat(analytics.events.takeLast(2)).containsExactly("discard_prompt_shown 1", "discard_prompt_cancelled").inOrder()
+        assertThat(analytics.logged().takeLast(2)).containsExactly("workout_discard_prompt_shown source=workout sets_completed=1", "workout_discard_prompt_cancelled source=workout").inOrder()
     }
 
     @Test
@@ -1478,7 +1497,7 @@ class WorkoutLogViewModelTest {
         assertThat(finished.getExerciseGroups().first().exercises.first().sets.first().isComplete()).isTrue()
         assertThat(store.ongoing).isNull()
         assertThat((viewModel.state.value.exit as WorkoutLogExit.Finished).workout.toDto().asMap()).isEqualTo(finished.asMap())
-        assertThat(analytics.events.last()).isEqualTo("workout_completed")
+        assertThat(analytics.logged().last()).isEqualTo("workout_completed")
     }
 
     @Test
@@ -1663,101 +1682,6 @@ class WorkoutLogViewModelTest {
 
         override fun timerRanOut() {
             count++
-        }
-    }
-
-    private class RecordingAnalytics : WorkoutLogAnalytics {
-        val events = mutableListOf<String>()
-
-        // Apart from the events, which tests check in order
-        val historyLoads = mutableListOf<String>()
-
-        override fun historyLoaded(exercises: Int, durationMillis: Long, failed: Boolean) {
-            historyLoads += "$exercises" + if (failed) " failed" else ""
-        }
-
-        override fun screenViewed() {
-            events += "screen"
-        }
-
-        override fun setSuggestionsOpened() {
-            events += "set_suggestions"
-        }
-
-        override fun keypadShown(source: KeypadShownFrom) {
-            events += "keypad_shown ${source.id}"
-        }
-
-        override fun keypadHidden(source: KeypadHiddenBy) {
-            events += "keypad_hidden ${source.id}"
-        }
-
-        override fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean) {
-            events += "set_completed $type" + if (fromNotification) " notification" else ""
-        }
-
-        override fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean) {
-            events += "set_group_completed $type $exercises" + if (fromNotification) " notification" else ""
-        }
-
-        override fun setEdited(type: SetType?, timed: Boolean) {
-            events += "set_edited $type"
-        }
-
-        override fun exercisesAdded() {
-            events += "exercises_added"
-        }
-
-        override fun setAdded() {
-            events += "set_added"
-        }
-
-        override fun setDeleted() {
-            events += "set_deleted"
-        }
-
-        override fun restChanged(seconds: Int) {
-            events += "rest_changed $seconds"
-        }
-
-        override fun valueChanged(field: ValueField, value: Float?) {
-            events += "${field.name.lowercase()}_modified $value"
-        }
-
-        override fun restStarted() {
-            events += "rest_started"
-        }
-
-        override fun restStopped() {
-            events += "rest_stopped"
-        }
-
-        override fun setTimerStarted() {
-            events += "set_timer_started"
-        }
-
-        override fun setTimerStopped() {
-            events += "set_timer_stopped"
-        }
-
-        override fun workoutCompleted() {
-            events += "workout_completed"
-        }
-
-        override fun workoutStopped() {
-            events += "workout_stopped"
-        }
-
-        override fun discardPromptShown(setsCompleted: Int) {
-            events += "discard_prompt_shown $setsCompleted"
-        }
-
-        override fun discardPromptFinished() {
-            events += "discard_prompt_finished"
-        }
-
-        override fun discardPromptCancelled() {
-            events += "discard_prompt_cancelled"
         }
     }
 }

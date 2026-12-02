@@ -26,7 +26,7 @@ class SetSuggestionsActivity : CommonComposeActivity() {
                 SetSuggestionsViewModel(
                     dispatcher = Dispatchers.Main,
                     settings = graph.setSuggestionsSettings,
-                    analytics = graph.setSuggestionsAnalytics,
+                    analytics = graph.analytics,
                 )
             }
         }

@@ -4,8 +4,6 @@ import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.workout.notification.WorkoutNotificationState
-import com.everlog.android.workoutbuilder.data.ValueField
-import com.everlog.android.workoutbuilder.data.model.SetType
 
 /**
  * Read again each time the screen shows, as they can change in Settings meanwhile.
@@ -54,61 +52,8 @@ interface WorkoutLogAlerts {
     fun timerRanOut()
 }
 
-interface WorkoutLogAnalytics {
-    // Logged as the screen shows, before its other events, so they're credited to it
-    fun screenViewed()
-
-    fun setCompleted(type: SetType?, timed: Boolean, fromNotification: Boolean)
-
-    // A superset's (or circuit's) round done
-    fun setGroupCompleted(type: SetType?, exercises: Int, fromNotification: Boolean)
-
-    // A done set undone
-    fun setEdited(type: SetType?, timed: Boolean)
-
-    fun exercisesAdded()
-
-    fun setAdded()
-
-    fun setDeleted()
-
-    fun restChanged(seconds: Int)
-
-    // Weight in the user's unit
-    fun valueChanged(field: ValueField, value: Float?)
-
-    fun restStarted()
-
-    // Skipped, not run out
-    fun restStopped()
-
-    fun setTimerStarted()
-
-    // Stopped, not run out
-    fun setTimerStopped()
-
-    fun workoutCompleted()
-
-    fun workoutStopped()
-
-    fun discardPromptShown(setsCompleted: Int)
-
-    fun discardPromptFinished()
-
-    fun discardPromptCancelled()
-
-    // From Workout options or the keypad note
-    fun setSuggestionsOpened()
-
-    // Opened or closed by the user, not as sets are completed or the workout is edited
-    fun keypadShown(source: KeypadShownFrom)
-
-    fun keypadHidden(source: KeypadHiddenBy)
-
-    // The exercises' history arriving, or not, and how long it took
-    fun historyLoaded(exercises: Int, durationMillis: Long, failed: Boolean)
-}
-
+// How the user opened or closed the keypad, by the id analytics logs. Opening and closing as sets are completed or the
+// workout is edited isn't logged.
 enum class KeypadShownFrom(val id: String) {
     Cell("cell"),
     Button("button"),

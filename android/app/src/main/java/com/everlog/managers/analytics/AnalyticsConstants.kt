@@ -7,9 +7,7 @@ class AnalyticsConstants {
         // Screens
 
         const val SCREEN_SPLASH = "screen_splash"
-        const val SCREEN_HOME_WEEK = "screen_week"
         const val SCREEN_EXERCISE_GROUPS_CREATE = "screen_create_exercise_groups"
-        const val SCREEN_ROUTINE_CREATE = "screen_create_routine"
         const val SCREEN_WEB_VIEW = "screen_web_view"
         // The exercise picker, named apart from the old list's screen_exercises and screen_exercise_picker
         const val SCREEN_EXERCISES_V2 = "screen_exercises_v2"
@@ -47,7 +45,6 @@ class AnalyticsConstants {
         // Exercises
 
         const val EVENT_EXERCISE_CREATED = "exercise_created"
-        const val EVENT_EXERCISE_CREATED_SUGGESTION = "exercise_created_suggestion"
         const val EVENT_EXERCISE_MODIFIED = "exercise_modified"
         const val EVENT_EXERCISE_DELETED = "exercise_deleted"
 
@@ -57,7 +54,6 @@ class AnalyticsConstants {
         const val EVENT_ROUTINE_MODIFIED = "routine_modified"
         const val EVENT_ROUTINE_DELETED = "routine_deleted"
         const val EVENT_ROUTINE_EXERCISE_GROUP_ADDED = "routine_exercise_group_added"
-        const val EVENT_ROUTINE_EXERCISE_MODIFIED = "routine_exercise_modified"
         const val EVENT_ROUTINE_LEAVE_PROMPT_SHOWN = "routine_leave_prompt_shown"
         const val EVENT_ROUTINE_LEAVE_PROMPT_SAVED = "routine_leave_prompt_saved"
         const val EVENT_ROUTINE_LEAVE_PROMPT_DISCARDED = "routine_leave_prompt_discarded"
@@ -84,10 +80,8 @@ class AnalyticsConstants {
 
         // Settings
 
-        const val EVENT_SETTINGS_MUSCLE_GOAL_MODIFIED = "settings_muscle_goal_modified"
         const val EVENT_SETTINGS_WEIGHT_MODIFIED = "settings_weight_modified"
         const val EVENT_SETTINGS_WEEKLY_GOAL_MODIFIED = "settings_weekly_goal_modified"
-        const val EVENT_SETTINGS_REST_TIME_MODIFIED = "settings_rest_time_modified"
         const val EVENT_SETTINGS_WEIGHT_UNIT_MODIFIED = "settings_weight_unit_modified"
         const val EVENT_SETTINGS_FIRST_WEEK_DAY_MODIFIED = "settings_first_week_day_modified"
         const val EVENT_SETTINGS_KEEP_SCREEN_ON_MODIFIED = "settings_keep_screen_on_modified"
@@ -110,43 +104,10 @@ class AnalyticsConstants {
 
         const val EVENT_WORKOUT_STARTED = "workout_started"
         const val EVENT_WORKOUT_STOPPED = "workout_stopped"
-        const val EVENT_WORKOUT_COMPLETED = "workout_completed"
         const val EVENT_WORKOUT_DISCARD_PROMPT_SHOWN = "workout_discard_prompt_shown"
-        const val EVENT_WORKOUT_DISCARD_PROMPT_FINISHED = "workout_discard_prompt_finished"
         const val EVENT_WORKOUT_DISCARD_PROMPT_CANCELLED = "workout_discard_prompt_cancelled"
         const val EVENT_WORKOUT_RESUMED = "workout_resumed"
-        const val EVENT_WORKOUT_NEXT_EXERCISE = "workout_next_exercise"
-        const val EVENT_WORKOUT_PREV_EXERCISE = "workout_prev_exercise"
-        const val EVENT_WORKOUT_REPS_MODIFIED = "workout_reps_modified"
-        const val EVENT_WORKOUT_TIME_MODIFIED = "workout_time_modified"
-        const val EVENT_WORKOUT_WEIGHT_MODIFIED = "workout_weight_modified"
-        const val EVENT_WORKOUT_SERVICE_PREV_EXERCISE = "workout_service_prev_exercise"
-        const val EVENT_WORKOUT_SERVICE_NEXT_EXERCISE = "workout_service_next_exercise"
-        const val EVENT_WORKOUT_SERVICE_REPS_MODIFIED = "workout_service_reps_modified"
-        const val EVENT_WORKOUT_SERVICE_WEIGHT_MODIFIED = "workout_service_weight_modified"
-        const val EVENT_WORKOUT_SERVICE_WORKOUT_COMPLETED = "workout_service_workout_completed"
-        const val EVENT_WORKOUT_SERVICE_TIMER_STARTED_EXERCISE = "workout_service_timer_started_exercise"
-        const val EVENT_WORKOUT_SERVICE_TIMER_STOPPED_EXERCISE = "workout_service_timer_stopped_exercise"
-        const val EVENT_WORKOUT_SERVICE_TIMER_STOPPED_REST = "workout_service_timer_stopped_rest"
-        const val EVENT_WORKOUT_CHANGE_MUSCLE_GOAL = "workout_change_muscle_goal"
-        const val EVENT_WORKOUT_KEYPAD_SHOWN = "workout_keypad_shown"
-        const val EVENT_WORKOUT_KEYPAD_HIDDEN = "workout_keypad_hidden"
-        const val EVENT_WORKOUT_HISTORY_LOADED = "workout_history_loaded"
         const val EVENT_DATA_SYNCED = "data_synced"
-        const val EVENT_WORKOUT_TIMER_STARTED_EXERCISE = "workout_timer_started_exercise"
-        const val EVENT_WORKOUT_TIMER_STOPPED_EXERCISE = "workout_timer_stopped_exercise"
-        const val EVENT_WORKOUT_TIMER_STARTED_REST = "workout_timer_started_rest"
-        const val EVENT_WORKOUT_TIMER_STOPPED_REST = "workout_timer_stopped_rest"
-
-        // Workout details
-
-        const val EVENT_WORKOUT_DETAILS_NAME_MODIFIED = "workout_details_name_modified"
-        const val EVENT_WORKOUT_DETAILS_DATE_MODIFIED = "workout_details_date_modified"
-        const val EVENT_WORKOUT_DETAILS_NOTES_MODIFIED = "workout_details_notes_modified"
-        const val EVENT_WORKOUT_DETAILS_EXERCISES_MODIFIED = "workout_details_exercises_modified"
-        const val EVENT_WORKOUT_DETAILS_SHARED = "workout_details_shared"
-        const val EVENT_WORKOUT_DETAILS_SAVED_AS_ROUTINE = "workout_details_saved_as_routine"
-        const val EVENT_WORKOUT_DETAILS_DELETED = "workout_details_deleted"
 
         // Pro
 
@@ -171,7 +132,6 @@ class AnalyticsConstants {
         const val EVENT_PLAN_STOPPED = "plan_stopped"
         const val EVENT_PLAN_COMPLETED = "plan_completed"
         const val EVENT_PLAN_DAY_COMPLETE = "plan_day_complete"
-        const val EVENT_PLAN_COVER_MODIFIED = "plan_cover_modified"
 
         // Onboarding
 
@@ -194,7 +154,6 @@ class AnalyticsConstants {
         const val EVENT_EXERCISE_PICKER_EXERCISE_PICKED = "exercise_picker_exercise_picked"
         const val EVENT_EXERCISE_PICKER_CREATE_TAPPED = "exercise_picker_create_tapped"
         const val EVENT_EXERCISE_PICKER_ADDED = "exercise_picker_added"
-        const val EVENT_SET_SUGGESTIONS_HOW_OPENED = "set_suggestions_how_opened"
 
         // Properties
 
@@ -240,11 +199,8 @@ class AnalyticsConstants {
         const val WORKOUT_SOURCE_ROUTINE = "routine"
 
         const val SET_COMPLETED_SOURCE_SCREEN = "screen"
-        const val SET_COMPLETED_SOURCE_NOTIFICATION = "notification"
 
-        // Where the prompt to discard an ongoing workout was shown: leaving the workout screen, or the
-        // home screen's resume prompt after the app was closed mid-workout
-        const val DISCARD_PROMPT_SOURCE_WORKOUT = "workout"
+        // Home's resume prompt, after the app was closed mid-workout, as the workout screen's is "workout"
         const val DISCARD_PROMPT_SOURCE_HOME = "home"
 
         // The app opened on the home screen with a workout ongoing, e.g. after it was swiped away mid-workout

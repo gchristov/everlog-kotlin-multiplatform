@@ -1,10 +1,10 @@
 package com.everlog.android.workout.setsuggestions
 
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.workout.setsuggestions.SetSuggestion
-import com.everlog.android.workout.setsuggestions.SetSuggestionsAnalytics
 import com.everlog.android.workout.setsuggestions.SetSuggestionsSettings
 import com.everlog.android.workout.setsuggestions.SetSuggestionsViewModel
 import com.google.common.truth.Truth.assertThat
@@ -13,7 +13,7 @@ import org.junit.Test
 class SetSuggestionsViewModelTest {
 
     private val settings = FakeSetSuggestionsSettings()
-    private val analytics = FakeSetSuggestionsAnalytics()
+    private val analytics = FakeAnalytics()
 
     private fun viewModel() = SetSuggestionsViewModel(FakeCoroutineDispatcher, settings, analytics)
 
@@ -46,6 +46,7 @@ class SetSuggestionsViewModelTest {
 
         assertThat(viewModel.current.selected).isEqualTo(SetSuggestion.GetStronger)
         assertThat(settings.changes).containsExactly(MuscleGoal.POWER)
+        assertThat(analytics.logged()).containsExactly("settings_muscle_goal_modified value=POWER")
     }
 
     @Test
@@ -57,7 +58,7 @@ class SetSuggestionsViewModelTest {
         viewModel.onHideHow()
 
         assertThat(viewModel.current.showingHow).isFalse()
-        assertThat(analytics.howOpened).isEqualTo(1)
+        assertThat(analytics.logged()).containsExactly("set_suggestions_how_opened")
     }
 
     @Test
@@ -67,7 +68,7 @@ class SetSuggestionsViewModelTest {
         viewModel.onResume()
         viewModel.onResume()
 
-        assertThat(analytics.screenViews).isEqualTo(2)
+        assertThat(analytics.screens).containsExactly("screen_settings_set_suggestions", "screen_settings_set_suggestions")
     }
 
     // Edge cases
@@ -124,17 +125,4 @@ private class FakeSetSuggestionsSettings : SetSuggestionsSettings {
     }
 
     override fun weightUnit() = unit
-}
-
-private class FakeSetSuggestionsAnalytics : SetSuggestionsAnalytics {
-    var screenViews = 0
-    var howOpened = 0
-
-    override fun screenViewed() {
-        screenViews++
-    }
-
-    override fun howOpened() {
-        howOpened++
-    }
 }

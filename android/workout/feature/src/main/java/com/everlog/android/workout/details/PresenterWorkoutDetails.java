@@ -12,6 +12,7 @@ import com.everlog.android.workout.data.navigation.RatePrompt;
 import com.everlog.android.workoutbuilder.data.navigation.ExerciseGroupsEditor;
 import com.everlog.android.common.navigation.NavigatorKt;
 import com.everlog.android.common.navigation.Navigator;
+import com.everlog.android.common.analytics.Analytics;
 import com.everlog.android.template.data.session.OngoingPlanRepository;
 import com.everlog.android.workout.WorkoutStats;
 import com.everlog.android.settings.data.UserSettings;
@@ -47,7 +48,7 @@ import kotlin.Unit;
 public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkoutDetails> {
 
     private final UserSettings settings;
-    private final WorkoutDetailsAnalytics analytics;
+    private final Analytics analytics;
     private final Navigator navigator;
     private final WorkoutStats stats;
     private final OngoingPlanRepository ongoingPlan;
@@ -59,7 +60,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     private WorkoutDto toEdit;
     private boolean mLoadedItemOnce;
 
-    public PresenterWorkoutDetails(UserSettings settings, WorkoutDetailsAnalytics analytics, Navigator navigator, WorkoutStats stats, OngoingPlanRepository ongoingPlan) {
+    public PresenterWorkoutDetails(UserSettings settings, Analytics analytics, Navigator navigator, WorkoutStats stats, OngoingPlanRepository ongoingPlan) {
         this.settings = settings;
         this.analytics = analytics;
         this.navigator = navigator;
@@ -145,7 +146,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
         subscriptions.add(getMvpView().onClickShare()
                 .compose(applyUISchedulers())
                 .subscribe(action -> {
-                    analytics.shared();
+                    analytics.log("workout_details_shared");
                     navigator.open(getMvpView().getActivity(), new ShareWorkout(WorkoutMapperKt.toWorkout(toEdit)));
                 }, throwable -> handleError(throwable)));
     }
@@ -182,7 +183,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                 .compose(applyUISchedulers())
                 .subscribe(action -> {
                     if (action == DialogInterface.BUTTON_POSITIVE) {
-                        analytics.deleted();
+                        analytics.log("workout_details_deleted");
                         deleteWorkout(workout);
                     }
                 }, throwable -> handleError(throwable)));
@@ -268,7 +269,8 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     // Handlers
 
     private void handleSaveAsRoutine() {
-        analytics.savedAsTemplate();
+        analytics.log("workout_details_saved_as_routine");
+        analytics.log("routine_created");
         // Save routine
         RoutineDto toSave = SerializationUtils.clone(toEdit).getRoutine();
         RoutineChangesKt.convertPerformedStats(toSave);
@@ -329,25 +331,25 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
         mAdapter.registerBinders(new WorkoutDetailsStatsAdapter.Binder(settings.weightUnit(), new WorkoutDetailsStatsAdapter.OnWorkoutDetailsStatsListener() {
             @Override
             public void onClickEditName(WorkoutDto workout) {
-                analytics.nameModified();
+                analytics.log("workout_details_name_modified");
                 observeEditNameConfirm();
             }
 
             @Override
             public void onClickEditDate(WorkoutDto workout) {
-                analytics.dateModified();
+                analytics.log("workout_details_date_modified");
                 observeEditDateConfirm();
             }
 
             @Override
             public void onClickEditNote(WorkoutDto workout) {
-                analytics.notesModified();
+                analytics.log("workout_details_notes_modified");
                 observeEditNoteConfirm();
             }
 
             @Override
             public void onClickEditExercises(WorkoutDto workout) {
-                analytics.exercisesModified();
+                analytics.log("workout_details_exercises_modified");
                 NavigatorKt.openForResult(navigator, getMvpView().getActivity(), new ExerciseGroupsEditor(ExerciseGroupMapperKt.toExerciseGroups(workout.getExerciseGroups())));
             }
 
