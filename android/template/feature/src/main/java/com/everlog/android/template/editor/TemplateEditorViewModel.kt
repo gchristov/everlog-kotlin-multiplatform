@@ -1,13 +1,11 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.template.data.Routine
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.session.LoadTemplateUseCase
 import com.everlog.android.template.data.session.SaveTemplateUseCase
 import com.everlog.android.template.data.session.TemplateNotFoundException
@@ -17,13 +15,15 @@ import com.everlog.android.template.data.session.setExerciseMode
 import com.everlog.android.template.data.session.ungroupExercises
 import com.everlog.android.template.data.session.withTimeForAllSets
 import com.everlog.android.workoutbuilder.data.ExerciseRef
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.addRound
 import com.everlog.android.workoutbuilder.data.block
 import com.everlog.android.workoutbuilder.data.deleteSet
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.data.moveBlock
 import com.everlog.android.workoutbuilder.data.refs
 import com.everlog.android.workoutbuilder.data.restore
@@ -35,11 +35,11 @@ import com.everlog.android.workoutbuilder.ui.exercisetable.parse
 import com.everlog.android.workoutbuilder.ui.exercisetable.steppedValue
 import com.everlog.android.workoutbuilder.ui.exercisetable.typedAfterBackspace
 import com.everlog.android.workoutbuilder.ui.exercisetable.typedAfterKey
-import java.util.UUID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import java.util.UUID
 
 /**
  * Builds a new workout template or edits one, as a table typed into with the workout screen's keypad. Nothing is

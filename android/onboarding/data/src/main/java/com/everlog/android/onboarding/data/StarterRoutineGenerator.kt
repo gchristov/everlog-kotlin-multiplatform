@@ -2,14 +2,14 @@ package com.everlog.android.onboarding.data
 
 import arrow.core.Either
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.onboarding.data.StarterProfile.Experience
 import com.everlog.android.onboarding.data.StarterProfile.Goal
 import com.everlog.android.onboarding.data.StarterRoutine.Target
 import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import org.threeten.bp.DayOfWeek
 import java.util.UUID
 

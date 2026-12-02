@@ -8,10 +8,10 @@ import android.os.Bundle
 import androidx.recyclerview.widget.RecyclerView
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.config.AppConfig
 import com.everlog.constants.AppConstants
 import com.everlog.managers.analytics.AnalyticsManager

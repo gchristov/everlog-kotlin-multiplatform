@@ -13,28 +13,28 @@ import com.ahamed.multiviewadapter.ItemBinder
 import com.ahamed.multiviewadapter.ItemViewHolder
 import com.ahamed.multiviewadapter.RecyclerAdapter
 import com.everlog.android.common.data.model.exercise.ExerciseDto
+import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.common.kotlin.Utils
+import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
+import com.everlog.android.common.kotlin.format.exerciseSummary
+import com.everlog.android.common.kotlin.format.setSummary
 import com.everlog.android.common.mvp.R
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.common.mvp.R as MvpR
 import com.everlog.android.workout.data.getTotalReps
 import com.everlog.android.workout.data.getTotalTimeSeconds
 import com.everlog.android.workout.data.getTotalWeight
 import com.everlog.android.workout.data.summaryValues
 import com.everlog.android.workoutbuilder.data.getName
 import com.everlog.android.workoutbuilder.data.getSetType
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.ui.databinding.RowExerciseGroupSummaryBinding
 import com.everlog.android.workoutbuilder.ui.databinding.RowExerciseWithinSetSummaryBinding
 import com.everlog.android.workoutbuilder.ui.databinding.RowSetSummaryBinding
-import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
-import com.everlog.android.common.kotlin.format.exerciseSummary
-import com.everlog.android.common.kotlin.format.setSummary
 import com.everlog.android.workoutbuilder.ui.summary.renderCompleteSetSummary
-import com.everlog.android.common.kotlin.Utils
-import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.design.R as DesignR
-import com.everlog.android.common.mvp.R as MvpR
 import java.util.*
 
 class ExerciseGroupSummaryAdapter {

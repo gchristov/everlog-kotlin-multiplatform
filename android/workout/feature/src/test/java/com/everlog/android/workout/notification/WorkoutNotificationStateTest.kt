@@ -1,9 +1,6 @@
 package com.everlog.android.workout.notification
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.model.WorkoutState
@@ -16,6 +13,9 @@ import com.everlog.android.workout.notification.WorkoutNotificationState.Rest
 import com.everlog.android.workout.notification.WorkoutNotificationState.RestTimer
 import com.everlog.android.workout.testfixtures.plannedSet
 import com.everlog.android.workout.testfixtures.workout
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

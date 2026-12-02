@@ -1,9 +1,9 @@
 package com.everlog.android.workout.data.model
 
 import com.everlog.android.common.data.model.FirestoreDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import java.io.Serializable
 import java.util.*
 import kotlin.collections.ArrayList

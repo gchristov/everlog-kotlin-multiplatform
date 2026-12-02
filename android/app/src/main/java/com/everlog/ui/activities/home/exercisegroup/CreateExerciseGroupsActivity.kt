@@ -11,21 +11,21 @@ import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.everlog.R
-import com.everlog.application.EverlogApplication
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
+import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.common.kotlin.Utils
+import com.everlog.android.common.mvp.R as MvpR
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.application.EverlogApplication
 import com.everlog.constants.AppConstants
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.ui.dialog.AppDialogs
 import com.everlog.ui.onboarding.ExerciseGroupsOnboardingController
-import com.everlog.android.common.kotlin.Utils
 import com.jakewharton.rxbinding.view.RxView
 import rx.Observable
 import rx.subjects.PublishSubject
-import com.everlog.android.common.design.R as DesignR
-import com.everlog.android.common.mvp.R as MvpR
 import java.io.Serializable
 
 abstract class CreateExerciseGroupsActivity : BaseActivity(), MvpViewCreateExerciseGroups {

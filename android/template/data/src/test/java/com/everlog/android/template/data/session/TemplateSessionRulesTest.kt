@@ -1,18 +1,18 @@
 package com.everlog.android.template.data.session
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.template.data.session.DefaultTimeSeconds
 import com.everlog.android.workoutbuilder.data.ExerciseRef
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
-import com.everlog.android.template.data.session.DefaultTimeSeconds
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

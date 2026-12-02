@@ -1,9 +1,6 @@
 package com.everlog.android.template.data.session
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
@@ -14,6 +11,9 @@ import com.everlog.android.template.data.session.TemplateNotFoundException
 import com.everlog.android.template.data.session.templateOf
 import com.everlog.android.template.testfixtures.FakeRoutineRepository
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first

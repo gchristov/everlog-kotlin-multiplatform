@@ -1,7 +1,7 @@
-package com.everlog.android.common.data.model.exercise
+package com.everlog.android.workoutbuilder.data.model
 
 import com.everlog.android.common.data.model.FirestoreDto
-import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.firebase.FirestoreFields
 import java.io.Serializable
 import java.util.*

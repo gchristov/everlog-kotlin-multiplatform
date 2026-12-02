@@ -32,10 +32,6 @@ import arrow.core.right
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.UnitUtils
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.library.LibraryExercise
@@ -66,6 +62,10 @@ import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
 import com.everlog.android.workoutbuilder.data.getName
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableTags
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred

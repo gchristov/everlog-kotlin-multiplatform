@@ -1,20 +1,20 @@
 package com.everlog.android.workout.notification
 
-import com.everlog.android.common.kotlin.R as KotlinR
 import android.app.Notification
 import android.content.Context
 import androidx.core.app.NotificationCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.everlog.android.common.composetest.FeatureTestDevice
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.AppContext
+import com.everlog.android.common.kotlin.R as KotlinR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.workout.R
 import com.everlog.android.workout.notification.WorkoutNotificationState.Done
 import com.everlog.android.workout.notification.WorkoutNotificationState.NextSet
 import com.everlog.android.workout.notification.WorkoutNotificationState.NoExercises
 import com.everlog.android.workout.notification.WorkoutNotificationState.Rest
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Before
 import org.junit.Test

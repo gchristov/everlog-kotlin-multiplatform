@@ -1,6 +1,6 @@
 package com.everlog.android.template
 
-import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 interface TemplateAnalytics {
     fun routineDeleted()

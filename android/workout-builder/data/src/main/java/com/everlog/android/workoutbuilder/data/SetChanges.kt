@@ -1,9 +1,9 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.UnitUtils.Companion.kgToLb
 import com.everlog.android.common.kotlin.UnitUtils.Companion.lbToKg
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workoutbuilder.data.model.SetDto
 
 // The weight in [unit], or -1 when none was entered. It's stored in kg whatever the user's unit.
 fun SetDto.getWeight(unit: WeightUnit): Float {

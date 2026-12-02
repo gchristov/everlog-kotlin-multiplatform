@@ -1,6 +1,6 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 
 fun RoutineExerciseDto.getName(): String? = exercise!!.name
 

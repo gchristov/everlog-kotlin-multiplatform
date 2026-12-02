@@ -1,7 +1,7 @@
 package com.everlog.managers.analytics
 
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.settings.data.MuscleGoal
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.managers.appupdate.AppUpdateController
 
 interface Analytic {

@@ -1,16 +1,16 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.workoutbuilder.data.ExerciseRef
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.template.data.toTemplateBlock
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.workoutbuilder.data.ExerciseRef
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.block
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import java.util.UUID
 
 // How the template editor changes a template's blocks. Adding rounds, deleting sets and moving exercises are the

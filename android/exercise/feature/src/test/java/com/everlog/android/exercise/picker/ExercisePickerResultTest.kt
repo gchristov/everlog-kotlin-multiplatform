@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.picker
 
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.exercise.testfixtures.LibraryFixtures.barbellBench
 import com.everlog.android.exercise.testfixtures.LibraryFixtures.barbellRow
 import com.everlog.android.exercise.testfixtures.LibraryFixtures.own
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

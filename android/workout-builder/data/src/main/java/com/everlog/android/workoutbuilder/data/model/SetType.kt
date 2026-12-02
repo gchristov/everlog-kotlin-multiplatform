@@ -1,4 +1,4 @@
-package com.everlog.android.common.data.model.set
+package com.everlog.android.workoutbuilder.data.model
 
 
 enum class SetType {

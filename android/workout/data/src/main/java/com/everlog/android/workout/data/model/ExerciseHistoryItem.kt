@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.model
 
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import java.io.Serializable
 
 data class ExerciseHistoryItem (

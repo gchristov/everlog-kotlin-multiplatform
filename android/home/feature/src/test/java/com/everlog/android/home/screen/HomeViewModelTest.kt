@@ -2,12 +2,12 @@ package com.everlog.android.home.screen
 
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.workout
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

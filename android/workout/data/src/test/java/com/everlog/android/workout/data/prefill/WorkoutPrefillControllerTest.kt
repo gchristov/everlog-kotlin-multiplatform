@@ -1,7 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
@@ -15,6 +14,7 @@ import com.everlog.android.workout.testfixtures.plannedSet
 import com.everlog.android.workout.testfixtures.workout
 import com.everlog.android.workoutbuilder.data.getWeight
 import com.everlog.android.workoutbuilder.data.isRequiredRepsEntered
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import java.util.concurrent.TimeUnit

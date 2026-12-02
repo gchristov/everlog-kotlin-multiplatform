@@ -1,4 +1,4 @@
-package com.everlog.android.common.data.model.set
+package com.everlog.android.workoutbuilder.data.model
 
 import com.everlog.android.common.kotlin.format.setTypeDescriptionRes
 import com.everlog.android.common.kotlin.format.setTypeTitleRes

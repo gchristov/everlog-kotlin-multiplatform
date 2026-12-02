@@ -1,6 +1,5 @@
 package com.everlog.android.onboarding.data
 
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.onboarding.data.StarterProfile
 import com.everlog.android.onboarding.data.StarterProfile.Experience
 import com.everlog.android.onboarding.data.StarterProfile.Goal
@@ -9,6 +8,7 @@ import com.everlog.android.onboarding.data.StarterRoutine.Target
 import com.everlog.android.onboarding.data.StarterRoutineGenerator
 import com.everlog.android.onboarding.data.StarterWeek
 import com.everlog.android.onboarding.testfixtures.exerciseLibrary
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import org.junit.Assert.assertThrows
 import org.junit.Test

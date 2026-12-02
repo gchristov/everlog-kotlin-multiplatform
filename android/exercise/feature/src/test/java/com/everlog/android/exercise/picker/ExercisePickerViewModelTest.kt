@@ -1,7 +1,6 @@
 package com.everlog.android.exercise.picker
 
 import androidx.lifecycle.SavedStateHandle
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.LoadExerciseLibraryUseCase
@@ -12,6 +11,7 @@ import com.everlog.android.exercise.testfixtures.LibraryFixtures.barbellBench
 import com.everlog.android.exercise.testfixtures.LibraryFixtures.barbellRow
 import com.everlog.android.exercise.testfixtures.LibraryFixtures.dumbbellBench
 import com.everlog.android.exercise.testfixtures.LibraryFixtures.own
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

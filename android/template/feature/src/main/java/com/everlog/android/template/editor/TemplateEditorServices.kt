@@ -1,7 +1,7 @@
 package com.everlog.android.template.editor
 
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.workoutbuilder.data.ValueField
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 interface TemplateEditorAnalytics {
     // Logged as the screen shows, before its other events, so they're credited to it

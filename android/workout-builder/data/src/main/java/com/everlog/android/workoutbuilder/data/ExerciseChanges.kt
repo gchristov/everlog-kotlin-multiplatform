@@ -1,10 +1,10 @@
 package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.clearPerformedStats
 import com.everlog.android.workoutbuilder.data.convertPerformedStats
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 
 // Swaps the stored exercise for the library's or the user's current one, so a rename shows
 fun RoutineExerciseDto.resolveExercise(exerciseMap: Map<String, ExerciseDto>) {

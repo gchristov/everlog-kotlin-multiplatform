@@ -8,13 +8,13 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.setSummary
 import com.everlog.android.workout.data.summaryValues
 import com.everlog.android.workoutbuilder.data.isWithoutData
+import com.everlog.android.workoutbuilder.data.model.SetDto
 import kotlin.math.max
-import com.everlog.android.common.design.R as DesignR
 
 /**
  * A done set's summary: what was lifted in bold after the "x" or "•", or Skipped in grey italics for a set

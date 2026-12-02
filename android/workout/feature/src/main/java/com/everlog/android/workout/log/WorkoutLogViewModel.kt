@@ -1,7 +1,6 @@
 package com.everlog.android.workout.log
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
@@ -32,6 +31,7 @@ import com.everlog.android.workoutbuilder.data.block
 import com.everlog.android.workoutbuilder.data.completeSet
 import com.everlog.android.workoutbuilder.data.deleteBlock
 import com.everlog.android.workoutbuilder.data.deleteSet
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.moveBlock
 import com.everlog.android.workoutbuilder.data.nextOpenAfter
 import com.everlog.android.workoutbuilder.data.refs

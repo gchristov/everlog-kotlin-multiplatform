@@ -25,10 +25,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.history.ui.R as HistoryR
 import com.everlog.android.history.ui.page.HistoryPageTags
@@ -42,6 +38,10 @@ import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogTags
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
+import com.everlog.android.workoutbuilder.data.model.SetDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableTags
 import com.everlog.application.EverlogApplication
 import com.everlog.data.datastores.AppDatastore

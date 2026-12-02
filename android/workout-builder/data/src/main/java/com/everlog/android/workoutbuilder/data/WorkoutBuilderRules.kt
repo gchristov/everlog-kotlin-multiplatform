@@ -1,8 +1,8 @@
 package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.set.SetType
+import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.model.SetType
 
 // How the ongoing workout changes, as pure functions on its blocks, so they can be tested without a screen.
 // Sets are done in order: block by block, round by round, exercise by exercise. In a superset or circuit a round

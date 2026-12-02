@@ -3,7 +3,7 @@ package com.everlog.android.common.kotlin.format
 import android.content.Context
 import com.everlog.android.common.kotlin.R
 
-// By the set type's name (SetType in common:data, which checks every type has both)
+// By the set type's name (SetType in workout-builder:data, which checks every type has both)
 private val titles = mapOf(
     "SINGLE" to R.string.set_single,
     "DROP" to R.string.set_drop,
