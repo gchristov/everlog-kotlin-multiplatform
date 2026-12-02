@@ -19,8 +19,7 @@ import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.home.R
-import com.everlog.android.workout.data.getCompletedSetsCount
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.completedSets
 
 // What the start and new menus and the prompt open
 class HomeSheetActions(
@@ -28,7 +27,7 @@ class HomeSheetActions(
     val startEmpty: () -> Unit,
     val newTemplate: () -> Unit,
     val newPlan: () -> Unit,
-    val resume: (WorkoutDto) -> Unit,
+    val resume: () -> Unit,
 )
 
 @Composable
@@ -56,7 +55,7 @@ internal fun HomeSheets(state: HomeState, viewModel: HomeViewModel, actions: Hom
     }
     when (val prompt = state.prompt) {
         is HomePrompt.OngoingWorkout -> {
-            val sets = prompt.workout.getCompletedSetsCount()
+            val sets = prompt.workout.completedSets()
             AppConfirmSheet(
                 title = stringResource(R.string.home_ongoing_title),
                 body = if (sets > 0) {
@@ -65,7 +64,7 @@ internal fun HomeSheets(state: HomeState, viewModel: HomeViewModel, actions: Hom
                     stringResource(R.string.home_ongoing_body)
                 },
                 onDismissRequest = viewModel::onPromptDismissed,
-                primaryAction = AppSheetAction(stringResource(R.string.home_ongoing_resume), { viewModel.onResumeWorkout()?.let(actions.resume) }, HomeTags.Resume),
+                primaryAction = AppSheetAction(stringResource(R.string.home_ongoing_resume), { if (viewModel.onResumeWorkout()) actions.resume() }, HomeTags.Resume),
                 secondaryAction = AppSheetAction(stringResource(DesignR.string.discard), viewModel::onDiscardWorkout, HomeTags.Discard),
             )
         }

@@ -27,6 +27,7 @@ import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.model.HomeNotification
 import com.everlog.android.template.data.navigation.TemplateDetails
+import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workout.data.navigation.StartWorkoutConfirmation
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
@@ -84,10 +85,10 @@ fun WeekTabRoute(shown: Boolean, home: WeekTabHomeActions, bottomPadding: Dp) {
             showStartWorkout = home.showStartMenu,
             open = { tap -> open(tap, navigate, home) },
             showPlan = { navigate(PlanDetails(it)) },
-            showTemplate = { navigate(TemplateDetails(it, viewOnly = true)) },
+            showTemplate = { navigate(TemplateDetails(it.toRoutine(), viewOnly = true)) },
             startPlanDay = { start ->
                 when (start) {
-                    is WeekTabPlanStart.Workout -> navigate(StartWorkoutConfirmation(start.routine, fromPlan = true))
+                    is WeekTabPlanStart.Workout -> navigate(StartWorkoutConfirmation(start.routine.toRoutine(), fromPlan = true))
                     WeekTabPlanStart.Finished -> navigate(PlanCongratulations)
                     WeekTabPlanStart.Nothing -> Unit
                 }

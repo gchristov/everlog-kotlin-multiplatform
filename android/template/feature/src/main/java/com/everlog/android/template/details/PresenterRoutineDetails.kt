@@ -17,6 +17,7 @@ import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.store.DocStoreRoutineLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores
+import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workout.data.navigation.StartWorkout
 import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter
 import org.greenrobot.eventbus.Subscribe
@@ -83,7 +84,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
         subscriptions.add(mvpView.onClickEdit()
                 .compose(applyUISchedulers())
                 .subscribe {
-                    mvpView.getActivity()?.let { navigator.openForResult(it, TemplateEditor(toEdit, showDetailsOnSuccess = false)) }
+                    mvpView.getActivity()?.let { navigator.openForResult(it, TemplateEditor(toEdit?.toRoutine(), showDetailsOnSuccess = false)) }
                 })
     }
 
@@ -112,7 +113,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
                 .compose(applyUISchedulers())
                 .subscribe {
                     if (toEdit?.canBePerformed() == true) {
-                        mvpView.getActivity()?.let { navigator.open(it, StartWorkout(toEdit!!, performingFromPlan())) }
+                        mvpView.getActivity()?.let { navigator.open(it, StartWorkout(toEdit!!.toRoutine(), performingFromPlan())) }
                     } else {
                         mvpView.showOK(R.string.routines_cannot_perform_title, R.string.routines_cannot_perform_prompt)
                     }

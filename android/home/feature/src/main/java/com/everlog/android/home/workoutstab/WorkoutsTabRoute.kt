@@ -18,7 +18,6 @@ import com.everlog.android.home.HomeGraph
 import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.template.data.navigation.TemplateDetails
 import com.everlog.android.template.data.navigation.TemplateEditor
-import com.everlog.android.template.data.toDto
 import com.everlog.android.workout.data.navigation.StartWorkout
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
@@ -59,8 +58,8 @@ fun WorkoutsTabRoute(shown: Boolean, bottomPadding: Dp) {
         bottomPadding = bottomPadding,
         actions = WorkoutsTabActions(
             showExercises = { navigate(ExerciseLibrary) },
-            showTemplate = { navigate(TemplateDetails(it.toDto(), viewOnly = false)) },
-            start = { navigate(StartWorkout(it.routine.toDto(), it.fromPlan)) },
+            showTemplate = { navigate(TemplateDetails(it, viewOnly = false)) },
+            start = { navigate(StartWorkout(it.routine, it.fromPlan)) },
             startEmpty = { navigate(StartEmptyWorkout) },
             newTemplate = { navigate(TemplateEditor()) },
             showPlan = { navigate(PlanDetails(it)) },

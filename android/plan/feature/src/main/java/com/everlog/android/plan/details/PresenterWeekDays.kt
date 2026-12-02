@@ -13,6 +13,7 @@ import com.everlog.android.plan.ui.PlanAnalytics
 import com.everlog.android.plan.ui.PlanDayAdapter
 import com.everlog.android.plan.ui.applyProLock
 import com.everlog.android.template.data.navigation.TemplateDetails
+import com.everlog.android.template.data.toRoutine
 
 class PresenterWeekDays(
     private val planProgress: PlanProgress,
@@ -64,7 +65,7 @@ class PresenterWeekDays(
             override fun onItemClicked(item: PlanDayDto, position: Int) {
                 val routine = item.getRoutine()
                 if (routine != null) {
-                    context?.let { navigator.open(it, TemplateDetails(routine, viewOnly = true)) }
+                    context?.let { navigator.open(it, TemplateDetails(routine.toRoutine(), viewOnly = true)) }
                 } else {
                     mvpView.showOK(DesignR.string.plan_details_rest_title, DesignR.string.plan_details_rest_prompt)
                 }

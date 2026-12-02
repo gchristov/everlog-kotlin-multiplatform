@@ -8,7 +8,8 @@ import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.home.screen.HomeAppUpdates
 import com.everlog.android.home.screen.HomeServices
 import com.everlog.android.workout.data.WorkoutManager
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.application.EverlogApplication
 import com.everlog.data.datastores.AppDatastore
@@ -27,7 +28,8 @@ import dev.zacsweers.metro.Inject
 @Inject
 class AppHomeServices : HomeServices {
 
-    override fun ongoingWorkout(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
+    // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
+    override fun ongoingWorkout(): Workout? = WorkoutManager.manager.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()
 
     override fun discardOngoingWorkout() {
         WorkoutManager.manager.clearOngoingWorkout()

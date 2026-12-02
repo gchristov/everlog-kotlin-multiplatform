@@ -1,5 +1,6 @@
 package com.everlog.android.plan.create
 
+import com.everlog.android.template.data.toDto
 import android.app.Activity
 import android.app.Activity.RESULT_OK
 import android.content.DialogInterface
@@ -125,7 +126,7 @@ class PresenterCreatePlan(
             }
             return
         }
-        TemplatePicker.result(requestCode, resultCode, data)?.let(::handleRoutinePicked)
+        TemplatePicker.result(requestCode, resultCode, data)?.let { handleRoutinePicked(it.toDto()) }
         super.onActivityResult(requestCode, resultCode, data)
     }
 
