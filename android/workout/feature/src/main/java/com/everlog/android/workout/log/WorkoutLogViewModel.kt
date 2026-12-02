@@ -14,8 +14,9 @@ import com.everlog.android.workout.data.prefill.lastSets
 import com.everlog.android.workout.data.prefill.withAddedRoundFilled
 import com.everlog.android.workout.data.prefill.withSuggestionsRefilled
 import com.everlog.android.workout.data.prefillRequiredMetrics
-import com.everlog.android.workout.data.setCompletedDateAsDate
-import com.everlog.android.workout.data.withBuilderBlocks
+import com.everlog.android.workout.data.session.WorkoutDraft
+import com.everlog.android.workout.data.session.toDraft
+import com.everlog.android.workout.data.session.toWorkout
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
@@ -53,20 +54,20 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import timber.log.Timber
-import java.util.Date
 
 /**
  * The ongoing workout as a table, typed into with a docked keypad. The workout is saved as the ongoing one after
  * every change, so it can be resumed, and finishing saves it to Firestore and checks it off the plan.
  *
- * @param workout The workout as launched or resumed (see [load]). The state holds its exercises; everything else
+ * @param workout The workout as launched or resumed (see [load]). The state holds its blocks; everything else
  * comes from here.
+ * @param ids The ids [workout]'s blocks were given, so blocks added later don't clash
  * @param resumed Whether [workout] is a saved copy being resumed, whose sets were filled in from history already
  * @param tickMillis How often the workout's time moves on while the screen shows; null stops it, for tests
  */
 internal class WorkoutLogViewModel(
     dispatcher: CoroutineDispatcher,
-    private val workout: WorkoutDto,
+    private val workout: WorkoutDraft,
     private val resumed: Boolean,
     private val fromPlan: Boolean,
     private val repository: OngoingWorkoutRepository,
@@ -80,7 +81,7 @@ internal class WorkoutLogViewModel(
     private val clock: () -> Long = System::currentTimeMillis,
     private val ids: WorkoutBuilderIds = WorkoutBuilderIds(),
     private val tickMillis: Long? = TickMillis,
-) : CommonViewModel<WorkoutLogState>(dispatcher, initialWorkoutLogState(workout, ids, settings, clock())) {
+) : CommonViewModel<WorkoutLogState>(dispatcher, initialWorkoutLogState(workout, settings, clock())) {
 
     private var ticking: Job? = null
     private var showing = false
@@ -570,8 +571,7 @@ internal class WorkoutLogViewModel(
     fun onFinishConfirmed() = finish()
 
     private fun finish() {
-        val finished = workout.withBuilderBlocks(state.value.blocks, finished = true)
-        finished.setCompletedDateAsDate(Date(clock()))
+        val finished = workout.copy(blocks = state.value.blocks).toWorkout(completedDate = clock())
         repository.clearOngoing()
         analytics.workoutCompleted()
         repository.saveFinished(finished, fromPlan)
@@ -629,7 +629,7 @@ internal class WorkoutLogViewModel(
 
     private fun save() {
         if (state.value.exit == null) {
-            repository.saveOngoing(workout.withBuilderBlocks(state.value.blocks))
+            repository.saveOngoing(workout.copy(blocks = state.value.blocks))
             notifyWorkout()
         }
     }
@@ -653,15 +653,15 @@ internal class WorkoutLogViewModel(
          * The launch intent only has the workout as it was when it started. When it's resumed, or Android rebuilds
          * the screen after the app was killed, the saved copy has everything done since.
          */
-        fun load(launched: WorkoutDto, repository: OngoingWorkoutRepository): LoadedWorkout {
-            val saved = repository.savedCopyOf(launched)
+        fun load(launched: WorkoutDto, repository: OngoingWorkoutRepository, ids: WorkoutBuilderIds): LoadedWorkout {
+            val saved = repository.savedCopyOf(launched.uuid!!, ids)
             if (saved != null) {
                 return LoadedWorkout(saved, resumed = true)
             }
             launched.prefillRequiredMetrics()
-            return LoadedWorkout(launched, resumed = false)
+            return LoadedWorkout(launched.toDraft(ids), resumed = false)
         }
     }
 }
 
-internal data class LoadedWorkout(val workout: WorkoutDto, val resumed: Boolean)
+internal data class LoadedWorkout(val workout: WorkoutDraft, val resumed: Boolean)

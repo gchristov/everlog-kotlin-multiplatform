@@ -2,7 +2,7 @@ package com.everlog.android.workout.log
 
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workoutbuilder.data.DeletedSets
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
@@ -162,5 +162,5 @@ internal sealed interface WorkoutLogDialog {
 internal sealed interface WorkoutLogExit {
     data object Discarded : WorkoutLogExit
 
-    data class Finished(val workout: WorkoutDto) : WorkoutLogExit
+    data class Finished(val workout: Workout) : WorkoutLogExit
 }

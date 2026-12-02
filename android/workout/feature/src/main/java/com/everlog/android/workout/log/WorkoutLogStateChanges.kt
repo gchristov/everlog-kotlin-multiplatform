@@ -1,12 +1,10 @@
 package com.everlog.android.workout.log
 
 import com.everlog.android.common.kotlin.format.storedWeight
-import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.toBuilderBlocks
+import com.everlog.android.workout.data.session.WorkoutDraft
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.nextOpenAfter
 import com.everlog.android.workoutbuilder.data.refs
 import com.everlog.android.workoutbuilder.data.set
@@ -16,10 +14,10 @@ import com.everlog.android.workoutbuilder.ui.exercisetable.countField
 
 // How the workout screen's state changes, as plain functions the view-model builds its events from
 
-internal fun initialWorkoutLogState(workout: WorkoutDto, ids: WorkoutBuilderIds, settings: WorkoutLogSettings, now: Long): WorkoutLogState {
-    val blocks = workout.toBuilderBlocks(ids)
+internal fun initialWorkoutLogState(workout: WorkoutDraft, settings: WorkoutLogSettings, now: Long): WorkoutLogState {
+    val blocks = workout.blocks
     return WorkoutLogState(
-        name = workout.getName().orEmpty(),
+        name = workout.name.orEmpty(),
         startedAt = workout.createdDate,
         now = now,
         blocks = blocks,
