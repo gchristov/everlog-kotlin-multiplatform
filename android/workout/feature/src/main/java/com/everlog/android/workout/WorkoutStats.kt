@@ -1,6 +1,6 @@
 package com.everlog.android.workout
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // The statistics the workout screens show, which the app works out
 interface WorkoutStats {

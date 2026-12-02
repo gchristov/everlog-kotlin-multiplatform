@@ -1,11 +1,11 @@
 package com.everlog.android.workout.data
 
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.test.InMemorySharedPreferences
 import com.everlog.android.common.test.install
 import com.everlog.android.common.test.uninstall
 import com.everlog.android.workout.data.WorkoutManager
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Before

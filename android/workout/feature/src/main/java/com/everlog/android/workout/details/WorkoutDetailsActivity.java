@@ -10,7 +10,7 @@ import com.everlog.android.workout.R;
 import com.everlog.android.workout.WorkoutExtras;
 import com.everlog.android.workout.WorkoutScreenNames;
 import com.everlog.android.workout.databinding.ActivityWorkoutDetailsBinding;
-import com.everlog.android.common.data.model.workout.WorkoutDto;
+import com.everlog.android.workout.data.model.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivity;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.common.mvp.util.GlideImages;

@@ -1,7 +1,5 @@
 package com.everlog.android.statistics.ui
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.statistics.ui.chart.BaseStatsController
 import com.everlog.android.workout.data.getCategoryCounts
@@ -10,16 +8,18 @@ import com.everlog.android.workout.data.getDurationMillis
 import com.everlog.android.workout.data.getMaxWeight
 import com.everlog.android.workout.data.getTotalWeight
 import com.everlog.android.workout.data.inRange
+import com.everlog.android.workout.data.model.RangeType
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieEntry
-import java.io.Serializable
-import java.util.concurrent.TimeUnit
-import kotlin.math.max
 import org.threeten.bp.DayOfWeek
 import rx.Observable
 import rx.android.schedulers.AndroidSchedulers
 import rx.schedulers.Schedulers
+import java.io.Serializable
+import java.util.concurrent.TimeUnit
+import kotlin.math.max
 
 class UserStatsController(
     private val weightUnit: WeightUnit,

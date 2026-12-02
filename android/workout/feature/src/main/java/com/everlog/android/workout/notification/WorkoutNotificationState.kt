@@ -1,16 +1,16 @@
 package com.everlog.android.workout.notification
 
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.workout.data.getNextIncompleteState
 import com.everlog.android.workout.data.hasExercises
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutState
+import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
 import com.everlog.android.workoutbuilder.data.getName
 import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 import com.everlog.android.workoutbuilder.data.toBuilderSet
-import com.everlog.android.workout.data.notification.ShownSet
 
 /**
  * What the ongoing workout notification should show, independent of how it's rendered or which

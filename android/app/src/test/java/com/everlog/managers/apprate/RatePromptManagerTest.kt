@@ -1,9 +1,9 @@
 package com.everlog.managers.apprate
 
-import com.everlog.android.common.datatest.at
 import com.everlog.android.common.test.InMemorySharedPreferences
 import com.everlog.android.common.test.install
 import com.everlog.android.common.test.uninstall
+import com.everlog.android.workout.testfixtures.at
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Before

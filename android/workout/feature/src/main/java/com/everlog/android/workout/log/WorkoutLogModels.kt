@@ -1,8 +1,8 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workoutbuilder.data.DeletedSets
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef

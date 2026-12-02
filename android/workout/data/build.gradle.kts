@@ -4,6 +4,9 @@ plugins {
 
 android {
     namespace = "com.everlog.android.workout.data"
+    defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+    }
 }
 
 dependencies {
@@ -19,6 +22,6 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.rxandroid)
     implementation(libs.timber)
-    testImplementation(projects.android.common.dataTest)
+    testImplementation(projects.android.workout.testFixtures)
     testImplementation(projects.android.settings.testFixtures)
 }

@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.navigation
 
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.navigation.Destination
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // The workout screens other features open
 sealed interface WorkoutDestination : Destination

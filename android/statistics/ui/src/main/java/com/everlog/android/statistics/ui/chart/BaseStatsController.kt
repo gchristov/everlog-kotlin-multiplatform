@@ -1,8 +1,8 @@
 package com.everlog.android.statistics.ui.chart
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.data.model.workout.RangeType
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
+import com.everlog.android.workout.data.model.RangeType
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieEntry

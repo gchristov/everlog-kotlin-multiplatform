@@ -1,7 +1,7 @@
 package com.everlog.android.statistics.ui.chart
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.toLocalDate
+import com.everlog.android.workout.data.model.WorkoutDto
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId

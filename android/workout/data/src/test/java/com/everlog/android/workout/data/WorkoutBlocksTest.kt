@@ -1,24 +1,25 @@
-package com.everlog.android.workoutbuilder.data
+package com.everlog.android.workout.data
 
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.isRepBased
+import com.everlog.android.workoutbuilder.data.updateSet
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import org.junit.Test
 
-class WorkoutBuilderMapperTest {
+class WorkoutBlocksTest {
 
     private val bench = ExerciseDto(uuid = "bench", name = "Bench press")
     private val fly = ExerciseDto(uuid = "fly", name = "Fly")

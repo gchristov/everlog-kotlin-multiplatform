@@ -22,11 +22,11 @@ import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.datatest.workout
 import com.everlog.android.plan.data.PlanBroadcasts
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.testfixtures.workout
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test

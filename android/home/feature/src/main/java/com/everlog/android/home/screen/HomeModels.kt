@@ -1,6 +1,6 @@
 package com.everlog.android.home.screen
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // Home's tabs, in the bottom bar's order
 enum class HomeTab { Week, Workouts, Activity, Settings }

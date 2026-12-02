@@ -1,11 +1,11 @@
 package com.everlog.android.home.screen
 
 import androidx.lifecycle.SavedStateHandle
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.workout.data.getCompletedSetsCount
+import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.CoroutineDispatcher
 
 /**

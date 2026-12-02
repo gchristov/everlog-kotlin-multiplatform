@@ -2,9 +2,8 @@ package com.everlog.application.features
 
 import android.content.Context
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workout.WorkoutScreenNames
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.log.KeypadHiddenBy
 import com.everlog.android.workout.log.KeypadShownFrom
@@ -12,6 +11,7 @@ import com.everlog.android.workout.log.WorkoutLogAlerts
 import com.everlog.android.workout.log.WorkoutLogAnalytics
 import com.everlog.android.workout.log.WorkoutLogNotification
 import com.everlog.android.workout.notification.WorkoutService
+import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.utils.SoundUtils

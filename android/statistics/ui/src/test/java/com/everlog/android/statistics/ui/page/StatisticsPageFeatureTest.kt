@@ -11,20 +11,20 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.statistics.data.StatisticsPreferences
 import com.everlog.android.statistics.data.StatsPeriod
 import com.everlog.android.statistics.ui.StatisticsAnalytics
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
 import com.google.common.truth.Truth.assertThat
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
+import java.io.IOException
 
 /**
  * The Activity tab's statistics page driven as a user would, with the real view-model over fakes: the synced week and

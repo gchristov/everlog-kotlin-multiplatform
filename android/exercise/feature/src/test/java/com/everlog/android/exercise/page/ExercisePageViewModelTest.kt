@@ -4,7 +4,6 @@ import arrow.core.Either
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -18,14 +17,15 @@ import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
 import com.everlog.android.workout.testfixtures.FakeExerciseStatsPreferences
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
+import com.everlog.android.workout.testfixtures.loggedSet
 import com.google.common.truth.Truth.assertThat
-import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
+import java.io.IOException
 
 class ExercisePageViewModelTest {
 

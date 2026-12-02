@@ -32,7 +32,6 @@ dependencies {
     implementation(libs.maskable.layout) {
         isTransitive = false
     }
-    testImplementation(projects.android.common.dataTest)
     testImplementation(projects.android.settings.testFixtures)
     testImplementation(projects.android.workout.testFixtures)
     testImplementation(projects.android.plan.testFixtures)

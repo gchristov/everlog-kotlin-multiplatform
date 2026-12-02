@@ -1,6 +1,6 @@
 package com.everlog.android.history.ui.page
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutDto
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.YearMonth

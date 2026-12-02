@@ -1,7 +1,5 @@
 package com.everlog.android.workout.notification
 
-import com.everlog.android.workout.WorkoutGraph
-import com.everlog.android.common.kotlin.di.appGraph
 import android.app.Notification
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -10,14 +8,16 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.IBinder
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.kotlin.notification.AppNotifications
-import com.everlog.android.workout.data.getNextIncompleteState
-import com.everlog.android.workout.data.notification.ShownSet
-import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import com.everlog.android.workout.R
 import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.WorkoutGraph
+import com.everlog.android.workout.data.getNextIncompleteState
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutState
+import com.everlog.android.workout.data.notification.ShownSet
+import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import timber.log.Timber
 
 /**

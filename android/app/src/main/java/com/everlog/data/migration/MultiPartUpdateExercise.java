@@ -6,7 +6,7 @@ import com.everlog.data.datastores.AppDatastore;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
 import com.everlog.android.common.data.model.RoutineDto;
 import com.everlog.android.common.data.model.exercise.ExerciseDto;
-import com.everlog.android.common.data.model.workout.WorkoutDto;
+import com.everlog.android.workout.data.model.WorkoutDto;
 import com.everlog.managers.firebase.FirestorePathManager;
 import com.google.firebase.firestore.SetOptions;
 

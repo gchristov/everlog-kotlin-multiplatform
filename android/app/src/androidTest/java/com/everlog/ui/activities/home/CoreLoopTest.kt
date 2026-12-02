@@ -30,7 +30,6 @@ import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.history.ui.R as HistoryR
 import com.everlog.android.history.ui.page.HistoryPageTags
@@ -41,6 +40,7 @@ import com.everlog.android.home.weektab.WeekTabTags
 import com.everlog.android.home.workoutstab.WorkoutsTabTags
 import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.workout.data.WorkoutManager
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogTags
 import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableTags
 import com.everlog.application.EverlogApplication
@@ -48,7 +48,6 @@ import com.everlog.data.datastores.AppDatastore
 import com.everlog.data.sync.AppDataSync
 import com.everlog.testutil.E2EAccount
 import com.google.common.truth.Truth.assertThat
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -59,6 +58,7 @@ import org.junit.rules.RuleChain
 import org.junit.rules.Timeout
 import org.junit.runner.RunWith
 import org.threeten.bp.LocalDate
+import java.util.concurrent.TimeUnit
 
 /**
  * The app's core loop end to end, through the real Compose Home and every screen on the way, signed in with the E2E

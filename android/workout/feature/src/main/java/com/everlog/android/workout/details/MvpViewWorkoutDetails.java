@@ -1,6 +1,6 @@
 package com.everlog.android.workout.details;
 
-import com.everlog.android.common.data.model.workout.WorkoutDto;
+import com.everlog.android.workout.data.model.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView;
 
 import java.util.Date;

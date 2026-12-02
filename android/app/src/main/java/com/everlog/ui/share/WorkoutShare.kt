@@ -6,7 +6,7 @@ import android.graphics.Canvas
 import android.view.View
 import android.widget.TextView
 import com.everlog.R
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.common.kotlin.R as KotlinR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.StatsFormatUtils
 import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
@@ -16,9 +16,9 @@ import com.everlog.android.workout.data.getDurationMillis
 import com.everlog.android.workout.data.getTotalExercises
 import com.everlog.android.workout.data.getTotalSets
 import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.ui.share.ImageShare
 import timber.log.Timber
-import com.everlog.android.common.kotlin.R as KotlinR
 
 private const val TAG = "WorkoutShare"
 private const val SHARE_WORKOUT_TEXT = "I have just completed a workout with Everlog!\n\nGet the app here - %s"

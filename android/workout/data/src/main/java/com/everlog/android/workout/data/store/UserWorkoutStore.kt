@@ -1,12 +1,12 @@
 package com.everlog.android.workout.data.store
 
-import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.common.data.store.FirestoreDocumentStore
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
 import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.template.data.store.RoutineDecorator
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.Query

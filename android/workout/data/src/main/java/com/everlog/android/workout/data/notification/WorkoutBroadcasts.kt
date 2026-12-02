@@ -1,6 +1,6 @@
 package com.everlog.android.workout.data.notification
 
-import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.workout.data.model.WorkoutState
 import java.io.Serializable
 
 /**

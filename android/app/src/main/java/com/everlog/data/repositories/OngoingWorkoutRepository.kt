@@ -1,8 +1,8 @@
 package com.everlog.data.repositories
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.WorkoutManager
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.store.WorkoutStores
 import com.everlog.application.EverlogApplication
 import com.everlog.managers.analytics.AnalyticsManager

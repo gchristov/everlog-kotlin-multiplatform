@@ -2,13 +2,13 @@ package com.everlog.android.workout.data
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
-import com.everlog.android.common.data.model.workout.RangeType
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.template.data.getExerciseUuids
 import com.everlog.android.template.data.getTotalExercises
 import com.everlog.android.workout.data.getBestSet
 import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workout.data.model.RangeType
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workoutbuilder.data.findExercise
 import com.everlog.android.workoutbuilder.data.getCategory
 import com.everlog.android.workoutbuilder.data.getWeight

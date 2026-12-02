@@ -8,25 +8,25 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import com.everlog.android.workout.R
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.workout.WorkoutExtras
-import com.everlog.android.workoutbuilder.data.toBuilderSet
-import com.everlog.android.workout.log.WorkoutLogActivity
-import com.everlog.android.workout.notification.WorkoutNotificationState.Done
-import com.everlog.android.workout.notification.WorkoutNotificationState.NextSet
-import com.everlog.android.workout.notification.WorkoutNotificationState.NoExercises
-import com.everlog.android.workout.notification.WorkoutNotificationState.Rest
+import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.common.kotlin.format.EmptyValue
 import com.everlog.android.common.kotlin.format.displayWeight
 import com.everlog.android.common.kotlin.format.formatClock
 import com.everlog.android.common.kotlin.format.formatWeight
-import com.everlog.android.workoutbuilder.ui.exercisetable.lastTimeText
 import com.everlog.android.common.kotlin.format.unitLabel
-import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.workout.R
+import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.log.WorkoutLogActivity
+import com.everlog.android.workout.notification.WorkoutNotificationState.Done
+import com.everlog.android.workout.notification.WorkoutNotificationState.NextSet
+import com.everlog.android.workout.notification.WorkoutNotificationState.NoExercises
+import com.everlog.android.workout.notification.WorkoutNotificationState.Rest
+import com.everlog.android.workoutbuilder.data.toBuilderSet
+import com.everlog.android.workoutbuilder.ui.exercisetable.lastTimeText
 
 /**
  * Renders a [WorkoutNotificationState] as the ongoing workout notification.

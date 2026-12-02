@@ -15,7 +15,6 @@ import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.isPro
 import com.everlog.android.auth.login.LoginActivity
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.mvp.dialog.DialogBuilder
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.navigation.AppSettingsPrompt
@@ -67,6 +66,7 @@ import com.everlog.android.template.perform.PerformRoutineActivity
 import com.everlog.android.template.picker.RoutinePickerActivity
 import com.everlog.android.template.settype.SetTypePickerActivity
 import com.everlog.android.workout.WorkoutExtras
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.navigation.RatePrompt
 import com.everlog.android.workout.data.navigation.ResumeWorkout
 import com.everlog.android.workout.data.navigation.ShareWorkout

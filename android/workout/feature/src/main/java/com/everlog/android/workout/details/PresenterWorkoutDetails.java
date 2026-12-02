@@ -24,7 +24,7 @@ import com.everlog.android.workout.data.store.DocStoreWorkoutLoadedEvent;
 import com.everlog.android.workout.data.store.WorkoutStores;
 import com.everlog.android.common.data.model.RoutineDto;
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto;
-import com.everlog.android.common.data.model.workout.WorkoutDto;
+import com.everlog.android.workout.data.model.WorkoutDto;
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter;
 import com.everlog.android.common.kotlin.Utils;
 import com.everlog.android.workoutbuilder.ui.summary.ExerciseGroupSummaryAdapter;

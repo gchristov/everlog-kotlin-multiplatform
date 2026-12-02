@@ -21,21 +21,20 @@ import androidx.test.rule.GrantPermissionRule
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.home.screen.HomeActivity
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.workout.data.getCompletedSetsCount
-import com.everlog.constants.AppConstants
+import com.everlog.android.home.screen.HomeActivity
 import com.everlog.android.workout.data.WorkoutManager
-import com.everlog.testutil.E2EAccount
+import com.everlog.android.workout.data.getCompletedSetsCount
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogActivity
+import com.everlog.constants.AppConstants
+import com.everlog.testutil.E2EAccount
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
-import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -43,6 +42,7 @@ import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.rules.Timeout
 import org.junit.runner.RunWith
+import java.util.concurrent.TimeUnit
 
 /**
  * Opening the app from the launcher while a workout is ongoing, as after swiping it away mid-workout: the real launch

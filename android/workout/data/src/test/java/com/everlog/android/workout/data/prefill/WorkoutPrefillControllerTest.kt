@@ -2,17 +2,17 @@ package com.everlog.android.workout.data.prefill
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.datatest.at
-import com.everlog.android.common.datatest.loggedSet
-import com.everlog.android.common.datatest.plannedSet
-import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.data.findExercise
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController
 import com.everlog.android.workout.data.prefill.WorkoutPrefillController
+import com.everlog.android.workout.testfixtures.at
+import com.everlog.android.workout.testfixtures.loggedSet
+import com.everlog.android.workout.testfixtures.plannedSet
+import com.everlog.android.workout.testfixtures.workout
 import com.everlog.android.workoutbuilder.data.getWeight
 import com.everlog.android.workoutbuilder.data.isRequiredRepsEntered
 import com.google.common.truth.Truth.assertThat

@@ -1,11 +1,11 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.workout.data.model.WorkoutState
+import com.everlog.android.workout.data.notification.WorkoutBroadcasts
 
 /**
  * The notification's buttons, which WorkoutService sends as local broadcasts, each with the set it shows.

@@ -2,7 +2,6 @@ package com.everlog.android.workout.data
 
 import arrow.core.Either
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.firebase.FirestoreFields
 import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.common.kotlin.Load
@@ -16,16 +15,17 @@ import com.everlog.android.datasync.SyncPlan
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistory
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistoryPages
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistoryRead
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.firebase.firestore.Query
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
-import java.util.Calendar
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import java.util.Calendar
 
 interface WorkoutRepository {
     /**

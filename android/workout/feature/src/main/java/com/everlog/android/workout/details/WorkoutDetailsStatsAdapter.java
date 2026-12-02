@@ -12,7 +12,7 @@ import com.everlog.android.common.kotlin.format.StatsFormatUtils;
 import com.everlog.android.common.mvp.list.OnListItemListener;
 import com.everlog.android.common.kotlin.WeightUnit;
 import com.everlog.android.workout.R;
-import com.everlog.android.common.data.model.workout.WorkoutDto;
+import com.everlog.android.workout.data.model.WorkoutDto;
 import com.everlog.android.workout.databinding.RowHeaderWorkoutDetailsBinding;
 import com.everlog.android.common.kotlin.format.WeightFormatKt;
 
