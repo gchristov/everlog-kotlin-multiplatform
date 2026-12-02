@@ -207,4 +207,19 @@ data class SetDto (
     fun clearCompletedDate() {
         updateCompletedDate(null)
     }
+
+    // The stored values as they are, for the domain mapper: the getters above turn a missing value into 0 or -1.
+    // Named without "get" so Firestore doesn't take them for properties.
+    fun rawStartedDate(): Long? = startedDate
+
+    fun rawCompletedDate(): Long? = completedDate
+
+    fun rawRequiredReps(): Int? = requiredReps
+
+    fun rawReps(): Int? = reps
+
+    fun rawRequiredTimeSeconds(): Int? = requiredTimeSeconds
+
+    fun rawTimeSeconds(): Int? = timeSeconds
+
 }
