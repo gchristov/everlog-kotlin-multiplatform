@@ -26,7 +26,7 @@ class RealLoadWorkoutsTabListsUseCaseTest {
 
     @Test
     fun `templates and plans by name, the plans with the templates their days use`() = runBlocking<Unit> {
-        routines.routines.value = Load.Ready(listOf(template("b", "bench day"), template("a", "Arms"), template("c", "Calves")))
+        routines.routines.value = Load.Ready(listOf(template("b", "bench day"), template("a", "Arms"), template("c", "Calves")).map { it.domain() })
         plans.plans.value = Load.Ready(listOf(plan("Summer", "c"), plan("autumn", "a", "b")))
 
         val lists = (useCase().first() as Load.Ready).value

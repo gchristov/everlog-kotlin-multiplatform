@@ -15,6 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.template.data.toRoutine
 import com.everlog.android.template.details.RoutineDetailsActivity
 import com.everlog.android.template.editor.TemplateEditorActivity
 import com.everlog.android.template.editor.TemplateEditorTags
@@ -79,7 +80,7 @@ class TemplateEditorActivityTest {
         E2EAccount.signIn()
         runBlocking {
             RealRoutineRepository(Dispatchers.IO, AppDataSync.instance, EverlogApplication.graph.userSession) { AppDatastore.routineStore() }
-                .saveRoutines(listOf(routine))
+                .saveRoutines(listOf(routine.toRoutine()))
         }
         details = instrumentation.addMonitor(RoutineDetailsActivity::class.java.name, null, true)
     }

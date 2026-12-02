@@ -35,6 +35,7 @@ import com.everlog.android.home.weektab.WeekTabTags
 import com.everlog.android.home.workoutstab.WorkoutsTabTags
 import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogTags
@@ -101,7 +102,7 @@ class CoreLoopTest {
         WorkoutManager.manager.clearOngoingWorkout()
         runBlocking {
             RealRoutineRepository(Dispatchers.IO, AppDataSync.instance, EverlogApplication.graph.userSession) { AppDatastore.routineStore() }
-                .saveRoutines(listOf(template))
+                .saveRoutines(listOf(template.toRoutine()))
         }
     }
 

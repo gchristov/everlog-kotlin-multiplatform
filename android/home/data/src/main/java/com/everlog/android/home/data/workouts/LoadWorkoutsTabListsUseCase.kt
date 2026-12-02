@@ -5,16 +5,15 @@ import com.everlog.android.common.kotlin.di.IoDispatcher
 import com.everlog.android.common.kotlin.optional
 import com.everlog.android.common.kotlin.zip
 import com.everlog.android.exercise.data.ExerciseRepository
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.model.library.LibraryExercise
-import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.plan.data.PlanRepository
 import com.everlog.android.plan.data.PlanWithRoutines
 import com.everlog.android.plan.data.withRoutines
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
-import com.everlog.android.template.data.model.RoutineDto
-import com.everlog.android.template.data.resolveExercises
-import com.everlog.android.template.data.toRoutine
+import com.everlog.android.template.data.toDto
+import com.everlog.android.template.data.withCurrentExercises
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -22,7 +21,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
-import org.apache.commons.lang3.SerializationUtils
 
 // What the Workouts tab lists: the user's templates and plans, each by name, and how many exercises there are to browse
 data class WorkoutsTabLists(
@@ -65,8 +63,8 @@ class RealLoadWorkoutsTabListsUseCase(
             routines.zip(plans) { templates, userPlans ->
                 val resolved = templates.withCurrentExercises((current as? Load.Ready)?.value.orEmpty())
                 WorkoutsTabLists(
-                    templates = resolved.map { it.toRoutine() }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }),
-                    plans = withRoutines(userPlans, resolved).sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.plan.name.orEmpty() }),
+                    templates = resolved.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }),
+                    plans = withRoutines(userPlans, resolved.map { it.toDto() }).sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.plan.name.orEmpty() }),
                     exercises = (count as? Load.Ready)?.value,
                     exerciseImages = (current as? Load.Ready)?.value.orEmpty()
                         .mapNotNull { exercise -> exercise.imageUrl?.let { exercise.uuid to it } }
@@ -76,9 +74,8 @@ class RealLoadWorkoutsTabListsUseCase(
         }.flowOn(dispatcher)
 }
 
-// Copies, so the cached routines aren't changed
-private fun List<RoutineDto>.withCurrentExercises(current: List<LibraryExercise>): List<RoutineDto> {
+private fun List<Routine>.withCurrentExercises(current: List<LibraryExercise>): List<Routine> {
     if (current.isEmpty()) return this
-    val byUuid = current.associate { it.uuid to it.toELExercise() }
-    return map { routine -> SerializationUtils.clone(routine).apply { resolveExercises(byUuid) } }
+    val byUuid = current.associate { it.uuid to it.toExercise() }
+    return map { it.withCurrentExercises(byUuid) }
 }

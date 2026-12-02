@@ -6,13 +6,11 @@ import com.everlog.android.common.kotlin.map
 import com.everlog.android.common.kotlin.optional
 import com.everlog.android.common.kotlin.zip
 import com.everlog.android.exercise.data.ExerciseRepository
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.model.library.LibraryExercise
-import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
-import com.everlog.android.template.data.model.RoutineDto
-import com.everlog.android.template.data.resolveExercises
-import com.everlog.android.template.data.toRoutine
+import com.everlog.android.template.data.withCurrentExercises
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -21,7 +19,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import org.apache.commons.lang3.SerializationUtils
 
 /**
  * One of the user's routines to edit, as it changes, with each exercise as the library or the user's own exercises
@@ -44,15 +41,14 @@ class RealLoadTemplateUseCase(
 
     override operator fun invoke(uuid: String): Flow<Load<Routine>> =
         combine(routineRepository.routine(uuid), exerciseRepository.libraryExercises(), exerciseRepository.ownExercises(), ::templateOf)
-            .map { load -> load.map { it.toRoutine() } }
             .flowOn(dispatcher)
 }
 
 internal fun templateOf(
-    routine: Load<RoutineDto?>,
+    routine: Load<Routine?>,
     global: Load<List<LibraryExercise>>,
     own: Load<List<LibraryExercise>>,
-): Load<RoutineDto> {
+): Load<Routine> {
     val exercises = global.optional().zip(own.optional()) { g, o -> g.orEmpty() + o.orEmpty() }
     return when (val joined = routine.zip(exercises) { r, current -> r?.withCurrentExercises(current) }) {
         is Load.Ready -> joined.value?.let { Load.Ready(it) } ?: Load.Unavailable(TemplateNotFoundException())
@@ -61,10 +57,7 @@ internal fun templateOf(
     }
 }
 
-// A copy, so the cached routine isn't changed
-private fun RoutineDto.withCurrentExercises(current: List<LibraryExercise>): RoutineDto {
-    val byUuid = current.associate { it.uuid to it.toELExercise() }
-    return SerializationUtils.clone(this).apply { resolveExercises(byUuid) }
-}
+private fun Routine.withCurrentExercises(current: List<LibraryExercise>): Routine =
+    withCurrentExercises(current.associate { it.uuid to it.toExercise() })
 
 class TemplateNotFoundException : IllegalStateException("The routine doesn't exist")

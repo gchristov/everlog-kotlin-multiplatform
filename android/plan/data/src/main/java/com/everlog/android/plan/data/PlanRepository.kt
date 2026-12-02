@@ -14,6 +14,7 @@ import com.everlog.android.plan.data.model.PlanDayDto
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.template.data.RoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.template.data.toDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -74,7 +75,10 @@ class RealPlanRepository(
 
     // Replaces PlanDecorator: both are whole collections, so the join is a lookup rather than a read per routine
     override fun plansWithRoutines(): Flow<Load<List<PlanWithRoutines>>> =
-        combine(plans(), routineRepository.routines()) { plans, routines -> plans.zip(routines, ::withRoutines) }
+        combine(plans(), routineRepository.routines()) { plans, routines ->
+            // Plans hold their templates as stored until they have a domain model of their own
+            plans.zip(routines) { userPlans, templates -> withRoutines(userPlans, templates.map { it.toDto() }) }
+        }
 }
 
 fun withRoutines(plans: List<PlanDto>, routines: List<RoutineDto>): List<PlanWithRoutines> {

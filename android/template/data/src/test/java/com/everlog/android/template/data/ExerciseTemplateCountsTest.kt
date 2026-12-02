@@ -28,5 +28,5 @@ class ExerciseTemplateCountsTest {
         exerciseGroups = exercises.mapIndexed { index, exercise ->
             ExerciseGroupDto(uuid = "$uuid-$index", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto("$uuid-$index-item", ExerciseDto(uuid = exercise, name = exercise), mutableListOf())))
         }.toMutableList(),
-    )
+    ).toRoutine()
 }

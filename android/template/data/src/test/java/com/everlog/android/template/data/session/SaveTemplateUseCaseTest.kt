@@ -23,7 +23,7 @@ class SaveTemplateUseCaseTest {
         val result = RealSaveTemplateUseCase(Dispatchers.Unconfined, routines, plan)(routine)
 
         assertThat(result.isRight()).isTrue()
-        assertThat(routines.saved).containsExactly(listOf(RoutineDto(uuid = "push", name = "Push")))
+        assertThat(routines.saved).containsExactly(listOf(routine))
         assertThat(plan.replaced).containsExactly(RoutineDto(uuid = "push", name = "Push"))
     }
 

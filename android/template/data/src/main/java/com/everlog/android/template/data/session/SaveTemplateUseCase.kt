@@ -4,8 +4,8 @@ import arrow.core.Either
 import com.everlog.android.common.kotlin.di.IoDispatcher
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
-import com.everlog.android.template.data.toDto
 import com.everlog.android.template.data.session.OngoingPlanRepository
+import com.everlog.android.template.data.toDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -30,7 +30,6 @@ class RealSaveTemplateUseCase(
 ) : SaveTemplateUseCase {
 
     override suspend operator fun invoke(routine: Routine): Either<Throwable, Unit> = withContext(dispatcher) {
-        val dto = routine.toDto()
-        routineRepository.saveRoutines(listOf(dto)).onRight { ongoingPlanRepository.replaceRoutine(dto) }
+        routineRepository.saveRoutines(listOf(routine)).onRight { ongoingPlanRepository.replaceRoutine(routine.toDto()) }
     }
 }
