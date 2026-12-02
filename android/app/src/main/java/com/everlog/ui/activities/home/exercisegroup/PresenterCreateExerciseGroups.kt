@@ -1,5 +1,6 @@
 package com.everlog.ui.activities.home.exercisegroup
 
+import com.everlog.application.EverlogApplication
 import com.everlog.android.workoutbuilder.data.domain.toDtos
 import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.common.design.R as DesignR
@@ -16,7 +17,6 @@ import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.config.AppConfig
 import com.everlog.constants.AppConstants
-import com.everlog.managers.analytics.AnalyticsManager
 // import icepick.State
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
@@ -147,7 +147,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
                 .compose(applyUISchedulers())
                 .subscribe({ value: Int ->
                     mSelectedCommonRestTimeSeconds = value
-                    AnalyticsManager.manager.setRestTimeModified(value)
+                    EverlogApplication.graph.analytics.log("set_rest_time_modified", "value" to value)
                     changesMade(false)
                     loadWorkoutSettings()
                 }) { throwable: Throwable? -> handleError(throwable) } )
@@ -159,7 +159,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
                 .compose(applyUISchedulers())
                 .subscribe({ value: Int ->
                     mSelectedCommonExerciseTimeSeconds = value
-                    AnalyticsManager.manager.setRequiredTimeModified(value)
+                    EverlogApplication.graph.analytics.log("set_required_time_modified", "value" to value)
                     changesMade(false)
                     // Force the exercise time to all sets
                     buildExerciseGroups()
@@ -277,7 +277,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
             mGroupsDataListManager.add(group)
             mSelectedGroups.add(group)
         }
-        AnalyticsManager.manager.routineExerciseGroupAdded()
+        EverlogApplication.graph.analytics.log("routine_exercise_group_added")
         mvpView.scrollToBottom()
         checkOnboarding(false)
         changesMade(true)

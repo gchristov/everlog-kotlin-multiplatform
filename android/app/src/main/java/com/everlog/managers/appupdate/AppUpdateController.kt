@@ -1,9 +1,9 @@
 package com.everlog.managers.appupdate
 
+import com.everlog.application.EverlogApplication
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.appupdate.AppUpdateSession.Action
 import com.everlog.managers.appupdate.AppUpdateSession.Outcome
 import com.everlog.managers.apprate.AppLaunchManager
@@ -37,6 +37,8 @@ class AppUpdateController(
         private const val TAG = "AppUpdateController"
     }
 
+    private val analytics = EverlogApplication.graph.analytics
+
     /**
      * Which step of the flow failed, as each reports its own kind of error code.
      */
@@ -53,12 +55,12 @@ class AppUpdateController(
     private val mInstallStateListener = InstallStateUpdatedListener { state ->
         when (state.installStatus()) {
             InstallStatus.DOWNLOADED -> {
-                AnalyticsManager.manager.appUpdateDownloaded()
+                analytics.log("app_update_downloaded")
                 onReadyToInstall()
             }
             InstallStatus.FAILED -> {
                 mSession.downloadFailed()
-                AnalyticsManager.manager.appUpdateFailed(Failure.DOWNLOAD, state.installErrorCode())
+                logFailed(Failure.DOWNLOAD, state.installErrorCode())
             }
             InstallStatus.CANCELED -> {
                 mSession.downloadCancelled()?.let { declined(it) }
@@ -105,13 +107,13 @@ class AppUpdateController(
         val result = mSession.flowResult(resultCode) ?: return
         when (result.outcome) {
             Outcome.ACCEPTED -> {
-                AnalyticsManager.manager.appUpdateAccepted(result.versionCode)
+                analytics.log("app_update_accepted", "value" to result.versionCode)
             }
             Outcome.DECLINED -> {
                 declined(result.versionCode)
             }
             Outcome.FAILED -> {
-                AnalyticsManager.manager.appUpdateFailed(Failure.PROMPT, resultCode)
+                logFailed(Failure.PROMPT, resultCode)
             }
         }
     }
@@ -121,12 +123,12 @@ class AppUpdateController(
      * another [onReadyToInstall] to retry.
      */
     fun completeUpdate() {
-        AnalyticsManager.manager.appUpdateRestartTapped()
+        analytics.log("app_update_restart_tapped")
         mAppUpdateManager.completeUpdate()
                 .addOnFailureListener {
                     Timber.tag(TAG).w(it, "App update install failed")
                     val errorCode = (it as? InstallException)?.errorCode ?: InstallErrorCode.ERROR_UNKNOWN
-                    AnalyticsManager.manager.appUpdateFailed(Failure.INSTALL, errorCode)
+                    logFailed(Failure.INSTALL, errorCode)
                     if (!mReleased) {
                         onReadyToInstall()
                     }
@@ -140,7 +142,7 @@ class AppUpdateController(
 
     private fun declined(versionCode: Int) {
         AppLaunchManager.manager.appUpdateDeclined(versionCode, Date())
-        AnalyticsManager.manager.appUpdateDeclined(versionCode)
+        analytics.log("app_update_declined", "value" to versionCode)
     }
 
     private fun toUpdate(info: AppUpdateInfo): AppUpdateSession.Update {
@@ -155,9 +157,13 @@ class AppUpdateController(
     private fun prompt(info: AppUpdateInfo) {
         if (mAppUpdateManager.startUpdateFlowForResult(info, launcher, AppUpdateOptions.defaultOptions(AppUpdateType.FLEXIBLE))) {
             mSession.promptShown(info.availableVersionCode())
-            AnalyticsManager.manager.appUpdatePromptShown(info.availableVersionCode())
+            analytics.log("app_update_prompt_shown", "value" to info.availableVersionCode())
         } else {
             Timber.tag(TAG).w("App update flow not started: versionCode=%s", info.availableVersionCode())
         }
     }
+
+    // With the error code as its value
+    private fun logFailed(failure: Failure, errorCode: Int) =
+        analytics.log("app_update_failed", "value" to errorCode, "type" to failure.name)
 }

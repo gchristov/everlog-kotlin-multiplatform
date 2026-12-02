@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.common.analytics.Analytics
 import android.content.Context
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
@@ -34,7 +35,10 @@ interface AppGraph {
 
     val navigator: Navigator
 
-    // For the app's own code that can't have it passed in yet, and the parts only the app has (initialize, identify)
+    // For the app's own code that can't have it passed in yet
+    val analytics: Analytics
+
+    // The parts only the app has (initialize, identify)
     val appAnalytics: AppAnalytics
 
     @DependencyGraph.Factory

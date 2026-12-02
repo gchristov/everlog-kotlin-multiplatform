@@ -1,5 +1,6 @@
 package com.everlog.managers;
 
+import com.everlog.application.EverlogApplication;
 import android.content.Intent;
 import android.text.TextUtils;
 
@@ -16,7 +17,6 @@ import com.everlog.config.FeedbackForms;
 import com.everlog.android.common.navigation.FeedbackSource;
 import com.everlog.android.home.data.model.HomeNotification;
 import com.everlog.config.RemoteConfig;
-import com.everlog.managers.analytics.AnalyticsManager;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
 import com.google.gson.Gson;
@@ -91,7 +91,7 @@ public class RemoteConfigManager extends PreferencesManager {
                     if (task.isSuccessful()) {
                         // After config data is successfully fetched, it must be activated before newly fetched
                         // values are returned.
-                        AnalyticsManager.manager.remoteConfigFetched();
+                        EverlogApplication.getGraph().getAnalytics().log("remote_config_fetched");
                         mFirebaseRemoteConfig.activate().addOnCompleteListener(command -> {
                             refreshLocalAppConfig();
                         });

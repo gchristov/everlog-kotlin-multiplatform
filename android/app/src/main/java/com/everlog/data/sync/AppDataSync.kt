@@ -1,9 +1,9 @@
 package com.everlog.data.sync
 
+import com.everlog.application.EverlogApplication
 import android.content.Context
 import com.everlog.BuildConfig
 import com.everlog.android.datasync.DataSync
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.android.datasync.SyncTimeoutException
 import com.everlog.android.datasync.SyncReport
 import com.everlog.android.datasync.PreferencesSyncRecords
@@ -22,12 +22,13 @@ import java.util.concurrent.TimeUnit
 object AppDataSync {
 
     // A single document's source name ends in its id, e.g. "globalExercise/<uuid>", left out so they count together
-    private fun reportSync(report: SyncReport) = AnalyticsManager.manager.dataSynced(
-        collection = report.source.substringBefore('/'),
-        work = report.work,
-        documents = report.documents,
-        durationMillis = report.durationMillis,
-        outcome = when (report.failure) {
+    private fun reportSync(report: SyncReport) = EverlogApplication.graph.analytics.log(
+        "data_synced",
+        "collection" to report.source.substringBefore('/'),
+        "work" to report.work,
+        "documents" to report.documents,
+        "duration_ms" to report.durationMillis,
+        "outcome" to when (report.failure) {
             null -> "synced"
             is SyncTimeoutException -> "timed_out"
             else -> "failed"
