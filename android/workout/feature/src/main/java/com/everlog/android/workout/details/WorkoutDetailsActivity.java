@@ -155,10 +155,10 @@ public class WorkoutDetailsActivity extends BaseActivity implements MvpViewWorko
                 .setIcon(com.everlog.android.common.design.R.drawable.ic_trophy)
                 .show();
         binding.achievementKonfettiView.build()
-                .addColors(ContextCompat.getColor(this, R.color.konfetti_lt_orange),
-                        ContextCompat.getColor(this, R.color.konfetti_lt_pink),
-                        ContextCompat.getColor(this, R.color.konfetti_lt_purple),
-                        ContextCompat.getColor(this, R.color.konfetti_lt_yellow),
+                .addColors(ContextCompat.getColor(this, com.everlog.android.common.design.R.color.konfetti_lt_orange),
+                        ContextCompat.getColor(this, com.everlog.android.common.design.R.color.konfetti_lt_pink),
+                        ContextCompat.getColor(this, com.everlog.android.common.design.R.color.konfetti_lt_purple),
+                        ContextCompat.getColor(this, com.everlog.android.common.design.R.color.konfetti_lt_yellow),
                         ContextCompat.getColor(this, com.everlog.android.common.design.R.color.main_accent))
                 .setDirection(0.0, 359.0)
                 .setSpeed(1f, 5f)

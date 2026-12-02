@@ -39,17 +39,6 @@
 
 
 
-    <!-- Workout notification. Text uses the notification text appearances so it follows the system
-         notification theme (light/dark) on every Android version. -->
-
-    <style name="ButtonOption">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:paddingBottom">1dp</item>
-        <item name="android:textColor">@color/white_darker</item>
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:textSize">13sp</item>
-    </style>
 
     <!-- BottomSheet theme. -->
 

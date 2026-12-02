@@ -1,5 +1,6 @@
 package com.everlog.ui.share
 
+import com.everlog.android.common.design.R as DesignR
 import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -26,7 +27,7 @@ private const val URL_PLAY_STORE = "https://play.google.com/store/apps/details?i
 
 // Shares an image of [workout]'s stats through the system share sheet
 fun shareWorkout(activity: Activity, workout: WorkoutDto, weightUnit: WeightUnit) {
-    val size = ViewUtils.dpToPxFromRaw(activity, R.dimen.share_workout_size)
+    val size = ViewUtils.dpToPxFromRaw(activity, DesignR.dimen.share_workout_size)
     val view = View.inflate(activity, R.layout.view_share_workout, null)
     view.findViewById<TextView>(R.id.nameField).text = workout.getName()
     view.findViewById<TextView>(R.id.setsField).text = StatsFormatUtils.formatNumberStatsLabel(workout.getTotalSets())

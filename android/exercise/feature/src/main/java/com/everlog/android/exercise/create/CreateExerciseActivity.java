@@ -139,7 +139,7 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
         // A new exercise can start with a name, so the title follows whether one was passed to edit
         getSupportActionBar().setTitle(getItemToEdit() == null ? R.string.create_exercise_title_new : R.string.create_exercise_title_edit);
         binding.exerciseName.setText(exercise.getName());
-        binding.exerciseImg.applyMask(R.drawable.mask_square);
+        binding.exerciseImg.applyMask(com.everlog.android.common.design.R.drawable.mask_square);
         binding.categorySpinner.setSelection(selectedCategoryIndex + 1); // Account for extra None type.
         setExerciseImage(exercise);
     }

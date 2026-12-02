@@ -41,4 +41,11 @@
     <dimen name="settings_card_content_margin_left">@dimen/activity_margin</dimen>
     <dimen name="settings_item_icon_size">30dp</dimen>
     <dimen name="settings_row_subtitle_text_size">13sp</dimen>
+    <dimen name="dialog_min_width">100dp</dimen>
+    <dimen name="dialog_picker_text_size">20sp</dimen>
+    <dimen name="exercise_group_set_button_size">38dp</dimen>
+    <dimen name="share_workout_size">300dp</dimen>
+    <dimen name="toolbar_progress_height">3dp</dimen>
+    <dimen name="card_collapsing_summary_radius">25dp</dimen>
+    <dimen name="card_collapsing_summary_size">50dp</dimen>
 </resources>
