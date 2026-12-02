@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data.exercisehistory
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.testfixtures.loggedSet
@@ -36,7 +37,7 @@ class ExerciseStatsTest {
         assertThat(stats.timesPerformed).isEqualTo(2)
         assertThat(stats.totalReps).isEqualTo(13)
         assertThat(stats.totalWeight).isEqualTo(5 * 100f + 5 * 110f + 3 * 120f)
-        assertThat(stats.heaviestSet?.weight).isEqualTo(120f)
+        assertThat(stats.heaviestSet?.weightKg).isEqualTo(120f)
         assertThat(stats.best1RM).isGreaterThan(120f)
     }
 
@@ -150,6 +151,6 @@ class ExerciseStatsTest {
         workoutUuid = workoutUuid,
         workoutName = "Legs",
         completedDate = day.atTime(9, 0).atZone(zone).toInstant().toEpochMilli(),
-        exercise = RoutineExerciseDto(squat.uuid, squat, sets.toMutableList()),
+        exercise = RoutineExerciseDto(squat.uuid, squat, sets.toMutableList()).toGroupExercise(),
     )
 }

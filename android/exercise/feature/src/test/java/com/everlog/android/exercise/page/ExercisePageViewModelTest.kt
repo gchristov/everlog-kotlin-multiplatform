@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import arrow.core.Either
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
@@ -84,7 +85,7 @@ class ExercisePageViewModelTest {
         history.loads.value = ready(session("b", today, loggedSet(3, 110f)), session("a", today.minusDays(1), loggedSet(5, 100f)))
 
         assertThat(viewModel.state.value.stats.timesPerformed).isEqualTo(2)
-        assertThat(viewModel.state.value.stats.heaviestSet?.weight).isEqualTo(110f)
+        assertThat(viewModel.state.value.stats.heaviestSet?.weightKg).isEqualTo(110f)
         assertThat(viewModel.state.value.sessions.first().workoutUuid).isEqualTo("b")
     }
 
@@ -346,7 +347,7 @@ class ExercisePageViewModelTest {
         workoutUuid = workoutUuid,
         workoutName = "Push",
         completedDate = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
-        exercise = RoutineExerciseDto(bench.uuid, bench, sets.toMutableList()),
+        exercise = RoutineExerciseDto(bench.uuid, bench, sets.toMutableList()).toGroupExercise(),
     )
 
     private class FakeAnalytics : ExercisePageAnalytics {

@@ -1,9 +1,10 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.workout.data.domain.getSetsWithData
+import com.everlog.android.workout.data.domain.Workout
 import arrow.core.Either
 import arrow.core.raise.either
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.prefill.WorkoutPrefillController.Companion.LAST_SESSION_WINDOW_MILLIS
 import com.everlog.android.workout.data.prefill.WorkoutPrefillController.Companion.ORM_WINDOW_MILLIS
 import java.util.concurrent.TimeUnit
@@ -22,8 +23,8 @@ internal val LongestWorkoutMillis = TimeUnit.DAYS.toMillis(7)
 internal suspend fun prefillHistory(
     exercises: List<ExerciseDto>,
     now: Long,
-    read: suspend (from: Long, until: Long?) -> Either<Throwable, List<WorkoutDto>>,
-): Either<Throwable, List<WorkoutDto>> = either {
+    read: suspend (from: Long, until: Long?) -> Either<Throwable, List<Workout>>,
+): Either<Throwable, List<Workout>> = either {
     val recentFrom = now - ORM_WINDOW_MILLIS - LongestWorkoutMillis
     val recent = read(recentFrom, null).bind().withSessionsOf(exercises)
     val missing = exercises.filter { exercise -> !recent.hasLastSession(exercise, recentFrom) }
@@ -32,10 +33,14 @@ internal suspend fun prefillHistory(
 }
 
 // Whether a workout created before [readFrom] can't hold a later session of the exercise than these
-private fun List<WorkoutDto>.hasLastSession(exercise: ExerciseDto, readFrom: Long): Boolean {
-    val lastDone = filter { it.sessionsOf(exercise).isNotEmpty() }.maxOfOrNull { it.completedDate } ?: return false
+private fun List<Workout>.hasLastSession(exercise: ExerciseDto, readFrom: Long): Boolean {
+    val lastDone = filter { it.logged(exercise) }.maxOfOrNull { it.completedDate } ?: return false
     return lastDone - readFrom >= LongestWorkoutMillis
 }
 
-private fun List<WorkoutDto>.withSessionsOf(exercises: List<ExerciseDto>): List<WorkoutDto> =
-    filter { workout -> exercises.any { workout.sessionsOf(it).isNotEmpty() } }
+private fun List<Workout>.withSessionsOf(exercises: List<ExerciseDto>): List<Workout> =
+    filter { workout -> exercises.any { workout.logged(it) } }
+
+// Whether the workout logged the exercise, rather than only having it in it
+private fun Workout.logged(exercise: ExerciseDto): Boolean =
+    groups.any { group -> group.exercises.any { it.exercise?.uuid == exercise.uuid && it.getSetsWithData().isNotEmpty() } }

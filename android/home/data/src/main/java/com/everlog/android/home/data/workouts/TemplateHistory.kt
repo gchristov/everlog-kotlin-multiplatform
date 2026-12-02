@@ -1,6 +1,6 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.Workout
 
 /**
  * The templates the user's recent workouts were started from.
@@ -15,13 +15,13 @@ data class TemplateHistory(
     val names: Map<String, String>,
 )
 
-fun templateHistory(workouts: List<WorkoutDto>): TemplateHistory {
+fun templateHistory(workouts: List<Workout>): TemplateHistory {
     val fromTemplates = workouts
-        .filter { it.fromRoutine && it.routine?.uuid != null }
+        .filter { it.fromTemplate && it.template?.uuid != null }
         .sortedBy { it.createdDate }
     return TemplateHistory(
-        order = fromTemplates.map { it.routine!!.uuid!! },
-        lastDone = fromTemplates.associate { it.routine!!.uuid!! to it.createdDate },
-        names = fromTemplates.mapNotNull { workout -> workout.routine!!.name?.let { workout.routine!!.uuid!! to it } }.toMap(),
+        order = fromTemplates.map { it.template!!.uuid!! },
+        lastDone = fromTemplates.associate { it.template!!.uuid!! to it.createdDate },
+        names = fromTemplates.mapNotNull { workout -> workout.name?.let { workout.template!!.uuid!! to it } }.toMap(),
     )
 }

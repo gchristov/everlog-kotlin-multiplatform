@@ -1,5 +1,6 @@
 package com.everlog.android.statistics.data
 
+import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.model.WorkoutDto
@@ -28,7 +29,7 @@ class UserStatsTest {
     }
 
     private fun stats(period: StatsPeriod, vararg workouts: WorkoutDto, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY) =
-        userStats(workouts.toList(), period, today, firstDayOfWeek, WeightUnit.KILOGRAM, zone)
+        userStats(workouts.map { it.read() }, period, today, firstDayOfWeek, WeightUnit.KILOGRAM, zone)
 
     @Test
     fun `each period runs from its first day`() {

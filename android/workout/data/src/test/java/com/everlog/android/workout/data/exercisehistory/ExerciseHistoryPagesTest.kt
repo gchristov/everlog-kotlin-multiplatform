@@ -1,10 +1,13 @@
 package com.everlog.android.workout.data.exercisehistory
 
+import com.everlog.android.common.kotlin.map
+import kotlinx.coroutines.flow.map
+import com.everlog.android.workout.data.domain.getSetsWithData
+import com.everlog.android.workout.testfixtures.read
 import arrow.core.Either
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.workout.data.getSetsWithData
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.loggedSet
 import com.everlog.android.workout.testfixtures.plannedSet
@@ -40,12 +43,12 @@ class ExerciseHistoryPagesTest {
 
     private val pages = ExerciseHistoryPages(
         exerciseUuid = squat.uuid!!,
-        recent = recent,
+        recent = recent.map { load -> load.map { workouts -> workouts.map { it.read() } } },
         recentFrom = recentFrom,
         oldest = { oldestReads++; oldest },
         readBetween = { from, until ->
             reads += from to until
-            failure?.let { Either.Left(it) } ?: Either.Right(history.filter { it.createdDate in from until until })
+            failure?.let { Either.Left(it) } ?: Either.Right(history.filter { it.createdDate in from until until }.map { it.read() })
         },
         dispatcher = FakeCoroutineDispatcher,
     )
@@ -67,7 +70,7 @@ class ExerciseHistoryPagesTest {
         recent.value = Load.Ready(listOf(older, benchOnly, newer))
 
         assertThat(loads.last().history().sessions.map { it.workoutUuid }).containsExactly("b", "a").inOrder()
-        assertThat(loads.last().history().sessions.first().exercise.getSetsWithData().single().weight).isEqualTo(105f)
+        assertThat(loads.last().history().sessions.first().exercise.getSetsWithData().single().weightKg).isEqualTo(105f)
     }
 
     @Test

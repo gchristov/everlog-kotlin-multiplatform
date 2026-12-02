@@ -10,7 +10,7 @@ import com.everlog.android.statistics.data.UserStats
 import com.everlog.android.statistics.data.userStats
 import com.everlog.android.statistics.ui.StatisticsAnalytics
 import com.everlog.android.workout.data.WorkoutRepository
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.Workout
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import org.threeten.bp.LocalDate
@@ -47,8 +47,8 @@ class StatisticsPageViewModel(
     private val today: () -> LocalDate,
 ) : CommonViewModel<StatisticsPageState>(dispatcher, initialState(preferences.period(), settings, today(), feedback())) {
 
-    private var synced: List<WorkoutDto>? = null
-    private var year: List<WorkoutDto>? = null
+    private var synced: List<Workout>? = null
+    private var year: List<Workout>? = null
     private var yearRead: Job? = null
 
     init {

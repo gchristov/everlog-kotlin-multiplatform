@@ -2,12 +2,15 @@ package com.everlog.android.workout.testfixtures
 
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.util.UUID
 
 /**
  * Epoch millis for 9am on the given day, in the device time zone.
@@ -35,3 +38,6 @@ fun workout(completedDate: Long, vararg exercises: Pair<ExerciseDto, List<SetDto
     }
     return WorkoutDto(routine = RoutineDto(exerciseGroups = groups.toMutableList()), completedDate = completedDate)
 }
+
+// A workout as the repository reads it back. Stored workouts always have a uuid, which fixtures may leave out.
+fun WorkoutDto.read(): Workout = (if (uuid == null) copy(uuid = UUID.randomUUID().toString()) else this).toWorkout()

@@ -2,7 +2,7 @@ package com.everlog.android.statistics.ui.chart
 
 import com.everlog.android.common.kotlin.format.ArrayResourceTypeUtils
 import com.everlog.android.workout.data.model.RangeType
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.Workout
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.PieEntry
@@ -27,7 +27,7 @@ abstract class BaseStatsController {
         }
     }
 
-    protected fun calculateAccumulativeValue(workout: WorkoutDto,
+    protected fun calculateAccumulativeValue(workout: Workout,
                                              currentValues: MutableMap<Long, Entry>,
                                              newValue: Int,
                                              range: RangeType) {
@@ -40,7 +40,7 @@ abstract class BaseStatsController {
         currentValues[keys.first] = currentEntry
     }
 
-    protected fun calculateAccumulativeValue(workout: WorkoutDto,
+    protected fun calculateAccumulativeValue(workout: Workout,
                                              currentValues: MutableMap<Long, BarEntry>,
                                              newValue: Float,
                                              range: RangeType) {
@@ -53,7 +53,7 @@ abstract class BaseStatsController {
         currentValues[keys.first] = currentEntry
     }
 
-    protected fun calculateAverageValue(workout: WorkoutDto,
+    protected fun calculateAverageValue(workout: Workout,
                                         currentValues: MutableMap<Long, Entry>,
                                         currentValuesPerTimePeriod: MutableMap<Int, MutableList<Float>>,
                                         newValue: Float,
@@ -73,7 +73,7 @@ abstract class BaseStatsController {
         currentValuesPerTimePeriod[keys.second.toInt()] = valuesToSum
     }
 
-    private fun getChartXAndDividerKey(workout: WorkoutDto, range: RangeType): Pair<Long, Float> {
+    private fun getChartXAndDividerKey(workout: Workout, range: RangeType): Pair<Long, Float> {
         val workoutDate: Long
         val x: Float
         when (range) {

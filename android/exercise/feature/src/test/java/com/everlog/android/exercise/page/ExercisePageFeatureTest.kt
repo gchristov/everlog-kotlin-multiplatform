@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
@@ -250,7 +251,7 @@ class ExercisePageFeatureTest : FeatureTest() {
         workoutUuid = name,
         workoutName = name.replace('-', ' ').replaceFirstChar { it.uppercase() } + " workout",
         completedDate = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(),
-        exercise = RoutineExerciseDto(bench.uuid, bench, mutableListOf(SetDto(reps = reps, weight = weight))),
+        exercise = RoutineExerciseDto(bench.uuid, bench, mutableListOf(SetDto(reps = reps, weight = weight))).toGroupExercise(),
     )
 
     private companion object {

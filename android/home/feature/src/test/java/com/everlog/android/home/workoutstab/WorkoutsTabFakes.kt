@@ -1,5 +1,6 @@
 package com.everlog.android.home.workoutstab
 
+import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.data.workouts.LoadTemplateHistoryUseCase
@@ -67,7 +68,7 @@ internal fun RoutineDto.domain(): Routine = toRoutine()
 
 // A workout started from each template in turn, a day apart
 internal fun history(vararg templates: String): TemplateHistory = templateHistory(
-    templates.mapIndexed { day, uuid -> WorkoutDto(uuid = "w$day", routine = template(uuid), createdDate = day * 86_400_000L, fromRoutine = true) },
+    templates.mapIndexed { day, uuid -> WorkoutDto(uuid = "w$day", routine = template(uuid), createdDate = day * 86_400_000L, fromRoutine = true).read() },
 )
 
 // One week: [first] on day one, [second] on day three, rest after; [done] days already done

@@ -1,9 +1,11 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.workout.data.domain.toDto
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.testfixtures.read
 import arrow.core.Either
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.at
 import com.everlog.android.workout.testfixtures.loggedSet
 import com.everlog.android.workout.testfixtures.plannedSet
@@ -27,7 +29,7 @@ class PrefillHistoryTest {
     private val squat = ExerciseDto(uuid = "squat", name = "Squat")
     private val row = ExerciseDto(uuid = "row", name = "Row")
 
-    private val history = mutableListOf<WorkoutDto>()
+    private val history = mutableListOf<Workout>()
     private val reads = mutableListOf<Pair<Long, Long?>>()
 
     // Main journeys
@@ -77,7 +79,7 @@ class PrefillHistoryTest {
 
     @Test
     fun `an exercise in the workout but never done doesn't count as a session`() = runBlocking<Unit> {
-        history += workout(now - 3 * day, squat to listOf(plannedSet())).apply { createdDate = completedDate - hour }
+        history += workout(now - 3 * day, squat to listOf(plannedSet())).apply { createdDate = completedDate - hour }.read()
         val done = done(now - 200 * day, squat)
 
         assertThat(scan(squat)).containsExactly(done)
@@ -101,7 +103,7 @@ class PrefillHistoryTest {
     fun `a session found close to the last months' start reads the rest of the year, for a longer workout created before it`() = runBlocking<Unit> {
         done(recentFrom + 2 * day, squat)
         // Started before the last months, but finished after the session above
-        val longer = workout(recentFrom + 3 * day, squat to listOf(loggedSet(5, 140f))).apply { createdDate = recentFrom - day }
+        val longer = workout(recentFrom + 3 * day, squat to listOf(loggedSet(5, 140f))).apply { createdDate = recentFrom - day }.read()
         history += longer
 
         val kept = scan(squat)
@@ -121,22 +123,23 @@ class PrefillHistoryTest {
                 val logged = exercises.shuffled(random).take(random.nextInt(1, 3))
                 history += workout(completed, *logged.map { it to listOf(loggedSet(random.nextInt(1, 12), random.nextInt(20, 200).toFloat())) }.toTypedArray())
                     .apply { createdDate = completed - random.nextLong(0, 5 * day) }
+                    .read()
             }
             val asked = exercises.shuffled(random).take(random.nextInt(1, 4))
 
-            val fromScan = WorkoutPrefillController.buildPrefillSources(asked, scan(*asked.toTypedArray()), now, WeightUnit.KILOGRAM)
-            val fromAll = WorkoutPrefillController.buildPrefillSources(asked, history, now, WeightUnit.KILOGRAM)
+            val fromScan = WorkoutPrefillController.buildPrefillSources(asked, scan(*asked.toTypedArray()).map { it.toDto() }, now, WeightUnit.KILOGRAM)
+            val fromAll = WorkoutPrefillController.buildPrefillSources(asked, history.map { it.toDto() }, now, WeightUnit.KILOGRAM)
 
             asked.forEach { exercise ->
                 val scanned = fromScan.getValue(exercise.uuid!!)
                 val all = fromAll.getValue(exercise.uuid!!)
-                assertThat(scanned.lastSession?.workout).isSameInstanceAs(all.lastSession?.workout)
+                assertThat(scanned.lastSession?.workout?.uuid).isEqualTo(all.lastSession?.workout?.uuid)
                 assertThat(scanned.orm).isEqualTo(all.orm)
             }
         }
     }
 
-    private suspend fun scan(vararg exercises: ExerciseDto): List<WorkoutDto> {
+    private suspend fun scan(vararg exercises: ExerciseDto): List<Workout> {
         reads.clear()
         return prefillHistory(exercises.toList(), now) { from, until ->
             reads += from to until
@@ -144,8 +147,9 @@ class PrefillHistoryTest {
         }.getOrNull()!!
     }
 
-    private fun done(completed: Long, vararg exercises: ExerciseDto): WorkoutDto =
+    private fun done(completed: Long, vararg exercises: ExerciseDto): Workout =
         workout(completed, *exercises.map { it to listOf(loggedSet(8, 60f)) }.toTypedArray())
             .apply { createdDate = completed - hour }
+            .read()
             .also { history += it }
 }

@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.workout.data.domain.toDto
 import arrow.core.Either
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.exercise.data.model.ExerciseDto
@@ -40,7 +41,8 @@ class RealLoadPrefillSourcesUseCase(
     override suspend operator fun invoke(exercises: List<ExerciseDto>): Either<Throwable, Map<String, PrefillSource>> {
         val now = clock()
         return prefillHistory(exercises, now, workoutRepository::workoutsCreatedBetween).map { history ->
-            withContext(dispatcher) { WorkoutPrefillController.buildPrefillSources(exercises, history, now, settings.weightUnit()) }
+            // The prefill controllers work on DTOs; the history is only the workouts with these exercises
+            withContext(dispatcher) { WorkoutPrefillController.buildPrefillSources(exercises, history.map { it.toDto() }, now, settings.weightUnit()) }
         }
     }
 }

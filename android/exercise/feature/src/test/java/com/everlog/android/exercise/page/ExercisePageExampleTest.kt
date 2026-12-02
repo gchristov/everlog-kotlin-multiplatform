@@ -34,19 +34,19 @@ class ExercisePageExampleTest {
         sessions.forEach { session ->
             val sets = session.exercise.sets
             assertThat(sets.size).isIn(3..5)
-            assertThat(sets.first().weight!!).isLessThan(sets[1].weight!!)
+            assertThat(sets.first().weightKg!!).isLessThan(sets[1].weightKg!!)
             sets.forEach { set ->
-                assertThat(set.weight!! % 2.5f).isEqualTo(0f)
-                assertThat(set.getReps()).isIn(4..12)
+                assertThat(set.weightKg!! % 2.5f).isEqualTo(0f)
+                assertThat(set.reps).isIn(4..12)
             }
         }
-        assertThat(sessions.flatMap { it.exercise.sets }.map { it.getReps() }.toSet().size).isAtLeast(5)
+        assertThat(sessions.flatMap { it.exercise.sets }.map { it.reps }.toSet().size).isAtLeast(5)
     }
 
     @Test
     fun `the weight goes up over the year`() {
-        val newest = sessions.first().exercise.sets[1].weight!!
-        val oldest = sessions.last().exercise.sets[1].weight!!
+        val newest = sessions.first().exercise.sets[1].weightKg!!
+        val oldest = sessions.last().exercise.sets[1].weightKg!!
 
         assertThat(newest).isGreaterThan(oldest)
     }

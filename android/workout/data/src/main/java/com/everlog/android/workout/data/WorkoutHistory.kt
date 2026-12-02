@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data
 
+import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.common.kotlin.Load
-import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
  * @param complete Nothing older: the first workout is in [workouts].
  * @param failed The last older page couldn't load: [WorkoutHistoryRead.loadMore] tries it again.
  */
-data class WorkoutHistory(val workouts: List<WorkoutDto>, val loadingMore: Boolean, val complete: Boolean, val failed: Boolean = false)
+data class WorkoutHistory(val workouts: List<Workout>, val loadingMore: Boolean, val complete: Boolean, val failed: Boolean = false)
 
 // One screen's read of the history, following the cache, so workouts saved or deleted anywhere show in place
 interface WorkoutHistoryRead {

@@ -1,5 +1,7 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.workout.testfixtures.read
+import com.everlog.android.workout.data.domain.Workout
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
@@ -181,7 +183,7 @@ class HistoryPageFeatureTest : FeatureTest() {
         compose.onNodeWithTag(HistoryPageTags.Example).assertDoesNotExist()
     }
 
-    private fun shown(history: List<WorkoutDto>, complete: Boolean = false, loadingMore: Boolean = false) {
+    private fun shown(history: List<Workout>, complete: Boolean = false, loadingMore: Boolean = false) {
         workouts.history.loads.value = Load.Ready(WorkoutHistory(history, loadingMore = loadingMore, complete = complete))
     }
 
@@ -190,16 +192,16 @@ class HistoryPageFeatureTest : FeatureTest() {
         compose.onNode(hasText(name) and !hasAnyAncestor(hasTestTag(HistoryPageTags.View)) and !hasTestTag(HistoryPageTags.View)).performClick()
     }
 
-    private fun finished(day: LocalDate, name: String): WorkoutDto {
+    private fun finished(day: LocalDate, name: String): Workout {
         val completed = day.atTime(9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return WorkoutDto(completedDate = completed, routine = RoutineDto(name = name)).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed, routine = RoutineDto(name = name)).apply { createdDate = completed - 3_600_000 }.read()
     }
 
     private fun show(): HistoryPageViewModel {
         val viewModel = HistoryPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), preferences, listOf("Legs", "Push", "Pull")) { today }
         compose.setContent {
             Theme {
-                HistoryPageScreen(viewModel = viewModel, onWorkout = { opened += it.getName().orEmpty() }, bottomPadding = 120.dp)
+                HistoryPageScreen(viewModel = viewModel, onWorkout = { opened += it.name.orEmpty() }, bottomPadding = 120.dp)
             }
         }
         return viewModel

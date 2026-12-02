@@ -1,5 +1,6 @@
 package com.everlog.android.home.data.workouts
 
+import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.toRoutine
@@ -15,6 +16,6 @@ internal fun workoutsFrom(vararg templates: String): List<WorkoutDto> = template
     WorkoutDto(uuid = "w$day", routine = template(uuid), createdDate = day * DayMillis, fromRoutine = true)
 }
 
-internal fun history(vararg templates: String) = templateHistory(workoutsFrom(*templates))
+internal fun history(vararg templates: String) = templateHistory(workoutsFrom(*templates).map { it.read() })
 
 internal const val DayMillis = 86_400_000L

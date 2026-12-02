@@ -1,5 +1,6 @@
 package com.everlog.android.home.data.week
 
+import com.everlog.android.workout.testfixtures.read
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.model.WorkoutDto
@@ -29,7 +30,7 @@ class WeekStatsTest {
     }
 
     private fun stats(vararg workouts: WorkoutDto, firstDayOfWeek: DayOfWeek = DayOfWeek.MONDAY) =
-        weekStats(workouts.toList(), today, firstDayOfWeek, WeightUnit.KILOGRAM, zone)
+        weekStats(workouts.map { it.read() }, today, firstDayOfWeek, WeightUnit.KILOGRAM, zone)
 
     @Test
     fun `the week runs from the user's first day of the week`() {
@@ -58,7 +59,7 @@ class WeekStatsTest {
     @Test
     fun `a week across the new year keeps its days in both years`() {
         val newYear = weekStats(
-            listOf(finished(LocalDate.of(2026, 12, 30)), finished(LocalDate.of(2027, 1, 2))),
+            listOf(finished(LocalDate.of(2026, 12, 30)), finished(LocalDate.of(2027, 1, 2))).map { it.read() },
             LocalDate.of(2027, 1, 1),
             DayOfWeek.MONDAY,
             WeightUnit.KILOGRAM,
