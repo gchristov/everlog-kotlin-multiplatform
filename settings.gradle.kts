@@ -38,6 +38,7 @@ rootProject.name = "everlog-kotlin-multiplatform"
 
 include(":android:app")
 include(":android:datasync")
+include(":android:common:analytics")
 include(":android:common:compose")
 include(":android:common:compose-test")
 include(":android:common:data")

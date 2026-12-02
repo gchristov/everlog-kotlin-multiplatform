@@ -16,4 +16,5 @@ dependencies {
     api(libs.kotlinx.coroutines.android)
     // The preferences fakes install themselves in PreferencesManager
     api(projects.android.common.persistence)
+    api(projects.android.common.analytics)
 }

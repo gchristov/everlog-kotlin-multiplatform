@@ -9,6 +9,7 @@ import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.settings.data.RealUserSettings
 import com.everlog.android.settings.data.UserSettings
+import com.everlog.managers.analytics.AppAnalytics
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
@@ -32,6 +33,9 @@ interface AppGraph {
     val exerciseLookup: ExerciseLookup
 
     val navigator: Navigator
+
+    // For the app's own code that can't have it passed in yet, and the parts only the app has (initialize, identify)
+    val appAnalytics: AppAnalytics
 
     @DependencyGraph.Factory
     fun interface Factory {

@@ -15,10 +15,6 @@ class AnalyticsConstants {
         const val SCREEN_EXERCISES_V2 = "screen_exercises_v2"
         const val SCREEN_EXERCISE_PICKER_V2 = "screen_exercise_picker_v2"
 
-        // Events
-
-        const val EVENT_SCREEN_VIEW = "screen_view"
-
         // Remote Config
 
         const val EVENT_REMOTE_CONFIG_FETCHED = "remote_config_fetched"
@@ -46,7 +42,6 @@ class AnalyticsConstants {
 
         const val EVENT_USER_REGISTER = "user_registered"
         const val EVENT_USER_LOGIN = "user_logged_in"
-        const val EVENT_USER_IDENTIFY = "user_identify"
         const val EVENT_USER_LOGOUT = "user_logout"
 
         // Exercises
@@ -233,13 +228,6 @@ class AnalyticsConstants {
         const val PROPERTY_COLLECTION = "collection"
         const val PROPERTY_WORK = "work"
         const val PROPERTY_DOCUMENTS = "documents"
-
-        // Legacy user properties. Versions before 2.11.0 set the user's email and name as user
-        // properties, which Firebase keeps on the device until cleared. They're PII, so they are
-        // cleared on every start. Never set them again.
-
-        const val LEGACY_PROPERTY_EMAIL = "email"
-        const val LEGACY_PROPERTY_DISPLAY_NAME = "displayName"
 
         // Values
 

@@ -12,6 +12,7 @@ class AndroidFeaturePlugin : Plugin<Project> {
             applyCatalogPlugin("everlog-android-module")
             applyCatalogPlugin("everlog-android-compose")
             dependencies {
+                add("implementation", project(CommonModules.ANALYTICS))
                 add("implementation", project(CommonModules.COMPOSE))
                 add("implementation", project(CommonModules.DESIGN))
                 add("implementation", project(CommonModules.MVVM))
