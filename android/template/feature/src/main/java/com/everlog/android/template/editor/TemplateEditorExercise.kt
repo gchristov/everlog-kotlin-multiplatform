@@ -45,7 +45,7 @@ import com.everlog.android.common.compose.elements.AppThumbnail
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.format.formatClock
-import com.everlog.android.common.kotlin.format.setTypeTitle
+import com.everlog.android.workoutbuilder.ui.format.setTypeTitle
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.template.R
 import com.everlog.android.workoutbuilder.data.SetMode

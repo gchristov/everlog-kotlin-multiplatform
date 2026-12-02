@@ -10,7 +10,7 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.kotlin.format.setSummary
+import com.everlog.android.workoutbuilder.ui.format.setSummary
 import com.everlog.android.workout.data.summaryValues
 import com.everlog.android.workoutbuilder.data.isWithoutData
 import com.everlog.android.workoutbuilder.data.model.SetDto

@@ -53,8 +53,8 @@ import com.everlog.android.common.compose.elements.TimelineSizes
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.kotlin.format.exerciseSummary
-import com.everlog.android.common.kotlin.format.setSummary
+import com.everlog.android.workoutbuilder.ui.format.exerciseSummary
+import com.everlog.android.workoutbuilder.ui.format.setSummary
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import kotlinx.coroutines.delay
 import org.threeten.bp.Instant

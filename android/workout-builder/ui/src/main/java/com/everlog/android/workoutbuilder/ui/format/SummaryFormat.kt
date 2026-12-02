@@ -1,9 +1,11 @@
-package com.everlog.android.common.kotlin.format
+package com.everlog.android.workoutbuilder.ui.format
 
 import android.content.Context
 import com.everlog.android.common.kotlin.R
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.append
+import com.everlog.android.common.kotlin.format.StatsFormatUtils
+import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import java.util.concurrent.TimeUnit
 
 private const val SEPARATOR = " • "

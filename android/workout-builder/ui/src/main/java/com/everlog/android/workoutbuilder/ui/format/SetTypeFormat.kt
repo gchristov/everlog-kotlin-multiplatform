@@ -1,4 +1,4 @@
-package com.everlog.android.common.kotlin.format
+package com.everlog.android.workoutbuilder.ui.format
 
 import android.content.Context
 import com.everlog.android.common.kotlin.R

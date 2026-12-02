@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.testTag
 import com.everlog.android.common.compose.elements.AppTimelineItem
 import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
-import com.everlog.android.common.kotlin.format.workoutSummary
+import com.everlog.android.workoutbuilder.ui.format.workoutSummary
 import com.everlog.android.workout.data.domain.getDurationMillis
 import com.everlog.android.workout.data.domain.getTotalWeight
 import com.everlog.android.workout.data.domain.hasWeight

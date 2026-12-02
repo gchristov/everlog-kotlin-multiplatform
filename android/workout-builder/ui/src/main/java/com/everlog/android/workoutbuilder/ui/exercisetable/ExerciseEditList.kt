@@ -33,7 +33,7 @@ import com.everlog.android.common.compose.components.reorder.reorderItem
 import com.everlog.android.common.compose.components.reorder.reorderViewport
 import com.everlog.android.common.compose.elements.AppText
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.kotlin.format.setTypeTitle
+import com.everlog.android.workoutbuilder.ui.format.setTypeTitle
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 
 private object EditSizes {

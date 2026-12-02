@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.annotation.StringRes
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
-import com.everlog.android.common.kotlin.estimate1RM
+import com.everlog.android.workout.data.domain.estimate1RM
 import com.everlog.android.workout.data.prefill.goalWeight
 import com.everlog.android.workout.data.prefill.rounded1RM
 import com.everlog.android.workout.R

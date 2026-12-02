@@ -1,8 +1,8 @@
 package com.everlog.android.workout.data.domain
 
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.kotlin.estimate1RM
-import com.everlog.android.common.kotlin.format.SetValues
+import com.everlog.android.workout.data.domain.estimate1RM
+import com.everlog.android.workoutbuilder.data.SetValues
 import com.everlog.android.workoutbuilder.data.domain.ExerciseSet
 import com.everlog.android.workoutbuilder.data.domain.GroupExercise
 import com.everlog.android.workoutbuilder.data.domain.getWeight

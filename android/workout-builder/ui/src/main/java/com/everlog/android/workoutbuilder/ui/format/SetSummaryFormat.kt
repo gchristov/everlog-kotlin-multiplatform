@@ -1,15 +1,12 @@
-package com.everlog.android.common.kotlin.format
+package com.everlog.android.workoutbuilder.ui.format
 
 import android.content.Context
 import com.everlog.android.common.kotlin.R
 import com.everlog.android.common.kotlin.WeightUnit
-
-// What a set shows: its reps or its time, and its weight in kg when it has one
-data class SetValues(
-    val reps: Int? = null,
-    val timeSeconds: Int? = null,
-    val weightKg: Float? = null,
-)
+import com.everlog.android.common.kotlin.format.FormatUtils
+import com.everlog.android.common.kotlin.format.displayWeight
+import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
+import com.everlog.android.workoutbuilder.data.SetValues
 
 /**
  * 12 x 60 kg, 12 reps, 0:45 • 10 kg or 0:45. Null when the set has no reps or time to show.

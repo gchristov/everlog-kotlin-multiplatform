@@ -1,7 +1,6 @@
-package com.everlog.android.workoutbuilder.data.model
+package com.everlog.android.workoutbuilder.ui.format
 
-import com.everlog.android.common.kotlin.format.setTypeDescriptionRes
-import com.everlog.android.common.kotlin.format.setTypeTitleRes
+import com.everlog.android.workoutbuilder.data.model.SetType
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

@@ -15,6 +15,7 @@ dependencies {
     implementation(projects.android.history.data)
     implementation(projects.android.settings.data)
     implementation(projects.android.workout.data)
+    implementation(projects.android.workoutBuilder.ui)
     implementation(projects.android.common.mvp)
     implementation(libs.calendar.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
