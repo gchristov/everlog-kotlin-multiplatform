@@ -9,13 +9,11 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.CommonMvp
-import com.everlog.android.common.mvp.activity.SignedInComposeActivity
+import com.everlog.android.common.compose.SignedInComposeActivity
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.NewPlan
 import com.everlog.android.common.navigation.StartEmptyWorkout
 import com.everlog.android.home.HomeGraph
-import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.navigation.TemplatePicker
 import com.everlog.android.workout.data.navigation.ResumeWorkout
@@ -73,7 +71,6 @@ class HomeActivity : SignedInComposeActivity() {
     override fun onResume() {
         super.onResume()
         if (!isOpened) return
-        CommonMvp.dependencies.screenViewed(HomeScreenNames.HOME)
         when (val resume = viewModel.onResumed()) {
             HomeResume.Reopen -> navigate(ResumeWorkout)
             HomeResume.CheckForUpdate -> appUpdates?.check()

@@ -198,7 +198,7 @@ class HistoryPageFeatureTest : FeatureTest() {
     }
 
     private fun show(): HistoryPageViewModel {
-        val viewModel = HistoryPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), preferences, listOf("Legs", "Push", "Pull")) { today }
+        val viewModel = HistoryPageViewModel(Dispatchers.Main, workouts, FakeUserSettings(), preferences, FakeHistoryAnalytics(), listOf("Legs", "Push", "Pull")) { today }
         compose.setContent {
             Theme {
                 HistoryPageScreen(viewModel = viewModel, onWorkout = { opened += it.name.orEmpty() }, bottomPadding = 120.dp)

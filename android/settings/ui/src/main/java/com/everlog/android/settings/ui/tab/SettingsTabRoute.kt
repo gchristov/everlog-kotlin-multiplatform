@@ -13,8 +13,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.compose.components.broadcast.LocalBroadcastEffect
 import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.CommonMvp
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.common.navigation.DesignSystem
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.FeedbackForm
@@ -24,7 +23,6 @@ import com.everlog.android.common.navigation.PlayStoreListing
 import com.everlog.android.common.navigation.SetSuggestions
 import com.everlog.android.common.navigation.ShareApp
 import com.everlog.android.settings.ui.SettingsGraph
-import com.everlog.android.settings.ui.SettingsScreenNames
 import kotlinx.coroutines.Dispatchers
 
 /**
@@ -49,17 +47,14 @@ fun SettingsTabRoute(shown: Boolean, bottomPadding: Dp) {
                     canSendFeedback = { graph.navigator.canOpen(FeedbackForm(FeedbackSource.SETTINGS)) },
                     showDeveloper = appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
                     onSettingsChanged = {
-                        LocalBroadcastManager.getInstance(appContext).sendBroadcast(Intent(MvpBroadcasts.PREFERENCES_CHANGED))
+                        LocalBroadcastManager.getInstance(appContext).sendBroadcast(Intent(AppBroadcasts.PREFERENCES_CHANGED))
                     },
                 )
             }
         },
     )
-    ShownEffect(shown, onShown = {
-        viewModel.refresh()
-        CommonMvp.dependencies.screenViewed(SettingsScreenNames.HOME_V2)
-    })
-    LocalBroadcastEffect(MvpBroadcasts.PREFERENCES_CHANGED, MvpBroadcasts.REMOTE_CONFIG_REFRESHED) { viewModel.refresh() }
+    ShownEffect(shown, onShown = viewModel::onShown)
+    LocalBroadcastEffect(AppBroadcasts.PREFERENCES_CHANGED, AppBroadcasts.REMOTE_CONFIG_REFRESHED) { viewModel.refresh() }
     val navigate = { destination: Destination -> graph.navigator.open(context, destination) }
     SettingsTabScreen(
         viewModel = viewModel,

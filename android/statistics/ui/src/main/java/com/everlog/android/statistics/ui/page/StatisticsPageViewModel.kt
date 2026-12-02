@@ -67,6 +67,11 @@ class StatisticsPageViewModel(
         if (state.value.period == StatsPeriod.Last12Months) readYear()
     }
 
+    fun onShown() {
+        refresh()
+        analytics.screenViewed()
+    }
+
     fun refresh() {
         setState { copy(feedback = feedback()) }
         show()

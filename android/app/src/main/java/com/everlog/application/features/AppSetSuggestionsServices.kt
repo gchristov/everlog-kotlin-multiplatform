@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.workout.WorkoutScreenNames
 import com.everlog.android.workout.setsuggestions.SetSuggestionsAnalytics
@@ -25,7 +25,7 @@ class AppSetSuggestionsSettings(context: Context) : SetSuggestionsSettings {
     override fun setMuscleGoal(goal: MuscleGoal) {
         EverlogApplication.graph.userSettings.setMuscleGoal(goal)
         // As the Settings screen does, so open screens show the new value
-        LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(MvpBroadcasts.PREFERENCES_CHANGED))
+        LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(AppBroadcasts.PREFERENCES_CHANGED))
         AnalyticsManager.manager.settingsMuscleGoalModified(goal)
     }
 

@@ -37,6 +37,15 @@ class SettingsTabViewModelTest {
     // Showing
 
     @Test
+    fun `showing the tab logs its view`() {
+        val viewModel = viewModel()
+
+        viewModel.onShown()
+
+        assertThat(analytics.events).containsExactly("viewed")
+    }
+
+    @Test
     fun `shows the signed-in account and the settings`() {
         val state = viewModel().state.value
 
@@ -257,6 +266,7 @@ private class FakeSettingsConfig : SettingsConfig {
 
 private class FakeSettingsAnalytics : SettingsAnalytics {
     val events = mutableListOf<String>()
+    override fun screenViewed() { events += "viewed" }
     override fun weightIncreaseModified(value: Float) { events += "weightIncrease $value" }
     override fun weeklyGoalModified(value: Int) { events += "weeklyGoal $value" }
     override fun keepScreenOnModified(value: Boolean) { events += "keepScreenOn $value" }

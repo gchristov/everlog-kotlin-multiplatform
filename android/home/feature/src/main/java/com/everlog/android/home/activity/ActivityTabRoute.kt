@@ -13,9 +13,7 @@ import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.compose.elements.AppBarHeader
 import com.everlog.android.common.compose.elements.AppChipTabs
 import com.everlog.android.common.design.R as DesignR
-import com.everlog.android.common.mvp.CommonMvp
 import com.everlog.android.history.ui.page.HistoryPageRoute
-import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.statistics.ui.page.StatisticsPageRoute
 
 /**
@@ -23,8 +21,8 @@ import com.everlog.android.statistics.ui.page.StatisticsPageRoute
  * Week tab can open Statistics. Each page reads again when it shows, and History's pages go once another tab shows.
  */
 @Composable
-fun ActivityTabRoute(shown: Boolean, pager: PagerState, bottomPadding: Dp) {
-    ShownEffect(shown, onShown = { CommonMvp.dependencies.screenViewed(HomeScreenNames.ACTIVITY) })
+fun ActivityTabRoute(shown: Boolean, pager: PagerState, bottomPadding: Dp, onShown: () -> Unit) {
+    ShownEffect(shown, onShown = onShown)
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
         AppBarHeader(title = stringResource(DesignR.string.home_activity))
         AppChipTabs(tabs = listOf(stringResource(DesignR.string.statistics_title), stringResource(DesignR.string.history_title)), pager = pager)

@@ -138,6 +138,7 @@ class StatisticsPageFeatureTest : FeatureTest() {
     }
 
     private class Analytics(private val picked: MutableList<StatsPeriod>) : StatisticsAnalytics {
+        override fun screenViewed() = Unit
 
         override fun statisticsPeriodPicked(period: StatsPeriod) {
             picked += period

@@ -9,13 +9,11 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.CommonMvp
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.ExerciseLibrary
 import com.everlog.android.common.navigation.PlanDetails
 import com.everlog.android.common.navigation.StartEmptyWorkout
 import com.everlog.android.home.HomeGraph
-import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.template.data.navigation.TemplateDetails
 import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.workout.data.navigation.StartWorkout
@@ -46,10 +44,7 @@ fun WorkoutsTabRoute(shown: Boolean, bottomPadding: Dp) {
     )
     ShownEffect(
         shown,
-        onShown = {
-            viewModel.onShown()
-            CommonMvp.dependencies.screenViewed(HomeScreenNames.WORKOUTS_V2)
-        },
+        onShown = viewModel::onShown,
         onHidden = viewModel::onHidden,
     )
     val navigate = { destination: Destination -> graph.navigator.open(context, destination) }

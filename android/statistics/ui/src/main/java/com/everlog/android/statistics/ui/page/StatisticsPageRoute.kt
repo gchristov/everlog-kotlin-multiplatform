@@ -10,12 +10,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.compose.components.broadcast.LocalBroadcastEffect
 import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.CommonMvp
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
 import com.everlog.android.statistics.ui.StatisticsGraph
-import com.everlog.android.statistics.ui.StatisticsScreenNames
 import kotlinx.coroutines.Dispatchers
 import org.threeten.bp.LocalDate
 
@@ -42,11 +40,8 @@ fun StatisticsPageRoute(shown: Boolean, bottomPadding: Dp) {
             }
         },
     )
-    ShownEffect(shown, onShown = {
-        viewModel.refresh()
-        CommonMvp.dependencies.screenViewed(StatisticsScreenNames.STATISTICS_V2)
-    })
-    LocalBroadcastEffect(MvpBroadcasts.PREFERENCES_CHANGED, MvpBroadcasts.REMOTE_CONFIG_REFRESHED) { viewModel.refresh() }
+    ShownEffect(shown, onShown = viewModel::onShown)
+    LocalBroadcastEffect(AppBroadcasts.PREFERENCES_CHANGED, AppBroadcasts.REMOTE_CONFIG_REFRESHED) { viewModel.refresh() }
     StatisticsPageScreen(viewModel = viewModel, onFeedback = { graph.navigator.open(context, Feedback) }, bottomPadding = bottomPadding)
 }
 

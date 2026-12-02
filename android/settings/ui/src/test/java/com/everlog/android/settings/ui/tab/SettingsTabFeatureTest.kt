@@ -182,6 +182,7 @@ class SettingsTabFeatureTest : FeatureTest() {
     }
 
     private object Analytics : SettingsAnalytics {
+        override fun screenViewed() = Unit
         override fun weightIncreaseModified(value: Float) = Unit
         override fun weeklyGoalModified(value: Int) = Unit
         override fun keepScreenOnModified(value: Boolean) = Unit

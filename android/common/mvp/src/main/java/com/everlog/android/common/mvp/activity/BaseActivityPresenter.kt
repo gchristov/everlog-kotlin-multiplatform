@@ -6,7 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.mvp.BaseBroadcastPresenter
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 
 abstract class BaseActivityPresenter<T : BaseActivityMvpView> : BaseBroadcastPresenter<T>() {
 
@@ -55,7 +55,7 @@ abstract class BaseActivityPresenter<T : BaseActivityMvpView> : BaseBroadcastPre
 
     private fun setupBroadcastReceivers() {
         val filter = IntentFilter()
-        filter.addAction(MvpBroadcasts.WORKOUT_STARTED)
+        filter.addAction(AppBroadcasts.WORKOUT_STARTED)
         LocalBroadcastManager.getInstance(mvpView.context).registerReceiver(mWorkoutStartedReceiver!!, filter)
     }
 }

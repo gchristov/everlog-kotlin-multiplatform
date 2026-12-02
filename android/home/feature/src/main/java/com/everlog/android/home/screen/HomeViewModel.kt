@@ -51,6 +51,7 @@ class HomeViewModel(
     }
 
     fun onResumed(): HomeResume {
+        analytics.homeViewed()
         services.onResumed()
         setState { copy(planOngoing = planProgress.hasOngoingPlan()) }
         val workout = services.ongoingWorkout()
@@ -77,6 +78,8 @@ class HomeViewModel(
     }
 
     // Whether there's a workout to open again
+    fun onActivityTabShown() = analytics.activityTabViewed()
+
     fun onResumeWorkout(): Boolean {
         if (state.value.prompt !is HomePrompt.OngoingWorkout) return false
         analytics.ongoingWorkoutPromptCancelled()

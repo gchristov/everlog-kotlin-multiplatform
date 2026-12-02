@@ -1,5 +1,6 @@
 package com.everlog.application.features
 
+import com.everlog.android.settings.ui.SettingsScreenNames
 import com.everlog.android.settings.ui.SettingsAnalytics
 import com.everlog.managers.analytics.AnalyticsManager
 import dev.zacsweers.metro.AppScope
@@ -10,6 +11,8 @@ import dev.zacsweers.metro.Inject
 @Inject
 class AppSettingsAnalytics : SettingsAnalytics {
     private val analytics = AnalyticsManager.manager
+
+    override fun screenViewed() = analytics.screenName(SettingsScreenNames.HOME_V2)
 
     override fun weightIncreaseModified(value: Float) = analytics.settingsWeightModified(value)
 

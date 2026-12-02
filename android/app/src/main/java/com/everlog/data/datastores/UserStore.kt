@@ -7,7 +7,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.data.store.DocStoreUserLoadedEvent
 import com.everlog.android.common.kotlin.AppContext
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.common.data.store.FirestoreDocumentStore
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
@@ -44,7 +44,7 @@ class UserStore : FirestoreDocumentStore<UserDto>() {
                 checkProDependentFeatures()
             }
             // Notify interested listeners of subscription change
-            LocalBroadcastManager.getInstance(AppContext).sendBroadcast(Intent(MvpBroadcasts.PRO_CHANGED))
+            LocalBroadcastManager.getInstance(AppContext).sendBroadcast(Intent(AppBroadcasts.PRO_CHANGED))
         }
     }
 

@@ -13,8 +13,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.compose.components.broadcast.LocalBroadcastEffect
 import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.CommonMvp
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.ExerciseLibrary
 import com.everlog.android.common.navigation.PlanCongratulations
@@ -23,7 +22,6 @@ import com.everlog.android.common.navigation.PlayStoreListing
 import com.everlog.android.common.navigation.SetSuggestions
 import com.everlog.android.common.navigation.WebLink
 import com.everlog.android.home.HomeGraph
-import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.model.HomeNotification
 import com.everlog.android.template.data.navigation.TemplateDetails
@@ -66,11 +64,8 @@ fun WeekTabRoute(shown: Boolean, home: WeekTabHomeActions, bottomPadding: Dp) {
             }
         },
     )
-    ShownEffect(shown, onShown = {
-        viewModel.refresh()
-        CommonMvp.dependencies.screenViewed(HomeScreenNames.WEEK_V2)
-    })
-    LocalBroadcastEffect(MvpBroadcasts.PREFERENCES_CHANGED, MvpBroadcasts.REMOTE_CONFIG_REFRESHED) { viewModel.refresh() }
+    ShownEffect(shown, onShown = viewModel::onShown)
+    LocalBroadcastEffect(AppBroadcasts.PREFERENCES_CHANGED, AppBroadcasts.REMOTE_CONFIG_REFRESHED) { viewModel.refresh() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.loading, state.empty) {
         if (!state.loading) home.onWeekEmpty(state.empty)

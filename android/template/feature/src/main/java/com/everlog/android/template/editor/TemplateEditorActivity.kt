@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.activity.SignedInComposeActivity
+import com.everlog.android.common.compose.SignedInComposeActivity
 import com.everlog.android.common.navigation.openForResult
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.template.R

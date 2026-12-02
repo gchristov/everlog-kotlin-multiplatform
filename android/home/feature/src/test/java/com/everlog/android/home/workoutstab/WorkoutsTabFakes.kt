@@ -29,6 +29,16 @@ internal class FakeHistory : LoadTemplateHistoryUseCase {
 }
 
 internal class FakeAnalytics : HomeAnalytics {
+    val viewed = mutableListOf<String>()
+
+    override fun homeViewed() { viewed += "home" }
+
+    override fun weekTabViewed() { viewed += "week" }
+
+    override fun workoutsTabViewed() { viewed += "workouts" }
+
+    override fun activityTabViewed() { viewed += "activity" }
+
     val cardsShown = mutableListOf<String>()
     val starts = mutableListOf<Triple<String, String?, Boolean>>()
 

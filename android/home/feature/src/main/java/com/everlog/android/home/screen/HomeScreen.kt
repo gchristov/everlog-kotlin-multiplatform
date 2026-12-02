@@ -98,6 +98,7 @@ internal fun HomeScreen(
             onWeekEmpty = viewModel::onWeekEmpty,
         ),
         activityPager = activityPager,
+        onActivityShown = viewModel::onActivityTabShown,
     )
     Column(modifier = Modifier.fillMaxSize().background(Theme.backgrounds.primary)) {
         // The bottom bar keeps clear of the navigation bar, so the tabs above it don't
@@ -122,14 +123,14 @@ internal fun HomeScreen(
 }
 
 // What a tab can ask of Home: the Week tab's links, and the Activity tab's pages, which the Week tab opens on Statistics
-class HomeTabLinks(val week: WeekTabHomeActions, val activityPager: PagerState)
+class HomeTabLinks(val week: WeekTabHomeActions, val activityPager: PagerState, val onActivityShown: () -> Unit)
 
 @Composable
 internal fun HomeTabRoute(tab: HomeTab, shown: Boolean, links: HomeTabLinks) {
     when (tab) {
         HomeTab.Week -> WeekTabRoute(shown = shown, home = links.week, bottomPadding = HomeSizes.TabBottomPadding)
         HomeTab.Workouts -> WorkoutsTabRoute(shown = shown, bottomPadding = HomeSizes.TabBottomPadding)
-        HomeTab.Activity -> ActivityTabRoute(shown = shown, pager = links.activityPager, bottomPadding = HomeSizes.TabBottomPadding)
+        HomeTab.Activity -> ActivityTabRoute(shown = shown, pager = links.activityPager, bottomPadding = HomeSizes.TabBottomPadding, onShown = links.onActivityShown)
         HomeTab.Settings -> SettingsTabRoute(shown = shown, bottomPadding = HomeSizes.TabBottomPadding)
     }
 }

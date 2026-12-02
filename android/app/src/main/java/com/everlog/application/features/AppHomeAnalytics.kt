@@ -1,5 +1,6 @@
 package com.everlog.application.features
 
+import com.everlog.android.home.HomeScreenNames
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.managers.analytics.AnalyticsManager
@@ -11,6 +12,14 @@ import dev.zacsweers.metro.Inject
 @Inject
 class AppHomeAnalytics : HomeAnalytics {
     private val analytics = AnalyticsManager.manager
+
+    override fun homeViewed() = analytics.screenName(HomeScreenNames.HOME)
+
+    override fun weekTabViewed() = analytics.screenName(HomeScreenNames.WEEK_V2)
+
+    override fun workoutsTabViewed() = analytics.screenName(HomeScreenNames.WORKOUTS_V2)
+
+    override fun activityTabViewed() = analytics.screenName(HomeScreenNames.ACTIVITY)
 
     override fun planDayCompleted() = analytics.planDayComplete()
 

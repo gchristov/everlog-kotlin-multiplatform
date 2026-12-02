@@ -28,6 +28,16 @@ class HomeViewModelTest {
     // Tabs
 
     @Test
+    fun `resuming logs Home's view, and showing the Activity tab logs that tab's`() {
+        val viewModel = viewModel()
+
+        viewModel.onResumed()
+        viewModel.onActivityTabShown()
+
+        assertThat(analytics.viewed).containsExactly("home", "activity").inOrder()
+    }
+
+    @Test
     fun `opens on the Week tab, and starts the app's jobs once`() {
         val viewModel = viewModel()
 

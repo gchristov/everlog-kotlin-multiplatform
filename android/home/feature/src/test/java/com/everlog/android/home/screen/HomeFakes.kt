@@ -41,6 +41,16 @@ internal class FakeHomeServices : HomeServices {
 }
 
 internal class FakeHomeAnalytics : HomeAnalytics {
+    val viewed = mutableListOf<String>()
+
+    override fun homeViewed() { viewed += "home" }
+
+    override fun weekTabViewed() { viewed += "week" }
+
+    override fun workoutsTabViewed() { viewed += "workouts" }
+
+    override fun activityTabViewed() { viewed += "activity" }
+
     val startTaps = mutableListOf<Boolean>()
     val resumedOnLaunch = mutableListOf<Int>()
     val promptsShown = mutableListOf<Int>()

@@ -30,6 +30,11 @@ class SettingsTabViewModel(
     private val onSettingsChanged: () -> Unit,
 ) : CommonViewModel<SettingsTabState>(dispatcher, read(settings, session, config, canSendFeedback(), showDeveloper)) {
 
+    fun onShown() {
+        refresh()
+        analytics.screenViewed()
+    }
+
     fun refresh() {
         setState { read(settings, session, config, canSendFeedback(), showDeveloper).copy(sheet = sheet) }
     }
