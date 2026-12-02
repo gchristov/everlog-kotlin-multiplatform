@@ -1,6 +1,7 @@
 package com.everlog.application
 
 import com.everlog.android.common.analytics.Analytics
+import com.everlog.android.common.analytics.RealAnalytics
 import android.content.Context
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
@@ -10,7 +11,6 @@ import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.settings.data.RealUserSettings
 import com.everlog.android.settings.data.UserSettings
-import com.everlog.managers.analytics.AppAnalytics
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
@@ -39,7 +39,7 @@ interface AppGraph {
     val analytics: Analytics
 
     // The parts only the app has (initialize, identify)
-    val appAnalytics: AppAnalytics
+    val realAnalytics: RealAnalytics
 
     @DependencyGraph.Factory
     fun interface Factory {

@@ -1,6 +1,6 @@
 package com.everlog.application.features
 
-import com.everlog.managers.analytics.AppAnalytics
+import com.everlog.android.common.analytics.RealAnalytics
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
@@ -26,7 +26,7 @@ import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 @Inject
-class AppHomeServices(private val analytics: AppAnalytics) : HomeServices {
+class AppHomeServices(private val analytics: RealAnalytics) : HomeServices {
 
     // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
     override fun ongoingWorkout(): Workout? = WorkoutManager.manager.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()

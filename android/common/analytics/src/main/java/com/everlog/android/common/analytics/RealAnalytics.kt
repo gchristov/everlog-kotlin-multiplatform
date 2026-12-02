@@ -1,10 +1,7 @@
-package com.everlog.managers.analytics
+package com.everlog.android.common.analytics
 
 import android.content.Context
 import android.os.Bundle
-import com.everlog.BuildConfig
-import com.everlog.android.common.analytics.Analytics
-import com.everlog.utils.device.DeviceUtils
 import com.google.firebase.analytics.FirebaseAnalytics
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -16,20 +13,20 @@ import timber.log.Timber
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<Analytics>())
 @Inject
-class AppAnalytics(context: Context) : Analytics {
+class RealAnalytics(context: Context) : Analytics {
 
     private val firebase = FirebaseAnalytics.getInstance(context)
 
     private var enabled = true
+    private var isTestLabRun: () -> Boolean = { false }
 
-    // Only release builds send analytics, except nightlies, and never from Firebase Test Lab. Collection is off in the
-    // manifest, so nothing is sent before this runs.
-    fun initialize() {
-        setEnabled(
-            BuildConfig.BUILD_TYPE == "release" &&
-                !BuildConfig.VERSION_NAME.contains("-nightly") &&
-                !DeviceUtils.isFirebaseTestLabRun(),
-        )
+    /**
+     * Turns sending on or off, and never sends from a Firebase Test Lab run. Collection is off in the manifest, so
+     * nothing is sent before this runs.
+     */
+    fun initialize(enabled: Boolean, isTestLabRun: () -> Boolean) {
+        this.isTestLabRun = isTestLabRun
+        setEnabled(enabled && !isTestLabRun())
     }
 
     private fun setEnabled(enabled: Boolean) {
@@ -66,7 +63,7 @@ class AppAnalytics(context: Context) : Analytics {
     // Test Lab can set its flag after the app process has started (seen on Play pre-launch devices), so initialize()
     // alone misses those runs. Check again before logging and turn analytics off for the rest of the run.
     private fun canLog(): Boolean {
-        if (enabled && DeviceUtils.isFirebaseTestLabRun()) setEnabled(false)
+        if (enabled && isTestLabRun()) setEnabled(false)
         return enabled
     }
 

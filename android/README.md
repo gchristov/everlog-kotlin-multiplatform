@@ -39,7 +39,7 @@ Common modules:
 
 | Module | Holds |
 | --- | --- |
-| `common:analytics` | `Analytics`, which code logs its analytics events through, where they happen: `analytics.log("set_completed", "source" to "screen", "timed" to timed)`, with literal names and text, number or Boolean values. The app sends them to Firebase (`AppAnalytics`), and tests record them with `FakeAnalytics` (`common:test`) |
+| `common:analytics` | `Analytics`, which code logs its analytics events through, where they happen: `analytics.log("set_completed", "source" to "screen", "timed" to timed)`, with literal names and text, number or Boolean values. `RealAnalytics` sends them to Firebase, and binds itself as the app's `Analytics`; the app only turns it on for release builds and identifies the user. Tests record events with `FakeAnalytics` (`common:test`) |
 | `common:kotlin` | Coroutines, Arrow, `Load`, the date, string, number and unit helpers, logging, the local broadcasts screens listen to (`AppBroadcasts`), `AppContext` (the application context, for code without one of its own), and in `format` the shared display formatters with their strings. Formatters take plain values (counts, weights, durations, a `WeightUnit`), never models, so any module can use them |
 | `common:test` | JUnit, Truth, kotlin-test, threetenbp, shared test helpers |
 | `common:design` | Shared resources only: colours, fonts, dimens, drawables, strings. No code unless something strictly needs it |
@@ -79,7 +79,7 @@ A feature's `ui` module holds the UI it offers for other features' screens to sh
 
 ## What a feature gets from the app
 
-A feature module can't see the app, but some of what it needs lives there: services built on the app's managers (remote config, auth, billing) and other features' screens. Screens open through the shared `Navigator` (`common:navigation`), and analytics events go through `Analytics` (`common:analytics`), which the graph binds to Firebase. For the rest each feature declares small interfaces by role, e.g. `HomeConfig` (Remote Config) and `ProPurchases` (billing), which app classes implement and bind into the dependency graph (see below). The feature's activities read them from the graph and hand them to their presenters and view-models, so tests still pass fakes.
+A feature module can't see the app, but some of what it needs lives there: services built on the app's managers (remote config, auth, billing) and other features' screens. Screens open through the shared `Navigator` (`common:navigation`), and analytics events go through `Analytics` (`common:analytics`), which sends them to Firebase. For the rest each feature declares small interfaces by role, e.g. `HomeConfig` (Remote Config) and `ProPurchases` (billing), which app classes implement and bind into the dependency graph (see below). The feature's activities read them from the graph and hand them to their presenters and view-models, so tests still pass fakes.
 
 Services the app shares, like the user's settings, are an interface with a `Real…` implementation and a `Fake…` in the feature's `test-fixtures` (`UserSettings`, `RealUserSettings`, `FakeUserSettings`; `UserSession` for the signed-in user). The graph creates one instance of each. Code that only needs a value, like an adapter showing weights, takes the value; one that lives on while the setting changes, like a Home tab, takes the interface and reads it when it draws.
 
@@ -106,7 +106,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
-- **Managers on the app's services**: `AuthManager`, `AppAnalytics` (Firebase Analytics), the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
+- **Managers on the app's services**: `AuthManager`, the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
 - **Shared XML pieces only the app uses**: `AppDialogs` and the other pickers and inputs in `ui/dialog`, and the views and adapters the screens above use.
 - **The old exercise groups screen** (`CreateExerciseGroupsActivity` and its adapters), which workout details still opens to edit a past workout, until that has a replacement.
 
