@@ -13,7 +13,6 @@ import com.everlog.android.template.data.RoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.resolveExercises
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -32,8 +31,7 @@ import org.apache.commons.lang3.SerializationUtils
  * Unavailable with the routine's sync error, or [TemplateNotFoundException] once it's known not to exist.
  */
 interface LoadTemplateUseCase {
-    // [ids] are the screen's, so the routine's blocks don't clash with blocks it adds
-    operator fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>>
+    operator fun invoke(uuid: String): Flow<Load<Routine>>
 }
 
 @ContributesBinding(AppScope::class)
@@ -44,9 +42,9 @@ class RealLoadTemplateUseCase(
     private val exerciseRepository: ExerciseRepository,
 ) : LoadTemplateUseCase {
 
-    override operator fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>> =
+    override operator fun invoke(uuid: String): Flow<Load<Routine>> =
         combine(routineRepository.routine(uuid), exerciseRepository.libraryExercises(), exerciseRepository.ownExercises(), ::templateOf)
-            .map { load -> load.map { it.toRoutine(ids) } }
+            .map { load -> load.map { it.toRoutine() } }
             .flowOn(dispatcher)
 }
 

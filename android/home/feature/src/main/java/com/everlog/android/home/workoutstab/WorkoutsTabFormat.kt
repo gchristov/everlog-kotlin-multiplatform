@@ -1,6 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.workoutbuilder.data.WorkoutSet
+import com.everlog.android.workoutbuilder.data.domain.ExerciseSet
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
@@ -17,13 +17,13 @@ sealed interface SetsTarget {
     data class Sets(override val sets: Int) : SetsTarget
 }
 
-// A template's sets hold their target in their reps or time
-fun setsTarget(sets: List<WorkoutSet>): SetsTarget {
-    val reps = sets.mapNotNull { set -> set.reps?.takeIf { it > 0 } }
+// A template's sets hold a target, or in very old templates the values last done, which stand in for one
+fun setsTarget(sets: List<ExerciseSet>): SetsTarget {
+    val reps = sets.mapNotNull { set -> set.requiredReps?.takeIf { it > 0 } ?: set.reps?.takeIf { it > 0 } }
     if (sets.isNotEmpty() && reps.size == sets.size) {
         return SetsTarget.Reps(sets.size, reps.min(), reps.max())
     }
-    val times = sets.mapNotNull { set -> set.timeSeconds?.takeIf { it > 0 } }
+    val times = sets.mapNotNull { set -> set.requiredTimeSeconds?.takeIf { it > 0 } ?: set.timeSeconds?.takeIf { it > 0 } }
     if (sets.isNotEmpty() && times.size == sets.size) {
         return SetsTarget.Time(sets.size, times.min(), times.max())
     }

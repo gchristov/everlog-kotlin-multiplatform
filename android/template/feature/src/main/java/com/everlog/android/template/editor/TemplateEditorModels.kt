@@ -1,19 +1,20 @@
 package com.everlog.android.template.editor
 
 import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.session.TemplateDraft
 import com.everlog.android.workoutbuilder.data.DeletedSets
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 
 /**
- * The template editor's state. [routine] is the template as loaded (or new), which saving copies [name],
+ * The template editor's state. [draft] is the template as loaded (or new), which saving copies [name],
  * [restSeconds] and [blocks] onto.
  */
 internal data class TemplateEditorState(
     val isNew: Boolean,
     val load: TemplateLoad,
-    val routine: Routine? = null,
+    val draft: TemplateDraft? = null,
     val name: String = "",
     val restSeconds: Int = 0,
     val blocks: List<WorkoutBlock> = emptyList(),

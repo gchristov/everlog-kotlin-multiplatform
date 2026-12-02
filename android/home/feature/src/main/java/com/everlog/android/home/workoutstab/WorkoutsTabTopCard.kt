@@ -1,6 +1,5 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.template.data.Routine
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -27,6 +26,7 @@ import com.everlog.android.common.compose.elements.AppThumbnailStack
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.home.R
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
+import com.everlog.android.template.data.Routine
 import org.threeten.bp.LocalDate
 
 // The card on top, which grows in when it's worked out (the history usually comes from the phone straight away)
@@ -99,7 +99,7 @@ private fun TopCard(
 
 @Composable
 private fun Peek(routine: Routine) {
-    AppThumbnailStack(imageUrls = routine.blocks.flatMap { it.exercises }.take(PeekCount).map { it.exercise?.imageUrl })
+    AppThumbnailStack(imageUrls = routine.groups.flatMap { it.exercises }.take(PeekCount).map { it.exercise?.imageUrl })
 }
 
 // Without templates: two made-up ones, faded, to show what saved templates look like

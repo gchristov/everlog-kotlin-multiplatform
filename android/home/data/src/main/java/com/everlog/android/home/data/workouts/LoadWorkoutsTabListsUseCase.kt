@@ -15,7 +15,6 @@ import com.everlog.android.template.data.RoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.resolveExercises
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -65,9 +64,8 @@ class RealLoadWorkoutsTabListsUseCase(
             val count = library.optional().zip(own.optional()) { l, o -> if (l != null && o != null) l.size + o.size else null }
             routines.zip(plans) { templates, userPlans ->
                 val resolved = templates.withCurrentExercises((current as? Load.Ready)?.value.orEmpty())
-                val ids = WorkoutBuilderIds()
                 WorkoutsTabLists(
-                    templates = resolved.map { it.toRoutine(ids) }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }),
+                    templates = resolved.map { it.toRoutine() }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name.orEmpty() }),
                     plans = withRoutines(userPlans, resolved).sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.plan.name.orEmpty() }),
                     exercises = (count as? Load.Ready)?.value,
                     exerciseImages = (current as? Load.Ready)?.value.orEmpty()

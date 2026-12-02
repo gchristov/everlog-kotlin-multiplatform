@@ -13,7 +13,7 @@ import org.junit.Test
 
 class SaveTemplateUseCaseTest {
 
-    private val routine = Routine(uuid = "push", name = "Push", createdDate = 0, restSeconds = 60, blocks = emptyList())
+    private val routine = Routine(uuid = "push", name = "Push", createdDate = 0, groups = emptyList())
     private val plan = FakeOngoingPlan()
 
     @Test

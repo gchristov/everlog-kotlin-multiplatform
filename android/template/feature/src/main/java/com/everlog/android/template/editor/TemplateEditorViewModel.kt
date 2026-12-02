@@ -5,13 +5,15 @@ import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
-import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.session.LoadTemplateUseCase
 import com.everlog.android.template.data.session.SaveTemplateUseCase
+import com.everlog.android.template.data.session.TemplateDraft
 import com.everlog.android.template.data.session.TemplateNotFoundException
 import com.everlog.android.template.data.session.addTemplateGroups
 import com.everlog.android.template.data.session.groupExercises
 import com.everlog.android.template.data.session.setExerciseMode
+import com.everlog.android.template.data.session.toDraft
+import com.everlog.android.template.data.session.toRoutine
 import com.everlog.android.template.data.session.ungroupExercises
 import com.everlog.android.template.data.session.withTimeForAllSets
 import com.everlog.android.workoutbuilder.data.ExerciseRef
@@ -67,14 +69,14 @@ internal class TemplateEditorViewModel(
 
     init {
         if (uuid == null) {
-            val routine = Routine(
+            val draft = TemplateDraft(
                 uuid = UUID.randomUUID().toString(),
                 name = defaultName,
                 createdDate = clock(),
                 restSeconds = ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS,
                 blocks = emptyList(),
             )
-            setState { opened(routine, defaultName) }
+            setState { opened(draft, defaultName) }
         } else {
             load(uuid)
         }
@@ -99,8 +101,8 @@ internal class TemplateEditorViewModel(
         loading?.cancel()
         setState { copy(load = TemplateLoad.Loading) }
         loading = launchCoroutine {
-            when (val load = loadTemplate(uuid, ids).first { it != Load.Loading }) {
-                is Load.Ready -> setState { opened(load.value, defaultName) }
+            when (val load = loadTemplate(uuid).first { it != Load.Loading }) {
+                is Load.Ready -> setState { opened(load.value.toDraft(ids), defaultName) }
                 is Load.Unavailable -> setState {
                     copy(load = if (load.error is TemplateNotFoundException) TemplateLoad.NotFound else TemplateLoad.Failed)
                 }
@@ -303,7 +305,7 @@ internal class TemplateEditorViewModel(
         if (state.dialog == TemplateEditorDialog.Leave) analytics.leavePromptSaved()
         // A new template saves even untouched, as the old editor's did; an existing one only when it differs
         if (!state.hasChanges() && !state.isNew) return setState { copy(dialog = null, exit = TemplateEditorExit.Closed) }
-        val edited = state.edited() ?: return
+        val edited = state.edited()?.toRoutine() ?: return
         setState { copy(saving = true) }
         launchCoroutine {
             saveTemplate(edited).fold(

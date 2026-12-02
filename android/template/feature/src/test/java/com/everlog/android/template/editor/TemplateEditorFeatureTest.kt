@@ -43,7 +43,6 @@ import com.everlog.android.template.editor.opened
 import com.everlog.android.template.editor.timeForAllSets
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -516,7 +515,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
     private class FakeLoadTemplate : LoadTemplateUseCase {
         val state = MutableStateFlow<Load<RoutineDto>>(Load.Loading)
 
-        override fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>> = state.map { load -> load.map { it.toRoutine(ids) } }
+        override fun invoke(uuid: String): Flow<Load<Routine>> = state.map { load -> load.map { it.toRoutine() } }
     }
 
     private class FakeSaveTemplate : SaveTemplateUseCase {

@@ -1,7 +1,6 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.workoutbuilder.data.SetMode
-import com.everlog.android.workoutbuilder.data.WorkoutSet
+import com.everlog.android.workoutbuilder.data.domain.ExerciseSet
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.LocalDate
@@ -9,9 +8,9 @@ import org.threeten.bp.ZoneOffset
 
 class WorkoutsTabFormatTest {
 
-    private fun reps(vararg values: Int) = values.map { WorkoutSet(reps = it) }
+    private fun reps(vararg values: Int) = values.map { ExerciseSet(requiredReps = it) }
 
-    private fun times(vararg seconds: Int) = seconds.map { WorkoutSet(mode = SetMode.Time, timeSeconds = it) }
+    private fun times(vararg seconds: Int) = seconds.map { ExerciseSet(requiredTimeSeconds = it) }
 
     @Test
     fun `the same reps on every set`() {
@@ -24,14 +23,21 @@ class WorkoutsTabFormatTest {
     }
 
     @Test
+    fun `reps last done stand in for a target in very old templates`() {
+        val sets = listOf(ExerciseSet(reps = 10), ExerciseSet(requiredReps = 12, reps = 8))
+
+        assertThat(setsTarget(sets)).isEqualTo(SetsTarget.Reps(sets = 2, min = 10, max = 12))
+    }
+
+    @Test
     fun `timed sets`() {
         assertThat(setsTarget(times(30, 45))).isEqualTo(SetsTarget.Time(sets = 2, minSeconds = 30, maxSeconds = 45))
     }
 
     @Test
     fun `sets that don't say just count`() {
-        assertThat(setsTarget(listOf(WorkoutSet(), WorkoutSet()))).isEqualTo(SetsTarget.Sets(2))
-        assertThat(setsTarget(reps(8) + WorkoutSet())).isEqualTo(SetsTarget.Sets(2))
+        assertThat(setsTarget(listOf(ExerciseSet(), ExerciseSet()))).isEqualTo(SetsTarget.Sets(2))
+        assertThat(setsTarget(reps(8) + ExerciseSet())).isEqualTo(SetsTarget.Sets(2))
     }
 
     private val today = LocalDate.of(2026, 11, 10)

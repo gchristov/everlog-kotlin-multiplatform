@@ -29,7 +29,6 @@ import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -596,9 +595,9 @@ class TemplateEditorViewModelTest {
         val state = MutableStateFlow<Load<RoutineDto>>(Load.Loading)
         val requested = mutableListOf<String>()
 
-        override fun invoke(uuid: String, ids: WorkoutBuilderIds): Flow<Load<Routine>> {
+        override fun invoke(uuid: String): Flow<Load<Routine>> {
             requested += uuid
-            return state.map { load -> load.map { it.toRoutine(ids) } }
+            return state.map { load -> load.map { it.toRoutine() } }
         }
     }
 

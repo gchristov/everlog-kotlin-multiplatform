@@ -1,6 +1,5 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.template.data.toTemplateBlock
 import com.everlog.android.workoutbuilder.data.ExerciseRef
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.WorkoutBlock

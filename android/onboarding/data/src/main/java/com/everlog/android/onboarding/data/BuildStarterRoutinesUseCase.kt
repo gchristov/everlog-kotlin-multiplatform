@@ -8,7 +8,6 @@ import com.everlog.android.exercise.data.ExerciseLibraryEmptyException
 import com.everlog.android.exercise.data.ExerciseRepository
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -47,8 +46,7 @@ class RealBuildStarterRoutinesUseCase(
             val week = StarterRoutineGenerator.generate(dto.profile)
             val library = exerciseRepository.globalExercises().bind()
             ensure(library.isNotEmpty()) { ExerciseLibraryEmptyException() }
-            val ids = WorkoutBuilderIds()
-            BuildStarterRoutinesUseCase.Result(week, week.toRoutines(library, dto.createdDate).bind().map { it.toRoutine(ids) })
+            BuildStarterRoutinesUseCase.Result(week, week.toRoutines(library, dto.createdDate).bind().map { it.toRoutine() })
         }
     }
 }
