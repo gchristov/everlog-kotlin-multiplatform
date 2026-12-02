@@ -4,7 +4,7 @@ import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 
 /**
- * The setting the screen changes, stored as the muscle goal. A change logs the same event as the old screen.
+ * The setting the screen changes, stored as the muscle goal.
  */
 interface SetSuggestionsSettings {
     fun muscleGoal(): MuscleGoal
@@ -12,10 +12,4 @@ interface SetSuggestionsSettings {
     fun setMuscleGoal(goal: MuscleGoal)
 
     fun weightUnit(): WeightUnit
-}
-
-interface SetSuggestionsAnalytics {
-    fun screenViewed()
-
-    fun howOpened()
 }

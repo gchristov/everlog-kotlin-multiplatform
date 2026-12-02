@@ -1,5 +1,6 @@
 package com.everlog.android.workout.setsuggestions
 
+import com.everlog.android.common.test.FakeAnalytics
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -12,7 +13,6 @@ import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.workout.setsuggestions.SetSuggestion
-import com.everlog.android.workout.setsuggestions.SetSuggestionsAnalytics
 import com.everlog.android.workout.setsuggestions.SetSuggestionsScreen
 import com.everlog.android.workout.setsuggestions.SetSuggestionsSettings
 import com.everlog.android.workout.setsuggestions.SetSuggestionsTags
@@ -103,11 +103,7 @@ class SetSuggestionsFeatureTest : FeatureTest() {
         val viewModel = SetSuggestionsViewModel(
             dispatcher = Dispatchers.Main,
             settings = settings,
-            analytics = object : SetSuggestionsAnalytics {
-                override fun screenViewed() = Unit
-
-                override fun howOpened() = Unit
-            },
+            analytics = FakeAnalytics(),
         )
         compose.setContent {
             Theme {

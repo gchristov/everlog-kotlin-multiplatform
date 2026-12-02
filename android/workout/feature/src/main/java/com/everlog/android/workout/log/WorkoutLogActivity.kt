@@ -51,7 +51,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
                     fromPlan = intent.getBooleanExtra(WorkoutExtras.FROM_PLAN, false),
                     repository = repository,
                     settings = RealWorkoutLogSettings(graph.userSettings),
-                    analytics = graph.workoutLogAnalytics,
+                    analytics = graph.analytics,
                     alerts = graph.workoutLogAlerts,
                     notification = graph.workoutLogNotification,
                     loadPrefillSources = graph.loadPrefillSources,

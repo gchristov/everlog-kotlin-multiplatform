@@ -3,7 +3,9 @@ package com.everlog.android.workout.log
 import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.workout.data.prefill.PrefillSource
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.mvvm.CommonViewModel
+import com.everlog.android.workout.WorkoutScreenNames
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.model.WorkoutDto
@@ -72,7 +74,7 @@ internal class WorkoutLogViewModel(
     private val fromPlan: Boolean,
     private val repository: OngoingWorkoutRepository,
     private val settings: WorkoutLogSettings,
-    private val analytics: WorkoutLogAnalytics,
+    private val analytics: Analytics,
     private val alerts: WorkoutLogAlerts,
     private val notification: WorkoutLogNotification,
     private val loadPrefillSources: LoadPrefillSourcesUseCase,
@@ -108,7 +110,8 @@ internal class WorkoutLogViewModel(
     // A setting such as the weight unit may have changed while the screen was away, and the notification shows it too
     fun onResume() {
         showing = true
-        analytics.screenViewed()
+        // Logged before the screen's other events, so they're credited to it
+        analytics.screenViewed(WorkoutScreenNames.LOG)
         val suggestions = state.value.suggestions
         setState { withSettings(settings).copy(now = clock()) }
         if (state.value.suggestions != suggestions) refillSuggestions()
@@ -160,7 +163,7 @@ internal class WorkoutLogViewModel(
         finishTyping()
         leaveSetTimer(cell.ref)
         setState { focusOn(cell) }
-        if (opening) analytics.keypadShown(KeypadShownFrom.Cell)
+        if (opening) analytics.log("workout_keypad_shown", "source" to KeypadShownFrom.Cell.id)
     }
 
     // Moving on to another set stops a timer left running on the last, so it can be started again rather than ticked
@@ -169,13 +172,13 @@ internal class WorkoutLogViewModel(
         if (timer.ref == ref) return
         setState { copy(timer = null) }
         notifyWorkout()
-        analytics.setTimerStopped()
+        analytics.log("workout_timer_stopped_exercise")
     }
 
     fun onShowKeypad() {
         if (state.value.focus != null) return
         setState { (selected ?: current)?.let { focusOn(countCell(it)) } ?: this }
-        if (state.value.focus != null) analytics.keypadShown(KeypadShownFrom.Button)
+        if (state.value.focus != null) analytics.log("workout_keypad_shown", "source" to KeypadShownFrom.Button.id)
     }
 
     fun onHideKeypad() = hideKeypad(KeypadHiddenBy.Collapse)
@@ -184,7 +187,7 @@ internal class WorkoutLogViewModel(
         if (state.value.focus == null) return
         finishTyping()
         setState { focusOn(null) }
-        analytics.keypadHidden(by)
+        analytics.log("workout_keypad_hidden", "source" to by.id)
     }
 
     fun onBack() {
@@ -218,7 +221,7 @@ internal class WorkoutLogViewModel(
         val set = state.blocks.set(cell.ref) ?: return
         val stepped = steppedValue(set, cell.field, state.unit, state.weightStep, direction)
         change { withValue(cell, stepped).then() }
-        analytics.valueChanged(cell.field, stepped)
+        logValueChanged(cell.field, stepped)
     }
 
     // Typing reps or time carries on in the other
@@ -276,7 +279,7 @@ internal class WorkoutLogViewModel(
             ).select(ref)
         }
         // WorkoutService logs the notification's buttons itself
-        if (!fromNotification) analytics.setTimerStarted()
+        if (!fromNotification) analytics.log("workout_timer_started_exercise")
         keepTicking()
     }
 
@@ -315,8 +318,8 @@ internal class WorkoutLogViewModel(
         notifyWorkout()
         if (fromNotification) return
         when (timer) {
-            is WorkoutTimer.Rest -> analytics.restStopped()
-            is WorkoutTimer.SetTimer -> analytics.setTimerStopped()
+            is WorkoutTimer.Rest -> analytics.log("workout_timer_stopped_rest")
+            is WorkoutTimer.SetTimer -> analytics.log("workout_timer_stopped_exercise")
         }
     }
 
@@ -382,7 +385,7 @@ internal class WorkoutLogViewModel(
         val state = state.value
         val cell = state.focus ?: return
         val typed = state.typed ?: return
-        analytics.valueChanged(cell.field, parse(cell.field, typed))
+        logValueChanged(cell.field, parse(cell.field, typed))
         setState { copy(typed = null) }
         save()
     }
@@ -394,7 +397,12 @@ internal class WorkoutLogViewModel(
         val set = state.value.blocks.set(ref) ?: return
         if (set.done) {
             change { copy(blocks = blocks.uncompleteSet(ref), current = current ?: ref) }
-            analytics.setEdited(state.value.blocks.block(ref.blockId)?.setType, set.mode == SetMode.Time)
+            // A done set undone
+            analytics.log(
+                "set_edited",
+                "set_type" to state.value.blocks.block(ref.blockId)?.setType?.name,
+                "timed" to (set.mode == SetMode.Time),
+            )
         } else {
             complete(ref)
         }
@@ -422,14 +430,24 @@ internal class WorkoutLogViewModel(
             ).followCurrent()
         }
         val type = completion.blocks.block(ref.blockId)?.setType
-        analytics.setCompleted(type, set.mode == SetMode.Time, fromNotification)
+        analytics.log(
+            "set_completed",
+            "source" to completionSource(fromNotification),
+            "set_type" to type?.name,
+            "timed" to (set.mode == SetMode.Time),
+        )
         val round = completion.blocks.round(ref.blockId, ref.roundId)
         val exercises = round?.sets?.count { !it.removed } ?: 0
         if (round?.done == true && exercises > 1) {
-            analytics.setGroupCompleted(type, exercises, fromNotification)
+            analytics.log(
+                "set_group_completed",
+                "source" to completionSource(fromNotification),
+                "set_type" to type?.name,
+                "exercises" to exercises,
+            )
         }
         if (rest != null) {
-            analytics.restStarted()
+            analytics.log("workout_timer_started_rest")
             keepTicking()
         }
     }
@@ -443,7 +461,7 @@ internal class WorkoutLogViewModel(
         val blocks = state.value.blocks.addRound(blockId, ids).map { if (it.id == blockId) it.withAddedRoundFilled(sources, prefill) else it }
         // When every set was done, the new one is current
         change { copy(blocks = blocks, current = current ?: blocks.nextOpenAfter(null)).followCurrent() }
-        analytics.setAdded()
+        analytics.log("set_added")
     }
 
     fun onDeleteSet(ref: SetRef) {
@@ -451,7 +469,7 @@ internal class WorkoutLogViewModel(
         val before = state.value
         val (blocks, deleted) = before.blocks.deleteSet(ref) ?: return
         change(keepUndo = true) { withSetsGone(blocks).copy(deletion = Deletion(deleted, before.current)) }
-        analytics.setDeleted()
+        analytics.log("set_deleted")
     }
 
     fun onUndoDelete() {
@@ -491,7 +509,7 @@ internal class WorkoutLogViewModel(
     fun onRestPicked(seconds: Int) {
         if (seconds == state.value.restSeconds) return
         change { copy(blocks = blocks.withRestSeconds(seconds)) }
-        analytics.restChanged(seconds)
+        analytics.log("set_rest_time_modified", "value" to seconds)
     }
 
     fun onExercisesPicked(groups: List<ExerciseGroup>) {
@@ -502,7 +520,7 @@ internal class WorkoutLogViewModel(
             // In an empty workout, or with every set done, the first new set becomes current
             copy(blocks = blocks, current = current ?: blocks.nextOpenAfter(this.blocks.refs().lastOrNull())).followCurrent()
         }
-        analytics.exercisesAdded()
+        analytics.log("routine_exercise_group_added")
         // Only the new exercises, so values cleared in the others aren't filled in again
         loadHistory(state.value.blocks.filter { block -> before.none { it.id == block.id } }, fill = true)
     }
@@ -528,7 +546,12 @@ internal class WorkoutLogViewModel(
     private suspend fun fillFromHistory(blocks: List<WorkoutBlock>, exercises: List<Exercise>, fill: Boolean) {
         val started = clock()
         val loaded = loadPrefillSources(exercises)
-        analytics.historyLoaded(exercises.size, clock() - started, failed = loaded.isLeft())
+        analytics.log(
+            "workout_history_loaded",
+            "exercises" to exercises.size,
+            "duration_ms" to (clock() - started),
+            "outcome" to if (loaded.isLeft()) "failed" else "loaded",
+        )
         loaded.fold(
             // Without history (offline before it ever synced) the sets keep their values
             { Timber.tag(TAG).w("Couldn't load history to fill in from: %s", it.message) },
@@ -555,7 +578,8 @@ internal class WorkoutLogViewModel(
 
     fun onSetSuggestionsTapped() {
         finishTyping()
-        analytics.setSuggestionsOpened()
+        // Named after the old workout screen's muscle goal button
+        analytics.log("workout_change_muscle_goal")
     }
 
     // Unticked sets are saved as they are, those with reps or a time as done, so it asks first
@@ -573,7 +597,7 @@ internal class WorkoutLogViewModel(
     private fun finish() {
         val finished = workout.copy(blocks = state.value.blocks).toWorkout(completedDate = clock())
         repository.clearOngoing()
-        analytics.workoutCompleted()
+        analytics.log("workout_completed")
         repository.saveFinished(finished, fromPlan)
         setState { copy(dialog = null, exit = WorkoutLogExit.Finished(finished)) }
     }
@@ -588,23 +612,25 @@ internal class WorkoutLogViewModel(
             blocks.set(ref)?.let { !it.done && (if (it.mode == SetMode.Time) it.timeSeconds != null else it.reps != null) } == true
         }
         setState { copy(dialog = WorkoutLogDialog.Discard(completed, untickedSaved)) }
-        analytics.discardPromptShown(completed)
+        analytics.log("workout_discard_prompt_shown", "source" to DISCARD_SOURCE, "sets_completed" to completed)
     }
 
     fun onDiscardConfirmed() {
         repository.clearOngoing()
-        analytics.workoutStopped()
+        analytics.log("workout_stopped")
         setState { copy(dialog = null, exit = WorkoutLogExit.Discarded) }
     }
 
     // Choosing Finish over Discard already confirms it, so unlike Finish this doesn't ask about unticked sets
     fun onDiscardFinish() {
-        analytics.discardPromptFinished()
+        analytics.log("workout_discard_prompt_finished")
         finish()
     }
 
     fun onDialogDismissed() {
-        if (state.value.dialog is WorkoutLogDialog.Discard) analytics.discardPromptCancelled()
+        if (state.value.dialog is WorkoutLogDialog.Discard) {
+            analytics.log("workout_discard_prompt_cancelled", "source" to DISCARD_SOURCE)
+        }
         setState { copy(dialog = null) }
     }
 
@@ -642,12 +668,24 @@ internal class WorkoutLogViewModel(
 
     private fun shownTarget(state: WorkoutLogState) = state.target to state.targetStartsTimer
 
+    // Weights in the user's unit
+    private fun logValueChanged(field: ValueField, value: Float?) = when (field) {
+        ValueField.Weight -> analytics.log("set_weight_modified", "value" to value)
+        ValueField.Reps -> analytics.log("set_reps_modified", "value" to value?.toInt())
+        ValueField.Time -> analytics.log("set_time_modified", "value" to value?.toInt())
+    }
+
+    private fun completionSource(fromNotification: Boolean) = if (fromNotification) "notification" else "screen"
+
 
     companion object {
         private const val TickMillis = 1000L
         private val TimerStepSeconds = WorkoutBuilderDefaults.TIME_STEP_SECONDS
         private val MaxSets = WorkoutBuilderDefaults.MAX_EXERCISE_SETS
         private const val TAG = "WorkoutLogViewModel"
+
+        // Where the prompt to discard the workout showed, as Home's resume prompt logs "home"
+        private const val DISCARD_SOURCE = "workout"
 
         /**
          * The launch intent only has the workout as it was when it started. When it's resumed, or Android rebuilds

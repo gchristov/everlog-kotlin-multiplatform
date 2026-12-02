@@ -83,7 +83,7 @@ class WorkoutService : Service() {
     }
 
     private val graph by lazy { appGraph<WorkoutGraph>() }
-    private val analytics by lazy { graph.workoutServiceAnalytics }
+    private val analytics by lazy { graph.analytics }
 
     override fun onCreate() {
         super.onCreate()
@@ -154,14 +154,14 @@ class WorkoutService : Service() {
     }
 
     private fun handleWeightChange(increase: Boolean) {
-        analytics.weightModified()
+        analytics.log("workout_service_weight_modified")
         val intent = Intent(if (increase) WorkoutBroadcasts.REQUEST_INCREASE_WEIGHT else WorkoutBroadcasts.REQUEST_DECREASE_WEIGHT)
         intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
     }
 
     private fun handleRepsChange(increase: Boolean) {
-        analytics.repsModified()
+        analytics.log("workout_service_reps_modified")
         val intent = Intent(if (increase) WorkoutBroadcasts.REQUEST_INCREASE_REPS else WorkoutBroadcasts.REQUEST_DECREASE_REPS)
         intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
@@ -175,7 +175,7 @@ class WorkoutService : Service() {
     }
 
     private fun handleStopExerciseTimer() {
-        analytics.timerStoppedExercise()
+        analytics.log("workout_service_timer_stopped_exercise")
         val intent = Intent(WorkoutBroadcasts.REQUEST_TIMER_EXERCISE_STOP)
         intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
         LocalBroadcastManager.getInstance(this).sendBroadcast(intent)
@@ -184,9 +184,9 @@ class WorkoutService : Service() {
     // The main button, which starts a timed set's timer first, like the workout screen's
     private fun handleComplete() {
         if ((mShown as? WorkoutNotificationState.NextSet)?.startsTimer == true) {
-            analytics.timerStartedExercise()
+            analytics.log("workout_service_timer_started_exercise")
         } else {
-            analytics.nextExercise()
+            analytics.log("workout_service_next_exercise")
         }
         val intent = Intent(WorkoutBroadcasts.REQUEST_COMPLETE_SET)
         intent.putExtra(WorkoutBroadcasts.EXTRA_SET, (mShown as? WorkoutNotificationState.NextSet)?.ref)
@@ -194,7 +194,7 @@ class WorkoutService : Service() {
     }
 
     private fun handleStopRestTimer() {
-        analytics.timerStoppedRest()
+        analytics.log("workout_service_timer_stopped_rest")
         LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(WorkoutBroadcasts.REQUEST_TIMER_REST_STOP))
     }
 
