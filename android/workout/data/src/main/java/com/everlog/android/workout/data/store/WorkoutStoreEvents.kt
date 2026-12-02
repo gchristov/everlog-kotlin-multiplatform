@@ -1,11 +1,11 @@
 package com.everlog.android.workout.data.store
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.store.events.ColStoreItemAddedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemModifiedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemRemovedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // Events posted by the workout stores, both the Firestore and the in-memory ones
 

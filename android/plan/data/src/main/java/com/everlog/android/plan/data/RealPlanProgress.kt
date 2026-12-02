@@ -4,10 +4,10 @@ import android.content.Context
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.model.PlanStateDto
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.gson.Gson
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding

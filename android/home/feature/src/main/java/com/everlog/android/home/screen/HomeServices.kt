@@ -3,7 +3,7 @@ package com.everlog.android.home.screen
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // What the Compose Home needs from the app, which the app binds
 interface HomeServices {

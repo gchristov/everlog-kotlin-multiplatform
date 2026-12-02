@@ -1,4 +1,4 @@
-package com.everlog.android.common.data.model.workout
+package com.everlog.android.workout.data.model
 
 import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.data.model.RoutineDto

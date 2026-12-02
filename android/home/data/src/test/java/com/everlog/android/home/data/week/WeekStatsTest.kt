@@ -1,10 +1,10 @@
 package com.everlog.android.home.data.week
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.datatest.loggedSet
-import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.testfixtures.loggedSet
+import com.everlog.android.workout.testfixtures.workout
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.DayOfWeek

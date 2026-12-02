@@ -16,5 +16,4 @@ dependencies {
     api(libs.rxjava)
     implementation(libs.commons.lang3)
     implementation(libs.timber)
-    testImplementation(projects.android.common.dataTest)
 }

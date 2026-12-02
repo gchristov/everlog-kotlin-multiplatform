@@ -1,16 +1,16 @@
 package com.everlog.android.workout.data.store
 
-import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.firebase.FirestoreFields
-import com.everlog.android.common.firebase.FirestorePaths
+import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.common.data.store.FirestoreCollectionStore
 import com.everlog.android.common.data.store.events.ColStoreItemAddedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemModifiedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemRemovedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent
+import com.everlog.android.common.firebase.FirestoreFields
+import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.template.data.store.RoutineDecorator
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.firebase.firestore.Query
 
 class UserWorkoutsStore(private val session: UserSession) : FirestoreCollectionStore<WorkoutDto>() {

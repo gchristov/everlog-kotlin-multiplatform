@@ -1,4 +1,4 @@
-package com.everlog.android.common.data.model.workout
+package com.everlog.android.workout.data.model
 
 import java.io.Serializable
 

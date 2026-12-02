@@ -1,9 +1,9 @@
 package com.everlog.android.workout.data.store
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.store.InMemoryCollectionStore
 import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent
 import com.everlog.android.template.data.store.RoutineDecorator
+import com.everlog.android.workout.data.model.WorkoutDto
 
 /**
  * [UserWorkoutsStore] for Firebase Test Lab runs, kept in memory.

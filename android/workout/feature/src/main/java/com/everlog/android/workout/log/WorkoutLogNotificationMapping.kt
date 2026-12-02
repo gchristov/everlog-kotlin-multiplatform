@@ -1,11 +1,11 @@
 package com.everlog.android.workout.log
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.data.model.workout.WorkoutState
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutState
+import com.everlog.android.workout.data.withBuilderBlocks
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
-import com.everlog.android.workoutbuilder.data.withBuilderBlocks
 
 // The notification works on WorkoutDto, which WorkoutService shows and sends back positions in
 

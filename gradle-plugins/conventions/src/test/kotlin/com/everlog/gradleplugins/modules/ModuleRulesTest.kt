@@ -103,8 +103,8 @@ class ModuleRulesTest {
         assertThat(broken(":android:history:ui", ":android:history:test-fixtures")).isNotNull()
         assertThat(broken(":android:exercise:data", ":android:common:test")).isNotNull()
         assertThat(broken(":android:common:compose-test", ":android:common:test")).isNull()
-        assertThat(broken(":android:exercise:data", ":android:common:data-test")).isNotNull()
-        assertThat(broken(":android:exercise:data", ":android:common:data-test", forTests = true)).isNull()
+        assertThat(broken(":android:exercise:data", ":android:workout:test-fixtures")).isNotNull()
+        assertThat(broken(":android:exercise:data", ":android:workout:test-fixtures", forTests = true)).isNull()
     }
 
     private fun broken(from: String, to: String, forTests: Boolean = false) =

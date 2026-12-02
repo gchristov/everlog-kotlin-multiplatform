@@ -3,8 +3,8 @@ package com.everlog.android.workout.data.exercisehistory
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.datatest.loggedSet
 import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.workout.testfixtures.loggedSet
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.DayOfWeek

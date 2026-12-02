@@ -3,7 +3,7 @@ package com.everlog.android.workout.data.prefill
 import arrow.core.Either
 import arrow.core.raise.either
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.prefill.WorkoutPrefillController.Companion.LAST_SESSION_WINDOW_MILLIS
 import com.everlog.android.workout.data.prefill.WorkoutPrefillController.Companion.ORM_WINDOW_MILLIS
 import java.util.concurrent.TimeUnit

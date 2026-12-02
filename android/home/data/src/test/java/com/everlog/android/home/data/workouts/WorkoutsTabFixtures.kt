@@ -1,10 +1,10 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
-import com.everlog.android.template.data.Routine
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
+import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 
 internal fun template(uuid: String, name: String = uuid, createdDate: Long = 0) = RoutineDto(uuid = uuid, name = name, createdDate = createdDate)
 

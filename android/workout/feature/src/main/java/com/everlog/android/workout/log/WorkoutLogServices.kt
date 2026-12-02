@@ -1,12 +1,12 @@
 package com.everlog.android.workout.log
 
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.settings.data.MuscleGoal
-import com.everlog.android.workoutbuilder.data.ValueField
+import com.everlog.android.settings.data.UserSettings
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.notification.ShownSet
+import com.everlog.android.workoutbuilder.data.ValueField
 
 /**
  * Read again each time the screen shows, as they can change in Settings meanwhile.

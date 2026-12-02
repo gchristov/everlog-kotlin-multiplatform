@@ -4,18 +4,12 @@ import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 import com.everlog.android.workoutbuilder.data.isRepsEntered
-import org.apache.commons.lang3.SerializationUtils
 
-// Maps the ongoing workout between WorkoutDto and the builder's blocks. A round is the sets at the same index
+// Maps exercise groups and sets to and from the builder's blocks. A round is the sets at the same index
 // across a group's exercises. An exercise with fewer sets than the others has removed sets in the rounds it's
 // missing from, so the rounds still line up.
-
-fun WorkoutDto.toBuilderBlocks(ids: WorkoutBuilderIds): List<WorkoutBlock> {
-    return getExerciseGroups().map { it.toBuilderBlock(ids) }
-}
 
 fun ExerciseGroupDto.toBuilderBlock(ids: WorkoutBuilderIds): WorkoutBlock {
     return WorkoutBlock(
@@ -31,18 +25,12 @@ fun ExerciseGroupDto.toBuilderBlock(ids: WorkoutBuilderIds): WorkoutBlock {
 }
 
 /**
- * A copy of this workout with the builder's [blocks] as its exercise groups.
+ * The block as an exercise group.
  *
- * @param finished Leaves out removed sets and anything left empty without them, for the workout that's saved to
+ * @param finished Leaves out removed sets and anything left empty without them, for a workout that's saved to
  * Firestore. The ongoing workout keeps them, so its rounds line up when it's loaded again.
  */
-fun WorkoutDto.withBuilderBlocks(blocks: List<WorkoutBlock>, finished: Boolean = false): WorkoutDto {
-    val copy = SerializationUtils.clone(this)
-    copy.setExerciseGroups(blocks.mapNotNull { it.toExerciseGroup(finished) }.toMutableList())
-    return copy
-}
-
-private fun WorkoutBlock.toExerciseGroup(finished: Boolean): ExerciseGroupDto? {
+fun WorkoutBlock.toExerciseGroup(finished: Boolean): ExerciseGroupDto? {
     val exercises = exercises.mapIndexedNotNull { index, exercise ->
         val sets = rounds.map { it.sets[index] }
             // Removed sets after the exercise's last set aren't needed to line it up

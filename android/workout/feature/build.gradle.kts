@@ -21,6 +21,6 @@ dependencies {
     implementation(libs.konfetti)
     implementation(libs.achievementView)
     implementation(libs.collapsingtoolbar.subtitle)
-    testImplementation(projects.android.common.dataTest)
+    testImplementation(projects.android.workout.testFixtures)
     testImplementation(projects.android.settings.testFixtures)
 }

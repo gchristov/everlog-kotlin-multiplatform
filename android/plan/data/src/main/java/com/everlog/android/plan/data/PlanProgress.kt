@@ -2,9 +2,9 @@ package com.everlog.android.plan.data
 
 import android.content.Context
 import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.model.PlanStateDto
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // The plan the user is following and how far into it they are, kept on the device
 interface PlanProgress {

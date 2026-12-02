@@ -2,11 +2,10 @@ package com.everlog.android.workout.data
 
 import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.template.data.clearPerformedStats
 import com.everlog.android.template.data.clearPerformedStats
 import com.everlog.android.template.data.resolveExercises
 import com.everlog.android.template.data.updateExercise
+import com.everlog.android.workout.data.model.WorkoutDto
 import org.apache.commons.lang3.SerializationUtils
 import java.util.Date
 import java.util.UUID

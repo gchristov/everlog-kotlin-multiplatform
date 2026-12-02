@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.persistence.PreferencesManager
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.gson.Gson
 
 class WorkoutManager : PreferencesManager() {

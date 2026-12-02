@@ -1,9 +1,6 @@
 package com.everlog.android.history.ui.page
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.datatest.loggedSet
-import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -13,13 +10,16 @@ import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.data.WorkoutHistory
 import com.everlog.android.workout.data.WorkoutRepository
 import com.everlog.android.workout.data.getTotalWeight
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
+import com.everlog.android.workout.testfixtures.loggedSet
+import com.everlog.android.workout.testfixtures.workout
 import com.google.common.truth.Truth.assertThat
-import java.io.IOException
 import org.junit.Test
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
+import java.io.IOException
 
 class HistoryPageViewModelTest {
 

@@ -3,13 +3,13 @@ package com.everlog.application.features
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.home.screen.HomeAppUpdates
 import com.everlog.android.home.screen.HomeServices
-import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.android.workout.data.WorkoutManager
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.application.EverlogApplication
 import com.everlog.data.datastores.AppDatastore
 import com.everlog.managers.AppUsageReminderManager

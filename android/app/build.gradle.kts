@@ -98,7 +98,7 @@ dependencies {
     implementation(projects.android.workout.feature)
 
     testImplementation(projects.android.common.test)
-    testImplementation(projects.android.common.dataTest)
+    testImplementation(projects.android.workout.testFixtures)
 
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)

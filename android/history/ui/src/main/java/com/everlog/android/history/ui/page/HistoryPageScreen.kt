@@ -51,9 +51,9 @@ import com.everlog.android.common.compose.elements.AppSnackbarHost
 import com.everlog.android.common.compose.elements.AppSurface
 import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.history.data.HistoryView
 import com.everlog.android.history.ui.R
+import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate

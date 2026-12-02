@@ -49,8 +49,7 @@ Common modules:
 | `common:firebase` | Firebase, the field names and `FirestorePaths` (each user's collections take the user id) |
 | `common:navigation` | The `Navigator` every feature opens other features' and the app's screens through, and `Destination`: one per screen opened from outside its feature, with what it's opened with and, for screens that hand something back, how to read their result. The destinations live in the opened feature's `data` module (package `navigation`), next to the models they carry, each module's as a sealed family (`TemplateDestination` and so on); those carrying only common things are here, as `CommonDestination`. The app's `RealNavigator` implements it |
 | `common:persistence` | `PreferencesManager`, the app's key-value storage. The user's settings (`UserSettings`) go to `settings:data` |
-| `common:data` | The models every feature shares (sets, exercises, routines, workouts), with their R8 keep rule, and the store base classes with their EventBus events, until they're split into the features' `data` modules. What's worked out from the models lives in the features' `data` modules, not here. Feature-only models live in their feature's `data` module, each with its own keep rule |
-| `common:data-test` | Fixtures for building the shared models in tests |
+| `common:data` | The models every feature shares (sets, exercises, routines), with their R8 keep rule, and the store base classes with their EventBus events, until they're split into the features' `data` modules. What's worked out from the models lives in the features' `data` modules, not here. Feature-only models live in their feature's `data` module, each with its own keep rule |
 
 `datasync` is a module of its own: `DataSync`, the cache-first sync layer, and how the data modules that read Firestore through it (`exercise:data`, `template:data`, `workout:data`) keep the cache in step with the server. The app wires its instance in `AppDataSync`. Its `README.md` explains how it works.
 
@@ -67,7 +66,7 @@ The convention plugins enforce these: a module that declares a dependency breaki
 - **Data never depends on UI**: no `feature` or `ui` modules, `common:compose`, `common:compose-test`, `common:mvp` or `common:design`.
 - **Nothing depends on the app**, and **common modules never depend on a feature's modules.**
 - **Code moves with its tests**, never ahead of them. A feature's tests go to its `feature`, `ui` or `data` module when the code they test does, and common modules hold only common code and its tests.
-- **Test support goes through `test-fixtures` modules and the `common:*-test` modules** (`common:test`, `common:compose-test`, `common:data-test`), which only test configurations (`testImplementation`, `androidTestImplementation`) and other test support may depend on. Their code lives in `main`, with their dependencies as `api`, because a module's `test` sources can't be shared. A feature's `feature` and `data` modules use its `test-fixtures` for their tests, and other features' `test-fixtures` for the data they use.
+- **Test support goes through `test-fixtures` modules and the `common:*-test` modules** (`common:test`, `common:compose-test`), which only test configurations (`testImplementation`, `androidTestImplementation`) and other test support may depend on. Their code lives in `main`, with their dependencies as `api`, because a module's `test` sources can't be shared. A feature's `feature` and `data` modules use its `test-fixtures` for their tests, and other features' `test-fixtures` for the data they use.
 
 ## Feature ui modules
 

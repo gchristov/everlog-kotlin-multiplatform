@@ -5,11 +5,11 @@ import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import java.util.concurrent.TimeUnit
+import com.everlog.android.workout.data.model.WorkoutDto
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
+import java.util.concurrent.TimeUnit
 
 /**
  * Sample workouts for an empty screen's example: Mondays, Wednesdays and Fridays for the year up to [until], taking

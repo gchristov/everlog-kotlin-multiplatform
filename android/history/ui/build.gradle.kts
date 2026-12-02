@@ -18,7 +18,6 @@ dependencies {
     implementation(projects.android.common.mvp)
     implementation(libs.calendar.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
-    testImplementation(projects.android.common.dataTest)
     testImplementation(projects.android.settings.testFixtures)
     testImplementation(projects.android.workout.testFixtures)
     implementation(libs.timber)

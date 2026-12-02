@@ -11,5 +11,6 @@ android {
 
 dependencies {
     api(projects.android.plan.data)
+    api(projects.android.workout.data)
     api(projects.android.common.test)
 }

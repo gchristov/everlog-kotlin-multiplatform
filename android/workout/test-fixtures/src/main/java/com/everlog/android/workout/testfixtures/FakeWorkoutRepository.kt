@@ -1,13 +1,13 @@
 package com.everlog.android.workout.testfixtures
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.workout.data.WorkoutHistory
 import com.everlog.android.workout.data.WorkoutHistoryRead
 import com.everlog.android.workout.data.WorkoutRepository
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistory
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistoryRead
+import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 

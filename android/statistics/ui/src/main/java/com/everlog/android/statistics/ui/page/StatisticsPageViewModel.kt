@@ -1,6 +1,5 @@
 package com.everlog.android.statistics.ui.page
 
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
@@ -11,6 +10,7 @@ import com.everlog.android.statistics.data.UserStats
 import com.everlog.android.statistics.data.userStats
 import com.everlog.android.statistics.ui.StatisticsAnalytics
 import com.everlog.android.workout.data.WorkoutRepository
+import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import org.threeten.bp.LocalDate

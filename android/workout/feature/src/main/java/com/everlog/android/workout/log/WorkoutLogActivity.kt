@@ -12,7 +12,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.MvpBroadcasts
@@ -27,6 +26,7 @@ import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.workout.R
 import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.WorkoutGraph
+import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.navigation.WorkoutDetails
 import com.everlog.android.workout.data.prefill.RealWorkoutSetPrefill
 import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker

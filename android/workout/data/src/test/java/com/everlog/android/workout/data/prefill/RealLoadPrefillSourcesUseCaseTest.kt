@@ -2,10 +2,6 @@ package com.everlog.android.workout.data.prefill
 
 import arrow.core.Either
 import com.everlog.android.common.data.model.exercise.ExerciseDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.datatest.at
-import com.everlog.android.common.datatest.loggedSet
-import com.everlog.android.common.datatest.workout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -13,6 +9,10 @@ import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.data.WorkoutHistoryRead
 import com.everlog.android.workout.data.WorkoutRepository
 import com.everlog.android.workout.data.exercisehistory.ExerciseHistoryRead
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.testfixtures.at
+import com.everlog.android.workout.testfixtures.loggedSet
+import com.everlog.android.workout.testfixtures.workout
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async

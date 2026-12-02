@@ -22,7 +22,6 @@ dependencies {
     implementation(projects.android.statistics.ui)
     implementation(projects.android.auth.data)
     implementation(projects.android.settings.data)
-    testImplementation(projects.android.common.dataTest)
     testImplementation(projects.android.exercise.testFixtures)
     testImplementation(projects.android.workout.testFixtures)
     testImplementation(projects.android.settings.testFixtures)

@@ -2,32 +2,36 @@ package com.everlog.android.workout.log
 
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.common.data.model.workout.WorkoutState
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
+import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.clearRemainingTimes
-import com.everlog.android.workout.data.prefillRequiredMetrics
-import com.everlog.android.workout.data.setCompletedDateAsDate
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.model.WorkoutState
+import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
+import com.everlog.android.workout.data.prefill.filledFromHistory
+import com.everlog.android.workout.data.prefill.lastSets
+import com.everlog.android.workout.data.prefill.withAddedRoundFilled
+import com.everlog.android.workout.data.prefill.withSuggestionsRefilled
+import com.everlog.android.workout.data.prefillRequiredMetrics
+import com.everlog.android.workout.data.setCompletedDateAsDate
+import com.everlog.android.workout.data.withBuilderBlocks
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
-import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.addGroups
 import com.everlog.android.workoutbuilder.data.addRound
 import com.everlog.android.workoutbuilder.data.block
 import com.everlog.android.workoutbuilder.data.completeSet
 import com.everlog.android.workoutbuilder.data.deleteBlock
 import com.everlog.android.workoutbuilder.data.deleteSet
-import com.everlog.android.workout.data.prefill.filledFromHistory
-import com.everlog.android.workout.data.prefill.withSuggestionsRefilled
-import com.everlog.android.workout.data.prefill.lastSets
 import com.everlog.android.workoutbuilder.data.moveBlock
 import com.everlog.android.workoutbuilder.data.nextOpenAfter
 import com.everlog.android.workoutbuilder.data.refs
@@ -37,18 +41,13 @@ import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.data.setMode
 import com.everlog.android.workoutbuilder.data.setValue
 import com.everlog.android.workoutbuilder.data.uncompleteSet
-import com.everlog.android.workout.data.prefill.withAddedRoundFilled
 import com.everlog.android.workoutbuilder.data.withExercises
 import com.everlog.android.workoutbuilder.data.withRestSeconds
-import com.everlog.android.workoutbuilder.data.withBuilderBlocks
-import com.everlog.android.workout.data.OngoingWorkoutRepository
-import com.everlog.android.workout.data.notification.ShownSet
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.everlog.android.workoutbuilder.ui.exercisetable.parse
 import com.everlog.android.workoutbuilder.ui.exercisetable.steppedValue
 import com.everlog.android.workoutbuilder.ui.exercisetable.typedAfterBackspace
 import com.everlog.android.workoutbuilder.ui.exercisetable.typedAfterKey
-import java.util.Date
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -57,6 +56,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import timber.log.Timber
+import java.util.Date
 
 /**
  * The ongoing workout as a table, typed into with a docked keypad. The workout is saved as the ongoing one after

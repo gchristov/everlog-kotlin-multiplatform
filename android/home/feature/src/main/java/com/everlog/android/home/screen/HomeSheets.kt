@@ -17,10 +17,10 @@ import com.everlog.android.common.compose.elements.AppSheetAction
 import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.workout.WorkoutDto
-import com.everlog.android.home.R
 import com.everlog.android.common.design.R as DesignR
+import com.everlog.android.home.R
 import com.everlog.android.workout.data.getCompletedSetsCount
+import com.everlog.android.workout.data.model.WorkoutDto
 
 // What the start and new menus and the prompt open
 class HomeSheetActions(

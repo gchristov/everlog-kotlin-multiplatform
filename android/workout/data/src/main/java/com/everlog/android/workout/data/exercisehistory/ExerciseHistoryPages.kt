@@ -2,9 +2,9 @@ package com.everlog.android.workout.data.exercisehistory
 
 import arrow.core.Either
 import arrow.core.raise.either
-import com.everlog.android.common.data.model.workout.WorkoutDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.map
+import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
