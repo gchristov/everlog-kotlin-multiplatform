@@ -1,9 +1,5 @@
 package com.everlog.android.home.data.workouts
 
-import com.everlog.android.template.data.Routine
-import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.IoDispatcher
 import com.everlog.android.common.kotlin.optional
@@ -14,8 +10,12 @@ import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.plan.data.PlanRepository
 import com.everlog.android.plan.data.PlanWithRoutines
 import com.everlog.android.plan.data.withRoutines
+import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.resolveExercises
+import com.everlog.android.template.data.toRoutine
+import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject

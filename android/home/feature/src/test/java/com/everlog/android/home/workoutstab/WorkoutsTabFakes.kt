@@ -1,6 +1,5 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.home.HomeAnalytics
 import com.everlog.android.home.data.workouts.LoadTemplateHistoryUseCase
@@ -10,6 +9,7 @@ import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.home.data.workouts.templateHistory
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds

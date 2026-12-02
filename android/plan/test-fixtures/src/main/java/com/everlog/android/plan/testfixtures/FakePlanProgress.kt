@@ -1,10 +1,10 @@
 package com.everlog.android.plan.testfixtures
 
 import android.content.Context
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.model.PlanStateDto
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.model.WorkoutDto
 
 // The ongoing plan in memory: set [plan] to start one

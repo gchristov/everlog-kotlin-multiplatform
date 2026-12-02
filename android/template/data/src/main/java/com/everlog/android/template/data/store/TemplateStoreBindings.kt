@@ -1,7 +1,7 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.DocumentStore
+import com.everlog.android.template.data.model.RoutineDto
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo

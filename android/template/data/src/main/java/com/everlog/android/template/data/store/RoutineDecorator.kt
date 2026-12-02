@@ -1,8 +1,8 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.exercise.data.ExerciseLookup
 import com.everlog.android.template.data.getExerciseUuids
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.resolveExercises
 
 /**

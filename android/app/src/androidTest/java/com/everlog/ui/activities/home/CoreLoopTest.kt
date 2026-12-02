@@ -24,7 +24,6 @@ import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
@@ -39,6 +38,7 @@ import com.everlog.android.home.screen.HomeTags
 import com.everlog.android.home.weektab.WeekTabTags
 import com.everlog.android.home.workoutstab.WorkoutsTabTags
 import com.everlog.android.template.data.RealRoutineRepository
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogTags

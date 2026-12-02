@@ -1,5 +1,6 @@
-package com.everlog.android.common.data.model
+package com.everlog.android.template.data.model
 
+import com.everlog.android.common.data.model.FirestoreDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.firebase.FirestoreFields
 import java.io.Serializable

@@ -1,10 +1,10 @@
 package com.everlog.android.template.data
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.session.DefaultTimeSeconds
 import com.everlog.android.template.data.session.setExerciseMode
 import com.everlog.android.workoutbuilder.data.SetMode

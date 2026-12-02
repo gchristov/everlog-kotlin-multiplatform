@@ -1,8 +1,8 @@
 package com.everlog.android.plan.data
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.model.PlanWeekDto
+import com.everlog.android.template.data.model.RoutineDto
 
 // Shows [routine]'s latest version on the days that have it
 fun PlanDto.editRoutine(routine: RoutineDto) {

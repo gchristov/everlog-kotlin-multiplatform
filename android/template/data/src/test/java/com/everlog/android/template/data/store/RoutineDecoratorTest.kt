@@ -1,10 +1,10 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.exercise.data.ExerciseLookup
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

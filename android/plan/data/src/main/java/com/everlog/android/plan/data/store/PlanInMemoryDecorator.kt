@@ -1,10 +1,10 @@
 package com.everlog.android.plan.data.store
 
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.common.data.store.InMemoryDatabase
 import com.everlog.android.plan.data.getRoutinesToResolve
 import com.everlog.android.plan.data.model.PlanDto
-import com.everlog.android.common.data.store.InMemoryDatabase
 import com.everlog.android.plan.data.resolveRoutines
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.store.RoutineDecorator
 import com.everlog.android.template.data.store.UserRoutinesInMemoryStore
 

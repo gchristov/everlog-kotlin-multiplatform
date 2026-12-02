@@ -5,7 +5,6 @@ import android.content.Intent
 import androidx.recyclerview.widget.RecyclerView
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.openForResult
@@ -13,6 +12,7 @@ import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
 import com.everlog.android.template.TemplateRequestCodes
 import com.everlog.android.template.data.canBePerformed
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.store.ColStoreRoutinesLoadedEvent
 import com.everlog.android.template.data.store.TemplateStores

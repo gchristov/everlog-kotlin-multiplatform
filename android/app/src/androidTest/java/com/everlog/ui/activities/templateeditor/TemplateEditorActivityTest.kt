@@ -12,13 +12,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
 import com.everlog.android.common.data.model.set.SetDto
 import com.everlog.android.common.data.model.set.SetType
 import com.everlog.android.template.data.RealRoutineRepository
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.details.RoutineDetailsActivity
 import com.everlog.android.template.editor.TemplateEditorActivity
 import com.everlog.android.template.editor.TemplateEditorTags
@@ -30,7 +30,6 @@ import com.everlog.managers.firebase.FirestorePathManager
 import com.everlog.testutil.E2EAccount
 import com.google.android.gms.tasks.Tasks
 import com.google.common.truth.Truth.assertThat
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -40,6 +39,7 @@ import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.rules.Timeout
 import org.junit.runner.RunWith
+import java.util.concurrent.TimeUnit
 
 /**
  * The template editor end to end, through the real activity: a saved template read through DataSync, an edit kept

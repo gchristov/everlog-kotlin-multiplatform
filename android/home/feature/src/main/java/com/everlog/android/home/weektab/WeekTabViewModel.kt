@@ -1,6 +1,5 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
@@ -19,6 +18,7 @@ import com.everlog.android.plan.data.nextStep
 import com.everlog.android.plan.data.withNextDaySkipped
 import com.everlog.android.plan.data.withNextRestDayDone
 import com.everlog.android.settings.data.UserSettings
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.WorkoutRepository
 import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.CoroutineDispatcher

@@ -1,7 +1,7 @@
 package com.everlog.data.datastores.base
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.InMemoryDatabase
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Test

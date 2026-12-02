@@ -1,9 +1,9 @@
 package com.everlog.android.template.testfixtures
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.model.RoutineDto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf

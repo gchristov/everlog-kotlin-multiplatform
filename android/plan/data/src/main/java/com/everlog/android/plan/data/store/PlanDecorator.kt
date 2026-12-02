@@ -1,14 +1,14 @@
 package com.everlog.android.plan.data.store
 
-import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.common.firebase.FirestorePaths
+import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.plan.data.getRoutinesToResolve
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.resolveRoutines
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.store.RoutineDecorator
-import com.everlog.android.common.kotlin.Utils
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.Source

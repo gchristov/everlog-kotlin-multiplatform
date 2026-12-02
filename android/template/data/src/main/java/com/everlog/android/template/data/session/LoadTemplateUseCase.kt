@@ -1,6 +1,5 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.DefaultDispatcher
 import com.everlog.android.common.kotlin.map
@@ -11,9 +10,10 @@ import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.template.data.Routine
 import com.everlog.android.template.data.RoutineRepository
+import com.everlog.android.template.data.model.RoutineDto
+import com.everlog.android.template.data.resolveExercises
 import com.everlog.android.template.data.toRoutine
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
-import com.everlog.android.template.data.resolveExercises
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject

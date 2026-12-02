@@ -15,7 +15,8 @@ dependencies {
     implementation(projects.android.datasync)
     implementation(projects.android.auth.data)
     implementation(projects.android.settings.data)
-    implementation(projects.android.template.data)
+    // A workout holds the template it was started from
+    api(projects.android.template.data)
     implementation(projects.android.workoutBuilder.data)
     implementation(projects.android.common.persistence)
     implementation(libs.commons.lang3)

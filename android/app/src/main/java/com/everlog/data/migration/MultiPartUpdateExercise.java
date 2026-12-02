@@ -4,7 +4,7 @@ import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.data.datastores.AppDatastore;
 import com.everlog.android.common.data.store.OnStoreItemsListener;
-import com.everlog.android.common.data.model.RoutineDto;
+import com.everlog.android.template.data.model.RoutineDto;
 import com.everlog.android.common.data.model.exercise.ExerciseDto;
 import com.everlog.android.workout.data.model.WorkoutDto;
 import com.everlog.managers.firebase.FirestorePathManager;

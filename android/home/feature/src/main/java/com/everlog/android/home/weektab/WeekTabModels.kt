@@ -1,8 +1,8 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.home.data.week.WeekStats
+import com.everlog.android.template.data.model.RoutineDto
 import org.threeten.bp.LocalDate
 
 data class WeekTabState(

@@ -12,7 +12,8 @@ android {
 dependencies {
     implementation(projects.android.auth.data)
     implementation(projects.android.datasync)
-    implementation(projects.android.template.data)
+    // A plan's days hold their templates
+    api(projects.android.template.data)
     // A finished workout moves the ongoing plan on
     implementation(projects.android.workout.data)
     implementation(projects.android.common.persistence)
