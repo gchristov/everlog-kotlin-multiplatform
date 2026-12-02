@@ -1,6 +1,5 @@
 package com.everlog.android.workout.data.prefill
 
-import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.testfixtures.read
 import arrow.core.Either
@@ -127,13 +126,13 @@ class PrefillHistoryTest {
             }
             val asked = exercises.shuffled(random).take(random.nextInt(1, 4))
 
-            val fromScan = WorkoutPrefillController.buildPrefillSources(asked, scan(*asked.toTypedArray()).map { it.toDto() }, now, WeightUnit.KILOGRAM)
-            val fromAll = WorkoutPrefillController.buildPrefillSources(asked, history.map { it.toDto() }, now, WeightUnit.KILOGRAM)
+            val fromScan = prefillSources(asked, scan(*asked.toTypedArray()), now, WeightUnit.KILOGRAM)
+            val fromAll = prefillSources(asked, history, now, WeightUnit.KILOGRAM)
 
             asked.forEach { exercise ->
                 val scanned = fromScan.getValue(exercise.uuid!!)
                 val all = fromAll.getValue(exercise.uuid!!)
-                assertThat(scanned.lastSession?.workout?.uuid).isEqualTo(all.lastSession?.workout?.uuid)
+                assertThat(scanned.lastSession?.workoutUuid).isEqualTo(all.lastSession?.workoutUuid)
                 assertThat(scanned.orm).isEqualTo(all.orm)
             }
         }

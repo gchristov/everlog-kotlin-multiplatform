@@ -1,7 +1,8 @@
 package com.everlog.android.workout.data.session
 
 import com.everlog.android.workout.data.domain.WorkoutTemplate
-import com.everlog.android.workout.data.getCompletedSetsCount
+import com.everlog.android.workout.data.domain.getCompletedSetsCount
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.model.ongoing.OngoingWorkoutJson
 import com.everlog.android.workoutbuilder.data.SetRef
@@ -73,7 +74,7 @@ class WorkoutDraftTest {
         val workout = Gson().fromJson(Gson().toJson(draft().toSnapshot()), WorkoutDto::class.java)
 
         assertThat(workout.getName()).isEqualTo("Push day")
-        assertThat(workout.getCompletedSetsCount()).isEqualTo(1)
+        assertThat(workout.toWorkout().getCompletedSetsCount()).isEqualTo(1)
     }
 
     @Test

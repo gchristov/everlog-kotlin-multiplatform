@@ -1,5 +1,8 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
+import com.everlog.android.workout.data.exercisehistory.ExerciseSession
+import com.everlog.android.workout.data.prefill.PrefillSource
 import android.content.Intent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,10 +46,8 @@ import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.data.domain.toDto
-import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.notification.WorkoutBroadcasts
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.RealWorkoutSetPrefill
 import com.everlog.android.workout.data.session.WorkoutDraft
@@ -637,7 +638,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
             held?.await()
             val bench = exercises.firstOrNull { it.uuid == "Bench press" } ?: return emptyMap<String, PrefillSource>().right()
             val sets = MutableList(2) { SetDto(reps = 8, weight = UnitUtils.lbToKg(100f)) }
-            val last = ExerciseHistoryItem(RoutineExerciseDto(bench.uuid, bench, sets), WorkoutDto())
+            val last = ExerciseSession("last", null, 0, RoutineExerciseDto(bench.uuid, bench, sets).toGroupExercise())
             return mapOf(bench.uuid!! to PrefillSource(last, orm = 0f)).right()
         }
     }

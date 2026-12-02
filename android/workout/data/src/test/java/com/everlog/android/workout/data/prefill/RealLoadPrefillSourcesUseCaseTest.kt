@@ -39,7 +39,7 @@ class RealLoadPrefillSourcesUseCaseTest {
 
         val sources = useCase(listOf(bench)).getOrNull()!!
 
-        assertThat(sources.getValue("bench").lastSession?.workout?.uuid).isEqualTo("long-ago")
+        assertThat(sources.getValue("bench").lastSession?.workoutUuid).isEqualTo("long-ago")
         assertThat(repository.reads).hasSize(2)
     }
 

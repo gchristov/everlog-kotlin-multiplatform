@@ -1,7 +1,6 @@
 package com.everlog.android.workout.data.prefill
 
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock

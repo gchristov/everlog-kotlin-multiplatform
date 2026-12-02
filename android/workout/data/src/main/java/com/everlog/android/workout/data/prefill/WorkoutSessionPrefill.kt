@@ -1,13 +1,11 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.workoutbuilder.data.domain.toDto
 import com.everlog.android.settings.data.UserSettings
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
 import com.everlog.android.workoutbuilder.data.WorkoutSet
-import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.toBuilderSet
-import com.everlog.android.workoutbuilder.data.toELSet
 
 /**
  * Fills sets in from the user's history: the 1RM target for the muscle goal in Settings, or else each set's value
@@ -29,23 +27,10 @@ class RealWorkoutSetPrefill(private val settings: UserSettings) : WorkoutSetPref
     override fun fillsSets(): Boolean = settings.muscleGoal().canPrefill()
 
     override fun fill(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet =
-        set.throughELSet { WorkoutPrefillController.prefillSet(source, it, index, settings.prefillSettings()) }
+        set.filledFrom(source, index, settings.prefillSettings())
 
     override fun fillAdded(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet =
-        set.throughELSet { WorkoutPrefillController.prefillAddedSet(source, it, index, settings.prefillSettings()) }
-
-    // WorkoutPrefillController fills a SetDto in place. A SetDto holds only stored values, so the set keeps its own
-    // removed flag and suggestions.
-    private fun WorkoutSet.throughELSet(fill: (SetDto) -> Unit): WorkoutSet {
-        val set = toELSet()
-        fill(set)
-        return set.toBuilderSet().copy(
-            removed = removed,
-            suggestedKg = suggestedKg,
-            suggestedReps = suggestedReps,
-            suggestedTimeSeconds = suggestedTimeSeconds,
-        )
-    }
+        set.addedFilledFrom(source, index, settings.prefillSettings())
 }
 
 /**
@@ -106,7 +91,7 @@ fun WorkoutBlock.withSuggestionsRefilled(sources: Map<String, PrefillSource>, pr
         })
     })
 
-fun PrefillSource.lastSets(): List<WorkoutSet> = lastSession?.exercise?.sets.orEmpty().map { it.toBuilderSet() }
+fun PrefillSource.lastSets(): List<WorkoutSet> = lastSession?.exercise?.sets.orEmpty().map { it.toDto().toBuilderSet() }
 
 // A value the history changed is the set's suggestion
 private fun WorkoutSet.suggesting(filled: WorkoutSet): WorkoutSet = filled.copy(
