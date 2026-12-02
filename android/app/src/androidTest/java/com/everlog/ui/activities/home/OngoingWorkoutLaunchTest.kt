@@ -24,7 +24,8 @@ import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.home.screen.HomeActivity
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.WorkoutManager
-import com.everlog.android.workout.data.getCompletedSetsCount
+import com.everlog.android.workout.data.domain.getCompletedSetsCount
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.log.WorkoutLogActivity
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
@@ -91,7 +92,7 @@ class OngoingWorkoutLaunchTest {
         assertThat(home.hits).isEqualTo(1)
         compose.onNodeWithText("Bench press").assertExists()
         compose.waitUntil(TIMEOUT) { workoutNotificationShows() }
-        assertThat(WorkoutManager.manager.ongoingWorkout()?.getCompletedSetsCount()).isEqualTo(1)
+        assertThat(WorkoutManager.manager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
 
         // Discarding goes back to home, which doesn't open the workout again
         Espresso.pressBack()
@@ -117,7 +118,7 @@ class OngoingWorkoutLaunchTest {
         // It opens on the saved workout, which it keeps saving as it goes
         assertThat(WorkoutManager.manager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
         compose.onNodeWithText("Bench press").assertExists()
-        assertThat(WorkoutManager.manager.ongoingWorkout()?.getCompletedSetsCount()).isEqualTo(1)
+        assertThat(WorkoutManager.manager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
     }
 
     @Test

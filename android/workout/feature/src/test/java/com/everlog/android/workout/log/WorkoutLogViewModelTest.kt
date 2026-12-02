@@ -1,5 +1,8 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
+import com.everlog.android.workout.data.exercisehistory.ExerciseSession
+import com.everlog.android.workout.data.prefill.PrefillSource
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
@@ -13,10 +16,8 @@ import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.data.domain.toDto
-import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.model.ongoing.OngoingWorkoutJson
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
 import com.everlog.android.workout.data.session.WorkoutDraft
@@ -1589,7 +1590,7 @@ class WorkoutLogViewModelTest {
 
     /**
      * History with every exercise last done at 8 × [lastWeightKg] for [lastSets] sets, filling in empty weights, and reps
-     * where there's no target, like the WorkoutPrefillController's history prefill.
+     * where there's no target, like the history prefill.
      */
     private class FakePrefill : LoadPrefillSourcesUseCase, WorkoutSetPrefill {
         var lastWeightKg: Float? = null
@@ -1610,20 +1611,20 @@ class WorkoutLogViewModelTest {
             val weight = lastWeightKg ?: return emptyMap<String, PrefillSource>().right()
             return exercises.associate { exercise ->
                 val sets = MutableList(lastSets) { SetDto(reps = 8, weight = weight) }
-                exercise.uuid!! to PrefillSource(ExerciseHistoryItem(RoutineExerciseDto(exercise.uuid, exercise, sets), WorkoutDto()), orm = oneRepMax)
+                exercise.uuid!! to PrefillSource(ExerciseSession("last", null, 0, RoutineExerciseDto(exercise.uuid, exercise, sets).toGroupExercise()), orm = oneRepMax)
             }.right()
         }
 
         override fun fill(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet {
             val last = source.lastSession?.exercise?.sets?.getOrNull(index) ?: return set
-            val weighed = if (set.weightKg == null) set.copy(weightKg = goalWeightKg ?: last.weight) else set
+            val weighed = if (set.weightKg == null) set.copy(weightKg = goalWeightKg ?: last.weightKg) else set
             val empty = set.reps == null && set.timeSeconds == null && set.requiredReps == null && set.requiredTimeSeconds == null
-            return if (empty) weighed.copy(reps = last.getReps()) else weighed
+            return if (empty) weighed.copy(reps = last.reps) else weighed
         }
 
         override fun fillAdded(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet {
             val last = source.lastSession?.exercise?.sets?.getOrNull(index) ?: return set
-            return set.copy(weightKg = last.weight, reps = last.getReps())
+            return set.copy(weightKg = last.weightKg, reps = last.reps)
         }
     }
 

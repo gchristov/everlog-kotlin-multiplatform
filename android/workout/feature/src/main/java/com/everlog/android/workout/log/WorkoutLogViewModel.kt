@@ -1,12 +1,12 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.workout.data.prefill.PrefillSource
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
 import com.everlog.android.workout.data.prefill.filledFromHistory

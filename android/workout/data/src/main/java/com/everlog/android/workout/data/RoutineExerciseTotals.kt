@@ -6,12 +6,8 @@ import com.everlog.android.workoutbuilder.data.isBetterThan
 import com.everlog.android.workoutbuilder.data.isRepsEntered
 import com.everlog.android.workoutbuilder.data.isTimeBased
 import com.everlog.android.workoutbuilder.data.isWeightEntered
-import com.everlog.android.workoutbuilder.data.isWithoutData
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
-
-// The sets with reps or a time done, leaving out the ones saved as skipped
-fun RoutineExerciseDto.getSetsWithData(): List<SetDto> = sets.filter { !it.isWithoutData() }
 
 // Weight times reps for each set with a weight, or the weight alone for a set without reps
 fun RoutineExerciseDto.getTotalWeight(unit: WeightUnit): Float = sets

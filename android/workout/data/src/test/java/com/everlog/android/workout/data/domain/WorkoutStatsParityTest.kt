@@ -1,26 +1,16 @@
 package com.everlog.android.workout.data.domain
 
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.model.RoutineDto
-import com.everlog.android.workout.data.estimated1RM
-import com.everlog.android.workout.data.findExercise
 import com.everlog.android.workout.data.getBestSet
-import com.everlog.android.workout.data.getCategoryCounts
-import com.everlog.android.workout.data.getCompletedSetsCount
-import com.everlog.android.workout.data.getDay
 import com.everlog.android.workout.data.getDurationMillis
-import com.everlog.android.workout.data.getExerciseUuids
 import com.everlog.android.workout.data.getMaxWeight
-import com.everlog.android.workout.data.getSetsWithData
 import com.everlog.android.workout.data.getTotalExercises
 import com.everlog.android.workout.data.getTotalReps
 import com.everlog.android.workout.data.getTotalSets
 import com.everlog.android.workout.data.getTotalTimeSeconds
 import com.everlog.android.workout.data.getTotalWeight
-import com.everlog.android.workout.data.hasExercises
-import com.everlog.android.workout.data.hasWeight
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.summaryValues
 import com.everlog.android.workoutbuilder.data.domain.toExerciseSet
@@ -63,18 +53,11 @@ class WorkoutStatsParityTest {
             val workout = dto.toWorkout()
             assertThat(workout.getDurationMillis()).isEqualTo(dto.getDurationMillis())
             assertThat(workout.getTotalExercises()).isEqualTo(dto.getTotalExercises())
-            assertThat(workout.hasExercises()).isEqualTo(dto.hasExercises())
             assertThat(workout.getTotalSets()).isEqualTo(dto.getTotalSets())
-            assertThat(workout.getCompletedSetsCount()).isEqualTo(dto.getCompletedSetsCount())
             WeightUnit.entries.forEach { unit ->
                 assertThat(workout.getTotalWeight(unit)).isEqualTo(dto.getTotalWeight(unit))
                 assertThat(workout.getMaxWeight(unit)).isEqualTo(dto.getMaxWeight(unit))
             }
-            assertThat(workout.hasWeight()).isEqualTo(dto.hasWeight())
-            assertThat(workout.getCategoryCounts()).isEqualTo(dto.getCategoryCounts())
-            assertThat(workout.getExerciseUuids()).isEqualTo(dto.getExerciseUuids())
-            assertThat(workout.getDay()).isEqualTo(dto.getDay())
-            assertThat(workout.findExercise(bench.toExercise())?.map { it.uuid }).isEqualTo(dto.findExercise(bench)?.map { it.uuid })
         }
     }
 
@@ -85,11 +68,9 @@ class WorkoutStatsParityTest {
             val exercise = dto.toGroupExercise()
             WeightUnit.entries.forEach { unit ->
                 assertThat(exercise.getTotalWeight(unit)).isEqualTo(dto.getTotalWeight(unit))
-                assertThat(exercise.estimated1RM(unit)).isEqualTo(dto.estimated1RM(unit))
             }
             assertThat(exercise.getTotalReps()).isEqualTo(dto.getTotalReps())
             assertThat(exercise.getTotalTimeSeconds()).isEqualTo(dto.getTotalTimeSeconds())
-            assertThat(exercise.getSetsWithData()).isEqualTo(dto.getSetsWithData().map { it.toExerciseSet() })
             listOf(true, false).forEach { compareWeight ->
                 assertThat(exercise.getBestSet(compareWeight)).isEqualTo(dto.getBestSet(compareWeight).toExerciseSet())
             }

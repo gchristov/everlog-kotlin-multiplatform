@@ -5,8 +5,6 @@ import com.everlog.android.workout.data.domain.Workout
 import arrow.core.Either
 import arrow.core.raise.either
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.workout.data.prefill.WorkoutPrefillController.Companion.LAST_SESSION_WINDOW_MILLIS
-import com.everlog.android.workout.data.prefill.WorkoutPrefillController.Companion.ORM_WINDOW_MILLIS
 import java.util.concurrent.TimeUnit
 
 // Workouts are read by when they were created but ordered by when they were completed, so one created before a
@@ -25,11 +23,11 @@ internal suspend fun prefillHistory(
     now: Long,
     read: suspend (from: Long, until: Long?) -> Either<Throwable, List<Workout>>,
 ): Either<Throwable, List<Workout>> = either {
-    val recentFrom = now - ORM_WINDOW_MILLIS - LongestWorkoutMillis
+    val recentFrom = now - OrmWindowMillis - LongestWorkoutMillis
     val recent = read(recentFrom, null).bind().withSessionsOf(exercises)
     val missing = exercises.filter { exercise -> !recent.hasLastSession(exercise, recentFrom) }
     if (missing.isEmpty()) return@either recent
-    recent + read(now - LAST_SESSION_WINDOW_MILLIS - LongestWorkoutMillis, recentFrom).bind().withSessionsOf(missing)
+    recent + read(now - LastSessionWindowMillis - LongestWorkoutMillis, recentFrom).bind().withSessionsOf(missing)
 }
 
 // Whether a workout created before [readFrom] can't hold a later session of the exercise than these
