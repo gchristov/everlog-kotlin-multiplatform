@@ -12,7 +12,8 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 
 /**
  * The workout in progress as the workout screen works on it: the workout's own details, and its exercises as the
- * screen's blocks, which also hold what the screen keeps while it runs (removed sets, suggestions).
+ * screen's blocks, which also hold what the screen keeps while it runs (removed sets, suggestions). It's saved on
+ * the phone as an OngoingWorkoutJson (see OngoingWorkoutSnapshot).
  */
 data class WorkoutDraft(
     val uuid: String,
@@ -24,7 +25,8 @@ data class WorkoutDraft(
     val blocks: List<WorkoutBlock>,
 )
 
-// [ids] are the screen's, so the blocks' ids don't clash with blocks it adds
+// A workout as it's started, from the screen's launch. [ids] are the screen's, so the blocks' ids don't clash with
+// blocks it adds.
 fun WorkoutDto.toDraft(ids: WorkoutBuilderIds): WorkoutDraft {
     val workout = toWorkout()
     return WorkoutDraft(
@@ -37,9 +39,6 @@ fun WorkoutDto.toDraft(ids: WorkoutBuilderIds): WorkoutDraft {
         blocks = toBuilderBlocks(ids),
     )
 }
-
-// How the ongoing workout is saved on the phone: removed sets and suggestions included, so it resumes as it was
-fun WorkoutDraft.toOngoingDto(): WorkoutDto = stored().withBuilderBlocks(blocks)
 
 // The finished workout, without the screen's removed sets and suggestions
 fun WorkoutDraft.toWorkout(completedDate: Long): Workout =

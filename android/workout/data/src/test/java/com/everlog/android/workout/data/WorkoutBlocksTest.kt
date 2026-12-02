@@ -94,8 +94,8 @@ class WorkoutBlocksTest {
         val workout = workout(
             group("SINGLE", bench to listOf(
                 SetDto(startedDate = 100, completedDate = 200, requiredReps = 8, reps = 10, weight = 60f),
-                SetDto(reps = 10, suggestedReps = 10),
-                SetDto(requiredTimeSeconds = 45, timeSeconds = 40, weight = 12.5f, suggestedWeight = 12.5f, suggestedTimeSeconds = 40))),
+                SetDto(reps = 10),
+                SetDto(requiredTimeSeconds = 45, timeSeconds = 40, weight = 12.5f))),
             group("SUPER",
                 fly to listOf(SetDto(reps = 15), SetDto(reps = 14), SetDto(reps = 13)),
                 raise to listOf(SetDto(reps = 12))))
@@ -136,21 +136,6 @@ class WorkoutBlocksTest {
         assertThat(set.getRequiredTimeSeconds()).isEqualTo(45)
     }
 
-    @Test
-    fun `the ongoing workout keeps a removed set between two sets, so its rounds line up again`() {
-        val workout = workout(group("SUPER",
-            fly to listOf(SetDto(reps = 15), SetDto(reps = 14), SetDto(reps = 13)),
-            raise to listOf(SetDto(reps = 12), SetDto(reps = 10), SetDto(reps = 8))))
-        val blocks = workout.toBuilderBlocks(WorkoutBuilderIds())
-        val removed = blocks.updateSet(SetRef(blocks[0].id, blocks[0].rounds[1].id, 1)) { it.copy(removed = true) }
-
-        // Through the saved JSON, as when the app is killed and the workout resumed
-        val saved = Gson().fromJson(Gson().toJson(workout.withBuilderBlocks(removed)), WorkoutDto::class.java)
-        val reloaded = saved.toBuilderBlocks(WorkoutBuilderIds())
-
-        assertThat(reloaded.single().rounds.map { round -> round.sets.map { if (it.removed) null else it.reps } })
-            .containsExactly(listOf(15, 12), listOf(14, null), listOf(13, 8)).inOrder()
-    }
 
     @Test
     fun `the finished workout leaves removed sets out`() {

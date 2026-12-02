@@ -61,10 +61,6 @@ fun SetDto.toBuilderSet(): WorkoutSet {
         requiredTimeSeconds = requiredTime,
         startedDate = getStartedDate().takeIf { it > 0 },
         completedDate = getCompletedDate().takeIf { it > 0 },
-        removed = removed,
-        suggestedKg = suggestedWeight,
-        suggestedReps = suggestedReps,
-        suggestedTimeSeconds = suggestedTimeSeconds,
     )
 }
 
@@ -79,9 +75,5 @@ fun WorkoutSet.toELSet(): SetDto {
         weight = weightKg,
         requiredTimeSeconds = requiredTimeSeconds.takeUnless { reps },
         timeSeconds = timeSeconds.takeUnless { reps },
-        removed = removed,
-        suggestedWeight = suggestedKg,
-        suggestedReps = suggestedReps.takeIf { reps },
-        suggestedTimeSeconds = suggestedTimeSeconds.takeUnless { reps },
     )
 }

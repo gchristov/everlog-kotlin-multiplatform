@@ -15,12 +15,13 @@ import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.model.ongoing.OngoingWorkoutJson
 import com.everlog.android.workout.data.prefill.BaseWorkoutPrefillController.PrefillSource
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
 import com.everlog.android.workout.data.prefill.WorkoutSetPrefill
 import com.everlog.android.workout.data.session.WorkoutDraft
 import com.everlog.android.workout.data.session.toDraft
-import com.everlog.android.workout.data.session.toOngoingDto
+import com.everlog.android.workout.data.session.toSnapshot
 import com.everlog.android.workout.log.KeypadHiddenBy
 import com.everlog.android.workout.log.KeypadMainKey
 import com.everlog.android.workout.log.KeypadShownFrom
@@ -51,6 +52,7 @@ import com.everlog.android.workoutbuilder.data.refs
 import com.everlog.android.workoutbuilder.data.set
 import com.everlog.android.workoutbuilder.ui.exercisetable.CellFocus
 import com.google.common.truth.Truth.assertThat
+import com.google.gson.Gson
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.junit.Test
@@ -129,7 +131,7 @@ class WorkoutLogViewModelTest {
     fun `a resumed workout carries on after the set completed last`() {
         val first = viewModel()
         first.onTick(first.ref(0, 0))
-        store.saved = store.ongoing
+        store.saved = store.ongoingSnapshot
 
         val resumed = viewModel()
 
@@ -712,11 +714,11 @@ class WorkoutLogViewModelTest {
     @Test
     fun `picking no exercises changes nothing`() {
         val viewModel = viewModel()
-        val saved = store.ongoing
+        val saved = store.ongoingSnapshot
 
         viewModel.onExercisesPicked(emptyList())
 
-        assertThat(store.ongoing).isSameInstanceAs(saved)
+        assertThat(store.ongoingSnapshot).isSameInstanceAs(saved)
         assertThat(analytics.events).doesNotContain("exercises_added")
     }
 
@@ -837,7 +839,7 @@ class WorkoutLogViewModelTest {
     @Test
     fun `own exercises that haven't changed leave the workout as it is`() {
         viewModel()
-        store.ongoing = null
+        store.ongoingSnapshot = null
         ownUpdates.tryEmit(listOf(LibraryExercise(uuid = "fly", name = "fly"), LibraryExercise(uuid = "squat", name = "Squat", own = true)))
 
         assertThat(store.ongoing).isNull()
@@ -912,7 +914,7 @@ class WorkoutLogViewModelTest {
 
         assertThat(viewModel.set(0, 0).weightKg).isEqualTo(60f)
         assertThat(viewModel.set(0, 0).isSuggested(ValueField.Weight)).isTrue()
-        assertThat(store.ongoing?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.suggestedWeight).isEqualTo(60f)
+        assertThat(store.ongoingSnapshot?.routine?.exerciseGroups?.first()?.exercises?.first()?.sets?.first()?.suggestedWeight).isEqualTo(60f)
     }
 
     @Test
@@ -924,7 +926,7 @@ class WorkoutLogViewModelTest {
         assertThat(viewModel.set(0, 0).isSuggested(ValueField.Reps)).isTrue()
         assertThat(viewModel.set(1, 0).reps).isEqualTo(12)
         assertThat(viewModel.set(1, 0).isSuggested(ValueField.Reps)).isFalse()
-        assertThat(store.ongoing?.getExerciseGroups()?.first()?.exercises?.first()?.sets?.first()?.suggestedReps).isEqualTo(8)
+        assertThat(store.ongoingSnapshot?.routine?.exerciseGroups?.first()?.exercises?.first()?.sets?.first()?.suggestedReps).isEqualTo(8)
     }
 
     @Test
@@ -1083,7 +1085,7 @@ class WorkoutLogViewModelTest {
         first.onBackspace()
         first.onBackspace()
         first.onHideKeypad()
-        store.saved = store.ongoing
+        store.saved = store.ongoingSnapshot
 
         val resumed = viewModel()
 
@@ -1391,13 +1393,13 @@ class WorkoutLogViewModelTest {
         val viewModel = viewModel()
         val gone = viewModel.ref(0, 1)
         viewModel.onDeleteSet(gone)
-        val saved = store.ongoing
+        val saved = store.ongoingSnapshot
 
         viewModel.onNotificationMainAction(gone)
         viewModel.onNotificationReps(gone, 1)
         viewModel.onNotificationWeight(SetRef(blockId = -1, roundId = -1, index = 0), 1)
 
-        assertThat(store.ongoing).isSameInstanceAs(saved)
+        assertThat(store.ongoingSnapshot).isSameInstanceAs(saved)
         assertThat(analytics.events.filter { it.startsWith("set_completed") || "modified" in it }).isEmpty()
     }
 
@@ -1544,21 +1546,25 @@ class WorkoutLogViewModelTest {
     // Firestore
     private class FakeStore : OngoingWorkoutRepository {
         // The ongoing workout as saved before the screen opened, if it's being resumed
-        var saved: WorkoutDto? = null
-        var ongoing: WorkoutDto? = null
+        var saved: OngoingWorkoutJson? = null
+        var ongoingSnapshot: OngoingWorkoutJson? = null
         var finished: WorkoutDto? = null
+
+        // The ongoing workout as Home reads it
+        val ongoing: WorkoutDto?
+            get() = ongoingSnapshot?.let { Gson().fromJson(Gson().toJson(it), WorkoutDto::class.java) }
 
         override fun savedCopyOf(uuid: String, ids: WorkoutBuilderIds): WorkoutDraft? =
             saved?.takeIf { it.uuid == uuid }?.toDraft(ids)
 
-        override fun ongoing(): WorkoutDto? = ongoing ?: saved
+        override fun ongoing(): WorkoutDto? = ongoing ?: saved?.let { Gson().fromJson(Gson().toJson(it), WorkoutDto::class.java) }
 
         override fun saveOngoing(draft: WorkoutDraft) {
-            ongoing = draft.toOngoingDto()
+            ongoingSnapshot = draft.toSnapshot()
         }
 
         override fun clearOngoing() {
-            ongoing = null
+            ongoingSnapshot = null
         }
 
         override fun saveFinished(workout: Workout, fromPlan: Boolean) {

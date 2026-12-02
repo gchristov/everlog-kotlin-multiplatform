@@ -46,20 +46,4 @@ class ExerciseGroupMapperTest {
     fun `a weight older versions saved as -1 means none`() {
         assertThat(SetDto(reps = 10, weight = -1f).toExerciseSet()).isEqualTo(ExerciseSet(reps = 10))
     }
-
-    @Test
-    fun `the ongoing workout's screen state isn't part of a set`() {
-        val set = SetDto(reps = 8).apply {
-            removed = true
-            suggestedWeight = 60f
-            suggestedReps = 8
-        }
-
-        val back = set.toExerciseSet().toDto()
-
-        assertThat(back.removed).isFalse()
-        assertThat(back.suggestedWeight).isNull()
-        assertThat(back.suggestedReps).isNull()
-        assertThat(back.asMap()).isEqualTo(set.asMap())
-    }
 }

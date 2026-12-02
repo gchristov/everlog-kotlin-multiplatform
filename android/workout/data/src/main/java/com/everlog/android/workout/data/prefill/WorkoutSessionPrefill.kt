@@ -34,11 +34,17 @@ class RealWorkoutSetPrefill(private val settings: UserSettings) : WorkoutSetPref
     override fun fillAdded(source: PrefillSource, set: WorkoutSet, index: Int): WorkoutSet =
         set.throughELSet { WorkoutPrefillController.prefillAddedSet(source, it, index, settings.prefillSettings()) }
 
-    // WorkoutPrefillController fills an SetDto in place
+    // WorkoutPrefillController fills a SetDto in place. A SetDto holds only stored values, so the set keeps its own
+    // removed flag and suggestions.
     private fun WorkoutSet.throughELSet(fill: (SetDto) -> Unit): WorkoutSet {
         val set = toELSet()
         fill(set)
-        return set.toBuilderSet()
+        return set.toBuilderSet().copy(
+            removed = removed,
+            suggestedKg = suggestedKg,
+            suggestedReps = suggestedReps,
+            suggestedTimeSeconds = suggestedTimeSeconds,
+        )
     }
 }
 

@@ -21,6 +21,8 @@ dependencies {
     implementation(libs.konfetti)
     implementation(libs.achievementView)
     implementation(libs.collapsingtoolbar.subtitle)
+    // The ongoing workout's saved JSON, which the tests read back as the app does
+    testImplementation(libs.gson)
     testImplementation(projects.android.workout.testFixtures)
     testImplementation(projects.android.settings.testFixtures)
 }
