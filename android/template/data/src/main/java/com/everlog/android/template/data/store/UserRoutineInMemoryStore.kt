@@ -1,8 +1,8 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.InMemoryDocumentStore
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
+import com.everlog.android.template.data.model.RoutineDto
 
 /**
  * [UserRoutineStore] for Firebase Test Lab runs, kept in memory.

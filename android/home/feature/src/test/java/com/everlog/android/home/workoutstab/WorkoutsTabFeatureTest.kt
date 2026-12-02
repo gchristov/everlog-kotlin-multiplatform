@@ -9,7 +9,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.everlog.android.common.composetest.FeatureTest
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
@@ -21,6 +20,7 @@ import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.plan.data.PlanWithRoutines
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test

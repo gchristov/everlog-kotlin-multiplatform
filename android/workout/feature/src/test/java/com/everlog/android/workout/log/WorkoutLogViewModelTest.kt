@@ -3,7 +3,6 @@ package com.everlog.android.workout.log
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.data.model.exercise.ExerciseGroupDto
 import com.everlog.android.common.data.model.exercise.RoutineExerciseDto
@@ -14,6 +13,7 @@ import com.everlog.android.common.kotlin.format.displayWeight
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.library.LibraryExercise
 import com.everlog.android.settings.data.MuscleGoal
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.model.ExerciseHistoryItem
 import com.everlog.android.workout.data.model.WorkoutDto

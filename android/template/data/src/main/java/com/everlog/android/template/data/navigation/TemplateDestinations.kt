@@ -1,12 +1,12 @@
 package com.everlog.android.template.data.navigation
 
 import android.content.Intent
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.navigation.Destination
 import com.everlog.android.common.navigation.NavigationExtras
 import com.everlog.android.common.navigation.ResultDestination
 import com.everlog.android.common.navigation.ScreenResult
 import com.everlog.android.common.navigation.serializable
+import com.everlog.android.template.data.model.RoutineDto
 
 // The template screens other features open
 sealed interface TemplateDestination : Destination

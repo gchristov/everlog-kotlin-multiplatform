@@ -2,14 +2,14 @@ package com.everlog.android.template.data.store
 
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.common.firebase.FirestoreFields
-import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.common.data.store.FirestoreCollectionStore
 import com.everlog.android.common.data.store.events.ColStoreItemAddedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemModifiedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemRemovedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent
+import com.everlog.android.common.firebase.FirestoreFields
+import com.everlog.android.common.firebase.FirestorePaths
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.firebase.firestore.Query
 
 class UserRoutinesStore(private val session: UserSession) : FirestoreCollectionStore<RoutineDto>() {

@@ -1,8 +1,8 @@
 package com.everlog.android.template.data.session
 
 import arrow.core.Either
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.template.data.Routine
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.session.RealSaveTemplateUseCase
 import com.everlog.android.template.testfixtures.FakeRoutineRepository

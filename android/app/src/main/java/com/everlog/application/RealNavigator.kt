@@ -14,7 +14,6 @@ import com.everlog.R
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.isPro
 import com.everlog.android.auth.login.LoginActivity
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.mvp.dialog.DialogBuilder
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.navigation.AppSettingsPrompt
@@ -56,6 +55,7 @@ import com.everlog.android.plan.details.PlanDetailsActivity
 import com.everlog.android.pro.ProActivity
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.showcase.DesignSystemActivity
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.navigation.TemplateDestination
 import com.everlog.android.template.data.navigation.TemplateDetails
 import com.everlog.android.template.data.navigation.TemplateEditor

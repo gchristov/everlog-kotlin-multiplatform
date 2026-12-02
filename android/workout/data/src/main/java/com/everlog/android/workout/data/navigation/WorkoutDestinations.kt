@@ -1,7 +1,7 @@
 package com.everlog.android.workout.data.navigation
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.navigation.Destination
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.model.WorkoutDto
 
 // The workout screens other features open

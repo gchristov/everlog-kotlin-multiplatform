@@ -2,10 +2,10 @@ package com.everlog.android.template.data.store
 
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.FirestoreDocumentStore
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
 import com.everlog.android.common.firebase.FirestorePaths
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.Query

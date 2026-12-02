@@ -1,7 +1,7 @@
 package com.everlog.android.plan.data.model
 
 import com.everlog.android.common.data.model.FirestoreDto
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.model.RoutineDto
 import java.io.Serializable
 import java.util.*
 

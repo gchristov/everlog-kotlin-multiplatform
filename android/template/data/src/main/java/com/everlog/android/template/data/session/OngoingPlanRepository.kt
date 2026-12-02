@@ -1,6 +1,6 @@
 package com.everlog.android.template.data.session
 
-import com.everlog.android.common.data.model.RoutineDto
+import com.everlog.android.template.data.model.RoutineDto
 
 /**
  * The plan the user is following, which is kept on the phone with a copy of each of its routines.

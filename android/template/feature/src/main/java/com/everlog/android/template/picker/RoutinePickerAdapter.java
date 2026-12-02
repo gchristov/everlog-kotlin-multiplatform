@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 
 import com.ahamed.multiviewadapter.ItemBinder;
 import com.ahamed.multiviewadapter.ItemViewHolder;
-import com.everlog.android.common.data.model.RoutineDto;
+import com.everlog.android.template.data.model.RoutineDto;
 import com.everlog.android.common.kotlin.format.SummaryFormatKt;
 import com.everlog.android.template.databinding.RowRoutinePickerBinding;
 import com.everlog.android.common.mvp.list.OnListItemListener;

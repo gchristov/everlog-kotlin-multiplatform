@@ -1,6 +1,5 @@
 package com.everlog.android.home.weektab
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.model.exercise.ExerciseDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -14,6 +13,7 @@ import com.everlog.android.plan.data.getNextDay
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.testfixtures.FakePlanProgress
 import com.everlog.android.settings.testfixtures.FakeUserSettings
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
 import com.everlog.android.workout.testfixtures.loggedSet

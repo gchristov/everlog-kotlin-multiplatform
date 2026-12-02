@@ -2,11 +2,11 @@ package com.everlog.data.datastores
 
 import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.android.auth.data.store.UserDeviceStore
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.store.PlanStores
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.template.data.store.UserRoutineInMemoryStore
 import com.everlog.android.template.data.store.UserRoutineStore

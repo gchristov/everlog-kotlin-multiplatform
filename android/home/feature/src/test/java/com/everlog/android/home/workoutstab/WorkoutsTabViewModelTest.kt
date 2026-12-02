@@ -1,11 +1,11 @@
 package com.everlog.android.home.workoutstab
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.home.data.workouts.WorkoutsTabCard
 import com.everlog.android.home.data.workouts.WorkoutsTabLists
 import com.everlog.android.plan.testfixtures.FakePlanProgress
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.LocalDate

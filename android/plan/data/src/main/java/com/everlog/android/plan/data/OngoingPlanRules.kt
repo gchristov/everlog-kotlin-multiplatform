@@ -1,8 +1,8 @@
 package com.everlog.android.plan.data
 
-import com.everlog.android.common.data.model.RoutineDto
-import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.plan.data.model.PlanDayDto
+import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.template.data.model.RoutineDto
 import org.apache.commons.lang3.SerializationUtils
 
 /**

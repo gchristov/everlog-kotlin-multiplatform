@@ -3,7 +3,6 @@ package com.everlog.android.template.details
 import android.content.DialogInterface
 import com.ahamed.multiviewadapter.DataListManager
 import com.ahamed.multiviewadapter.RecyclerAdapter
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Navigator
@@ -13,6 +12,7 @@ import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateAnalytics
 import com.everlog.android.template.data.canBePerformed
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.navigation.TemplateEditor
 import com.everlog.android.template.data.session.OngoingPlanRepository
 import com.everlog.android.template.data.store.DocStoreRoutineLoadedEvent

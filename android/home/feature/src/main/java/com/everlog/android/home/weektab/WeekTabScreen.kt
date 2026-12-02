@@ -22,10 +22,10 @@ import com.everlog.android.common.compose.elements.AppExample
 import com.everlog.android.common.compose.elements.AppExampleLabel
 import com.everlog.android.common.compose.elements.AppSectionHeader
 import com.everlog.android.common.compose.theme.Theme
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.home.R
 import com.everlog.android.home.data.HomeNotificationTap
+import com.everlog.android.template.data.model.RoutineDto
 
 // What the Week tab opens, which the fragment wires to the Home screen and the navigator
 class WeekTabActions(

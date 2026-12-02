@@ -2,9 +2,9 @@ package com.everlog.android.template.data.store
 
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.data.CommonData
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
+import com.everlog.android.template.data.model.RoutineDto
 
 // The routine stores, one of each until destroy(). Test Lab runs keep routines in memory, so robots don't create data.
 object TemplateStores {

@@ -1,7 +1,7 @@
 package com.everlog.android.plan.data
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.plan.data.model.PlanDto
+import com.everlog.android.template.data.model.RoutineDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 

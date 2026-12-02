@@ -10,7 +10,6 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.BaseActivity
@@ -24,15 +23,16 @@ import com.everlog.android.template.TemplateScreenNames
 import com.everlog.android.template.data.getRestTimeSeconds
 import com.everlog.android.template.data.getTotalExercises
 import com.everlog.android.template.data.getTotalSets
+import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.databinding.ActivityRoutineDetailsBinding
 import com.everlog.android.template.details.SummaryCardCollapsing
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.AppBarLayout.OnOffsetChangedListener
 import com.google.android.material.appbar.SubtitleCollapsingToolbarLayout
 import com.jakewharton.rxbinding.view.RxView
-import kotlin.math.abs
 import rx.Observable
 import rx.subjects.PublishSubject
+import kotlin.math.abs
 
 open class RoutineDetailsActivity : BaseActivity(), MvpViewRoutineDetails {
 

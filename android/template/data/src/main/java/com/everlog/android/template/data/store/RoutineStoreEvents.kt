@@ -1,11 +1,11 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.data.model.RoutineDto
 import com.everlog.android.common.data.store.events.ColStoreItemAddedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemModifiedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemRemovedEvent
 import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
+import com.everlog.android.template.data.model.RoutineDto
 
 // Events posted by the routine stores, both the Firestore and the in-memory ones
 
