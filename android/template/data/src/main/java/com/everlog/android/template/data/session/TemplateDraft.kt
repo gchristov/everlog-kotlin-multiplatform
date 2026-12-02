@@ -1,5 +1,6 @@
 package com.everlog.android.template.data.session
 
+import com.everlog.android.exercise.data.domain.toDto
 import com.everlog.android.template.data.Routine
 import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.WorkoutBlock
@@ -56,7 +57,7 @@ private fun WorkoutBlock.toTemplateGroup(restSeconds: Int): ExerciseGroupDto? {
     val exercises = exercises.mapIndexedNotNull { index, exercise ->
         val sets = rounds.map { it.sets[index] }.filterNot { it.removed }
         if (sets.isEmpty()) return@mapIndexedNotNull null
-        RoutineExerciseDto(exercise.uuid, exercise.exercise, sets.map { it.toTargetSet() }.toMutableList())
+        RoutineExerciseDto(exercise.uuid, exercise.exercise?.toDto(), sets.map { it.toTargetSet() }.toMutableList())
     }
     if (exercises.isEmpty()) return null
     val type = if (exercises.size == 1 && this.exercises.size > 1) SetType.SINGLE.name else type

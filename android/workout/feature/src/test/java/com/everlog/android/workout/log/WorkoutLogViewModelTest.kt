@@ -1,5 +1,7 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.exercise.data.domain.toDto
+import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.prefill.PrefillSource
@@ -1605,13 +1607,13 @@ class WorkoutLogViewModelTest {
 
         override fun fillsSets() = fills
 
-        override suspend fun invoke(exercises: List<ExerciseDto>): Either<Throwable, Map<String, PrefillSource>> {
+        override suspend fun invoke(exercises: List<Exercise>): Either<Throwable, Map<String, PrefillSource>> {
             loading?.await()
             if (fails) return IllegalStateException("offline").left()
             val weight = lastWeightKg ?: return emptyMap<String, PrefillSource>().right()
             return exercises.associate { exercise ->
                 val sets = MutableList(lastSets) { SetDto(reps = 8, weight = weight) }
-                exercise.uuid!! to PrefillSource(ExerciseSession("last", null, 0, RoutineExerciseDto(exercise.uuid, exercise, sets).toGroupExercise()), orm = oneRepMax)
+                exercise.uuid!! to PrefillSource(ExerciseSession("last", null, 0, RoutineExerciseDto(exercise.uuid, exercise.toDto(), sets).toGroupExercise()), orm = oneRepMax)
             }.right()
         }
 

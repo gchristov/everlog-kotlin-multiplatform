@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.exercise.data.domain.toExercise
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -66,7 +67,7 @@ private fun exampleBlocks(name: String) = listOf(
         uuid = null,
         type = null,
         restSeconds = 0,
-        exercises = listOf(WorkoutExercise(null, ExerciseDto(name = name))),
+        exercises = listOf(WorkoutExercise(null, ExerciseDto(name = name).toExercise())),
         rounds = (2L..4L).map { WorkoutRound(-it, listOf(WorkoutSet(reps = 10))) },
     ),
 )

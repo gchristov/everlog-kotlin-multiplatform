@@ -1,10 +1,10 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.exercise.data.domain.Exercise
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.workout.data.prefill.PrefillSource
 import com.everlog.android.common.mvvm.CommonViewModel
-import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.exercise.data.model.library.LibraryExercise
-import com.everlog.android.exercise.data.model.library.toELExercise
 import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.prefill.LoadPrefillSourcesUseCase
@@ -525,7 +525,7 @@ internal class WorkoutLogViewModel(
         }
     }
 
-    private suspend fun fillFromHistory(blocks: List<WorkoutBlock>, exercises: List<ExerciseDto>, fill: Boolean) {
+    private suspend fun fillFromHistory(blocks: List<WorkoutBlock>, exercises: List<Exercise>, fill: Boolean) {
         val started = clock()
         val loaded = loadPrefillSources(exercises)
         analytics.historyLoaded(exercises.size, clock() - started, failed = loaded.isLeft())
@@ -613,7 +613,7 @@ internal class WorkoutLogViewModel(
     private fun followOwnExercises() {
         launchCoroutine {
             ownExerciseUpdates().collect { own ->
-                val current = own.associate { it.uuid to it.toELExercise() }
+                val current = own.associate { it.uuid to it.toExercise() }
                 if (state.value.blocks.withExercises(current) != state.value.blocks) {
                     change { copy(blocks = blocks.withExercises(current)) }
                 }

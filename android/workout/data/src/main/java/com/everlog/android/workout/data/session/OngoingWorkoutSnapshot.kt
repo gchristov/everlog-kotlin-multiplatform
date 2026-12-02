@@ -1,5 +1,7 @@
 package com.everlog.android.workout.data.session
 
+import com.everlog.android.exercise.data.domain.toDto
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.workout.data.domain.WorkoutTemplate
 import com.everlog.android.workout.data.model.ongoing.OngoingExerciseJson
 import com.everlog.android.workout.data.model.ongoing.OngoingGroupJson
@@ -54,7 +56,7 @@ private fun OngoingGroupJson.toBlock(ids: WorkoutBuilderIds): WorkoutBlock {
         uuid = uuid,
         type = type,
         restSeconds = restTimeSeconds ?: ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS,
-        exercises = exercises.map { WorkoutExercise(it.uuid, it.exercise) },
+        exercises = exercises.map { WorkoutExercise(it.uuid, it.exercise?.toExercise()) },
         rounds = (0 until rounds).map { index ->
             WorkoutRound(ids.next(), exercises.map { it.sets.orEmpty().getOrNull(index)?.toWorkoutSet() ?: WorkoutSet(removed = true) })
         },
@@ -69,7 +71,7 @@ private fun WorkoutBlock.toGroupJson(): OngoingGroupJson? {
         exercises = exercises.mapIndexed { index, exercise ->
             // Removed sets after the exercise's last set aren't needed to line it up
             val sets = rounds.map { it.sets[index] }.dropLastWhile { it.removed }
-            OngoingExerciseJson(exercise.uuid, exercise.exercise, sets.map { it.toSetJson() })
+            OngoingExerciseJson(exercise.uuid, exercise.exercise?.toDto(), sets.map { it.toSetJson() })
         },
         restTimeSeconds = restSeconds,
     )

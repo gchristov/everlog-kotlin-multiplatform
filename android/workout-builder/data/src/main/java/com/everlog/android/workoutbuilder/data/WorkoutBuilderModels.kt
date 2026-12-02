@@ -1,6 +1,6 @@
 package com.everlog.android.workoutbuilder.data
 
-import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.exercise.data.domain.Exercise
 import com.everlog.android.workoutbuilder.data.model.SetType
 import java.io.Serializable
 
@@ -60,7 +60,7 @@ data class WorkoutSet(
  */
 data class WorkoutExercise(
     val uuid: String?,
-    val exercise: ExerciseDto?,
+    val exercise: Exercise?,
 )
 
 /**

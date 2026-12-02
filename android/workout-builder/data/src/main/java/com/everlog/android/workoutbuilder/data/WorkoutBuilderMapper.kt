@@ -1,5 +1,7 @@
 package com.everlog.android.workoutbuilder.data
 
+import com.everlog.android.exercise.data.domain.toDto
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.workoutbuilder.data.getTotalSetsCount
 import com.everlog.android.workoutbuilder.data.isRepsEntered
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
@@ -17,7 +19,7 @@ fun ExerciseGroupDto.toBuilderBlock(ids: WorkoutBuilderIds): WorkoutBlock {
         uuid = uuid,
         type = type,
         restSeconds = restTimeSeconds,
-        exercises = exercises.map { WorkoutExercise(it.uuid, it.exercise) },
+        exercises = exercises.map { WorkoutExercise(it.uuid, it.exercise?.toExercise()) },
         rounds = (0 until getTotalSetsCount()).map { index ->
             WorkoutRound(ids.next(), exercises.map { it.sets.getOrNull(index)?.toBuilderSet() ?: WorkoutSet(removed = true) })
         },
@@ -37,7 +39,7 @@ fun WorkoutBlock.toExerciseGroup(finished: Boolean): ExerciseGroupDto? {
             .dropLastWhile { it.removed }
             .filterNot { finished && it.removed }
         if (finished && sets.isEmpty()) return@mapIndexedNotNull null
-        RoutineExerciseDto(exercise.uuid, exercise.exercise, sets.map { it.toELSet() }.toMutableList())
+        RoutineExerciseDto(exercise.uuid, exercise.exercise?.toDto(), sets.map { it.toELSet() }.toMutableList())
     }
     if (exercises.isEmpty()) {
         return null

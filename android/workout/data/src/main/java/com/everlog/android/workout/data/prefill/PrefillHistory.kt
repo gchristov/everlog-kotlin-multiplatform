@@ -4,7 +4,7 @@ import com.everlog.android.workout.data.domain.getSetsWithData
 import com.everlog.android.workout.data.domain.Workout
 import arrow.core.Either
 import arrow.core.raise.either
-import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.exercise.data.domain.Exercise
 import java.util.concurrent.TimeUnit
 
 // Workouts are read by when they were created but ordered by when they were completed, so one created before a
@@ -19,7 +19,7 @@ internal val LongestWorkoutMillis = TimeUnit.DAYS.toMillis(7)
  * @param read The workouts created from a time until before another, or until now when that's null
  */
 internal suspend fun prefillHistory(
-    exercises: List<ExerciseDto>,
+    exercises: List<Exercise>,
     now: Long,
     read: suspend (from: Long, until: Long?) -> Either<Throwable, List<Workout>>,
 ): Either<Throwable, List<Workout>> = either {
@@ -31,14 +31,14 @@ internal suspend fun prefillHistory(
 }
 
 // Whether a workout created before [readFrom] can't hold a later session of the exercise than these
-private fun List<Workout>.hasLastSession(exercise: ExerciseDto, readFrom: Long): Boolean {
+private fun List<Workout>.hasLastSession(exercise: Exercise, readFrom: Long): Boolean {
     val lastDone = filter { it.logged(exercise) }.maxOfOrNull { it.completedDate } ?: return false
     return lastDone - readFrom >= LongestWorkoutMillis
 }
 
-private fun List<Workout>.withSessionsOf(exercises: List<ExerciseDto>): List<Workout> =
+private fun List<Workout>.withSessionsOf(exercises: List<Exercise>): List<Workout> =
     filter { workout -> exercises.any { workout.logged(it) } }
 
 // Whether the workout logged the exercise, rather than only having it in it
-private fun Workout.logged(exercise: ExerciseDto): Boolean =
+private fun Workout.logged(exercise: Exercise): Boolean =
     groups.any { group -> group.exercises.any { it.exercise?.uuid == exercise.uuid && it.getSetsWithData().isNotEmpty() } }

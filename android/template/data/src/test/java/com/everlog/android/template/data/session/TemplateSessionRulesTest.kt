@@ -1,5 +1,6 @@
 package com.everlog.android.template.data.session
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.session.DefaultTimeSeconds
 import com.everlog.android.workoutbuilder.data.ExerciseRef
@@ -112,10 +113,10 @@ class TemplateSessionRulesTest {
 
     // Grouping, ungrouping and deleting picked exercises
 
-    private val benchItem = WorkoutExercise("bench-item", ExerciseDto(uuid = "bench"))
-    private val flyItem = WorkoutExercise("fly-item", ExerciseDto(uuid = "fly"))
-    private val raiseItem = WorkoutExercise("raise-item", ExerciseDto(uuid = "raise"))
-    private val squatItem = WorkoutExercise("squat-item", ExerciseDto(uuid = "squat"))
+    private val benchItem = WorkoutExercise("bench-item", ExerciseDto(uuid = "bench").toExercise())
+    private val flyItem = WorkoutExercise("fly-item", ExerciseDto(uuid = "fly").toExercise())
+    private val raiseItem = WorkoutExercise("raise-item", ExerciseDto(uuid = "raise").toExercise())
+    private val squatItem = WorkoutExercise("squat-item", ExerciseDto(uuid = "squat").toExercise())
 
     private fun single(id: Long, exercise: WorkoutExercise, vararg reps: Int) = WorkoutBlock(
         id = id,
@@ -192,7 +193,7 @@ class TemplateSessionRulesTest {
         uuid = null,
         type = if (sets.first().size > 1) "SUPER" else "SINGLE",
         restSeconds = 60,
-        exercises = sets.first().indices.map { WorkoutExercise("item$it", ExerciseDto(uuid = "e$it")) },
+        exercises = sets.first().indices.map { WorkoutExercise("item$it", ExerciseDto(uuid = "e$it").toExercise()) },
         rounds = sets.mapIndexed { r, round -> WorkoutRound(id * 10 + r, round) },
     )
 }

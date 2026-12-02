@@ -1,5 +1,6 @@
 package com.everlog.android.workout.data
 
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.model.WorkoutDto
@@ -172,5 +173,5 @@ class WorkoutBlocksTest {
 
     private fun sets(workout: WorkoutDto) = workout.getExerciseGroups().flatMap { group -> group.exercises.map { it.sets } }
 
-    private fun block(set: WorkoutSet) = WorkoutBlock(1, "group", "SINGLE", 60, listOf(WorkoutExercise("bench", bench)), listOf(WorkoutRound(2, listOf(set))))
+    private fun block(set: WorkoutSet) = WorkoutBlock(1, "group", "SINGLE", 60, listOf(WorkoutExercise("bench", bench.toExercise())), listOf(WorkoutRound(2, listOf(set))))
 }
