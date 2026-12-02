@@ -1,5 +1,7 @@
 package com.everlog.application
 
+import com.everlog.application.features.AppCommonComposeDependencies
+import com.everlog.android.common.compose.CommonCompose
 import android.app.Application
 import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.android.common.data.CommonData
@@ -47,6 +49,7 @@ class EverlogApplication : Application(), GraphOwner {
         WorkoutStores.session = graph.userSession
         PlanStores.session = graph.userSession
         CommonMvp.dependencies = AppCommonMvpDependencies()
+        CommonCompose.dependencies = AppCommonComposeDependencies()
         AndroidThreeTen.init(this)
         AppConfig.configuration.configureApp()
     }

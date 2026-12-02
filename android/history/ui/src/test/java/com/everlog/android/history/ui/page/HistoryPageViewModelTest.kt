@@ -31,7 +31,9 @@ class HistoryPageViewModelTest {
 
     private val preferences = FakeHistoryPreferences()
 
-    private fun viewModel() = HistoryPageViewModel(FakeCoroutineDispatcher, workouts, settings, preferences, listOf("Legs", "Push", "Pull")) { today }
+    private val analytics = FakeHistoryAnalytics()
+
+    private fun viewModel() = HistoryPageViewModel(FakeCoroutineDispatcher, workouts, settings, preferences, analytics, listOf("Legs", "Push", "Pull")) { today }
 
     private fun finishedOn(day: LocalDate, hour: Int = 18): Workout {
         val completed = day.atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -43,6 +45,15 @@ class HistoryPageViewModelTest {
 
     private fun shown(vararg workouts: Workout, loadingMore: Boolean = false, complete: Boolean = false, failed: Boolean = false) {
         this.workouts.history.loads.value = Load.Ready(WorkoutHistory(workouts.toList(), loadingMore, complete, failed))
+    }
+
+    @Test
+    fun `showing the page logs its view`() {
+        val viewModel = viewModel()
+
+        viewModel.onShown()
+
+        assertThat(analytics.viewed).isEqualTo(1)
     }
 
     @Test

@@ -9,7 +9,7 @@ import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.SkuDetails
 import com.everlog.android.common.design.R as DesignR
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.PrivacyPolicy
@@ -257,7 +257,7 @@ class PresenterPro(
     private fun handlePurchaseAlreadyOwned() {
         if (isAttachedToView) {
             analytics.alreadyOwned()
-            sendBroadcast(Intent(MvpBroadcasts.PRO_CHANGED))
+            sendBroadcast(Intent(AppBroadcasts.PRO_CHANGED))
             mvpView.closeScreen()
         }
     }

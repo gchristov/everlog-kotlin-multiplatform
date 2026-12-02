@@ -9,7 +9,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import com.everlog.BuildConfig;
 import com.everlog.R;
 import com.everlog.android.common.kotlin.AppContext;
-import com.everlog.android.common.mvp.MvpBroadcasts;
+import com.everlog.android.common.kotlin.AppBroadcasts;
 import com.everlog.android.common.persistence.PreferencesManager;
 import com.everlog.config.AppUsageNotification;
 import com.everlog.config.FeedbackForms;
@@ -117,7 +117,7 @@ public class RemoteConfigManager extends PreferencesManager {
             Timber.tag(TAG).i("Remote config changed");
         }
         Timber.tag(TAG).d("Remote config refreshed");
-        LocalBroadcastManager.getInstance(AppContext.getAppContext()).sendBroadcast(new Intent(MvpBroadcasts.REMOTE_CONFIG_REFRESHED));
+        LocalBroadcastManager.getInstance(AppContext.getAppContext()).sendBroadcast(new Intent(AppBroadcasts.REMOTE_CONFIG_REFRESHED));
     }
 
     private void checkLocalConfig() {

@@ -32,6 +32,15 @@ class WorkoutsTabViewModelTest {
     // Main journeys
 
     @Test
+    fun `showing the tab logs its view`() {
+        val viewModel = viewModel()
+
+        viewModel.onShown()
+
+        assertThat(analytics.viewed).containsExactly("workouts")
+    }
+
+    @Test
     fun `loading until the templates and plans are there`() {
         val viewModel = viewModel()
 

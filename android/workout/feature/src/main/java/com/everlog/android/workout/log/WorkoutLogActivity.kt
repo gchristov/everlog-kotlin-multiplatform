@@ -14,8 +14,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.MvpBroadcasts
-import com.everlog.android.common.mvp.activity.SignedInComposeActivity
+import com.everlog.android.common.kotlin.AppBroadcasts
+import com.everlog.android.common.compose.SignedInComposeActivity
 import com.everlog.android.common.navigation.AppSettingsPrompt
 import com.everlog.android.common.navigation.FeedbackForm
 import com.everlog.android.common.navigation.FeedbackSource
@@ -88,7 +88,7 @@ class WorkoutLogActivity : SignedInComposeActivity() {
         if (!isOpened) return
         if (savedInstanceState == null) {
             // Closes screens that shouldn't stay under a workout
-            LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(MvpBroadcasts.WORKOUT_STARTED))
+            LocalBroadcastManager.getInstance(this).sendBroadcast(Intent(AppBroadcasts.WORKOUT_STARTED))
         }
         LocalBroadcastManager.getInstance(this).registerReceiver(notificationReceiver, WorkoutLogNotificationReceiver.Filter)
         startNotification()

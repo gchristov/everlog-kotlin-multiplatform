@@ -43,6 +43,7 @@ class WorkoutsTabViewModel(
     }
 
     fun onShown() {
+        analytics.workoutsTabViewed()
         showing = true
         cardLogged = false
         setState { copy(today = today()) }

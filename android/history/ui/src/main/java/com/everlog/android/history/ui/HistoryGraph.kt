@@ -17,4 +17,6 @@ interface HistoryGraph {
     val workoutRepository: WorkoutRepository
 
     val historyPreferences: HistoryPreferences
+
+    val historyAnalytics: HistoryAnalytics
 }

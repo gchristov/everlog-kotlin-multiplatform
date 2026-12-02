@@ -213,6 +213,14 @@ class WeekTabFeatureTest : FeatureTest() {
     }
 
     private object Analytics : HomeAnalytics {
+    override fun homeViewed() = Unit
+
+    override fun weekTabViewed() = Unit
+
+    override fun workoutsTabViewed() = Unit
+
+    override fun activityTabViewed() = Unit
+
         override fun planDayCompleted() = Unit
 
         override fun planCompleted() = Unit

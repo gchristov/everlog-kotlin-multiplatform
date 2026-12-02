@@ -4,6 +4,8 @@ package com.everlog.android.settings.ui
 data class SetSuggestionText(val value: String, val subtitle: String)
 
 interface SettingsAnalytics {
+    fun screenViewed()
+
     fun weightIncreaseModified(value: Float)
     fun weeklyGoalModified(value: Int)
     fun keepScreenOnModified(value: Boolean)

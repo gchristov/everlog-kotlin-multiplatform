@@ -39,13 +39,13 @@ Common modules:
 
 | Module | Holds |
 | --- | --- |
-| `common:kotlin` | Coroutines, Arrow, `Load`, the date, string, number and unit helpers, logging, `AppContext` (the application context, for code without one of its own), and in `format` the shared display formatters with their strings. Formatters take plain values (counts, weights, durations, a `WeightUnit`), never models, so any module can use them |
+| `common:kotlin` | Coroutines, Arrow, `Load`, the date, string, number and unit helpers, logging, the local broadcasts screens listen to (`AppBroadcasts`), `AppContext` (the application context, for code without one of its own), and in `format` the shared display formatters with their strings. Formatters take plain values (counts, weights, durations, a `WeightUnit`), never models, so any module can use them |
 | `common:test` | JUnit, Truth, kotlin-test, threetenbp, shared test helpers |
 | `common:design` | Shared resources only: colours, fonts, dimens, drawables, strings. No code unless something strictly needs it |
-| `common:compose` | The design system (theme and elements), `CommonComposeActivity` and shared components |
+| `common:compose` | The design system (theme and elements), `CommonComposeActivity`, `SignedInComposeActivity` for screens with the user's data, and shared components |
 | `common:compose-test` | Compose UI test dependencies, test manifest and finders, and `FeatureTest` with Robolectric for feature tests on the JVM (every Compose module's unit tests get it from the Compose convention plugin) |
 | `common:mvvm` | `CommonViewModel`, `ViewModelFactory` |
-| `common:mvp` | The XML/MVP bases: presenters and base activities, the generic prompts, EventBus and the broadcasts every presenter listens to, the views more than one feature uses, the image picker, the vendored adapter |
+| `common:mvp` | The XML/MVP bases: presenters and base activities, the generic prompts, EventBus, the views more than one feature uses, the image picker, the vendored adapter |
 | `common:firebase` | Firebase, the field names and `FirestorePaths` (each user's collections take the user id) |
 | `common:navigation` | The `Navigator` every feature opens other features' and the app's screens through, and `Destination`: one per screen opened from outside its feature, with what it's opened with and, for screens that hand something back, how to read their result. The destinations live in the opened feature's `data` module (package `navigation`), next to the models they carry, each module's as a sealed family (`TemplateDestination` and so on); those carrying only common things are here, as `CommonDestination`. The app's `RealNavigator` implements it |
 | `common:persistence` | `PreferencesManager`, the app's key-value storage. The user's settings (`UserSettings`) go to `settings:data` |
@@ -82,7 +82,7 @@ A feature module can't see the app, but some of what it needs lives there: servi
 
 Services the app shares, like the user's settings, are an interface with a `Real…` implementation and a `Fake…` in the feature's `test-fixtures` (`UserSettings`, `RealUserSettings`, `FakeUserSettings`; `UserSession` for the signed-in user). The graph creates one instance of each. Code that only needs a value, like an adapter showing weights, takes the value; one that lives on while the setting changes, like a Home tab, takes the interface and reads it when it draws.
 
-`common:mvp` and `common:data` still get what their bases need (screen views, the signed-in user check, Test Lab runs) through holders the app registers in `EverlogApplication.onCreate`, `CommonMvpDependencies` and `CommonDataDependencies`, and the `…Stores` objects get the session the same way, until the graph builds them.
+`common:mvp`, `common:compose` and `common:data` still get what their bases need (the old screens' views, the signed-in user check, Test Lab runs) through holders the app registers in `EverlogApplication.onCreate`, `CommonMvpDependencies`, `CommonComposeDependencies` and `CommonDataDependencies`, and the `…Stores` objects get the session the same way, until the graph builds them.
 
 ## Dependency injection
 
@@ -98,7 +98,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
   - What only the app can do is a small interface in the feature, bound by an app class: `ExerciseConfig` (Remote Config), the analytics interfaces. Other features' screens open through the `Navigator`.
   - The feature declares what its screens use in one `@ContributesTo(AppScope::class)` interface, `ExerciseGraph`, which the app's graph takes on. Activities and fragments read it with `appGraph<ExerciseGraph>()` (from Java, `appGraph(context, ExerciseGraph.class)`), through the application (`GraphOwner`), and hand presenters their parts in the constructor.
   - `AppBindings` gives the graph what comes from outside it: `DataSync`, the app's settings like how many months of workouts to sync (`@WorkoutSyncMonths`), and the old workouts store. A data module provides its own store the same way, e.g. `TemplateStoreBindings`. The graph takes the application `Context` in its factory.
-- **Next**: the `common:mvp` and `common:data` holders, then the stores, which still come from the `…Stores` objects.
+- **Next**: the `common:mvp`, `common:compose` and `common:data` holders, then the stores, which still come from the `…Stores` objects.
 
 ## What stays in the app
 

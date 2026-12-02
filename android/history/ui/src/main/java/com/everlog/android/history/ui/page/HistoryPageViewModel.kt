@@ -1,5 +1,6 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.history.ui.HistoryAnalytics
 import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
@@ -55,6 +56,7 @@ class HistoryPageViewModel(
     private val workouts: WorkoutRepository,
     private val settings: UserSettings,
     private val preferences: HistoryPreferences,
+    private val analytics: HistoryAnalytics,
     // The sample workouts' names, e.g. Legs, Push and Pull
     private val exampleNames: List<String>,
     private val today: () -> LocalDate,
@@ -69,6 +71,11 @@ class HistoryPageViewModel(
     }
 
     // When the page shows, and when settings change
+    fun onShown() {
+        refresh()
+        analytics.screenViewed()
+    }
+
     fun refresh() {
         setState { copy(today = today(), firstDayOfWeek = settings.firstDayOfWeek(), weightUnit = settings.weightUnit()) }
         if (read == null) startReading()

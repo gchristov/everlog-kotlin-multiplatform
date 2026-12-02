@@ -1,5 +1,6 @@
 package com.everlog.android.common.mvp
 
+import com.everlog.android.common.kotlin.AppBroadcasts
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,13 +13,13 @@ abstract class BaseBroadcastPresenter<T : BaseMvpView> : BasePresenter<T>() {
         override fun onReceive(context: Context, intent: Intent) {
             if (isAttachedToView) {
                 when {
-                    MvpBroadcasts.PREFERENCES_CHANGED == intent.action -> {
+                    AppBroadcasts.PREFERENCES_CHANGED == intent.action -> {
                         onPreferencesChanged()
                     }
-                    MvpBroadcasts.REMOTE_CONFIG_REFRESHED == intent.action -> {
+                    AppBroadcasts.REMOTE_CONFIG_REFRESHED == intent.action -> {
                         onRemoteConfigChanged()
                     }
-                    MvpBroadcasts.PRO_CHANGED == intent.action -> {
+                    AppBroadcasts.PRO_CHANGED == intent.action -> {
                         onProChanged()
                     }
                 }
@@ -53,9 +54,9 @@ abstract class BaseBroadcastPresenter<T : BaseMvpView> : BasePresenter<T>() {
 
     private fun setupBroadcastReceivers() {
         val filter = IntentFilter()
-        filter.addAction(MvpBroadcasts.PREFERENCES_CHANGED)
-        filter.addAction(MvpBroadcasts.REMOTE_CONFIG_REFRESHED)
-        filter.addAction(MvpBroadcasts.PRO_CHANGED)
+        filter.addAction(AppBroadcasts.PREFERENCES_CHANGED)
+        filter.addAction(AppBroadcasts.REMOTE_CONFIG_REFRESHED)
+        filter.addAction(AppBroadcasts.PRO_CHANGED)
         LocalBroadcastManager.getInstance(mvpView.context).registerReceiver(mBroadcastReceiver!!, filter)
     }
 }

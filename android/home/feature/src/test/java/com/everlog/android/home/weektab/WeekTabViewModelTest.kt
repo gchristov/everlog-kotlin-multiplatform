@@ -51,6 +51,15 @@ class WeekTabViewModelTest {
     // Week
 
     @Test
+    fun `showing the tab reads it again and logs its view`() {
+        val viewModel = viewModel()
+
+        viewModel.onShown()
+
+        assertThat(analytics.viewed).containsExactly("week")
+    }
+
+    @Test
     fun `shows the week's days while its workouts load`() {
         val state = viewModel().state.value
 
@@ -352,6 +361,16 @@ class WeekTabViewModelTest {
     }
 
     private class FakeHomeAnalytics : HomeAnalytics {
+        val viewed = mutableListOf<String>()
+
+        override fun homeViewed() { viewed += "home" }
+
+        override fun weekTabViewed() { viewed += "week" }
+
+        override fun workoutsTabViewed() { viewed += "workouts" }
+
+        override fun activityTabViewed() { viewed += "activity" }
+
         val shown = mutableListOf<String?>()
         val dismissed = mutableListOf<String?>()
         val tapped = mutableListOf<String?>()

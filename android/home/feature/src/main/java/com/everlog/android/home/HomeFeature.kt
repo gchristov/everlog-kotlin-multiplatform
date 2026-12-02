@@ -3,6 +3,14 @@ package com.everlog.android.home
 import com.everlog.android.home.data.model.HomeNotification
 
 interface HomeAnalytics {
+    fun homeViewed()
+
+    fun weekTabViewed()
+
+    fun workoutsTabViewed()
+
+    fun activityTabViewed()
+
     fun planDayCompleted()
 
     fun planCompleted()

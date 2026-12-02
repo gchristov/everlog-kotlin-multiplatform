@@ -14,10 +14,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.compose.components.broadcast.LocalBroadcastEffect
 import com.everlog.android.common.compose.components.shown.ShownEffect
 import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.mvp.CommonMvp
-import com.everlog.android.common.mvp.MvpBroadcasts
+import com.everlog.android.common.kotlin.AppBroadcasts
 import com.everlog.android.history.ui.HistoryGraph
-import com.everlog.android.history.ui.HistoryScreenNames
 import com.everlog.android.history.ui.R
 import com.everlog.android.workout.data.navigation.WorkoutDetails
 import kotlinx.coroutines.Dispatchers
@@ -40,23 +38,21 @@ fun HistoryPageRoute(shown: Boolean, tabShown: Boolean, bottomPadding: Dp) {
                     workouts = graph.workoutRepository,
                     settings = graph.userSettings,
                     preferences = graph.historyPreferences,
+                    analytics = graph.historyAnalytics,
                     exampleNames = ExampleNames.map(context::getString),
                     today = { LocalDate.now() },
                 )
             }
         },
     )
-    ShownEffect(shown, onShown = {
-        viewModel.refresh()
-        CommonMvp.dependencies.screenViewed(HistoryScreenNames.HISTORY_V2)
-    })
+    ShownEffect(shown, onShown = viewModel::onShown)
     // Only on moving to another tab, not on the app going to the back
     var wasTabShown by remember { mutableStateOf(tabShown) }
     LaunchedEffect(tabShown) {
         if (wasTabShown && !tabShown) viewModel.onLeft()
         wasTabShown = tabShown
     }
-    LocalBroadcastEffect(MvpBroadcasts.PREFERENCES_CHANGED) { viewModel.refresh() }
+    LocalBroadcastEffect(AppBroadcasts.PREFERENCES_CHANGED) { viewModel.refresh() }
     HistoryPageScreen(
         viewModel = viewModel,
         onWorkout = { workout -> graph.navigator.open(context, WorkoutDetails(workout, justFinished = false, fromPlan = false)) },

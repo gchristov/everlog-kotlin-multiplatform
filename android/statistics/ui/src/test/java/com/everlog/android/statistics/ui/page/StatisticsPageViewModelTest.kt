@@ -49,6 +49,15 @@ class StatisticsPageViewModelTest {
     )
 
     @Test
+    fun `showing the page logs its view`() {
+        val viewModel = viewModel()
+
+        viewModel.onShown()
+
+        assertThat(analytics.viewed).isEqualTo(1)
+    }
+
+    @Test
     fun `shows this week while the workouts load`() {
         val state = viewModel().state.value
 
@@ -255,6 +264,11 @@ class StatisticsPageViewModelTest {
 
     private class FakeAnalytics : StatisticsAnalytics {
         val picked = mutableListOf<StatsPeriod>()
+        var viewed = 0
+
+        override fun screenViewed() {
+            viewed++
+        }
 
 
         override fun statisticsPeriodPicked(period: StatsPeriod) {

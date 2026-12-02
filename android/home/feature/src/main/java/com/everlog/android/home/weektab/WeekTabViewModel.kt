@@ -59,6 +59,11 @@ class WeekTabViewModel(
         }
     }
 
+    fun onShown() {
+        refresh()
+        analytics.weekTabViewed()
+    }
+
     fun refresh() {
         setState { withWeek(recent) }
         refreshPlan()
