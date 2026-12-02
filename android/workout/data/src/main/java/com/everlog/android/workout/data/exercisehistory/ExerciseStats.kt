@@ -1,14 +1,14 @@
 package com.everlog.android.workout.data.exercisehistory
 
+import com.everlog.android.workoutbuilder.data.domain.isWeightEntered
+import com.everlog.android.workoutbuilder.data.domain.isBetterThan
+import com.everlog.android.workoutbuilder.data.domain.getWeight
+import com.everlog.android.workoutbuilder.data.domain.ExerciseSet
+import com.everlog.android.workout.data.domain.getTotalWeight
+import com.everlog.android.workout.data.domain.getTotalReps
+import com.everlog.android.workout.data.domain.getBestSet
+import com.everlog.android.workout.data.domain.estimated1RM
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.workout.data.estimated1RM
-import com.everlog.android.workout.data.getBestSet
-import com.everlog.android.workout.data.getTotalReps
-import com.everlog.android.workout.data.getTotalWeight
-import com.everlog.android.workoutbuilder.data.getWeight
-import com.everlog.android.workoutbuilder.data.isBetterThan
-import com.everlog.android.workoutbuilder.data.isWeightEntered
-import com.everlog.android.workoutbuilder.data.model.SetDto
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
@@ -42,7 +42,7 @@ data class ExerciseStats(
     val timesPerformed: Int,
     val totalReps: Int,
     val totalWeight: Float,
-    val heaviestSet: SetDto?,
+    val heaviestSet: ExerciseSet?,
     val best1RM: Float,
     val reps: List<ExerciseStatsPoint>,
     val maxWeight: List<ExerciseStatsPoint>,
@@ -66,7 +66,7 @@ fun exerciseStats(
         .map { it to Instant.ofEpochMilli(it.completedDate).atZone(zone).toLocalDate() }
         .filter { (_, day) -> !day.isBefore(from) && day.isBefore(until) }
         .sortedBy { (_, day) -> day }
-    val heaviest = inRange.map { (session, _) -> session.heaviestSet() }.filterNotNull().fold(null as SetDto?) { best, set ->
+    val heaviest = inRange.map { (session, _) -> session.heaviestSet() }.filterNotNull().fold(null as ExerciseSet?) { best, set ->
         if (best == null || set.isBetterThan(best, true)) set else best
     }
     val buckets = inRange.groupBy({ (_, day) -> range.bucketOf(day) }, { (session, _) -> session })
@@ -90,7 +90,7 @@ fun exerciseStats(
 }
 
 // Sets without weight, e.g. bodyweight, aren't the heaviest
-private fun ExerciseSession.heaviestSet(): SetDto? = exercise.getBestSet(true).takeIf { it.isWeightEntered() }
+private fun ExerciseSession.heaviestSet(): ExerciseSet? = exercise.getBestSet(true).takeIf { it.isWeightEntered() }
 
 private fun ExerciseStatsRange.start(today: LocalDate, firstDayOfWeek: DayOfWeek): LocalDate = when (this) {
     ExerciseStatsRange.Today -> today

@@ -1,5 +1,7 @@
 package com.everlog.android.workout.data.prefill
 
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.testfixtures.read
 import arrow.core.Either
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
@@ -32,12 +34,12 @@ class RealLoadPrefillSourcesUseCaseTest {
 
     @Test
     fun `an exercise last done months ago still has its last session, from the rest of the year`() = runBlocking<Unit> {
-        val longAgo = workout(at(2026, 3, 14), bench to listOf(loggedSet(8, 60f))).apply { createdDate = completedDate }
+        val longAgo = workout(at(2026, 3, 14), bench to listOf(loggedSet(8, 60f))).apply { createdDate = completedDate; uuid = "long-ago" }
         repository.history += longAgo
 
         val sources = useCase(listOf(bench)).getOrNull()!!
 
-        assertThat(sources.getValue("bench").lastSession?.workout).isSameInstanceAs(longAgo)
+        assertThat(sources.getValue("bench").lastSession?.workout?.uuid).isEqualTo("long-ago")
         assertThat(repository.reads).hasSize(2)
     }
 
@@ -78,18 +80,18 @@ class RealLoadPrefillSourcesUseCaseTest {
         var failure: Throwable? = null
         var beforeRead: suspend () -> Unit = {}
 
-        override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<WorkoutDto>> {
+        override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<Workout>> {
             beforeRead()
             reads += from to until
             failure?.let { return Either.Left(it) }
-            return Either.Right(history.filter { it.createdDate >= from && (until == null || it.createdDate < until) })
+            return Either.Right(history.filter { it.createdDate >= from && (until == null || it.createdDate < until) }.map { it.read() })
         }
 
         override suspend fun exerciseLastDone(workouts: Int): Either<Throwable, Map<String, Long>> = Either.Right(emptyMap())
 
-        override fun recentWorkouts(months: Int): Flow<Load<List<WorkoutDto>>> = flowOf(Load.Ready(history))
+        override fun recentWorkouts(months: Int): Flow<Load<List<Workout>>> = flowOf(Load.Ready(history.map { it.read() }))
 
-        override fun syncedWorkouts(): Flow<Load<List<WorkoutDto>>> = flowOf(Load.Ready(history))
+        override fun syncedWorkouts(): Flow<Load<List<Workout>>> = flowOf(Load.Ready(history.map { it.read() }))
 
         override fun history(pageSize: Int): WorkoutHistoryRead = error("Not read by prefill")
 

@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
@@ -42,5 +43,5 @@ class ExercisePageRulesTest {
     }
 
     private fun session(workoutUuid: String) =
-        ExerciseSession(workoutUuid, "Push", completedDate = 0, exercise = RoutineExerciseDto("bench", ExerciseDto(uuid = "bench"), mutableListOf()))
+        ExerciseSession(workoutUuid, "Push", completedDate = 0, exercise = RoutineExerciseDto("bench", ExerciseDto(uuid = "bench"), mutableListOf()).toGroupExercise())
 }

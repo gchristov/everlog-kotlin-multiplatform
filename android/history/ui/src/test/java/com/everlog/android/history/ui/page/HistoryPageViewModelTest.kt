@@ -1,5 +1,8 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.workout.testfixtures.read
+import com.everlog.android.workout.data.domain.getTotalWeight
+import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -9,7 +12,6 @@ import com.everlog.android.history.data.HistoryView
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.workout.data.WorkoutHistory
 import com.everlog.android.workout.data.WorkoutRepository
-import com.everlog.android.workout.data.getTotalWeight
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.testfixtures.FakeWorkoutRepository
 import com.everlog.android.workout.testfixtures.loggedSet
@@ -31,15 +33,15 @@ class HistoryPageViewModelTest {
 
     private fun viewModel() = HistoryPageViewModel(FakeCoroutineDispatcher, workouts, settings, preferences, listOf("Legs", "Push", "Pull")) { today }
 
-    private fun finishedOn(day: LocalDate, hour: Int = 18): WorkoutDto {
+    private fun finishedOn(day: LocalDate, hour: Int = 18): Workout {
         val completed = day.atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }.read()
     }
 
     private val newest = finishedOn(today.minusDays(1))
     private val older = finishedOn(today.minusDays(10))
 
-    private fun shown(vararg workouts: WorkoutDto, loadingMore: Boolean = false, complete: Boolean = false, failed: Boolean = false) {
+    private fun shown(vararg workouts: Workout, loadingMore: Boolean = false, complete: Boolean = false, failed: Boolean = false) {
         this.workouts.history.loads.value = Load.Ready(WorkoutHistory(workouts.toList(), loadingMore, complete, failed))
     }
 
@@ -67,9 +69,9 @@ class HistoryPageViewModelTest {
         val viewModel = viewModel()
         val squat = ExerciseDto(uuid = "squat", name = "Squat")
         val completed = today.minusDays(1).atTime(18, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        shown(workout(completed, squat to listOf(loggedSet(reps = 15, weightKg = 10f))))
+        shown(workout(completed, squat to listOf(loggedSet(reps = 15, weightKg = 10f))).copy(uuid = "w").read())
 
-        shown(workout(completed, squat to listOf(loggedSet(reps = 15, weightKg = 20f))))
+        shown(workout(completed, squat to listOf(loggedSet(reps = 15, weightKg = 20f))).copy(uuid = "w").read())
 
         assertThat(viewModel.state.value.days.single().workouts.single().getTotalWeight(WeightUnit.KILOGRAM)).isEqualTo(300f)
     }
@@ -221,7 +223,7 @@ class HistoryPageViewModelTest {
 
         val example = viewModel.state.value.example!!
         assertThat(example.last().date).isAtMost(today)
-        assertThat(example.flatMap { it.workouts }.mapNotNull { it.getName() }.toSet()).containsExactly("Legs", "Push", "Pull")
+        assertThat(example.flatMap { it.workouts }.mapNotNull { it.name }.toSet()).containsExactly("Legs", "Push", "Pull")
 
         shown(newest, complete = true)
         assertThat(viewModel.state.value.example).isNull()

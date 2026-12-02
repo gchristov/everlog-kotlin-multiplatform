@@ -19,10 +19,10 @@ import com.everlog.android.common.compose.elements.AppTimelineItem
 import com.everlog.android.common.compose.elements.list.AppListGroup
 import com.everlog.android.common.compose.elements.list.AppListItem
 import com.everlog.android.common.kotlin.format.workoutSummary
-import com.everlog.android.workout.data.getDurationMillis
-import com.everlog.android.workout.data.getTotalWeight
-import com.everlog.android.workout.data.hasWeight
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.getDurationMillis
+import com.everlog.android.workout.data.domain.getTotalWeight
+import com.everlog.android.workout.data.domain.hasWeight
+import com.everlog.android.workout.data.domain.Workout
 import org.threeten.bp.LocalDate
 
 /**
@@ -35,7 +35,7 @@ internal fun HistoryList(
     state: HistoryPageState,
     listState: LazyListState,
     contentPadding: PaddingValues,
-    onWorkout: (WorkoutDto) -> Unit,
+    onWorkout: (Workout) -> Unit,
     onReachedOldest: () -> Unit,
     onScrolledToDay: () -> Unit,
 ) {
@@ -85,7 +85,7 @@ internal fun HistoryList(
 
 // The day on a timeline, beside a group of its workouts
 @Composable
-private fun HistoryDayRow(day: HistoryDay, first: Boolean, last: Boolean, state: HistoryPageState, onWorkout: (WorkoutDto) -> Unit) {
+private fun HistoryDayRow(day: HistoryDay, first: Boolean, last: Boolean, state: HistoryPageState, onWorkout: (Workout) -> Unit) {
     val context = LocalContext.current
     AppTimelineItem(date = day.date, first = first, last = last, modifier = Modifier.testTag(HistoryPageTags.day(day.date))) {
         AppListGroup {
@@ -93,7 +93,7 @@ private fun HistoryDayRow(day: HistoryDay, first: Boolean, last: Boolean, state:
                 row {
                     val unit = state.weightUnit
                     AppListItem(
-                        title = workout.getName().orEmpty(),
+                        title = workout.name.orEmpty(),
                         subtitle = workoutSummary(context, workout.getDurationMillis(), workout.getTotalWeight(unit).takeIf { workout.hasWeight() }, unit),
                         onClick = { onWorkout(workout) },
                     )

@@ -53,13 +53,13 @@ import com.everlog.android.common.compose.elements.rememberShimmerBrush
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.history.data.HistoryView
 import com.everlog.android.history.ui.R
-import com.everlog.android.workout.data.model.WorkoutDto
+import com.everlog.android.workout.data.domain.Workout
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.threeten.bp.LocalDate
 
 @Composable
-internal fun HistoryPageScreen(viewModel: HistoryPageViewModel, onWorkout: (WorkoutDto) -> Unit, bottomPadding: Dp) {
+internal fun HistoryPageScreen(viewModel: HistoryPageViewModel, onWorkout: (Workout) -> Unit, bottomPadding: Dp) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     HistoryPageContent(
         state = state,
@@ -85,7 +85,7 @@ internal fun HistoryPageContent(
     onEmptyDayShown: () -> Unit,
     onTryAgain: () -> Unit,
     onTryOlderAgain: () -> Unit,
-    onWorkout: (WorkoutDto) -> Unit,
+    onWorkout: (Workout) -> Unit,
     // Room for the host's button below the content
     bottomPadding: Dp,
 ) {

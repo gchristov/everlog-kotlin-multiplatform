@@ -1,5 +1,10 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.workout.data.domain.summaryValues
+import com.everlog.android.workout.data.domain.getTotalWeight
+import com.everlog.android.workout.data.domain.getTotalTimeSeconds
+import com.everlog.android.workout.data.domain.getTotalReps
+import com.everlog.android.workout.data.domain.getSetsWithData
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
@@ -51,11 +56,6 @@ import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.kotlin.format.exerciseSummary
 import com.everlog.android.common.kotlin.format.setSummary
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
-import com.everlog.android.workout.data.getSetsWithData
-import com.everlog.android.workout.data.getTotalReps
-import com.everlog.android.workout.data.getTotalTimeSeconds
-import com.everlog.android.workout.data.getTotalWeight
-import com.everlog.android.workout.data.summaryValues
 import kotlinx.coroutines.delay
 import org.threeten.bp.Instant
 import org.threeten.bp.ZoneId

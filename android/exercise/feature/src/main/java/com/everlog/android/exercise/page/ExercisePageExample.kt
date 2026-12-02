@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.workoutbuilder.data.domain.toGroupExercise
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.workout.data.exercisehistory.ExerciseSession
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
@@ -33,7 +34,7 @@ internal fun exampleSessions(today: LocalDate, workoutNames: List<String>, zone:
             workoutUuid = "example-$index",
             workoutName = workoutNames.getOrNull(index % workoutNames.size.coerceAtLeast(1)),
             completedDate = day.atTime(17 + random.nextInt(3), random.nextInt(60)).atZone(zone).toInstant().toEpochMilli(),
-            exercise = RoutineExerciseDto(Example.Uuid, ExerciseDto(uuid = Example.Uuid), sets(working, reps, random)),
+            exercise = RoutineExerciseDto(Example.Uuid, ExerciseDto(uuid = Example.Uuid), sets(working, reps, random)).toGroupExercise(),
         )
     }
 }

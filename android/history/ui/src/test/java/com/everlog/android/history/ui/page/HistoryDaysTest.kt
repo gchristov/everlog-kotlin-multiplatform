@@ -1,5 +1,7 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.workout.testfixtures.read
+import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -65,8 +67,8 @@ class HistoryDaysTest {
         assertThat(months.endInclusive).isEqualTo(YearMonth.of(2026, 11))
     }
 
-    private fun finished(date: LocalDate, hour: Int, minute: Int = 0): WorkoutDto {
+    private fun finished(date: LocalDate, hour: Int, minute: Int = 0): Workout {
         val completed = date.atTime(hour, minute).atZone(zone).toInstant().toEpochMilli()
-        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }
+        return WorkoutDto(completedDate = completed).apply { createdDate = completed - 3_600_000 }.read()
     }
 }

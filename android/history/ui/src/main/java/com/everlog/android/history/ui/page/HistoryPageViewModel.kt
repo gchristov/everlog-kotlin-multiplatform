@@ -1,5 +1,6 @@
 package com.everlog.android.history.ui.page
 
+import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
@@ -161,7 +162,7 @@ class HistoryPageViewModel(
         }
     }
 
-    private fun example() = historyDays(exampleWorkouts(today(), exampleNames))
+    private fun example() = historyDays(exampleWorkouts(today(), exampleNames).map { it.toWorkout() })
 
     private companion object {
         fun initialState(view: HistoryView, settings: UserSettings, today: LocalDate) = HistoryPageState(

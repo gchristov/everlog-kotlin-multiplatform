@@ -1,5 +1,8 @@
 package com.everlog.android.workout.testfixtures
 
+import com.everlog.android.common.kotlin.map
+import kotlinx.coroutines.flow.map
+import com.everlog.android.workout.data.domain.Workout
 import arrow.core.Either
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.workout.data.WorkoutHistory
@@ -12,7 +15,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
 // Workouts set by the test: [recent] for any number of months, unless [synced] or a month count in [byMonths] has
-// its own, and [history] for the paged read. Each is Loading until the test says otherwise.
+// its own, and [history] for the paged read. Each is Loading until the test says otherwise. They're set as stored and
+// read as domain workouts, as the real repository parses them.
 class FakeWorkoutRepository : WorkoutRepository {
     val recent = MutableStateFlow<Load<List<WorkoutDto>>>(Load.Loading)
     var synced: MutableStateFlow<Load<List<WorkoutDto>>>? = null
@@ -32,14 +36,14 @@ class FakeWorkoutRepository : WorkoutRepository {
         return history
     }
 
-    override fun syncedWorkouts(): Flow<Load<List<WorkoutDto>>> = synced ?: recent
+    override fun syncedWorkouts(): Flow<Load<List<Workout>>> = (synced ?: recent).asWorkouts()
 
-    override fun recentWorkouts(months: Int): Flow<Load<List<WorkoutDto>>> {
+    override fun recentWorkouts(months: Int): Flow<Load<List<Workout>>> {
         reads[months] = (reads[months] ?: 0) + 1
-        return byMonths[months] ?: recent
+        return (byMonths[months] ?: recent).asWorkouts()
     }
 
-    override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<WorkoutDto>> =
+    override suspend fun workoutsCreatedBetween(from: Long, until: Long?): Either<Throwable, List<Workout>> =
         Either.Right(emptyList())
 
     override suspend fun exerciseLastDone(workouts: Int): Either<Throwable, Map<String, Long>> = Either.Right(emptyMap())
@@ -54,6 +58,9 @@ class FakeWorkoutRepository : WorkoutRepository {
         return exerciseHistory
     }
 }
+
+private fun Flow<Load<List<WorkoutDto>>>.asWorkouts(): Flow<Load<List<Workout>>> =
+    map { load -> load.map { workouts -> workouts.map { it.read() } } }
 
 // An exercise's history as the test sets it, counting the years asked for
 class FakeExerciseHistoryRead : ExerciseHistoryRead {

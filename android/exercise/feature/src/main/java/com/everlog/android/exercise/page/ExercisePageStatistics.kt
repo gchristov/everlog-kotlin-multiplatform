@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.workoutbuilder.data.domain.getWeight
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -54,7 +55,6 @@ import com.everlog.android.statistics.ui.chart.StatisticsChartSizes
 import com.everlog.android.statistics.ui.chart.StatisticsLineChart
 import com.everlog.android.workout.data.exercisehistory.ExerciseStats
 import com.everlog.android.workout.data.exercisehistory.ExerciseStatsRange
-import com.everlog.android.workoutbuilder.data.getWeight
 import org.threeten.bp.LocalDate
 
 // The range's numbers and charts, as the Activity tab's statistics page shows them, with a faded example while the

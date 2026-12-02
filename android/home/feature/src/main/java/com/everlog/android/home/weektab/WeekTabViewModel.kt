@@ -1,5 +1,6 @@
 package com.everlog.android.home.weektab
 
+import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.home.HomeAnalytics
@@ -20,7 +21,6 @@ import com.everlog.android.plan.data.withNextRestDayDone
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.workout.data.WorkoutRepository
-import com.everlog.android.workout.data.model.WorkoutDto
 import kotlinx.coroutines.CoroutineDispatcher
 import org.threeten.bp.LocalDate
 
@@ -40,7 +40,7 @@ class WeekTabViewModel(
     private val today: () -> LocalDate,
 ) : CommonViewModel<WeekTabState>(dispatcher, initialState(settings, today())) {
 
-    private var recent: List<WorkoutDto> = emptyList()
+    private var recent: List<Workout> = emptyList()
     private var notification: HomeNotification? = null
     private var shownBannerId: String? = null
 
@@ -119,12 +119,12 @@ class WeekTabViewModel(
         return tap
     }
 
-    private fun showWeek(workouts: List<WorkoutDto>) {
+    private fun showWeek(workouts: List<Workout>) {
         recent = workouts
         setState { withWeek(workouts).copy(loading = false) }
     }
 
-    private fun WeekTabState.withWeek(workouts: List<WorkoutDto>): WeekTabState {
+    private fun WeekTabState.withWeek(workouts: List<Workout>): WeekTabState {
         val date = today()
         return copy(
             today = date,
