@@ -1,5 +1,6 @@
 package com.everlog.application.features
 
+import com.everlog.managers.analytics.AppAnalytics
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
@@ -16,7 +17,6 @@ import com.everlog.data.datastores.AppDatastore
 import com.everlog.managers.AppUsageReminderManager
 import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.apprate.AppLaunchManager
 import com.everlog.managers.appupdate.AppUpdateController
 import com.everlog.utils.FCMUtils
@@ -26,7 +26,7 @@ import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 @Inject
-class AppHomeServices : HomeServices {
+class AppHomeServices(private val analytics: AppAnalytics) : HomeServices {
 
     // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
     override fun ongoingWorkout(): Workout? = WorkoutManager.manager.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()
@@ -40,7 +40,7 @@ class AppHomeServices : HomeServices {
 
     override fun onStarted() {
         EverlogApplication.graph.userSession.user()?.id?.let { id ->
-            AnalyticsManager.manager.userIdentify(id)
+            analytics.identify(id)
             ErrorManager.manager.userIdentify(id)
         }
         FCMUtils.refreshFCMToken()

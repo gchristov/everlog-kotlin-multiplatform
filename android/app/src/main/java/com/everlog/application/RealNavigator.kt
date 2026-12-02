@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.common.analytics.Analytics
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -90,8 +91,6 @@ import com.everlog.android.workoutbuilder.data.navigation.WorkoutBuilderDestinat
 import com.everlog.constants.AppConstants
 import com.everlog.constants.AppRequestCodes
 import com.everlog.managers.RemoteConfigManager
-import com.everlog.managers.analytics.AnalyticsConstants
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.apprate.RatePromptController
 import com.everlog.managers.apprate.RatePromptTrigger
 import com.everlog.ui.activities.home.exercisegroup.DefaultCreateExerciseGroupsActivity
@@ -108,6 +107,7 @@ import timber.log.Timber
 class RealNavigator(
     private val userSession: UserSession,
     private val userSettings: UserSettings,
+    private val analytics: Analytics,
 ) : Navigator {
 
     override fun open(context: Context, destination: Destination) {
@@ -221,11 +221,12 @@ class RealNavigator(
     }
 
     private fun startWorkout(context: Context, routine: RoutineDto, fromRoutine: Boolean, fromPlan: Boolean) {
-        AnalyticsManager.manager.workoutStarted(
-            when {
-                fromPlan -> AnalyticsConstants.WORKOUT_SOURCE_PLAN
-                fromRoutine -> AnalyticsConstants.WORKOUT_SOURCE_ROUTINE
-                else -> AnalyticsConstants.WORKOUT_SOURCE_QUICK
+        analytics.log(
+            "workout_started",
+            "source" to when {
+                fromPlan -> "plan"
+                fromRoutine -> "routine"
+                else -> "quick"
             },
         )
         openWorkout(context, newWorkoutFromRoutine(routine, fromRoutine), fromPlan)
@@ -301,14 +302,14 @@ class RealNavigator(
 
     private fun openFeedbackForm(context: Context, source: FeedbackSource) {
         val url = RemoteConfigManager.manager.feedbackFormUrl(source) ?: return
-        AnalyticsManager.manager.feedbackOpened(source.id)
+        analytics.log("feedback_opened", "source" to source.id)
         openUrl(context, url)
     }
 
     private fun openProBuyOrManage(context: Context) {
         val user = userSession.user()
         if (user?.isPro() == true) {
-            AnalyticsManager.manager.proManageSubscription()
+            analytics.log("pro_manage_subscription")
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(URL_SUBSCRIPTION.format(user.subscription?.sku, APP_PACKAGE))))
         } else {
             context.startActivity(Intent(context, ProActivity::class.java))

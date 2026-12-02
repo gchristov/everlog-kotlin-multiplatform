@@ -16,8 +16,6 @@ import com.everlog.data.datastores.AppDatastore
 import com.everlog.android.common.data.store.OnStoreItemListener
 import com.everlog.data.sync.AppDataSync
 import com.everlog.utils.device.DeviceUtils
-import com.everlog.managers.analytics.AnalyticsConstants
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.apprate.AppLaunchManager
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -33,6 +31,11 @@ import com.google.firebase.firestore.SetOptions
 import timber.log.Timber
 
 object AuthManager : PreferencesManager() {
+
+    // How the user signed in or registered, as analytics logs it
+    private const val LOGIN_METHOD_GUEST = "guest"
+    private const val LOGIN_METHOD_EMAIL = "email"
+    private const val LOGIN_METHOD_GOOGLE = "google"
 
     private val TAG = "AuthManager"
 
@@ -125,7 +128,7 @@ object AuthManager : PreferencesManager() {
         }
         mAuth
                 ?.signInWithEmailAndPassword(fEmail, fPassword)
-                ?.addOnCompleteListener(getLoginHandler(AnalyticsConstants.LOGIN_METHOD_EMAIL))
+                ?.addOnCompleteListener(getLoginHandler(LOGIN_METHOD_EMAIL))
     }
 
     fun loginAnonymously(listener: AuthActionListener) {
@@ -138,7 +141,7 @@ object AuthManager : PreferencesManager() {
             mAuthListener = listener
             mAuth
                     ?.signInAnonymously()
-                    ?.addOnCompleteListener(getLoginHandler(AnalyticsConstants.LOGIN_METHOD_GUEST))
+                    ?.addOnCompleteListener(getLoginHandler(LOGIN_METHOD_GUEST))
         }
     }
 
@@ -182,7 +185,7 @@ object AuthManager : PreferencesManager() {
         // Local state
         EverlogApplication.graph.realUserSettings.setLoggedIn(false)
         EverlogApplication.graph.userSession.clearUser()
-        AnalyticsManager.manager.userLogout()
+        EverlogApplication.graph.analytics.log("user_logout")
         AppLaunchManager.manager.clearAppUserData()
         EverlogApplication.graph.homeNotifications.clear()
         EverlogApplication.graph.realUserSettings.clearUserPreferences()
@@ -207,13 +210,13 @@ object AuthManager : PreferencesManager() {
                         // Force Firebase Test Lab session to use pre-existing account
                         mAuth
                                 ?.signInWithEmailAndPassword(AppConstants.FIREBASE_TEST_LAB_EMAIL, AppConstants.FIREBASE_TEST_LAB_PASSWORD)
-                                ?.addOnCompleteListener(getLoginHandler(AnalyticsConstants.LOGIN_METHOD_EMAIL))
+                                ?.addOnCompleteListener(getLoginHandler(LOGIN_METHOD_EMAIL))
                     } else {
                         Timber.tag(TAG).i("Logging in with Google credential")
                         val credential = GoogleAuthProvider.getCredential(account.idToken, null)
                         mAuth
                                 ?.signInWithCredential(credential)
-                                ?.addOnCompleteListener(getLoginHandler(AnalyticsConstants.LOGIN_METHOD_GOOGLE))
+                                ?.addOnCompleteListener(getLoginHandler(LOGIN_METHOD_GOOGLE))
                     }
                 } else {
                     Timber.tag(TAG).i("Invalid Google account")
@@ -249,9 +252,9 @@ object AuthManager : PreferencesManager() {
                 val user = UserDto.buildUser(mAuth!!.currentUser!!)
                 val userJustRegistered = task.result?.additionalUserInfo?.isNewUser == true
                 if (userJustRegistered) {
-                    AnalyticsManager.manager.userRegister(user.id, method)
+                    logRegistered(user.id, method)
                 } else {
-                    AnalyticsManager.manager.userLogin(user.id, method)
+                    EverlogApplication.graph.analytics.log("user_logged_in", "method" to method)
                 }
                 finishLocalLogin(user, userJustRegistered)
             } else {
@@ -273,7 +276,7 @@ object AuthManager : PreferencesManager() {
                     // Update user profile
                     mAuth?.currentUser?.updateProfile(changeRequest)?.addOnCompleteListener {
                         val user = UserDto.buildUser(mAuth!!.currentUser!!)
-                        AnalyticsManager.manager.userRegister(user.id, AnalyticsConstants.LOGIN_METHOD_EMAIL)
+                        logRegistered(user.id, LOGIN_METHOD_EMAIL)
                         finishLocalLogin(user, task.result?.additionalUserInfo?.isNewUser == true)
                     }
                 }
@@ -364,4 +367,7 @@ object AuthManager : PreferencesManager() {
         mAuth = FirebaseAuth.getInstance()
     }
 
+
+    private fun logRegistered(userId: String?, method: String) =
+        EverlogApplication.graph.analytics.log("user_registered", "userId" to userId, "method" to method)
 }

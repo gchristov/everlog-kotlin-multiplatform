@@ -12,7 +12,6 @@ import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.kotlin.notification.AppNotifications
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.config.AppUsageNotification
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.managers.apprate.AppLaunchManager
 import com.everlog.receivers.AppUsageReceiver
 import com.everlog.services.fcm.AppMessagingService
@@ -90,7 +89,7 @@ class AppUsageReminderManager : PreferencesManager() {
                     putString(EXTRA_REMINDER_TITLE, reminder.title)
                 })
                 preferences.setShown(now, reminder.attempt)
-                AnalyticsManager.manager.appUsageReminderShown(reminder.attempt, reminder.title)
+                EverlogApplication.graph.analytics.log("app_usage_reminder_shown", "attempt" to reminder.attempt, "title" to reminder.title)
                 Timber.tag(TAG).i("Showed app usage reminder: attempt=%s", reminder.attempt)
             } else {
                 Timber.tag(TAG).i("Skipped app usage reminder: due=%s", reminder?.let { Date(it.dueAtMillis) })

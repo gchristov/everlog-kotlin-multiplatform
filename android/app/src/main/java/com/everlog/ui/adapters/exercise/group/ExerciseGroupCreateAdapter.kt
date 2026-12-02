@@ -52,8 +52,6 @@ import com.everlog.config.AppConfig
 import com.everlog.databinding.RowExerciseGroupCreateBinding
 import com.everlog.databinding.RowExerciseWithinSetCreateBinding
 import com.everlog.databinding.RowSetCreateBinding
-import com.everlog.managers.analytics.AnalyticsConstants
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.ui.dialog.AppDialogs
 import com.everlog.ui.views.viewpager.wrap.ObjectAtPositionPagerAdapter
 import com.everlog.utils.Throttler
@@ -151,7 +149,7 @@ class ExerciseGroupCreateAdapter {
             render()
             scrollTo(mAdapter.count - 1) // Scroll to last item
             builder.saveWorkout()
-            AnalyticsManager.manager.setAdded()
+            EverlogApplication.graph.analytics.log("set_added")
         }
 
         override fun getDragDirections(): Int {
@@ -340,7 +338,11 @@ class ExerciseGroupCreateAdapter {
                 // Make set incomplete
                 groupVH.item.setClearCompletedDate(set)
                 groupVH.item.getExercisesForSetIndex(set).forEach {
-                    AnalyticsManager.manager.setEdited(groupVH.item.getSetType(), it.sets[set].isTimeBased())
+                    EverlogApplication.graph.analytics.log(
+                        "set_edited",
+                        "set_type" to groupVH.item.getSetType()?.name,
+                        "timed" to it.sets[set].isTimeBased(),
+                    )
                 }
                 groupVH.render()
                 builder.saveWorkout()
@@ -351,13 +353,21 @@ class ExerciseGroupCreateAdapter {
                 val newlyTicked = exercises.filter { !it.sets[set].isComplete() }
                 groupVH.item.setComplete(set)
                 newlyTicked.forEach {
-                    AnalyticsManager.manager.setCompleted(AnalyticsConstants.SET_COMPLETED_SOURCE_SCREEN,
-                            groupVH.item.getSetType(), it.sets[set].isTimeBased())
+                    EverlogApplication.graph.analytics.log(
+                        "set_completed",
+                        "source" to "screen",
+                        "set_type" to groupVH.item.getSetType()?.name,
+                        "timed" to it.sets[set].isTimeBased(),
+                    )
                 }
                 // A super set's round, or another set of several exercises, all done at once here
                 if (exercises.size > 1) {
-                    AnalyticsManager.manager.setGroupCompleted(AnalyticsConstants.SET_COMPLETED_SOURCE_SCREEN,
-                            groupVH.item.getSetType(), exercises.size)
+                    EverlogApplication.graph.analytics.log(
+                        "set_group_completed",
+                        "source" to "screen",
+                        "set_type" to groupVH.item.getSetType()?.name,
+                        "exercises" to exercises.size,
+                    )
                 }
                 groupVH.scrollTo(set + 1, 0)
                 builder.listener?.onSetCompleted(groupVH.item)
@@ -404,7 +414,7 @@ class ExerciseGroupCreateAdapter {
                 // If group has no more sets, remove it from the workout
                 builder.listener?.onGroupDeleted(groupVH.item)
             }
-            AnalyticsManager.manager.setDeleted()
+            EverlogApplication.graph.analytics.log("set_deleted")
             ToastBuilder.showToast(groupVH.itemView.context, "Set deleted")
         }
 
@@ -455,7 +465,7 @@ class ExerciseGroupCreateAdapter {
                 // TODO: Optimisation
                 val input = binding.weightField.text.toString()
                 groupVH.item.setUpdateWeightFromInput(item, set, input, EverlogApplication.graph.userSettings.weightUnit())
-                AnalyticsManager.manager.setWeightModified(NumberUtils.parseFloat(input))
+                EverlogApplication.graph.analytics.log("set_weight_modified", "value" to NumberUtils.parseFloat(input))
                 render()
                 if (prevVisibility != binding.weightPanel.visibility) {
                     groupVH.render()
@@ -476,7 +486,7 @@ class ExerciseGroupCreateAdapter {
                 val input = binding.repsField.text.toString()
                 groupVH.item.setUpdateRepsFromInput(item, set, input, builder.allowSetTemplates)
                 val reps = NumberUtils.parseFloat(input).toInt()
-                if (builder.allowSetTemplates) AnalyticsManager.manager.setRequiredRepsModified(reps) else AnalyticsManager.manager.setRepsModified(reps)
+                EverlogApplication.graph.analytics.log(if (builder.allowSetTemplates) "set_required_reps_modified" else "set_reps_modified", "value" to reps)
                 render()
                 if (prevVisibility != binding.repsPanel.visibility) {
                     groupVH.render()
@@ -497,7 +507,7 @@ class ExerciseGroupCreateAdapter {
                 val input = binding.timeField.text.toString()
                 val set = groupVH.item.setUpdateTimeFromInput(item, set, input, builder.allowSetTemplates)
                 val seconds = NumberUtils.parseFloat(input).toInt()
-                if (builder.allowSetTemplates) AnalyticsManager.manager.setRequiredTimeModified(seconds) else AnalyticsManager.manager.setTimeModified(seconds)
+                EverlogApplication.graph.analytics.log(if (builder.allowSetTemplates) "set_required_time_modified" else "set_time_modified", "value" to seconds)
                 render()
                 if (prevVisibility != binding.timePanel.visibility) {
                     groupVH.render()

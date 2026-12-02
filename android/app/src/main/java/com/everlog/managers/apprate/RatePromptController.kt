@@ -1,5 +1,6 @@
 package com.everlog.managers.apprate
 
+import com.everlog.application.EverlogApplication
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -8,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.everlog.BuildConfig
-import com.everlog.managers.analytics.AnalyticsManager
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManager
@@ -101,7 +101,7 @@ class RatePromptController @JvmOverloads constructor(
             return
         }
         val promptNumber = RatePromptManager.manager.promptLaunched(System.currentTimeMillis())
-        AnalyticsManager.manager.ratePromptTriggered(trigger.source, promptNumber)
+        EverlogApplication.graph.analytics.log("app_rate_prompt_triggered", "source" to trigger.source, "prompt_number" to promptNumber)
         if (BuildConfig.DEBUG) {
             ToastBuilder.showToast(activity, "Rating prompt $promptNumber launched (${trigger.source})")
         }

@@ -106,7 +106,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
-- **Managers on the app's services**: `AuthManager`, `AnalyticsManager`, the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
+- **Managers on the app's services**: `AuthManager`, `AppAnalytics` (Firebase Analytics), the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
 - **Shared XML pieces only the app uses**: `AppDialogs` and the other pickers and inputs in `ui/dialog`, and the views and adapters the screens above use.
 - **The old exercise groups screen** (`CreateExerciseGroupsActivity` and its adapters), which workout details still opens to edit a past workout, until that has a replacement.
 

@@ -10,7 +10,6 @@ import android.widget.ProgressBar
 import com.everlog.R
 import com.everlog.constants.AppConstants
 import com.everlog.databinding.ActivityWebviewBinding
-import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -46,7 +45,7 @@ class WebViewActivity : BaseActivity(), MvpViewWeb {
     }
 
     override fun getAnalyticsScreenName(): String {
-        return AnalyticsConstants.SCREEN_WEB_VIEW
+        return "screen_web_view"
     }
 
     override fun getLayoutResId(): Int {

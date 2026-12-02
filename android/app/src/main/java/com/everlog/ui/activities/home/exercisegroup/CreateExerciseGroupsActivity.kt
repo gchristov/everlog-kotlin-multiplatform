@@ -20,7 +20,6 @@ import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.application.EverlogApplication
 import com.everlog.constants.AppConstants
-import com.everlog.managers.analytics.AnalyticsConstants
 import com.everlog.ui.dialog.AppDialogs
 import com.everlog.ui.onboarding.ExerciseGroupsOnboardingController
 import com.jakewharton.rxbinding.view.RxView
@@ -208,7 +207,7 @@ class DefaultCreateExerciseGroupsActivity : CreateExerciseGroupsActivity() {
     }
 
     override fun getAnalyticsScreenName(): String {
-        return AnalyticsConstants.SCREEN_EXERCISE_GROUPS_CREATE
+        return "screen_create_exercise_groups"
     }
 
     // Setup
