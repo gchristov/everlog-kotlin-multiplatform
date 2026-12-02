@@ -43,6 +43,7 @@ import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutSet
+import com.everlog.android.workoutbuilder.data.domain.toExerciseGroups
 import com.everlog.android.workoutbuilder.data.isComplete
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
@@ -415,7 +416,7 @@ class WorkoutLogViewModelTest {
         val viewModel = viewModel(WorkoutDto(uuid = "empty", routine = RoutineDto(name = "Quick")))
         assertThat(viewModel.state.value.selected).isNull()
 
-        viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)))
+        viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)).toExerciseGroups())
 
         assertThat(viewModel.state.value.selected).isEqualTo(viewModel.ref(0, 0))
         assertThat(analytics.events).contains("exercises_added")
@@ -1123,7 +1124,7 @@ class WorkoutLogViewModelTest {
         viewModel.onCellTapped(CellFocus(viewModel.ref(0, 0), ValueField.Weight))
         viewModel.onBackspace()
         viewModel.onBackspace()
-        viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)))
+        viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)).toExerciseGroups())
 
         assertThat(viewModel.set(2, 0).weightKg).isEqualTo(60f)
         assertThat(viewModel.set(0, 0).weightKg).isNull()
@@ -1185,7 +1186,7 @@ class WorkoutLogViewModelTest {
         val loading = CompletableDeferred<Unit>()
         prefill.loading = loading
 
-        viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)))
+        viewModel.onExercisesPicked(listOf(group("SINGLE", "squat" to 5, sets = 1)).toExerciseGroups())
 
         assertThat(viewModel.state.value.historyLoading).containsExactly("squat")
         loading.complete(Unit)

@@ -29,6 +29,7 @@ import com.everlog.android.common.kotlin.format.weightUnitAbbreviation
 import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.mvp.util.ViewUtils
 import com.everlog.android.common.mvp.view.showPopupMenu
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.exercise.data.navigation.ExerciseTab
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
@@ -529,7 +530,7 @@ class ExerciseGroupCreateAdapter {
         }
 
         fun onClickHistory() {
-            EverlogApplication.graph.navigator.open(itemView.context, ExerciseDetails(item.exercise!!, ExerciseTab.History))
+            EverlogApplication.graph.navigator.open(itemView.context, ExerciseDetails(item.exercise!!.toExercise(), ExerciseTab.History))
         }
 
         fun onClickWeightPanel(view: View) {

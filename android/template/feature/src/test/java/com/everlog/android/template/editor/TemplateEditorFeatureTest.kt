@@ -43,6 +43,7 @@ import com.everlog.android.template.editor.opened
 import com.everlog.android.template.editor.timeForAllSets
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.domain.toExerciseGroups
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -75,7 +76,7 @@ class TemplateEditorFeatureTest : FeatureTest() {
     fun buildingANewTemplate() {
         val viewModel = viewModel(uuid = null)
         var picks = listOf(picked("Squat"))
-        show(viewModel, onAddExercise = { viewModel.onExercisesPicked(picks) })
+        show(viewModel, onAddExercise = { viewModel.onExercisesPicked(picks.toExerciseGroups()) })
 
         // Empty: the default name and rest under Details, a faded example under Exercises, and Add exercise as the
         // keypad's only action

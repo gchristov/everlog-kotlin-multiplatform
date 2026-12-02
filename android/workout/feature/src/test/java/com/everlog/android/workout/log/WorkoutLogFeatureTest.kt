@@ -66,6 +66,7 @@ import com.everlog.android.workout.notification.WorkoutNotificationState
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
+import com.everlog.android.workoutbuilder.data.domain.toExerciseGroups
 import com.everlog.android.workoutbuilder.data.getExercisesForSetIndex
 import com.everlog.android.workoutbuilder.data.getName
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
@@ -123,7 +124,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
                 WorkoutLogScreen(
                     viewModel = viewModel,
                     // The picker is another screen, so its picks are handed straight in
-                    onAddExercise = { viewModel.onExercisesPicked(listOf(group(SetType.SINGLE, "Squat" to 5))) },
+                    onAddExercise = { viewModel.onExercisesPicked(listOf(group(SetType.SINGLE, "Squat" to 5)).toExerciseGroups()) },
                     onOpenExercise = { exercise, tab -> opened = exercise.name to tab },
                     onOpenSetSuggestions = { setSuggestionsOpened++ },
                     onExit = { exit = it },

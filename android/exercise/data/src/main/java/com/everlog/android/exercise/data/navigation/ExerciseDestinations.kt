@@ -1,7 +1,7 @@
 package com.everlog.android.exercise.data.navigation
 
 import com.everlog.android.common.navigation.Destination
-import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.exercise.data.domain.Exercise
 
 // The exercise screens other features open
 sealed interface ExerciseDestination : Destination
@@ -12,4 +12,4 @@ enum class ExerciseTab {
     History,
 }
 
-data class ExerciseDetails(val exercise: ExerciseDto, val tab: ExerciseTab = ExerciseTab.Info) : ExerciseDestination
+data class ExerciseDetails(val exercise: Exercise, val tab: ExerciseTab = ExerciseTab.Info) : ExerciseDestination

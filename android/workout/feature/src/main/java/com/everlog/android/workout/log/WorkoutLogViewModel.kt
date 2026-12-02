@@ -29,7 +29,7 @@ import com.everlog.android.workoutbuilder.data.block
 import com.everlog.android.workoutbuilder.data.completeSet
 import com.everlog.android.workoutbuilder.data.deleteBlock
 import com.everlog.android.workoutbuilder.data.deleteSet
-import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup
 import com.everlog.android.workoutbuilder.data.moveBlock
 import com.everlog.android.workoutbuilder.data.nextOpenAfter
 import com.everlog.android.workoutbuilder.data.refs
@@ -494,7 +494,7 @@ internal class WorkoutLogViewModel(
         analytics.restChanged(seconds)
     }
 
-    fun onExercisesPicked(groups: List<ExerciseGroupDto>) {
+    fun onExercisesPicked(groups: List<ExerciseGroup>) {
         if (groups.isEmpty()) return
         val before = state.value.blocks
         change {

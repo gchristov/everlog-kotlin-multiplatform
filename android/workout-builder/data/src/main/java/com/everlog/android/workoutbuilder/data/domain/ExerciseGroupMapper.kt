@@ -9,6 +9,10 @@ import com.everlog.android.workoutbuilder.data.model.SetDto
 // Maps exercise groups to and from what Firestore stores. Only the stored values come across: the ongoing
 // workout's state (removed sets, suggestions, the rest timer) isn't part of a group.
 
+fun List<ExerciseGroupDto>.toExerciseGroups(): List<ExerciseGroup> = map { it.toExerciseGroup() }
+
+fun List<ExerciseGroup>.toDtos(): List<ExerciseGroupDto> = map { it.toDto() }
+
 fun ExerciseGroupDto.toExerciseGroup() = ExerciseGroup(
     uuid = uuid,
     type = type,

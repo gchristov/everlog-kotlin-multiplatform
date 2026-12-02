@@ -1,5 +1,7 @@
 package com.everlog.ui.activities.home.exercisegroup
 
+import com.everlog.android.workoutbuilder.data.domain.toDtos
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.common.design.R as DesignR
 import android.app.Activity
 import android.content.DialogInterface
@@ -99,7 +101,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        ExercisePicker.result(requestCode, resultCode, data)?.let { handleExerciseGroupsSelected(it) }
+        ExercisePicker.result(requestCode, resultCode, data)?.let { handleExerciseGroupsSelected(it.toDtos()) }
         SetTypePicker.result(requestCode, resultCode, data)?.let { handleEditSetType(it) }
         mSelectedGroup = null
     }
@@ -179,7 +181,7 @@ abstract class PresenterCreateExerciseGroups<T : MvpViewCreateExerciseGroups>(
                 .compose(applyUISchedulers())
                 .subscribe {
                     if (mSelectedExercises.isNotEmpty()) {
-                        context?.let { navigator.open(it, ExerciseDetails(mSelectedExercises.values.first().exercise.exercise!!, ExerciseTab.Info)) }
+                        context?.let { navigator.open(it, ExerciseDetails(mSelectedExercises.values.first().exercise.exercise!!.toExercise(), ExerciseTab.Info)) }
                     }
                 })
     }

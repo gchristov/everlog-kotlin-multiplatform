@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.everlog.android.common.kotlin.di.appGraph
 import com.everlog.android.common.mvp.activity.SignedInComposeActivity
 import com.everlog.android.common.navigation.openForResult
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.template.R
 import com.everlog.android.template.TemplateExtras
@@ -46,7 +47,7 @@ class TemplateEditorActivity : SignedInComposeActivity() {
     override fun Content() = TemplateEditorScreen(
         viewModel = viewModel,
         onAddExercise = { navigator.openForResult(this, ExercisePicker) },
-        onOpenExercise = { exercise, tab -> navigator.open(this, ExerciseDetails(exercise, tab)) },
+        onOpenExercise = { exercise, tab -> navigator.open(this, ExerciseDetails(exercise.toExercise(), tab)) },
         onExit = ::exit,
     )
 

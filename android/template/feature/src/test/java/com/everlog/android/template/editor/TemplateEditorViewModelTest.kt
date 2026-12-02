@@ -29,6 +29,7 @@ import com.everlog.android.workoutbuilder.data.SetMode
 import com.everlog.android.workoutbuilder.data.SetRef
 import com.everlog.android.workoutbuilder.data.ValueField
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
+import com.everlog.android.workoutbuilder.data.domain.toExerciseGroups
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -129,7 +130,7 @@ class TemplateEditorViewModelTest {
     fun `building a template, picked exercises start at 3 sets of 10, typed targets are saved, and it exits as new`() {
         val viewModel = viewModel(uuid = null)
 
-        viewModel.onExercisesPicked(listOf(ExerciseGroupDto(uuid = "g", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(bench)))))
+        viewModel.onExercisesPicked(listOf(ExerciseGroupDto(uuid = "g", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(bench)))).toExerciseGroups())
         viewModel.onCellTapped(CellFocus(viewModel.ref(0, 1), ValueField.Reps))
         viewModel.type("8")
         viewModel.onSave()
@@ -325,7 +326,7 @@ class TemplateEditorViewModelTest {
     @Test
     fun `a superset joining a third exercise becomes a circuit, and the last exercise has nothing to join`() {
         val viewModel = loaded()
-        viewModel.onExercisesPicked(listOf(group(squat, SetDto(requiredReps = 5))))
+        viewModel.onExercisesPicked(listOf(group(squat, SetDto(requiredReps = 5))).toExerciseGroups())
         val last = viewModel.blocks.last().id
 
         viewModel.onJoinWithNext(last)

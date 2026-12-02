@@ -41,6 +41,7 @@ import com.everlog.android.common.navigation.ShareApp
 import com.everlog.android.common.navigation.StartEmptyWorkout
 import com.everlog.android.common.navigation.Terms
 import com.everlog.android.common.navigation.WebLink
+import com.everlog.android.exercise.data.domain.toDto
 import com.everlog.android.exercise.data.navigation.ExerciseDestination
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.exercise.data.navigation.ExerciseTab
@@ -81,6 +82,7 @@ import com.everlog.android.workout.data.newWorkoutFromRoutine
 import com.everlog.android.workout.details.WorkoutDetailsActivity
 import com.everlog.android.workout.log.WorkoutLogActivity
 import com.everlog.android.workout.setsuggestions.SetSuggestionsActivity
+import com.everlog.android.workoutbuilder.data.domain.toDtos
 import com.everlog.android.workoutbuilder.data.navigation.ExerciseGroupsEditor
 import com.everlog.android.workoutbuilder.data.navigation.ExercisePicker
 import com.everlog.android.workoutbuilder.data.navigation.SetTypePicker
@@ -161,7 +163,7 @@ class RealNavigator(
             is ExerciseDetails -> context.startActivity(
                 ExercisePageActivity.launchIntent(
                     context,
-                    destination.exercise,
+                    destination.exercise.toDto(),
                     when (destination.tab) {
                         ExerciseTab.Info -> ExercisePageTab.Info
                         ExerciseTab.History -> ExercisePageTab.History
@@ -177,7 +179,7 @@ class RealNavigator(
             .putExtra(AppConstants.EXTRA_NUMBER_OF_ITEMS, destination.exerciseCount)
         is ExerciseGroupsEditor -> DefaultCreateExerciseGroupsActivity.launchIntent(
             context,
-            DefaultCreateExerciseGroupsActivity.Companion.Properties().groups(destination.groups),
+            DefaultCreateExerciseGroupsActivity.Companion.Properties().groups(destination.groups.toDtos()),
         )
     }
 

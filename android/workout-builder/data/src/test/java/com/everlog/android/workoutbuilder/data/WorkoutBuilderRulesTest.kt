@@ -9,6 +9,7 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
+import com.everlog.android.workoutbuilder.data.domain.toExerciseGroups
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -210,7 +211,7 @@ class WorkoutBuilderRulesTest {
         val bench = ExerciseDto(uuid = "bench")
         val group = ExerciseGroupDto(uuid = "picked", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto("bench", bench, mutableListOf(SetDto()))))
 
-        val added = blocks.addGroups(listOf(group), ids)
+        val added = blocks.addGroups(listOf(group).toExerciseGroups(), ids)
 
         assertThat(added.last().uuid).isEqualTo("picked")
         assertThat(added.nextOpenAfter(blocks.refs().last())).isEqualTo(SetRef(added.last().id, added.last().rounds[0].id, 0))

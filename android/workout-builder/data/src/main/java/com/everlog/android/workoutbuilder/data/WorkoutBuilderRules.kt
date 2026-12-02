@@ -1,7 +1,8 @@
 package com.everlog.android.workoutbuilder.data
 
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup
+import com.everlog.android.workoutbuilder.data.domain.toDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 
 // How the ongoing workout changes, as pure functions on its blocks, so they can be tested without a screen.
@@ -103,7 +104,8 @@ fun List<WorkoutBlock>.completeSet(ref: SetRef, current: SetRef?, now: Long): Co
  */
 fun List<WorkoutBlock>.uncompleteSet(ref: SetRef): List<WorkoutBlock> = updateSet(ref) { it.copy(completedDate = null) }
 
-fun List<WorkoutBlock>.addGroups(groups: List<ExerciseGroupDto>, ids: WorkoutBuilderIds): List<WorkoutBlock> = this + groups.map { it.toBuilderBlock(ids) }
+fun List<WorkoutBlock>.addGroups(groups: List<ExerciseGroup>, ids: WorkoutBuilderIds): List<WorkoutBlock> =
+    this + groups.map { it.toDto().toBuilderBlock(ids) }
 
 /**
  * A new round after the last, with the last round's values and targets, not done. Every exercise gets a set, one

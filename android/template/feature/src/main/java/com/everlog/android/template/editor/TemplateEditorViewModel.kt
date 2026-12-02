@@ -24,6 +24,7 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.addRound
 import com.everlog.android.workoutbuilder.data.block
 import com.everlog.android.workoutbuilder.data.deleteSet
+import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.data.moveBlock
@@ -262,7 +263,7 @@ internal class TemplateEditorViewModel(
         analytics.setTypeChanged(SetType.SINGLE)
     }
 
-    fun onExercisesPicked(groups: List<ExerciseGroupDto>) {
+    fun onExercisesPicked(groups: List<ExerciseGroup>) {
         if (groups.isEmpty()) return
         change { copy(blocks = blocks.addTemplateGroups(groups, ids)) }
         analytics.exercisesAdded()
