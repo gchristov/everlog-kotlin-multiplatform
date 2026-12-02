@@ -1,6 +1,7 @@
 package com.everlog.gradleplugins
 
 internal object CommonModules {
+    const val ANALYTICS = ":android:common:analytics"
     const val COMPOSE = ":android:common:compose"
     const val COMPOSE_TEST = ":android:common:compose-test"
     const val DATA = ":android:common:data"

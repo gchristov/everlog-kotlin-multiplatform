@@ -63,6 +63,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.common.analytics)
     implementation(projects.android.common.data)
     implementation(projects.android.datasync)
     implementation(projects.android.common.design)

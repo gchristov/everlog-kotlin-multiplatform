@@ -1,18 +1,11 @@
 package com.everlog.managers.analytics
 
-import com.everlog.BuildConfig
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.workoutbuilder.data.model.SetType
+import com.everlog.application.EverlogApplication
 import com.everlog.managers.appupdate.AppUpdateController
-import com.everlog.utils.device.DeviceUtils
-import timber.log.Timber
-import java.util.*
 
-class AnalyticsManager : Analytic {
-
-    private val TAG = "AnalyticsManager"
-
-    private var mAnalytics: MutableList<Analytic>? = null
+class AnalyticsManager {
 
     companion object {
 
@@ -20,940 +13,679 @@ class AnalyticsManager : Analytic {
         val manager = AnalyticsManager()
     }
 
-    init {
-        mAnalytics = ArrayList()
-        mAnalytics?.add(FirebaseAnalytic())
-    }
-
-    fun initialize() {
-        // Only enable analytics in release builds, except nightlies, outside of Firebase Test Lab.
-        // Collection is off in the manifest, so nothing is sent before this runs.
-        toggleAnalytics(enabled = BuildConfig.BUILD_TYPE.equals("release")
-                && !BuildConfig.VERSION_NAME.contains("-nightly")
-                && !DeviceUtils.isFirebaseTestLabRun())
-    }
-
-    override fun toggleAnalytics(enabled: Boolean) {
-        Timber.tag(TAG).i("Analytics toggled: enabled=%s", enabled)
-        mAnalytics?.forEach {
-            it.toggleAnalytics(enabled)
-        }
+    private val analytics: AppAnalytics
+        get() = EverlogApplication.graph.appAnalytics
+
+    private fun logEvent(name: String) = analytics.log(name)
+
+    private fun logEvent(name: String, data: Map<String, Any?>) = analytics.log(name, *data.toList().toTypedArray())
+
+    fun remoteConfigFetched() {
+        logEvent(AnalyticsConstants.EVENT_REMOTE_CONFIG_FETCHED)
     }
 
-    override fun remoteConfigFetched() {
-        Timber.tag(TAG).i("Remote config fetched")
-        mAnalytics?.forEach {
-            it.remoteConfigFetched()
-        }
+    fun notificationHomeShown(title: String?) {
+        logEvent(AnalyticsConstants.EVENT_NOTIFICATION_HOME_SHOWN, notificationHomeParams(title))
     }
 
-    override fun notificationHomeShown(title: String?) {
-        Timber.tag(TAG).i("Notification home shown: title=%s", title)
-        mAnalytics?.forEach {
-            it.notificationHomeShown(title)
-        }
+    fun notificationHomeTapped(title: String?) {
+        logEvent(AnalyticsConstants.EVENT_NOTIFICATION_HOME_TAPPED, notificationHomeParams(title))
     }
 
-    override fun workoutsCardShown(kind: String) {
-        Timber.tag(TAG).i("Workouts card shown: kind=%s", kind)
-        mAnalytics?.forEach {
-            it.workoutsCardShown(kind)
-        }
+    fun notificationHomeDismissed(title: String?) {
+        logEvent(AnalyticsConstants.EVENT_NOTIFICATION_HOME_DISMISSED, notificationHomeParams(title))
     }
 
-    override fun workoutsTabStarted(from: String, card: String?, suggested: Boolean) {
-        Timber.tag(TAG).i("Workouts tab started: from=%s, card=%s, suggested=%s", from, card, suggested)
-        mAnalytics?.forEach {
-            it.workoutsTabStarted(from, card, suggested)
-        }
+    fun workoutsCardShown(kind: String) {
+        logEvent(AnalyticsConstants.EVENT_WORKOUTS_CARD_SHOWN, mapOf(AnalyticsConstants.PROPERTY_CARD to kind))
     }
 
-    override fun notificationHomeTapped(title: String?) {
-        Timber.tag(TAG).i("Notification home tapped: title=%s", title)
-        mAnalytics?.forEach {
-            it.notificationHomeTapped(title)
-        }
+    fun workoutsTabStarted(from: String, card: String?, suggested: Boolean) {
+        logEvent(
+            AnalyticsConstants.EVENT_WORKOUTS_TAB_STARTED,
+            mapOf(
+                AnalyticsConstants.PROPERTY_FROM to from,
+                AnalyticsConstants.PROPERTY_CARD to card,
+                // Firebase has no booleans in event parameters
+                AnalyticsConstants.PROPERTY_SUGGESTED to if (suggested) 1L else 0L,
+            ),
+        )
     }
 
-    override fun notificationHomeDismissed(title: String?) {
-        Timber.tag(TAG).i("Notification home dismissed: title=%s", title)
-        mAnalytics?.forEach {
-            it.notificationHomeDismissed(title)
-        }
+    private fun notificationHomeParams(title: String?): Map<String, Any?> {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_TITLE] = title
+        return map
     }
 
-    override fun appUsageReminderShown(attempt: Int, title: String?) {
-        Timber.tag(TAG).i("App usage reminder shown: attempt=%s title=%s", attempt, title)
-        mAnalytics?.forEach {
-            it.appUsageReminderShown(attempt, title)
-        }
+    fun appUsageReminderShown(attempt: Int, title: String?) {
+        logEvent(AnalyticsConstants.EVENT_APP_USAGE_REMINDER_SHOWN, appUsageReminderParams(attempt, title))
     }
 
-    override fun appUsageReminderOpened(attempt: Int, title: String?) {
-        Timber.tag(TAG).i("App usage reminder opened: attempt=%s title=%s", attempt, title)
-        mAnalytics?.forEach {
-            it.appUsageReminderOpened(attempt, title)
-        }
+    fun appUsageReminderOpened(attempt: Int, title: String?) {
+        logEvent(AnalyticsConstants.EVENT_APP_USAGE_REMINDER_OPENED, appUsageReminderParams(attempt, title))
     }
 
-    override fun ratePromptTriggered(source: String, promptNumber: Int) {
-        Timber.tag(TAG).i("Rate prompt triggered: source=%s promptNumber=%s", source, promptNumber)
-        mAnalytics?.forEach {
-            it.ratePromptTriggered(source, promptNumber)
-        }
+    private fun appUsageReminderParams(attempt: Int, title: String?): Map<String, Any?> {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_ATTEMPT] = attempt
+        map[AnalyticsConstants.PROPERTY_TITLE] = title
+        return map
     }
 
-    override fun feedbackOpened(source: String) {
-        Timber.tag(TAG).i("Feedback opened: source=%s", source)
-        mAnalytics?.forEach {
-            it.feedbackOpened(source)
-        }
+    fun ratePromptTriggered(source: String, promptNumber: Int) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        // Firebase only takes String, Long and Double values
+        map[AnalyticsConstants.PROPERTY_PROMPT_NUMBER] = promptNumber.toLong()
+        logEvent(AnalyticsConstants.EVENT_APP_RATE_PROMPT_TRIGGERED, map)
     }
 
-    override fun screenName(screenName: String?) {
-        Timber.tag(TAG).i("Screen name: screenName=%s", screenName)
-        mAnalytics?.forEach {
-            it.screenName(screenName)
-        }
+    fun feedbackOpened(source: String) {
+        logEvent(AnalyticsConstants.EVENT_FEEDBACK_OPENED, mapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
     }
 
-    override fun userRegister(userId: String?, method: String) {
-        Timber.tag(TAG).i("User register: userId=%s, method=%s", userId, method)
-        mAnalytics?.forEach {
-            it.userRegister(userId, method)
-        }
+    fun screenName(screenName: String) {
+        analytics.screenViewed(screenName)
     }
 
-    override fun userLogin(userId: String?, method: String) {
-        Timber.tag(TAG).i("User login: userId=%s, method=%s", userId, method)
-        mAnalytics?.forEach {
-            it.userLogin(userId, method)
-        }
+    fun userRegister(userId: String?, method: String) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_USER_ID] = userId
+        map[AnalyticsConstants.PROPERTY_METHOD] = method
+        logEvent(AnalyticsConstants.EVENT_USER_REGISTER, map)
     }
 
-    override fun userIdentify(userId: String?) {
-        Timber.tag(TAG).i("User identify: userId=%s", userId)
-        mAnalytics?.forEach {
-            it.userIdentify(userId)
-        }
+    fun userLogin(userId: String?, method: String) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_METHOD] = method
+        logEvent(AnalyticsConstants.EVENT_USER_LOGIN, map)
     }
 
-    override fun userLogout() {
-        Timber.tag(TAG).i("User logout")
-        mAnalytics?.forEach {
-            it.userLogout()
-        }
+    fun userIdentify(userId: String?) {
+        analytics.identify(userId)
     }
 
-    override fun routineCreated() {
-        Timber.tag(TAG).i("Routine created")
-        mAnalytics?.forEach {
-            it.routineCreated()
-        }
+    fun userLogout() {
+        logEvent(AnalyticsConstants.EVENT_USER_LOGOUT)
     }
 
-    override fun routineModified() {
-        Timber.tag(TAG).i("Routine modified")
-        mAnalytics?.forEach {
-            it.routineModified()
-        }
+    fun routineCreated() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_CREATED)
     }
 
-    override fun routineLeavePromptShown() {
-        Timber.tag(TAG).i("Routine leave prompt shown")
-        mAnalytics?.forEach {
-            it.routineLeavePromptShown()
-        }
+    fun routineModified() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_MODIFIED)
     }
 
-    override fun routineLeavePromptSaved() {
-        Timber.tag(TAG).i("Routine leave prompt saved")
-        mAnalytics?.forEach {
-            it.routineLeavePromptSaved()
-        }
+    fun routineLeavePromptShown() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_SHOWN)
     }
 
-    override fun routineLeavePromptDiscarded() {
-        Timber.tag(TAG).i("Routine leave prompt discarded")
-        mAnalytics?.forEach {
-            it.routineLeavePromptDiscarded()
-        }
+    fun routineLeavePromptSaved() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_SAVED)
     }
 
-    override fun routineLeavePromptCancelled() {
-        Timber.tag(TAG).i("Routine leave prompt cancelled")
-        mAnalytics?.forEach {
-            it.routineLeavePromptCancelled()
-        }
+    fun routineLeavePromptDiscarded() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_DISCARDED)
     }
 
-    override fun routineDeleted() {
-        Timber.tag(TAG).i("Routine deleted")
-        mAnalytics?.forEach {
-            it.routineDeleted()
-        }
+    fun routineLeavePromptCancelled() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_LEAVE_PROMPT_CANCELLED)
     }
 
-    override fun routineExerciseGroupAdded() {
-        Timber.tag(TAG).i("Routine exercise group added")
-        mAnalytics?.forEach {
-            it.routineExerciseGroupAdded()
-        }
+    fun routineDeleted() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_DELETED)
     }
 
-    override fun routineExerciseModified() {
-        Timber.tag(TAG).i("Routine exercise modified")
-        mAnalytics?.forEach {
-            it.routineExerciseModified()
-        }
+    fun routineExerciseGroupAdded() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_EXERCISE_GROUP_ADDED)
     }
 
-    override fun setTypeSelected(type: SetType?) {
-        Timber.tag(TAG).i("Set type selected: type=%s", type?.name)
-        mAnalytics?.forEach {
-            it.setTypeSelected(type)
-        }
+    fun routineExerciseModified() {
+        logEvent(AnalyticsConstants.EVENT_ROUTINE_EXERCISE_MODIFIED)
     }
 
-    override fun setWeightModified(value: Float?) {
-        Timber.tag(TAG).i("Set weight modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.setWeightModified(value)
-        }
+    fun setTypeSelected(type: SetType?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_TYPE] = type?.name
+        logEvent(AnalyticsConstants.EVENT_SET_TYPE_SELECTED, map)
     }
 
-    override fun setRequiredRepsModified(value: Int?) {
-        Timber.tag(TAG).i("Set required reps modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.setRequiredRepsModified(value)
-        }
+    fun setWeightModified(value: Float?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SET_WEIGHT_MODIFIED, map)
     }
 
-    override fun setRepsModified(value: Int?) {
-        Timber.tag(TAG).i("Set reps modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.setRepsModified(value)
-        }
+    fun setRequiredRepsModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SET_REQUIRED_REPS_MODIFIED, map)
     }
 
-    override fun setRequiredTimeModified(value: Int?) {
-        Timber.tag(TAG).i("Set required time modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.setRequiredTimeModified(value)
-        }
+    fun setRepsModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SET_REPS_MODIFIED, map)
     }
 
-    override fun setTimeModified(value: Int?) {
-        Timber.tag(TAG).i("Set time modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.setTimeModified(value)
-        }
+    fun setRequiredTimeModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SET_REQUIRED_TIME_MODIFIED, map)
     }
 
-    override fun setRestTimeModified(value: Int?) {
-        Timber.tag(TAG).i("Set rest time modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.setRestTimeModified(value)
-        }
+    fun setTimeModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SET_TIME_MODIFIED, map)
     }
 
-    override fun setAdded() {
-        Timber.tag(TAG).i("Set added")
-        mAnalytics?.forEach {
-            it.setAdded()
-        }
+    fun setRestTimeModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SET_REST_TIME_MODIFIED, map)
     }
 
-    override fun setDeleted() {
-        Timber.tag(TAG).i("Set deleted")
-        mAnalytics?.forEach {
-            it.setDeleted()
-        }
+    fun setAdded() {
+        logEvent(AnalyticsConstants.EVENT_SET_ADDED)
     }
 
-    override fun setCompleted(source: String, type: SetType?, timed: Boolean) {
-        Timber.tag(TAG).i("Set completed: source=%s type=%s timed=%s", source, type?.name, timed)
-        mAnalytics?.forEach {
-            it.setCompleted(source, type, timed)
-        }
+    fun setDeleted() {
+        logEvent(AnalyticsConstants.EVENT_SET_DELETED)
     }
 
-    override fun setGroupCompleted(source: String, type: SetType?, exercises: Int) {
-        Timber.tag(TAG).i("Set group completed: source=%s type=%s exercises=%d", source, type?.name, exercises)
-        mAnalytics?.forEach {
-            it.setGroupCompleted(source, type, exercises)
-        }
+    fun setCompleted(source: String, type: SetType?, timed: Boolean) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        map[AnalyticsConstants.PROPERTY_SET_TYPE] = type?.name
+        // Firebase params are strings or numbers
+        map[AnalyticsConstants.PROPERTY_TIMED] = if (timed) 1 else 0
+        logEvent(AnalyticsConstants.EVENT_SET_COMPLETED, map)
     }
 
-    override fun setEdited(type: SetType?, timed: Boolean) {
-        Timber.tag(TAG).i("Set edited: type=%s timed=%s", type?.name, timed)
-        mAnalytics?.forEach {
-            it.setEdited(type, timed)
-        }
+    fun setGroupCompleted(source: String, type: SetType?, exercises: Int) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        map[AnalyticsConstants.PROPERTY_SET_TYPE] = type?.name
+        map[AnalyticsConstants.PROPERTY_EXERCISES] = exercises
+        logEvent(AnalyticsConstants.EVENT_SET_GROUP_COMPLETED, map)
     }
 
-    override fun statisticsRangeModified(range: String) {
-        Timber.tag(TAG).i("Statistics range modified: type=%s", range)
-        mAnalytics?.forEach {
-            it.statisticsRangeModified(range)
-        }
+    fun setEdited(type: SetType?, timed: Boolean) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SET_TYPE] = type?.name
+        map[AnalyticsConstants.PROPERTY_TIMED] = if (timed) 1 else 0
+        logEvent(AnalyticsConstants.EVENT_SET_EDITED, map)
     }
 
-    override fun settingsMuscleGoalModified(value: MuscleGoal?) {
-        Timber.tag(TAG).i("Settings muscle goal modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsMuscleGoalModified(value)
-        }
+    fun statisticsRangeModified(range: String) {
+        val map = HashMap<String, Any?>()
+        // A name, as analytics drops a parameter that isn't text or a number
+        map[AnalyticsConstants.PROPERTY_TYPE] = range
+        logEvent(AnalyticsConstants.EVENT_STATISTICS_RANGE_MODIFIED, map)
     }
 
-    override fun settingsWeightModified(value: Float?) {
-        Timber.tag(TAG).i("Settings weight modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsWeightModified(value)
-        }
+    fun settingsMuscleGoalModified(value: MuscleGoal?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value?.name
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_MUSCLE_GOAL_MODIFIED, map)
     }
 
-    override fun settingsWeeklyGoalModified(value: Int?) {
-        Timber.tag(TAG).i("Settings weekly goal modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsWeeklyGoalModified(value)
-        }
+    fun settingsWeightModified(value: Float?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_WEIGHT_MODIFIED, map)
     }
 
-    override fun settingsRestTimeModified(value: Int?) {
-        Timber.tag(TAG).i("Settings rest time modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsRestTimeModified(value)
-        }
+    fun settingsWeeklyGoalModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_WEEKLY_GOAL_MODIFIED, map)
     }
 
-    override fun settingsWeightUnitModified(value: String?) {
-        Timber.tag(TAG).i("Settings weight unit modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsWeightUnitModified(value)
-        }
+    fun settingsRestTimeModified(value: Int?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_REST_TIME_MODIFIED, map)
     }
 
-    override fun settingsFirstWeekDayModified(value: String?) {
-        Timber.tag(TAG).i("Settings first week day modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsFirstWeekDayModified(value)
-        }
+    fun settingsWeightUnitModified(value: String?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_WEIGHT_UNIT_MODIFIED, map)
     }
 
-    override fun settingsKeepScreenOnModified(value: Boolean) {
-        Timber.tag(TAG).i("Settings keep screen on modified: value=%s", value)
-        mAnalytics?.forEach {
-            it.settingsKeepScreenOnModified(value)
-        }
+    fun settingsFirstWeekDayModified(value: String?) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_FIRST_WEEK_DAY_MODIFIED, map)
     }
 
-    override fun homeAddFabTapped() {
-        Timber.tag(TAG).i("Home add FAB tapped")
-        mAnalytics?.forEach {
-            it.homeAddFabTapped()
-        }
+    fun settingsKeepScreenOnModified(value: Boolean) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = if (value) 1 else 0
+        logEvent(AnalyticsConstants.EVENT_SETTINGS_KEEP_SCREEN_ON_MODIFIED, map)
     }
 
-    override fun homeAddWeekEmptyStateTapped() {
-        Timber.tag(TAG).i("Home add week empty state tapped")
-        mAnalytics?.forEach {
-            it.homeAddWeekEmptyStateTapped()
-        }
+    fun homeAddFabTapped() {
+        logEvent(AnalyticsConstants.EVENT_HOME_ADD_FAB_TAPPED)
     }
 
-    override fun appUpdatePromptShown(versionCode: Int) {
-        Timber.tag(TAG).i("App update prompt shown: versionCode=%s", versionCode)
-        mAnalytics?.forEach {
-            it.appUpdatePromptShown(versionCode)
-        }
+    fun homeAddWeekEmptyStateTapped() {
+        logEvent(AnalyticsConstants.EVENT_HOME_ADD_WEEK_EMPTY_STATE_TAPPED)
     }
 
-    override fun appUpdateAccepted(versionCode: Int) {
-        Timber.tag(TAG).i("App update accepted: versionCode=%s", versionCode)
-        mAnalytics?.forEach {
-            it.appUpdateAccepted(versionCode)
-        }
+    fun appUpdatePromptShown(versionCode: Int) {
+        logEvent(AnalyticsConstants.EVENT_APP_UPDATE_PROMPT_SHOWN, appUpdateParams(versionCode))
     }
 
-    override fun appUpdateDeclined(versionCode: Int) {
-        Timber.tag(TAG).i("App update declined: versionCode=%s", versionCode)
-        mAnalytics?.forEach {
-            it.appUpdateDeclined(versionCode)
-        }
+    fun appUpdateAccepted(versionCode: Int) {
+        logEvent(AnalyticsConstants.EVENT_APP_UPDATE_ACCEPTED, appUpdateParams(versionCode))
     }
 
-    override fun appUpdateDownloaded() {
-        Timber.tag(TAG).i("App update downloaded")
-        mAnalytics?.forEach {
-            it.appUpdateDownloaded()
-        }
+    fun appUpdateDeclined(versionCode: Int) {
+        logEvent(AnalyticsConstants.EVENT_APP_UPDATE_DECLINED, appUpdateParams(versionCode))
     }
 
-    override fun appUpdateRestartTapped() {
-        Timber.tag(TAG).i("App update restart tapped")
-        mAnalytics?.forEach {
-            it.appUpdateRestartTapped()
-        }
+    fun appUpdateDownloaded() {
+        logEvent(AnalyticsConstants.EVENT_APP_UPDATE_DOWNLOADED)
     }
 
-    override fun appUpdateFailed(failure: AppUpdateController.Failure, errorCode: Int) {
-        Timber.tag(TAG).i("App update failed: failure=%s, errorCode=%s", failure, errorCode)
-        mAnalytics?.forEach {
-            it.appUpdateFailed(failure, errorCode)
-        }
+    fun appUpdateRestartTapped() {
+        logEvent(AnalyticsConstants.EVENT_APP_UPDATE_RESTART_TAPPED)
     }
 
-    override fun workoutStarted(source: String) {
-        Timber.tag(TAG).i("Workout started: source=%s", source)
-        mAnalytics?.forEach {
-            it.workoutStarted(source)
-        }
+    fun appUpdateFailed(failure: AppUpdateController.Failure, errorCode: Int) {
+        val map = appUpdateParams(errorCode)
+        map[AnalyticsConstants.PROPERTY_TYPE] = failure.name
+        logEvent(AnalyticsConstants.EVENT_APP_UPDATE_FAILED, map)
     }
 
-    override fun workoutStopped() {
-        Timber.tag(TAG).i("Workout stopped")
-        mAnalytics?.forEach {
-            it.workoutStopped()
-        }
+    private fun appUpdateParams(value: Int): MutableMap<String, Any?> {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_VALUE] = value
+        return map
     }
 
-    override fun workoutCompleted() {
-        Timber.tag(TAG).i("Workout completed")
-        mAnalytics?.forEach {
-            it.workoutCompleted()
-        }
+    fun workoutStarted(source: String) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_STARTED, map)
     }
 
-    override fun workoutDiscardPromptShown(source: String, setsCompleted: Int) {
-        Timber.tag(TAG).i("Workout discard prompt shown: source=%s setsCompleted=%d", source, setsCompleted)
-        mAnalytics?.forEach {
-            it.workoutDiscardPromptShown(source, setsCompleted)
-        }
+    fun workoutStopped() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_STOPPED)
     }
 
-    override fun workoutDiscardPromptFinished() {
-        Timber.tag(TAG).i("Workout discard prompt finished")
-        mAnalytics?.forEach {
-            it.workoutDiscardPromptFinished()
-        }
+    fun workoutCompleted() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_COMPLETED)
     }
 
-    override fun workoutDiscardPromptCancelled(source: String) {
-        Timber.tag(TAG).i("Workout discard prompt cancelled: source=%s", source)
-        mAnalytics?.forEach {
-            it.workoutDiscardPromptCancelled(source)
-        }
+    fun workoutDiscardPromptShown(source: String, setsCompleted: Int) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        map[AnalyticsConstants.PROPERTY_SETS_COMPLETED] = setsCompleted
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_SHOWN, map)
     }
 
-    override fun workoutResumed(source: String, setsCompleted: Int) {
-        Timber.tag(TAG).i("Workout resumed: source=%s, setsCompleted=%d", source, setsCompleted)
-        mAnalytics?.forEach {
-            it.workoutResumed(source, setsCompleted)
-        }
+    fun workoutDiscardPromptFinished() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_FINISHED)
     }
 
-    override fun workoutNextExercise() {
-        Timber.tag(TAG).i("Workout next exercise")
-        mAnalytics?.forEach {
-            it.workoutNextExercise()
-        }
+    fun workoutDiscardPromptCancelled(source: String) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DISCARD_PROMPT_CANCELLED, map)
     }
 
-    override fun workoutPrevExercise() {
-        Timber.tag(TAG).i("Workout previous exercise")
-        mAnalytics?.forEach {
-            it.workoutPrevExercise()
-        }
+    fun workoutResumed(source: String, setsCompleted: Int) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_SOURCE] = source
+        map[AnalyticsConstants.PROPERTY_SETS_COMPLETED] = setsCompleted
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_RESUMED, map)
     }
 
-    override fun workoutRepsModified() {
-        Timber.tag(TAG).i("Workout reps modified")
-        mAnalytics?.forEach {
-            it.workoutRepsModified()
-        }
+    fun workoutNextExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_NEXT_EXERCISE)
     }
 
-    override fun workoutTimeModified() {
-        Timber.tag(TAG).i("Workout time modified")
-        mAnalytics?.forEach {
-            it.workoutTimeModified()
-        }
+    fun workoutPrevExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_PREV_EXERCISE)
     }
 
-    override fun workoutWeightModified() {
-        Timber.tag(TAG).i("Workout weight modified")
-        mAnalytics?.forEach {
-            it.workoutWeightModified()
-        }
+    fun workoutRepsModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_REPS_MODIFIED)
     }
 
-    override fun workoutServiceRepsModified() {
-        Timber.tag(TAG).i("Workout service reps modified")
-        mAnalytics?.forEach {
-            it.workoutServiceRepsModified()
-        }
+    fun workoutTimeModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIME_MODIFIED)
     }
 
-    override fun workoutServiceWeightModified() {
-        Timber.tag(TAG).i("Workout service weight modified")
-        mAnalytics?.forEach {
-            it.workoutServiceWeightModified()
-        }
+    fun workoutWeightModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_WEIGHT_MODIFIED)
     }
 
-    override fun workoutServiceNextExercise() {
-        Timber.tag(TAG).i("Workout service next exercise")
-        mAnalytics?.forEach {
-            it.workoutServiceNextExercise()
-        }
+    fun workoutServiceNextExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_NEXT_EXERCISE)
     }
 
-    override fun workoutServicePrevExercise() {
-        Timber.tag(TAG).i("Workout service prev exercise")
-        mAnalytics?.forEach {
-            it.workoutServicePrevExercise()
-        }
+    fun workoutServicePrevExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_PREV_EXERCISE)
     }
 
-    override fun workoutServiceWorkoutCompleted() {
-        Timber.tag(TAG).i("Workout service workout completed")
-        mAnalytics?.forEach {
-            it.workoutServiceWorkoutCompleted()
-        }
+    fun workoutServiceRepsModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_REPS_MODIFIED)
     }
 
-    override fun workoutServiceTimerStartedExercise() {
-        Timber.tag(TAG).i("Workout service timer started exercise")
-        mAnalytics?.forEach {
-            it.workoutServiceTimerStartedExercise()
-        }
+    fun workoutServiceWeightModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_WEIGHT_MODIFIED)
     }
 
-    override fun workoutServiceTimerStoppedExercise() {
-        Timber.tag(TAG).i("Workout service timer stopped exercise")
-        mAnalytics?.forEach {
-            it.workoutServiceTimerStoppedExercise()
-        }
+    fun workoutServiceWorkoutCompleted() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_WORKOUT_COMPLETED)
     }
 
-    override fun workoutServiceTimerStoppedRest() {
-        Timber.tag(TAG).i("Workout service timer stopped rest")
-        mAnalytics?.forEach {
-            it.workoutServiceTimerStoppedRest()
-        }
+    fun workoutServiceTimerStartedExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_TIMER_STARTED_EXERCISE)
     }
 
-    override fun workoutChangeMuscleGoal() {
-        Timber.tag(TAG).i("Workout change muscle goal")
-        mAnalytics?.forEach {
-            it.workoutChangeMuscleGoal()
-        }
+    fun workoutServiceTimerStoppedExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_TIMER_STOPPED_EXERCISE)
     }
 
-    override fun workoutKeypadShown(source: String) {
-        Timber.tag(TAG).i("Workout keypad shown: source=%s", source)
-        mAnalytics?.forEach {
-            it.workoutKeypadShown(source)
-        }
+    fun workoutServiceTimerStoppedRest() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_SERVICE_TIMER_STOPPED_REST)
     }
 
-    override fun workoutKeypadHidden(source: String) {
-        Timber.tag(TAG).i("Workout keypad hidden: source=%s", source)
-        mAnalytics?.forEach {
-            it.workoutKeypadHidden(source)
-        }
+    fun workoutChangeMuscleGoal() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_CHANGE_MUSCLE_GOAL)
     }
 
-    override fun workoutHistoryLoaded(exercises: Int, durationMillis: Long, outcome: String) {
-        Timber.tag(TAG).i("Workout history loaded: exercises=%d durationMs=%d outcome=%s", exercises, durationMillis, outcome)
-        mAnalytics?.forEach {
-            it.workoutHistoryLoaded(exercises, durationMillis, outcome)
-        }
+    fun workoutKeypadShown(source: String) {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_KEYPAD_SHOWN, mapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
     }
 
-    // Logged by DataSync itself, so not again here
-    override fun dataSynced(collection: String, work: String, documents: Int, durationMillis: Long, outcome: String) {
-        mAnalytics?.forEach {
-            it.dataSynced(collection, work, documents, durationMillis, outcome)
-        }
+    fun workoutKeypadHidden(source: String) {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_KEYPAD_HIDDEN, mapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
     }
 
-    override fun workoutTimerStartedExercise() {
-        Timber.tag(TAG).i("Workout timer started exercise")
-        mAnalytics?.forEach {
-            it.workoutTimerStartedExercise()
-        }
+    fun workoutHistoryLoaded(exercises: Int, durationMillis: Long, outcome: String) {
+        logEvent(
+            AnalyticsConstants.EVENT_WORKOUT_HISTORY_LOADED,
+            mapOf(
+                AnalyticsConstants.PROPERTY_EXERCISES to exercises.toLong(),
+                AnalyticsConstants.PROPERTY_DURATION_MS to durationMillis,
+                AnalyticsConstants.PROPERTY_OUTCOME to outcome,
+            ),
+        )
     }
 
-    override fun workoutTimerStoppedExercise() {
-        Timber.tag(TAG).i("Workout timer stopped exercise")
-        mAnalytics?.forEach {
-            it.workoutTimerStoppedExercise()
-        }
+    fun dataSynced(collection: String, work: String, documents: Int, durationMillis: Long, outcome: String) {
+        logEvent(
+            AnalyticsConstants.EVENT_DATA_SYNCED,
+            mapOf(
+                AnalyticsConstants.PROPERTY_COLLECTION to collection,
+                AnalyticsConstants.PROPERTY_WORK to work,
+                AnalyticsConstants.PROPERTY_DOCUMENTS to documents.toLong(),
+                AnalyticsConstants.PROPERTY_DURATION_MS to durationMillis,
+                AnalyticsConstants.PROPERTY_OUTCOME to outcome,
+            ),
+        )
     }
 
-    override fun workoutTimerStartedRest() {
-        Timber.tag(TAG).i("Workout timer started rest")
-        mAnalytics?.forEach {
-            it.workoutTimerStartedRest()
-        }
+    fun workoutTimerStartedExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STARTED_EXERCISE)
     }
 
-    override fun workoutTimerStoppedRest() {
-        Timber.tag(TAG).i("Workout timer stopped rest")
-        mAnalytics?.forEach {
-            it.workoutTimerStoppedRest()
-        }
+    fun workoutTimerStoppedExercise() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STOPPED_EXERCISE)
     }
 
-    override fun workoutDetailsNameModified() {
-        Timber.tag(TAG).i("Workout details name modified")
-        mAnalytics?.forEach {
-            it.workoutDetailsNameModified()
-        }
+    fun workoutTimerStartedRest() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STARTED_REST)
     }
 
-    override fun workoutDetailsDateModified() {
-        Timber.tag(TAG).i("Workout details date modified")
-        mAnalytics?.forEach {
-            it.workoutDetailsDateModified()
-        }
+    fun workoutTimerStoppedRest() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_TIMER_STOPPED_REST)
     }
 
-    override fun workoutDetailsNotesModified() {
-        Timber.tag(TAG).i("Workout details notes modified")
-        mAnalytics?.forEach {
-            it.workoutDetailsNotesModified()
-        }
+    fun workoutDetailsNameModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_NAME_MODIFIED)
     }
 
-    override fun workoutDetailsExercisesModified() {
-        Timber.tag(TAG).i("Workout details exercises modified")
-        mAnalytics?.forEach {
-            it.workoutDetailsExercisesModified()
-        }
+    fun workoutDetailsDateModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_DATE_MODIFIED)
     }
 
-    override fun workoutDetailsShared() {
-        Timber.tag(TAG).i("Workout details shared")
-        mAnalytics?.forEach {
-            it.workoutDetailsShared()
-        }
+    fun workoutDetailsNotesModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_NOTES_MODIFIED)
     }
 
-    override fun workoutDetailsSavedAsRoutine() {
-        Timber.tag(TAG).i("Workout details saved as routine")
-        mAnalytics?.forEach {
-            it.workoutDetailsSavedAsRoutine()
-        }
+    fun workoutDetailsExercisesModified() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_EXERCISES_MODIFIED)
     }
 
-    override fun workoutDetailsDeleted() {
-        Timber.tag(TAG).i("Workout details deleted")
-        mAnalytics?.forEach {
-            it.workoutDetailsDeleted()
-        }
+    fun workoutDetailsShared() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_SHARED)
     }
 
-    override fun exerciseCreated() {
-        Timber.tag(TAG).i("Exercise created")
-        mAnalytics?.forEach {
-            it.exerciseCreated()
-        }
+    fun workoutDetailsSavedAsRoutine() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_SAVED_AS_ROUTINE)
     }
 
-    override fun exerciseCreatedSuggestion() {
-        Timber.tag(TAG).i("Exercise created suggestion")
-        mAnalytics?.forEach {
-            it.exerciseCreatedSuggestion()
-        }
+    fun workoutDetailsDeleted() {
+        logEvent(AnalyticsConstants.EVENT_WORKOUT_DETAILS_DELETED)
     }
 
-    override fun exerciseModified() {
-        Timber.tag(TAG).i("Exercise modified")
-        mAnalytics?.forEach {
-            it.exerciseModified()
-        }
+    fun exerciseCreated() {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_CREATED)
     }
 
-    override fun exerciseDeleted() {
-        Timber.tag(TAG).i("Exercise deleted")
-        mAnalytics?.forEach {
-            it.exerciseDeleted()
-        }
+    fun exerciseCreatedSuggestion() {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_CREATED_SUGGESTION)
     }
 
-    override fun proBuyMonth() {
-        Timber.tag(TAG).i("Pro buy month")
-        mAnalytics?.forEach {
-            it.proBuyMonth()
-        }
+    fun exerciseModified() {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_MODIFIED)
     }
 
-    override fun proBuyYear() {
-        Timber.tag(TAG).i("Pro buy year")
-        mAnalytics?.forEach {
-            it.proBuyYear()
-        }
+    fun exerciseDeleted() {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_DELETED)
     }
 
-    override fun proBuyPurchased() {
-        Timber.tag(TAG).i("Pro buy purchased")
-        mAnalytics?.forEach {
-            it.proBuyPurchased()
-        }
+    fun proBuyMonth() {
+        logEvent(AnalyticsConstants.EVENT_PRO_BUY_MONTH)
     }
 
-    override fun proBuyCancelled() {
-        Timber.tag(TAG).i("Pro buy cancelled")
-        mAnalytics?.forEach {
-            it.proBuyCancelled()
-        }
+    fun proBuyYear() {
+        logEvent(AnalyticsConstants.EVENT_PRO_BUY_YEAR)
     }
 
-    override fun proBuyAlreadyOwned() {
-        Timber.tag(TAG).i("Pro buy already owned")
-        mAnalytics?.forEach {
-            it.proBuyAlreadyOwned()
-        }
+    fun proBuyPurchased() {
+        logEvent(AnalyticsConstants.EVENT_PRO_BUY_PURCHASED)
     }
 
-    override fun proBuyRestore() {
-        Timber.tag(TAG).i("Pro restore")
-        mAnalytics?.forEach {
-            it.proBuyRestore()
-        }
+    fun proBuyCancelled() {
+        logEvent(AnalyticsConstants.EVENT_PRO_BUY_CANCELLED)
     }
 
-    override fun proManageSubscription() {
-        Timber.tag(TAG).i("Pro manage subscription")
-        mAnalytics?.forEach {
-            it.proManageSubscription()
-        }
+    fun proBuyAlreadyOwned() {
+        logEvent(AnalyticsConstants.EVENT_PRO_BUY_ALREADY_OWNED)
     }
 
-    override fun planCreated() {
-        Timber.tag(TAG).i("Plan created")
-        mAnalytics?.forEach {
-            it.planCreated()
-        }
+    fun proBuyRestore() {
+        logEvent(AnalyticsConstants.EVENT_PRO_BUY_RESTORE)
     }
 
-    override fun planModified() {
-        Timber.tag(TAG).i("Plan modified")
-        mAnalytics?.forEach {
-            it.planModified()
-        }
+    fun proManageSubscription() {
+        logEvent(AnalyticsConstants.EVENT_PRO_MANAGE_SUBSCRIPTION)
     }
 
-    override fun planDeleted() {
-        Timber.tag(TAG).i("Plan deleted")
-        mAnalytics?.forEach {
-            it.planDeleted()
-        }
+    fun planCreated() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_CREATED)
     }
 
-    override fun planWeekAdded() {
-        Timber.tag(TAG).i("Plan week added")
-        mAnalytics?.forEach {
-            it.planWeekAdded()
-        }
+    fun planModified() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_MODIFIED)
     }
 
-    override fun planWeekDeleted() {
-        Timber.tag(TAG).i("Plan week deleted")
-        mAnalytics?.forEach {
-            it.planWeekDeleted()
-        }
+    fun planDeleted() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_DELETED)
     }
 
-    override fun planWeekDaySetRoutine() {
-        Timber.tag(TAG).i("Plan week day set routine")
-        mAnalytics?.forEach {
-            it.planWeekDaySetRoutine()
-        }
+    fun planWeekAdded() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_ADDED)
     }
 
-    override fun planWeekDaySetRest() {
-        Timber.tag(TAG).i("Plan week day set rest")
-        mAnalytics?.forEach {
-            it.planWeekDaySetRest()
-        }
+    fun planWeekDeleted() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_DELETED)
     }
 
-    override fun planStarted() {
-        Timber.tag(TAG).i("Plan started")
-        mAnalytics?.forEach {
-            it.planStarted()
-        }
+    fun planWeekDaySetRoutine() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_DAY_SET_ROUTINE)
     }
 
-    override fun planStopped() {
-        Timber.tag(TAG).i("Plan stopped")
-        mAnalytics?.forEach {
-            it.planStopped()
-        }
+    fun planWeekDaySetRest() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_WEEK_DAY_SET_REST)
     }
 
-    override fun planCompleted() {
-        Timber.tag(TAG).i("Plan completed")
-        mAnalytics?.forEach {
-            it.planCompleted()
-        }
+    fun planStarted() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_STARTED)
     }
 
-    override fun planDayComplete() {
-        Timber.tag(TAG).i("Plan day complete")
-        mAnalytics?.forEach {
-            it.planDayComplete()
-        }
+    fun planStopped() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_STOPPED)
     }
 
-    override fun planCoverModified() {
-        Timber.tag(TAG).i("Plan cover modified")
-        mAnalytics?.forEach {
-            it.planCoverModified()
-        }
+    fun planCompleted() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_COMPLETED)
     }
 
-    override fun onboardingStepViewed(step: String) {
-        Timber.tag(TAG).i("Onboarding step viewed: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingStepViewed(step)
-        }
+    fun planDayComplete() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_DAY_COMPLETE)
     }
 
-    override fun onboardingStepCompleted(step: String, value: String?) {
-        Timber.tag(TAG).i("Onboarding step completed: step=%s value=%s", step, value)
-        mAnalytics?.forEach {
-            it.onboardingStepCompleted(step, value)
-        }
+    fun planCoverModified() {
+        logEvent(AnalyticsConstants.EVENT_PLAN_COVER_MODIFIED)
     }
 
-    override fun onboardingStepSkipped(step: String) {
-        Timber.tag(TAG).i("Onboarding step skipped: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingStepSkipped(step)
-        }
+    fun onboardingStepViewed(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_VIEWED, step)
     }
 
-    override fun onboardingStepFailed(step: String) {
-        Timber.tag(TAG).i("Onboarding step failed: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingStepFailed(step)
-        }
+    fun onboardingStepCompleted(step: String, value: String?) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_COMPLETED, step, value)
     }
 
-    override fun onboardingStepRetried(step: String) {
-        Timber.tag(TAG).i("Onboarding step retried: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingStepRetried(step)
-        }
+    fun onboardingStepSkipped(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_SKIPPED, step)
     }
 
-    override fun onboardingQuestionReopened(step: String) {
-        Timber.tag(TAG).i("Onboarding question reopened: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingQuestionReopened(step)
-        }
+    fun onboardingStepFailed(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_FAILED, step)
     }
 
-    override fun onboardingQuestionEdited(step: String, value: String?) {
-        Timber.tag(TAG).i("Onboarding question edited: step=%s value=%s", step, value)
-        mAnalytics?.forEach {
-            it.onboardingQuestionEdited(step, value)
-        }
+    fun onboardingStepRetried(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_STEP_RETRIED, step)
     }
 
-    override fun onboardingSkipPromptShown(step: String) {
-        Timber.tag(TAG).i("Onboarding skip prompt shown: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingSkipPromptShown(step)
-        }
+    fun onboardingQuestionReopened(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_QUESTION_REOPENED, step)
     }
 
-    override fun onboardingSkipPromptCancelled(step: String) {
-        Timber.tag(TAG).i("Onboarding skip prompt cancelled: step=%s", step)
-        mAnalytics?.forEach {
-            it.onboardingSkipPromptCancelled(step)
-        }
+    fun onboardingQuestionEdited(step: String, value: String?) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_QUESTION_EDITED, step, value)
     }
 
-    override fun onboardingTemplateToggled(open: Boolean) {
-        Timber.tag(TAG).i("Onboarding template toggled: open=%s", open)
-        mAnalytics?.forEach {
-            it.onboardingTemplateToggled(open)
-        }
+    fun onboardingSkipPromptShown(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_SKIP_PROMPT_SHOWN, step)
     }
 
-    override fun onboardingFinished(outcome: String, step: String, routines: Int) {
-        Timber.tag(TAG).i("Onboarding finished: outcome=%s step=%s routines=%s", outcome, step, routines)
-        mAnalytics?.forEach {
-            it.onboardingFinished(outcome, step, routines)
-        }
+    fun onboardingSkipPromptCancelled(step: String) {
+        logOnboardingStep(AnalyticsConstants.EVENT_ONBOARDING_SKIP_PROMPT_CANCELLED, step)
     }
 
-    override fun exercisePickerFilterAdded(filter: String, value: String, source: String) {
-        Timber.tag(TAG).i("Exercise picker filter added: filter=%s value=%s source=%s", filter, value, source)
-        mAnalytics?.forEach {
-            it.exercisePickerFilterAdded(filter, value, source)
-        }
+    fun onboardingTemplateToggled(open: Boolean) {
+        val map = HashMap<String, Any?>()
+        // Firebase only takes String, Long and Double values
+        map[AnalyticsConstants.PROPERTY_OPEN] = if (open) 1L else 0L
+        logEvent(AnalyticsConstants.EVENT_ONBOARDING_TEMPLATE_TOGGLED, map)
     }
 
-    override fun exercisePickerFilterRemoved(filter: String) {
-        Timber.tag(TAG).i("Exercise picker filter removed: filter=%s", filter)
-        mAnalytics?.forEach {
-            it.exercisePickerFilterRemoved(filter)
-        }
+    fun onboardingFinished(outcome: String, step: String, routines: Int) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_OUTCOME] = outcome
+        map[AnalyticsConstants.PROPERTY_STEP] = step
+        map[AnalyticsConstants.PROPERTY_ROUTINES] = routines.toLong()
+        logEvent(AnalyticsConstants.EVENT_ONBOARDING_FINISHED, map)
     }
 
-    override fun exercisePickerFilterOperatorChanged(filter: String, not: Boolean) {
-        Timber.tag(TAG).i("Exercise picker filter operator changed: filter=%s not=%s", filter, not)
-        mAnalytics?.forEach {
-            it.exercisePickerFilterOperatorChanged(filter, not)
-        }
+    fun exercisePickerFilterAdded(filter: String, value: String, source: String) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_ADDED, hashMapOf(
+            AnalyticsConstants.PROPERTY_FILTER to filter,
+            AnalyticsConstants.PROPERTY_VALUE to value,
+            AnalyticsConstants.PROPERTY_SOURCE to source,
+        ))
     }
 
-    override fun exercisePickerSearched(words: Int, results: Int) {
-        Timber.tag(TAG).i("Exercise picker searched: words=%s results=%s", words, results)
-        mAnalytics?.forEach {
-            it.exercisePickerSearched(words, results)
-        }
+    fun exercisePickerFilterRemoved(filter: String) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_REMOVED, hashMapOf(AnalyticsConstants.PROPERTY_FILTER to filter))
     }
 
-    override fun exercisePickerNoResults(text: String?, filters: Int) {
-        Timber.tag(TAG).i("Exercise picker no results: filters=%s", filters)
-        mAnalytics?.forEach {
-            it.exercisePickerNoResults(text, filters)
-        }
+    fun exercisePickerFilterOperatorChanged(filter: String, not: Boolean) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_FILTER_OPERATOR_CHANGED, hashMapOf(
+            AnalyticsConstants.PROPERTY_FILTER to filter,
+            AnalyticsConstants.PROPERTY_NOT to if (not) 1L else 0L,
+        ))
     }
 
-    override fun exercisePickerExercisePicked(section: String, position: Int) {
-        Timber.tag(TAG).i("Exercise picker exercise picked: section=%s position=%s", section, position)
-        mAnalytics?.forEach {
-            it.exercisePickerExercisePicked(section, position)
-        }
+    fun exercisePickerSearched(words: Int, results: Int) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_SEARCHED, hashMapOf(
+            AnalyticsConstants.PROPERTY_WORDS to words.toLong(),
+            AnalyticsConstants.PROPERTY_RESULTS to results.toLong(),
+        ))
     }
 
-    override fun exercisePickerCreateTapped(source: String) {
-        Timber.tag(TAG).i("Exercise picker create tapped: source=%s", source)
-        mAnalytics?.forEach {
-            it.exercisePickerCreateTapped(source)
-        }
+    fun exercisePickerNoResults(text: String?, filters: Int) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_NO_RESULTS, hashMapOf(
+            // What people look for that the library lacks feeds the next import list; Firebase takes up to 100 characters
+            AnalyticsConstants.PROPERTY_TEXT to text?.trim()?.take(100),
+            AnalyticsConstants.PROPERTY_FILTERS to filters.toLong(),
+        ))
     }
 
-    override fun exercisePickerAdded(count: Int, setType: String, filters: Int, hadText: Boolean) {
-        Timber.tag(TAG).i("Exercise picker added: count=%s setType=%s filters=%s hadText=%s", count, setType, filters, hadText)
-        mAnalytics?.forEach {
-            it.exercisePickerAdded(count, setType, filters, hadText)
-        }
+    fun exercisePickerExercisePicked(section: String, position: Int) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_EXERCISE_PICKED, hashMapOf(
+            AnalyticsConstants.PROPERTY_SECTION to section,
+            AnalyticsConstants.PROPERTY_POSITION to position.toLong(),
+        ))
+    }
+
+    fun exercisePickerCreateTapped(source: String) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_CREATE_TAPPED, hashMapOf(AnalyticsConstants.PROPERTY_SOURCE to source))
+    }
+
+    fun exercisePickerAdded(count: Int, setType: String, filters: Int, hadText: Boolean) {
+        logEvent(AnalyticsConstants.EVENT_EXERCISE_PICKER_ADDED, hashMapOf(
+            AnalyticsConstants.PROPERTY_COUNT to count.toLong(),
+            AnalyticsConstants.PROPERTY_SET_TYPE to setType,
+            AnalyticsConstants.PROPERTY_FILTERS to filters.toLong(),
+            AnalyticsConstants.PROPERTY_HAD_TEXT to if (hadText) 1L else 0L,
+        ))
+    }
+
+    fun setSuggestionsHowOpened() {
+        logEvent(AnalyticsConstants.EVENT_SET_SUGGESTIONS_HOW_OPENED)
     }
 
-    override fun setSuggestionsHowOpened() {
-        Timber.tag(TAG).i("Set suggestions how opened")
-        mAnalytics?.forEach {
-            it.setSuggestionsHowOpened()
+    private fun logOnboardingStep(eventName: String, step: String, value: String? = null) {
+        val map = HashMap<String, Any?>()
+        map[AnalyticsConstants.PROPERTY_STEP] = step
+        if (value != null) {
+            map[AnalyticsConstants.PROPERTY_VALUE] = value
         }
+        logEvent(eventName, map)
     }
 }

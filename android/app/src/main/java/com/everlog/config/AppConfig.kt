@@ -7,7 +7,7 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
-import com.everlog.managers.analytics.AnalyticsManager
+import com.everlog.application.EverlogApplication
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestoreSettings
 import com.google.firebase.firestore.persistentCacheSettings
@@ -53,7 +53,7 @@ class AppConfig {
 
     fun configureApp() {
         configureFirestore()
-        configureAnalyticsManager()
+        configureAnalytics()
         configureErrorManager()
         refreshRemoteConfig()
     }
@@ -80,7 +80,7 @@ class AppConfig {
         RemoteConfigManager.manager.refreshAppConfig()
     }
 
-    private fun configureAnalyticsManager() {
-        AnalyticsManager.manager.initialize()
+    private fun configureAnalytics() {
+        EverlogApplication.graph.appAnalytics.initialize()
     }
 }
