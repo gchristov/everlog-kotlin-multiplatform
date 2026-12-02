@@ -9,6 +9,7 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutExercise
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
+import com.everlog.android.workoutbuilder.data.domain.toExerciseGroups
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
 import com.everlog.android.workoutbuilder.data.model.SetDto
@@ -26,7 +27,7 @@ class TemplateSessionRulesTest {
     fun `a picked exercise starts with three sets of ten`() {
         val picked = ExerciseGroupDto(uuid = "g", type = "SINGLE", exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(bench)))
 
-        val block = emptyList<WorkoutBlock>().addTemplateGroups(listOf(picked), WorkoutBuilderIds()).single()
+        val block = emptyList<WorkoutBlock>().addTemplateGroups(listOf(picked).toExerciseGroups(), WorkoutBuilderIds()).single()
 
         assertThat(block.rounds.map { it.sets }).containsExactly(
             listOf(WorkoutSet(reps = 10)),
@@ -45,7 +46,7 @@ class TemplateSessionRulesTest {
             exercises = mutableListOf(RoutineExerciseDto.buildRoutineExercise(fly), RoutineExerciseDto.buildRoutineExercise(raise)),
         )
 
-        val blocks = existing.addTemplateGroups(listOf(picked), WorkoutBuilderIds(start = 100))
+        val blocks = existing.addTemplateGroups(listOf(picked).toExerciseGroups(), WorkoutBuilderIds(start = 100))
 
         assertThat(blocks.first()).isEqualTo(existing.single())
         assertThat(blocks.last().rounds.map { round -> round.sets.map { it.reps } }).containsExactly(listOf(10, 10), listOf(10, 10), listOf(10, 10))
@@ -57,7 +58,7 @@ class TemplateSessionRulesTest {
             RoutineExerciseDto("item", bench, mutableListOf(SetDto(requiredTimeSeconds = 60))),
         ))
 
-        val block = emptyList<WorkoutBlock>().addTemplateGroups(listOf(picked), WorkoutBuilderIds()).single()
+        val block = emptyList<WorkoutBlock>().addTemplateGroups(listOf(picked).toExerciseGroups(), WorkoutBuilderIds()).single()
 
         assertThat(block.rounds.map { it.sets }).containsExactly(listOf(WorkoutSet(mode = SetMode.Time, timeSeconds = 60)))
     }

@@ -8,7 +8,8 @@ import com.everlog.android.workoutbuilder.data.WorkoutBuilderIds
 import com.everlog.android.workoutbuilder.data.WorkoutRound
 import com.everlog.android.workoutbuilder.data.WorkoutSet
 import com.everlog.android.workoutbuilder.data.block
-import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
+import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup
+import com.everlog.android.workoutbuilder.data.domain.toDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 import java.util.UUID
 
@@ -23,9 +24,9 @@ val DefaultTimeSeconds = WorkoutBuilderDefaults.EXERCISE_TIME_SECONDS
  * Exercises picked for a template, which start with [NewExerciseSets] sets of [DefaultReps]. A group that already
  * has targets keeps them.
  */
-fun List<WorkoutBlock>.addTemplateGroups(groups: List<ExerciseGroupDto>, ids: WorkoutBuilderIds): List<WorkoutBlock> =
+fun List<WorkoutBlock>.addTemplateGroups(groups: List<ExerciseGroup>, ids: WorkoutBuilderIds): List<WorkoutBlock> =
     this + groups.map { group ->
-        val block = group.toTemplateBlock(ids)
+        val block = group.toDto().toTemplateBlock(ids)
         val empty = block.rounds.all { round -> round.sets.all { it.reps == null && it.timeSeconds == null } }
         if (!empty) return@map block
         block.copy(rounds = List(NewExerciseSets) { WorkoutRound(ids.next(), block.exercises.map { WorkoutSet(reps = DefaultReps) }) })

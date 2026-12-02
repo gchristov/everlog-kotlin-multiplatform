@@ -7,6 +7,7 @@ import com.everlog.android.common.design.R as DesignR
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.openForResult
+import com.everlog.android.exercise.data.domain.toExercise
 import com.everlog.android.exercise.data.navigation.ExerciseDetails
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.template.R
@@ -162,7 +163,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
         mAdapter.registerBinders(ExerciseGroupSummaryAdapter().build(ExerciseGroupSummaryAdapter.Builder()
                 .setShowTemplates(true)
                 .setWeightUnit(settings.weightUnit())
-                .setOnExerciseClicked { context, exercise -> navigator.open(context, ExerciseDetails(exercise)) }
+                .setOnExerciseClicked { context, exercise -> navigator.open(context, ExerciseDetails(exercise.toExercise())) }
         ))
     }
 

@@ -1,5 +1,8 @@
 package com.everlog.android.workout.details;
 
+import com.everlog.android.exercise.data.domain.ExerciseMapperKt;
+import com.everlog.android.workoutbuilder.data.domain.ExerciseGroupMapperKt;
+import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup;
 import com.everlog.android.workout.data.domain.WorkoutMapperKt;
 import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
@@ -104,7 +107,8 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        List<ExerciseGroupDto> edited = ExerciseGroupsEditor.Companion.result(requestCode, resultCode, data);
+        List<ExerciseGroup> picked = ExerciseGroupsEditor.Companion.result(requestCode, resultCode, data);
+        List<ExerciseGroupDto> edited = picked == null ? null : ExerciseGroupMapperKt.toDtos(picked);
         if (edited != null) {
             handleEditExercises(edited);
         }
@@ -344,7 +348,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
             @Override
             public void onClickEditExercises(WorkoutDto workout) {
                 analytics.exercisesModified();
-                NavigatorKt.openForResult(navigator, getMvpView().getActivity(), new ExerciseGroupsEditor(workout.getExerciseGroups()));
+                NavigatorKt.openForResult(navigator, getMvpView().getActivity(), new ExerciseGroupsEditor(ExerciseGroupMapperKt.toExerciseGroups(workout.getExerciseGroups())));
             }
 
             @Override
@@ -353,7 +357,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                 .setShowTemplates(false)
                 .setWeightUnit(settings.weightUnit())
                 .setOnExerciseClicked((context, exercise) -> {
-                    navigator.open(context, new ExerciseDetails(exercise, ExerciseTab.Info));
+                    navigator.open(context, new ExerciseDetails(ExerciseMapperKt.toExercise(exercise), ExerciseTab.Info));
                     return Unit.INSTANCE;
                 })
         ));
