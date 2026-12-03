@@ -17,4 +17,5 @@ dependencies {
     // The preferences fakes install themselves in PreferencesManager
     api(projects.android.common.persistence)
     api(projects.android.common.analytics)
+    api(projects.android.common.logging)
 }

@@ -16,6 +16,7 @@ dependencies {
     // LocalUserManager is a PreferencesManager
     api(projects.android.common.persistence)
     implementation(libs.gson)
-    // Credits analytics events to the signed-in user
+    // Credits analytics events and error reports to the signed-in user
     implementation(projects.android.common.analytics)
+    implementation(projects.android.common.logging)
 }

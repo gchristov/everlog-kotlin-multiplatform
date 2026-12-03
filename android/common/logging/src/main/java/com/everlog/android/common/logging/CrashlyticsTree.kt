@@ -1,6 +1,6 @@
-package com.everlog.logging
+package com.everlog.android.common.logging
 
-import com.everlog.logging.LogFormatter.Companion.format
+import com.everlog.android.common.logging.LogFormatter.Companion.format
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 
 class CrashlyticsTree : BaseTree() {

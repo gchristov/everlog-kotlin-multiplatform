@@ -40,6 +40,7 @@ Common modules:
 | Module | Holds |
 | --- | --- |
 | `common:analytics` | `Analytics`, which code logs its analytics events through, where they happen: `analytics.log("set_completed", "source" to "screen", "timed" to timed)`, with literal names and text, number or Boolean values. `RealAnalytics` sends them to Firebase, and binds itself as the app's `Analytics`; the app only turns it on for release builds and identifies the user. Tests record events with `FakeAnalytics` (`common:test`) |
+| `common:logging` | Error reports: `RealErrorReports` sends the app's Timber logs to Crashlytics and keeps a day of them on the device with Hyperlog, credited to the signed-in user (`ErrorReports`, which `RealUserSession` tells who signs in and out). The app sets it up at startup |
 | `common:kotlin` | Coroutines, Arrow, `Load`, the date, string, number and unit helpers, logging, the local broadcasts screens listen to (`AppBroadcasts`), `AppContext` (the application context, for code without one of its own), and in `format` the shared display formatters with their strings. Formatters take plain values (counts, weights, durations, a `WeightUnit`), never models, so any module can use them |
 | `common:test` | JUnit, Truth, kotlin-test, threetenbp, shared test helpers |
 | `common:design` | Shared resources only: colours, fonts, dimens, drawables, strings. No code unless something strictly needs it |

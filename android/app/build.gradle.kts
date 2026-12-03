@@ -64,6 +64,7 @@ android {
 
 dependencies {
     implementation(projects.android.common.analytics)
+    implementation(projects.android.common.logging)
     implementation(projects.android.common.data)
     implementation(projects.android.datasync)
     implementation(projects.android.common.design)
@@ -174,8 +175,8 @@ dependencies {
     }
     implementation(libs.eventbus)
     implementation(libs.timber)
+    implementation(libs.gson)
 
-    implementation(libs.hyperlog)
     implementation(libs.volley)
 
     implementation(libs.scrollingpagerindicator)
