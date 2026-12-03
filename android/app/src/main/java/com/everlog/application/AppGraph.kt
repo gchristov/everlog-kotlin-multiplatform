@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.rating.data.RatePromptManager
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
 import com.everlog.android.common.logging.RealErrorReports
@@ -41,6 +42,9 @@ interface AppGraph {
 
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
+
+    // To clear the rating prompt's progress on signing out
+    val ratePrompts: RatePromptManager
 
     // To set up error reports at startup
     val realErrorReports: RealErrorReports

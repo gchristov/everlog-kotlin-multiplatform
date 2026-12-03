@@ -1,5 +1,6 @@
 package com.everlog.android.workout.details;
 
+import com.everlog.android.common.navigation.RatePrompt;
 import com.everlog.android.exercise.data.domain.ExerciseMapperKt;
 import com.everlog.android.workoutbuilder.data.domain.ExerciseGroupMapperKt;
 import com.everlog.android.workoutbuilder.data.domain.ExerciseGroup;
@@ -8,7 +9,6 @@ import com.everlog.android.template.data.RoutineChangesKt;
 import com.everlog.android.workout.data.WorkoutChangesKt;
 import com.everlog.android.exercise.data.navigation.ExerciseDetails;
 import com.everlog.android.workout.data.navigation.ShareWorkout;
-import com.everlog.android.workout.data.navigation.RatePrompt;
 import com.everlog.android.workoutbuilder.data.navigation.ExerciseGroupsEditor;
 import com.everlog.android.common.navigation.NavigatorKt;
 import com.everlog.android.common.navigation.Navigator;
@@ -128,7 +128,10 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
                         Utils.runWithDelay(() -> {
                             handleCheckWeeklyGoalComplete();
                         }, 500);
-                        navigator.open(getMvpView().getActivity(), new RatePrompt(WorkoutMapperKt.toWorkout(toEdit), RATE_PROMPT_DELAY_MILLIS));
+                        RatePrompt ratePrompt = WorkoutRatePrompt.forFinished(toEdit, RATE_PROMPT_DELAY_MILLIS);
+                        if (ratePrompt != null) {
+                            navigator.open(getMvpView().getActivity(), ratePrompt);
+                        }
                     }
                 }
                 mLoadedItemOnce = true;

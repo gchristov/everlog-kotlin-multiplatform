@@ -1,4 +1,4 @@
-package com.everlog.managers.apprate
+package com.everlog.android.rating
 
 import androidx.lifecycle.Lifecycle
 import com.google.common.truth.Truth.assertThat

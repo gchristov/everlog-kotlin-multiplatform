@@ -1,5 +1,8 @@
 package com.everlog.application
 
+import com.everlog.android.rating.data.RatePromptManager
+import com.everlog.android.rating.RatePromptController
+import com.everlog.android.common.navigation.RatePrompt
 import com.everlog.android.common.analytics.Analytics
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -71,7 +74,6 @@ import com.everlog.android.template.settype.SetTypePickerActivity
 import com.everlog.android.workout.WorkoutExtras
 import com.everlog.android.workout.data.domain.toDto
 import com.everlog.android.workout.data.model.WorkoutDto
-import com.everlog.android.workout.data.navigation.RatePrompt
 import com.everlog.android.workout.data.navigation.ResumeWorkout
 import com.everlog.android.workout.data.navigation.ShareWorkout
 import com.everlog.android.workout.data.navigation.StartWorkout
@@ -91,8 +93,6 @@ import com.everlog.android.workoutbuilder.data.navigation.WorkoutBuilderDestinat
 import com.everlog.constants.AppConstants
 import com.everlog.constants.AppRequestCodes
 import com.everlog.managers.RemoteConfigManager
-import com.everlog.managers.apprate.RatePromptController
-import com.everlog.managers.apprate.RatePromptTrigger
 import com.everlog.android.workout.exercisegroups.DefaultCreateExerciseGroupsActivity
 import com.everlog.ui.activities.home.web.WebViewActivity
 import com.everlog.ui.share.shareWorkout
@@ -108,6 +108,7 @@ class RealNavigator(
     private val userSession: UserSession,
     private val userSettings: UserSettings,
     private val analytics: Analytics,
+    private val ratePrompts: RatePromptManager,
 ) : Navigator {
 
     override fun open(context: Context, destination: Destination) {
@@ -134,6 +135,7 @@ class RealNavigator(
 
     private fun openCommon(context: Context, destination: CommonDestination) {
         when (destination) {
+            is RatePrompt -> requestRatePrompt(context, destination)
             Home -> replaceScreen(context, Intent(context, HomeActivity::class.java))
             Login -> replaceScreen(context, Intent(context, LoginActivity::class.java))
             // The splash screen reads onboarding's result to know whether it was finished
@@ -206,7 +208,6 @@ class RealNavigator(
                     .putExtra(WorkoutExtras.FROM_PLAN, destination.fromPlan),
             )
             is ShareWorkout -> shareWorkout(context as Activity, destination.workout.toDto(), userSettings.weightUnit())
-            is RatePrompt -> requestRatePrompt(context, RatePromptTrigger.WorkoutCompleted(destination.workout.toDto()), destination.delayMillis)
         }
     }
 
@@ -292,11 +293,11 @@ class RealNavigator(
         )
     }
 
-    private fun requestRatePrompt(context: Context, trigger: RatePromptTrigger, delayMillis: Long) {
+    private fun requestRatePrompt(context: Context, prompt: RatePrompt) {
         if (context is AppCompatActivity) {
-            RatePromptController(context).request(trigger, delayMillis)
+            RatePromptController(context, ratePrompts, analytics, BuildConfig.DEBUG).request(prompt)
         } else {
-            Timber.tag(TAG).e(IllegalStateException("Can't show rating prompt without an activity: source=${trigger.source}"))
+            Timber.tag(TAG).e(IllegalStateException("Can't show rating prompt without an activity: source=${prompt.source}"))
         }
     }
 
