@@ -14,9 +14,7 @@ import com.everlog.constants.AppRequestCodes
 import com.everlog.constants.AppConstants
 import com.everlog.data.datastores.AppDatastore
 import com.everlog.android.common.data.store.OnStoreItemListener
-import com.everlog.data.sync.AppDataSync
 import com.everlog.utils.device.DeviceUtils
-import com.everlog.managers.apprate.AppLaunchManager
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -179,20 +177,8 @@ object AuthManager : PreferencesManager() {
 
     fun logout(listener: AuthActionListener) {
         Timber.tag(TAG).i("Logging out")
-        // Stores
-        AppDatastore.destroy()
-        AppDataSync.instance.signOut()
-        // Local state
         EverlogApplication.graph.realUserSettings.setLoggedIn(false)
-        // Before the user is cleared, which stops analytics crediting events to them
-        EverlogApplication.graph.analytics.log("user_logout")
-        EverlogApplication.graph.userSession.clearUser()
-        AppLaunchManager.manager.clearAppUserData()
-        EverlogApplication.graph.ratePrompts.clear()
-        EverlogApplication.graph.appUpdateCooldown.clear()
-        EverlogApplication.graph.homeNotifications.clear()
-        EverlogApplication.graph.realUserSettings.clearUserPreferences()
-        EverlogApplication.graph.planProgress.clearOngoingPlan()
+        EverlogApplication.graph.signOut.clearSignedInState()
         mAuth?.signOut()
         mClient?.signOut()?.addOnCompleteListener {
             listener.onLogout()

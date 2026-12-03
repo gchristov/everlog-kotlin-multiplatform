@@ -10,5 +10,6 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.auth.data)
     api(projects.android.common.persistence)
 }

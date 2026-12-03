@@ -1,7 +1,6 @@
 package com.everlog.application
 
-import com.everlog.android.home.data.AppUpdateCooldown
-import com.everlog.android.rating.data.RatePromptManager
+import com.everlog.android.auth.data.SignOut
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
 import com.everlog.android.common.logging.RealErrorReports
@@ -9,7 +8,6 @@ import android.content.Context
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.exercise.data.ExerciseLookup
-import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.settings.data.RealUserSettings
 import com.everlog.android.settings.data.UserSettings
@@ -29,8 +27,6 @@ interface AppGraph {
 
     val planProgress: PlanProgress
 
-    val homeNotifications: HomeNotifications
-
     val exerciseLookup: ExerciseLookup
 
     val navigator: Navigator
@@ -41,11 +37,8 @@ interface AppGraph {
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
 
-    // To clear the app update's cooldown on signing out
-    val appUpdateCooldown: AppUpdateCooldown
-
-    // To clear the rating prompt's progress on signing out
-    val ratePrompts: RatePromptManager
+    // To clear what the modules keep of the signed-in user
+    val signOut: SignOut
 
     // To set up error reports at startup
     val realErrorReports: RealErrorReports

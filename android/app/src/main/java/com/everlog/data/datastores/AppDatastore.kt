@@ -56,10 +56,16 @@ class AppDatastore {
         fun destroy() {
             WorkoutStores.destroy()
             TemplateStores.destroy()
-            mUserStore?.destroy()
-            mUserStore = null
+            destroyUserStore()
             PlanStores.destroy()
             AuthStores.destroy()
+        }
+
+        @JvmStatic
+        @Synchronized
+        fun destroyUserStore() {
+            mUserStore?.destroy()
+            mUserStore = null
         }
     }
 }

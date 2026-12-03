@@ -7,6 +7,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.auth.data)
     // The prompt's progress is kept with the app's other preferences
     implementation(projects.android.common.persistence)
 }
