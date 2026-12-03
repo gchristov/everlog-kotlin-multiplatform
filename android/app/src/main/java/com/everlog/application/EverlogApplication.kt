@@ -1,5 +1,8 @@
 package com.everlog.application
 
+import com.everlog.managers.RemoteConfigManager
+import com.everlog.managers.AppUsageReminderManager
+import androidx.lifecycle.ProcessLifecycleOwner
 import com.everlog.application.features.AppCommonComposeDependencies
 import com.everlog.android.common.compose.CommonCompose
 import android.app.Application
@@ -52,5 +55,13 @@ class EverlogApplication : Application(), GraphOwner {
         CommonCompose.dependencies = AppCommonComposeDependencies()
         AndroidThreeTen.init(this)
         AppConfig.configuration.configureApp()
+        ProcessLifecycleOwner.get().lifecycle.addObserver(
+            AppVisibilityHooks(
+                isSignedIn = { graph.userSession.user() != null },
+                refreshRemoteConfig = RemoteConfigManager.manager::refreshAppConfig,
+                cancelUsageReminder = AppUsageReminderManager::cancel,
+                scheduleUsageReminder = { AppUsageReminderManager.schedule() },
+            )
+        )
     }
 }

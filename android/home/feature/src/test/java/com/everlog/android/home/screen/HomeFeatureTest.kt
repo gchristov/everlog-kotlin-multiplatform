@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.exercise.testfixtures.FakeExerciseImageStorage
 import com.everlog.android.common.test.FakeAnalytics
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
@@ -194,6 +195,7 @@ class HomeFeatureTest : FeatureTest() {
             dispatcher = Dispatchers.Main,
             savedState = SavedStateHandle(mapOf("tab" to startOn.name)),
             services = services,
+            exerciseImages = FakeExerciseImageStorage(),
             planProgress = planProgress,
             analytics = analytics,
         )

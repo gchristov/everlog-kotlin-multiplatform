@@ -7,10 +7,7 @@ import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.domain.Workout
 import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.notification.WorkoutService
-import com.everlog.application.EverlogApplication
 import com.everlog.data.datastores.AppDatastore
-import com.everlog.managers.AppUsageReminderManager
-import com.everlog.managers.RemoteConfigManager
 import com.everlog.managers.apprate.AppLaunchManager
 import com.everlog.utils.FCMUtils
 import dev.zacsweers.metro.AppScope
@@ -34,19 +31,8 @@ class AppHomeServices : HomeServices {
     override fun onStarted() {
         FCMUtils.refreshFCMToken()
         Utils.runInBackground {
-            EverlogApplication.graph.exerciseImageStorage.resumePendingUploads()
-            // Counts the launch, for the rating prompt
             AppLaunchManager.manager.launchApp()
         }
-    }
-
-    override fun onResumed() {
-        AppUsageReminderManager.cancel()
-        RemoteConfigManager.manager.refreshAppConfig()
-    }
-
-    override fun onPaused() {
-        AppUsageReminderManager.schedule()
     }
 
     override fun onDestroyed() {

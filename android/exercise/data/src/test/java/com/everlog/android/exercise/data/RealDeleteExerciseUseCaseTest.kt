@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.data
 
-import android.net.Uri
 import arrow.core.Either
 import com.everlog.android.auth.testfixtures.FakeUserSession
 import com.everlog.android.exercise.data.model.ExerciseDto
+import com.everlog.android.exercise.testfixtures.FakeExerciseImageStorage
 import com.everlog.android.exercise.testfixtures.FakeExerciseRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
@@ -13,7 +13,7 @@ class RealDeleteExerciseUseCaseTest {
 
     private val exercise = ExerciseDto(uuid = "own", name = "Landmine press")
     private val repository = FakeExerciseRepository()
-    private val images = FakeImageStorage()
+    private val images = FakeExerciseImageStorage()
 
     @Test
     fun `deletes the exercise and then its image`() {
@@ -52,16 +52,4 @@ class RealDeleteExerciseUseCaseTest {
     }
 
     private fun delete(session: FakeUserSession) = runBlocking { RealDeleteExerciseUseCase(repository, images, session)(exercise) }
-
-    private class FakeImageStorage : ExerciseImageStorage {
-        val deleted = mutableListOf<Pair<String?, String>>()
-
-        override fun resumePendingUploads() = Unit
-
-        override fun uploadExerciseImage(filePath: Uri, exercise: ExerciseDto, userId: String) = Unit
-
-        override fun deleteExerciseImage(exercise: ExerciseDto, userId: String) {
-            deleted += exercise.uuid to userId
-        }
-    }
 }

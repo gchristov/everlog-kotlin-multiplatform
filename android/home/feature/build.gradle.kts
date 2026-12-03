@@ -15,6 +15,7 @@ dependencies {
     implementation(libs.androidx.localbroadcastmanager)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(projects.android.home.data)
+    implementation(projects.android.exercise.data)
     implementation(projects.android.template.data)
     implementation(projects.android.history.ui)
     implementation(projects.android.statistics.ui)
@@ -34,6 +35,7 @@ dependencies {
     implementation(libs.maskable.layout) {
         isTransitive = false
     }
+    testImplementation(projects.android.exercise.testFixtures)
     testImplementation(projects.android.settings.testFixtures)
     testImplementation(projects.android.workout.testFixtures)
     testImplementation(projects.android.plan.testFixtures)

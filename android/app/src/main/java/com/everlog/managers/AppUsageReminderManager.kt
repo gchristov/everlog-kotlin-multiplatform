@@ -48,7 +48,7 @@ class AppUsageReminderManager : PreferencesManager() {
         private val preferences = AppUsageReminderManager()
 
         /**
-         * The user is leaving the home screen: record that they were active and set the alarm for the
+         * The user is leaving the app: record that they were active and set the alarm for the
          * first reminder.
          */
         @JvmStatic
@@ -78,7 +78,7 @@ class AppUsageReminderManager : PreferencesManager() {
         fun onAlarm(now: Long = System.currentTimeMillis()) {
             val reminder = nextReminder(now)
             if (reminder?.isDue(now) == true && !notificationsEnabled()) {
-                // Don't count a reminder the user can't see. Leaving the home screen sets the alarm again.
+                // Don't count a reminder the user can't see. Leaving the app sets the alarm again.
                 Timber.tag(TAG).i("Skipped app usage reminder - notifications disabled")
                 cancelAlarm()
                 return

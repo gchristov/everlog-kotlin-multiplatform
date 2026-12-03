@@ -1,5 +1,6 @@
 package com.everlog.android.home
 
+import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.home.data.AppUpdateCooldown
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
@@ -28,6 +29,8 @@ interface HomeGraph {
     val homeConfig: HomeConfig
 
     val analytics: Analytics
+
+    val exerciseImageStorage: ExerciseImageStorage
 
     val appUpdateCooldown: AppUpdateCooldown
 
