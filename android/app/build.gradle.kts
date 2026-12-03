@@ -152,7 +152,6 @@ dependencies {
 
     implementation(libs.rxandroid)
     implementation(libs.rxjava)
-    implementation(libs.rxbinding)
 
     implementation(libs.shimmer)
 
@@ -164,8 +163,6 @@ dependencies {
 
     implementation(libs.mpandroidchart)
     implementation(libs.threetenabp)
-    implementation(libs.materialnumberpicker)
-    implementation(libs.taptargetview)
 
     implementation(libs.maskable.layout) {
         isTransitive = false
@@ -179,7 +176,6 @@ dependencies {
 
     implementation(libs.volley)
 
-    implementation(libs.scrollingpagerindicator)
 
     implementation(libs.flexbox)
 

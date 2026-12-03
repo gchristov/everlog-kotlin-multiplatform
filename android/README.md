@@ -22,7 +22,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | `auth` | Login, reset password |  | The signed-in user (`UserSession`, `RealUserSession`), the user and device stores and models |
 | `onboarding` | The onboarding: welcome, questions, building and the reveal |  | The starter routines |
 | `exercise` | The exercise picker, detail and create screens |  | `ExerciseRepository`, the exercise library and guide use cases, `ExerciseLookup`, `ExerciseImageStorage` |
-| `workout` | The workout screen, Set suggestions, workout details, `WorkoutService` and its notification |  | `WorkoutManager`, the ongoing workout and its rules, prefill, the workout stores, `WorkoutBroadcasts`, and what's worked out from work done (a workout's and an exercise's totals, best set, 1RM, what a set shows) |
+| `workout` | The workout screen, Set suggestions, workout details and the old exercise groups editor it opens to edit a past workout (with its XML dialogs), `WorkoutService` and its notification |  | `WorkoutManager`, the ongoing workout and its rules, prefill, the workout stores, `WorkoutBroadcasts`, and what's worked out from work done (a workout's and an exercise's totals, best set, 1RM, what a set shows) |
 | `workout-builder` | No `feature` module | The exercise table and edit list the workout screen and the template editor show (`exercisetable`), the old routine and workout details screens' exercise summary (`summary`), and the text for sets, set types and workout, exercise and template summaries (`format`), which every screen showing them uses | The workout being built (blocks, rounds, sets), its mapping to and from `WorkoutDto` and the rules that edit it, and the shape templates and workouts share: the set checks and changes, an exercise group's rounds, resolving and updating exercises |
 | `home` | Home (`screen`: `HomeActivity`, `HomeViewModel`) and its tabs as routes it hosts: the Week tab with its banner (`weektab`), the Workouts tab (`workoutstab`), and the Activity tab, which shows the statistics and history pages | | The banner's Remote Config model and whether the user dismissed it (`HomeNotifications`), the Week tab's numbers (`weekStats`), the Workouts tab's lists and the card on top (`workouts`: the templates and plans, the templates of recent workouts, the next-template suggestion) |
 | `template` | The template editor, template details, the start-a-workout screen, the template and set type pickers |  | `RoutineRepository`, the template load and save use cases, the routine stores, `OngoingPlanRepository` |
@@ -108,8 +108,6 @@ Services the app shares, like the user's settings, are an interface with a `Real
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
 - **Managers on the app's services**: `AuthManager`, the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
-- **Shared XML pieces only the app uses**: `AppDialogs` and the other pickers and inputs in `ui/dialog`, and the views and adapters the screens above use.
-- **The old exercise groups screen** (`CreateExerciseGroupsActivity` and its adapters), which workout details still opens to edit a past workout, until that has a replacement.
 
 ## Convention plugins
 
