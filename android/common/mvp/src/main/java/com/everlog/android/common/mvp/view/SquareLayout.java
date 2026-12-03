@@ -1,4 +1,4 @@
-package com.everlog.ui.views;
+package com.everlog.android.common.mvp.view;
 
 import android.content.Context;
 import androidx.annotation.NonNull;

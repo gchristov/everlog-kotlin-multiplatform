@@ -1,8 +1,8 @@
-package com.everlog.utils
+package com.everlog.android.workout.log
 
 import android.content.Context
 import android.media.MediaPlayer
-import com.everlog.R
+import com.everlog.android.common.design.R as DesignR
 
 class SoundUtils {
 
@@ -15,7 +15,7 @@ class SoundUtils {
 
         fun playTimerSound(context: Context) {
             if (mMediaPlayer == null) {
-                mMediaPlayer = MediaPlayer.create(context, R.raw.timer)
+                mMediaPlayer = MediaPlayer.create(context, DesignR.raw.timer)
                 val volume = (1 - (Math.log(MAX_VOLUME - TARGET_VOLUME) / Math.log(MAX_VOLUME))).toFloat()
                 mMediaPlayer?.setVolume(volume, volume);
             }

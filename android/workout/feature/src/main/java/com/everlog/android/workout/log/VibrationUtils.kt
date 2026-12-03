@@ -1,9 +1,9 @@
-package com.everlog.utils
+package com.everlog.android.workout.log
 
 import android.content.Context
 import android.os.VibrationEffect
 import android.os.Vibrator
-import com.everlog.utils.device.DeviceUtils
+import android.os.Build
 
 
 class VibrationUtils {
@@ -14,7 +14,7 @@ class VibrationUtils {
 
         fun vibrate(context: Context) {
             val v = context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator?
-            if (DeviceUtils.isAndroidO()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 v?.vibrate(VibrationEffect.createOneShot(VIBRATION_DURATION, VibrationEffect.DEFAULT_AMPLITUDE))
             } else {
                 // Deprecated in API 26.

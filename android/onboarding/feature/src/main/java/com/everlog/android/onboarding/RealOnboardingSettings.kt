@@ -1,32 +1,35 @@
-package com.everlog.application.features
+package com.everlog.android.onboarding
 
-import com.everlog.android.common.analytics.Analytics
 import android.content.Context
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.kotlin.AppBroadcasts
-import com.everlog.android.onboarding.OnboardingSettings
-import com.everlog.application.EverlogApplication
+import com.everlog.android.common.kotlin.WeightUnit
+import com.everlog.android.settings.data.UserSettings
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 @Inject
-class AppOnboardingSettings(context: Context, private val analytics: Analytics) : OnboardingSettings {
+class RealOnboardingSettings(
+    context: Context,
+    private val settings: UserSettings,
+    private val analytics: Analytics,
+) : OnboardingSettings {
     private val context = context.applicationContext
 
     override fun setWeightUnit(unit: WeightUnit) {
-        if (EverlogApplication.graph.userSettings.weightUnit() == unit) return
-        EverlogApplication.graph.userSettings.setWeightUnit(unit)
+        if (settings.weightUnit() == unit) return
+        settings.setWeightUnit(unit)
         notifyChanged()
         analytics.log("settings_weight_unit_modified", "value" to unit.name)
     }
 
     override fun setWeeklyWorkoutsGoal(count: Int) {
-        if (EverlogApplication.graph.userSettings.weeklyWorkoutsGoal() == count) return
-        EverlogApplication.graph.userSettings.setWeeklyWorkoutsGoal(count)
+        if (settings.weeklyWorkoutsGoal() == count) return
+        settings.setWeeklyWorkoutsGoal(count)
         notifyChanged()
         analytics.log("settings_weekly_goal_modified", "value" to count)
     }

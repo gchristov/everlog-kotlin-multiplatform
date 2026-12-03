@@ -20,36 +20,14 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <com.everlog.ui.views.SquareLayout
+            <com.everlog.android.common.mvp.view.SquareLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@color/background_card"
                 android:elevation="@dimen/card_elevation_default" />
 
-            <com.everlog.ui.views.SquareLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/activity_margin"
-                android:layout_weight="1"
-                android:background="@color/background_card"
-                android:elevation="@dimen/card_elevation_default" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/activity_margin"
-            android:orientation="horizontal">
-
-            <com.everlog.ui.views.SquareLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@color/background_card"
-                android:elevation="@dimen/card_elevation_default" />
-
-            <com.everlog.ui.views.SquareLayout
+            <com.everlog.android.common.mvp.view.SquareLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="@dimen/activity_margin"
@@ -64,14 +42,36 @@
             android:layout_marginTop="@dimen/activity_margin"
             android:orientation="horizontal">
 
-            <com.everlog.ui.views.SquareLayout
+            <com.everlog.android.common.mvp.view.SquareLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@color/background_card"
                 android:elevation="@dimen/card_elevation_default" />
 
-            <com.everlog.ui.views.SquareLayout
+            <com.everlog.android.common.mvp.view.SquareLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/activity_margin"
+                android:layout_weight="1"
+                android:background="@color/background_card"
+                android:elevation="@dimen/card_elevation_default" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/activity_margin"
+            android:orientation="horizontal">
+
+            <com.everlog.android.common.mvp.view.SquareLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@color/background_card"
+                android:elevation="@dimen/card_elevation_default" />
+
+            <com.everlog.android.common.mvp.view.SquareLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="@dimen/activity_margin"
