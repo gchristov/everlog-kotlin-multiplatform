@@ -93,7 +93,7 @@ import com.everlog.constants.AppRequestCodes
 import com.everlog.managers.RemoteConfigManager
 import com.everlog.managers.apprate.RatePromptController
 import com.everlog.managers.apprate.RatePromptTrigger
-import com.everlog.ui.activities.home.exercisegroup.DefaultCreateExerciseGroupsActivity
+import com.everlog.android.workout.exercisegroups.DefaultCreateExerciseGroupsActivity
 import com.everlog.ui.activities.home.web.WebViewActivity
 import com.everlog.ui.share.shareWorkout
 import dev.zacsweers.metro.AppScope

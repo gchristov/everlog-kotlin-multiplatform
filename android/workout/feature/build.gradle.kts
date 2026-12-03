@@ -21,6 +21,11 @@ dependencies {
     implementation(libs.konfetti)
     implementation(libs.achievementView)
     implementation(libs.collapsingtoolbar.subtitle)
+    // The old exercise groups editor and its XML dialogs
+    implementation(libs.rxbinding)
+    implementation(libs.materialnumberpicker)
+    implementation(libs.taptargetview)
+    implementation(libs.scrollingpagerindicator)
     // The ongoing workout's saved JSON, which the tests read back as the app does
     testImplementation(libs.gson)
     testImplementation(projects.android.workout.testFixtures)

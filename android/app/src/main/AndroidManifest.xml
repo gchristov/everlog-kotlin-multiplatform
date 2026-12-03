@@ -148,7 +148,7 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.home.exercisegroup.DefaultCreateExerciseGroupsActivity"
+            android:name="com.everlog.android.workout.exercisegroups.DefaultCreateExerciseGroupsActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="stateHidden"

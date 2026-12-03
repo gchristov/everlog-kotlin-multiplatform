@@ -5,9 +5,7 @@
 
     <string name="sets">Sets</string>
     <string name="start">Start</string>
-    <string name="disable">Disable</string>
     <string name="edit">Edit</string>
-    <string name="clear">Clear</string>
 
 
 
@@ -23,32 +21,20 @@
 
 
 
-    <string name="exercises_title_edit">Edit Exercises</string>
 
 
 
 
-    <string name="create_routine_edit_name_title">Edit name</string>
     <string name="create_routine_add_exercises">Add Exercises</string>
-    <string name="create_routine_exercise_duration">Exercise Duration</string>
 
 
 
 
 
-    <string name="exercise_sets_required_reps">Set Reps Template</string>
-    <string name="exercise_sets_required_time_prompt">Exercise Duration Template</string>
-    <string name="exercise_sets_required_rest_time">Rest Time Template</string>
-    <string name="exercise_sets_performed_reps">Set Reps</string>
-    <string name="exercise_sets_performed_time_prompt">Exercise Duration</string>
-    <string name="exercise_sets_performed_rest_time">Rest Time</string>
-    <string name="exercise_sets_performed_weight">Set Weight</string>
 
 
 
 
-    <string name="workout_metric_prompt_missing">Please enter a value</string>
-    <string name="workout_empty_action">Add exercises</string>
     <string name="workout_exercises">Session Exercises</string>
 
     <string name="settings_permission_grant">Grant permission</string>

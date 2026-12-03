@@ -103,4 +103,19 @@
     <!-- How a screen reader says whether a card that opens in place is open -->
     <string name="expandable_card_open">Expanded</string>
     <string name="expandable_card_closed">Collapsed</string>
+
+    <string name="clear">Clear</string>
+    <string name="create_routine_edit_name_title">Edit name</string>
+    <string name="create_routine_exercise_duration">Exercise Duration</string>
+    <string name="disable">Disable</string>
+    <string name="exercise_sets_performed_reps">Set Reps</string>
+    <string name="exercise_sets_performed_rest_time">Rest Time</string>
+    <string name="exercise_sets_performed_time_prompt">Exercise Duration</string>
+    <string name="exercise_sets_performed_weight">Set Weight</string>
+    <string name="exercise_sets_required_reps">Set Reps Template</string>
+    <string name="exercise_sets_required_rest_time">Rest Time Template</string>
+    <string name="exercise_sets_required_time_prompt">Exercise Duration Template</string>
+    <string name="exercises_title_edit">Edit Exercises</string>
+    <string name="workout_empty_action">Add exercises</string>
+    <string name="workout_metric_prompt_missing">Please enter a value</string>
 </resources>
