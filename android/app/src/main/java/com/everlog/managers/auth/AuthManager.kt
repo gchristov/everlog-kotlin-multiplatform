@@ -189,6 +189,7 @@ object AuthManager : PreferencesManager() {
         EverlogApplication.graph.userSession.clearUser()
         AppLaunchManager.manager.clearAppUserData()
         EverlogApplication.graph.ratePrompts.clear()
+        EverlogApplication.graph.appUpdateCooldown.clear()
         EverlogApplication.graph.homeNotifications.clear()
         EverlogApplication.graph.realUserSettings.clearUserPreferences()
         EverlogApplication.graph.planProgress.clearOngoingPlan()

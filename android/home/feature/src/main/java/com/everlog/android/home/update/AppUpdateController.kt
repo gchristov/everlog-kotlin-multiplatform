@@ -1,12 +1,13 @@
-package com.everlog.managers.appupdate
+package com.everlog.android.home.update
 
-import com.everlog.application.EverlogApplication
+import com.everlog.android.home.screen.HomeAppUpdates
+import com.everlog.android.home.data.AppUpdateCooldown
+import com.everlog.android.common.analytics.Analytics
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
-import com.everlog.managers.appupdate.AppUpdateSession.Action
-import com.everlog.managers.appupdate.AppUpdateSession.Outcome
-import com.everlog.managers.apprate.AppLaunchManager
+import com.everlog.android.home.update.AppUpdateSession.Action
+import com.everlog.android.home.update.AppUpdateSession.Outcome
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -22,7 +23,7 @@ import java.util.Date
 /**
  * Runs the Play In-App Updates flexible flow: Play shows its own prompt and downloads the update
  * in the background, then [onReadyToInstall] asks the screen to offer a restart, which calls
- * [completeUpdate].
+ * [restart].
  *
  * Only works for builds installed from Play; anywhere else (e.g. debug builds) no update is ever
  * reported.
@@ -30,14 +31,14 @@ import java.util.Date
 class AppUpdateController(
     context: Context,
     private val launcher: ActivityResultLauncher<IntentSenderRequest>,
-    private val onReadyToInstall: () -> Unit
-) {
+    private val onReadyToInstall: () -> Unit,
+    private val cooldown: AppUpdateCooldown,
+    private val analytics: Analytics,
+) : HomeAppUpdates {
 
     companion object {
         private const val TAG = "AppUpdateController"
     }
-
-    private val analytics = EverlogApplication.graph.analytics
 
     /**
      * Which step of the flow failed, as each reports its own kind of error code.
@@ -71,7 +72,7 @@ class AppUpdateController(
         }
     }
     private val mSession = AppUpdateSession { versionCode ->
-        AppLaunchManager.manager.shouldPromptAppUpdate(versionCode, Date())
+        cooldown.shouldPrompt(versionCode, Date())
     }
     private var mReleased = false
 
@@ -82,7 +83,7 @@ class AppUpdateController(
     /**
      * Offers a restart for an update that's already downloaded, or prompts for a new one.
      */
-    fun checkForUpdate() {
+    override fun check() {
         mAppUpdateManager.appUpdateInfo
                 .addOnSuccessListener { info ->
                     if (mReleased) {
@@ -103,7 +104,7 @@ class AppUpdateController(
                 }
     }
 
-    fun onUpdateFlowResult(resultCode: Int) {
+    override fun onFlowResult(resultCode: Int) {
         val result = mSession.flowResult(resultCode) ?: return
         when (result.outcome) {
             Outcome.ACCEPTED -> {
@@ -122,7 +123,7 @@ class AppUpdateController(
      * Installs a downloaded update. This restarts the app, so only a failure comes back, as
      * another [onReadyToInstall] to retry.
      */
-    fun completeUpdate() {
+    override fun restart() {
         analytics.log("app_update_restart_tapped")
         mAppUpdateManager.completeUpdate()
                 .addOnFailureListener {
@@ -135,13 +136,13 @@ class AppUpdateController(
                 }
     }
 
-    fun release() {
+    override fun release() {
         mReleased = true
         mAppUpdateManager.unregisterListener(mInstallStateListener)
     }
 
     private fun declined(versionCode: Int) {
-        AppLaunchManager.manager.appUpdateDeclined(versionCode, Date())
+        cooldown.declined(versionCode, Date())
         analytics.log("app_update_declined", "value" to versionCode)
     }
 

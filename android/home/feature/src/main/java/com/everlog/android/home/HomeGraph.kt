@@ -1,5 +1,6 @@
 package com.everlog.android.home
 
+import com.everlog.android.home.data.AppUpdateCooldown
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
@@ -27,6 +28,8 @@ interface HomeGraph {
     val homeConfig: HomeConfig
 
     val analytics: Analytics
+
+    val appUpdateCooldown: AppUpdateCooldown
 
     val navigator: Navigator
 

@@ -1,6 +1,5 @@
 package com.everlog.managers.apprate;
 
-import com.everlog.config.AppConfig;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -56,18 +55,6 @@ public class AppLaunchManager {
     }
 
     // Triggers
-
-    public boolean shouldPromptAppUpdate(int availableVersionCode, Date now) {
-        if (AppLaunchState.state.appUpdateDeclinedVersionCode() != availableVersionCode) {
-            // Never declined, or a newer version than the one declined is available
-            return true;
-        }
-        return calendarDaysSinceDate(AppLaunchState.state.appUpdateDeclinedDate(), now) >= AppConfig.configuration.getAppUpdateRepromptDelayDays();
-    }
-
-    public void appUpdateDeclined(int versionCode, Date now) {
-        AppLaunchState.state.setAppUpdateDeclined(versionCode, now);
-    }
 
     // Utils
 

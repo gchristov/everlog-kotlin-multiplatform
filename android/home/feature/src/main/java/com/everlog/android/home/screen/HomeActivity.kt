@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.home.update.AppUpdateController
 import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -46,7 +47,7 @@ class HomeActivity : SignedInComposeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (!isOpened) return
-        appUpdates = graph.homeServices.appUpdates(this, updateFlow, viewModel::onUpdateReady)
+        appUpdates = AppUpdateController(this, updateFlow, viewModel::onUpdateReady, graph.appUpdateCooldown, graph.analytics)
     }
 
     @Composable

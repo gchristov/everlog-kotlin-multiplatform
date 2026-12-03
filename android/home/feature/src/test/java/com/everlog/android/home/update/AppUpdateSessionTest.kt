@@ -1,10 +1,10 @@
-package com.everlog.managers.appupdate
+package com.everlog.android.home.update
 
 import android.app.Activity
-import com.everlog.managers.appupdate.AppUpdateSession.Action
-import com.everlog.managers.appupdate.AppUpdateSession.FlowResult
-import com.everlog.managers.appupdate.AppUpdateSession.Outcome
-import com.everlog.managers.appupdate.AppUpdateSession.Update
+import com.everlog.android.home.update.AppUpdateSession.Action
+import com.everlog.android.home.update.AppUpdateSession.FlowResult
+import com.everlog.android.home.update.AppUpdateSession.Outcome
+import com.everlog.android.home.update.AppUpdateSession.Update
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.common.truth.Truth.assertThat
