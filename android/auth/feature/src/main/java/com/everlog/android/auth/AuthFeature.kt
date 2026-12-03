@@ -1,6 +1,7 @@
 package com.everlog.android.auth
 
 object AuthRequestCodes {
+    const val GOOGLE_SIGN_IN = 8
     const val ONBOARDING = 9
 }
 

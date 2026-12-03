@@ -109,7 +109,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
-- **Managers on the app's services**: `AuthManager`, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
+- **Managers on the app's services**: `BillingBridge`, `FirestorePathManager` (the migrations) and `AppDatastore`.
 
 ## Convention plugins
 

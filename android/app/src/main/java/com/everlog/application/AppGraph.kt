@@ -1,8 +1,8 @@
 package com.everlog.application
 
+import com.everlog.android.auth.data.Authentication
 import com.everlog.android.auth.data.ProLostHook
 import com.everlog.android.auth.data.LoginState
-import com.everlog.android.auth.data.SignOut
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
 import com.everlog.android.common.logging.RealErrorReports
@@ -39,8 +39,8 @@ interface AppGraph {
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
 
-    // To clear what the modules keep of the signed-in user
-    val signOut: SignOut
+    // Signing in and out, for the splash and the code that can't have it passed in yet
+    val authentication: Authentication
 
     // Whether someone finished signing in
     val loginState: LoginState

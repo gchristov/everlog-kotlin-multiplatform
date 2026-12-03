@@ -150,7 +150,7 @@ class ResetPasswordActivity : BaseActivity(), MvpViewResetPassword {
     // Setup
 
     override fun setupPresenter() {
-        mPresenter = PresenterResetPassword(appGraph<AuthGraph>().authService)
+        mPresenter = PresenterResetPassword(appGraph<AuthGraph>().authentication)
     }
 
     private fun setupTopBar() {

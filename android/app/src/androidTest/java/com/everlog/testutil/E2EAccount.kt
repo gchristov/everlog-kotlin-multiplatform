@@ -6,7 +6,6 @@ import com.everlog.android.auth.data.AuthActionListener
 import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.application.EverlogApplication
-import com.everlog.managers.auth.AuthManager
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import com.google.common.truth.Truth.assertThat
@@ -25,7 +24,7 @@ object E2EAccount {
         val signedIn = CountDownLatch(1)
         var error: Throwable? = null
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            AuthManager.login(BuildConfig.E2E_TEST_USER_EMAIL, BuildConfig.E2E_TEST_USER_PASSWORD, object : AuthActionListener() {
+            EverlogApplication.graph.authentication.login(BuildConfig.E2E_TEST_USER_EMAIL, BuildConfig.E2E_TEST_USER_PASSWORD, object : AuthActionListener() {
                 override fun onSuccess(user: UserDto, newUser: Boolean) = signedIn.countDown()
 
                 override fun onError(throwable: Throwable) {

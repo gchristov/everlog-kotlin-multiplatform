@@ -122,7 +122,6 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.ndk.crashlytics)
 
-    implementation(libs.play.services.auth)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
