@@ -14,7 +14,6 @@ import com.everlog.android.workout.notification.WorkoutService
 import com.everlog.application.EverlogApplication
 import com.everlog.data.datastores.AppDatastore
 import com.everlog.managers.AppUsageReminderManager
-import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
 import com.everlog.managers.apprate.AppLaunchManager
 import com.everlog.managers.appupdate.AppUpdateController
@@ -38,7 +37,6 @@ class AppHomeServices : HomeServices {
     }
 
     override fun onStarted() {
-        EverlogApplication.graph.userSession.user()?.id?.let { ErrorManager.manager.userIdentify(it) }
         FCMUtils.refreshFCMToken()
         Utils.runInBackground {
             EverlogApplication.graph.exerciseImageStorage.resumePendingUploads()

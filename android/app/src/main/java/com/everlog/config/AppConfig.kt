@@ -5,7 +5,6 @@ import com.everlog.BuildConfig
 import com.everlog.R
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
-import com.everlog.managers.ErrorManager
 import com.everlog.managers.RemoteConfigManager
 import com.everlog.utils.device.DeviceUtils
 import com.everlog.application.EverlogApplication
@@ -55,7 +54,7 @@ class AppConfig {
     fun configureApp() {
         configureFirestore()
         configureAnalytics()
-        configureErrorManager()
+        configureErrorReports()
         refreshRemoteConfig()
     }
 
@@ -72,8 +71,10 @@ class AppConfig {
         FirebaseFirestore.getInstance().persistentCacheIndexManager?.enableIndexAutoCreation()
     }
 
-    private fun configureErrorManager() {
-        ErrorManager.manager.initialize()
+    private fun configureErrorReports() {
+        EverlogApplication.graph.realErrorReports.initialize(isTestLabRun = DeviceUtils::isFirebaseTestLabRun)
+        // Whoever signed in before this launch; signing in and out later tell error reports themselves
+        EverlogApplication.graph.userSession.user()?.id?.let { EverlogApplication.graph.realErrorReports.identify(it) }
     }
 
     // Screens opened before Home, like onboarding's, read the flags too, so they can't wait for Home's refresh

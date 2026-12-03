@@ -2,6 +2,7 @@ package com.everlog.application
 
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
+import com.everlog.android.common.logging.RealErrorReports
 import android.content.Context
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
@@ -40,6 +41,9 @@ interface AppGraph {
 
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
+
+    // To set up error reports at startup
+    val realErrorReports: RealErrorReports
 
     @DependencyGraph.Factory
     fun interface Factory {

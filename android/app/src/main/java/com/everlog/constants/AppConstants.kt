@@ -10,8 +10,6 @@ object AppConstants {
     const val URL_TERMS = "https://www.termsfeed.com/terms-conditions/ab88f4b9d47638276ae7284d4a7ed3f8"
     const val URL_PRIVACY = "https://www.termsfeed.com/privacy-policy/68420a39232d3fc1b3e6d56275fed431"
 
-    const val FIELD_CRASHLYTICS_USER_ID = "user_id"
-
     const val EXTRA_ROUTINE = "EXTRA_ROUTINE"
     const val EXTRA_WORKOUT = "EXTRA_WORKOUT"
     const val EXTRA_WORKOUT_JUST_FINISHED = "EXTRA_WORKOUT_JUST_FINISHED"

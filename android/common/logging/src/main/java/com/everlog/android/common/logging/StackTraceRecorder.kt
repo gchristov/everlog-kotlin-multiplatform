@@ -1,4 +1,4 @@
-package com.everlog.logging
+package com.everlog.android.common.logging
 
 import timber.log.Timber
 import java.util.*
