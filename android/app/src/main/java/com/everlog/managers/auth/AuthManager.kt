@@ -1,5 +1,6 @@
 package com.everlog.managers.auth
 
+import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.application.EverlogApplication
 import android.app.Activity
 import android.content.Intent
@@ -12,7 +13,6 @@ import com.everlog.android.common.kotlin.AppContext
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.constants.AppRequestCodes
 import com.everlog.constants.AppConstants
-import com.everlog.data.datastores.AppDatastore
 import com.everlog.android.common.data.store.OnStoreItemListener
 import com.everlog.utils.device.DeviceUtils
 import com.google.android.gms.auth.api.signin.GoogleSignIn
@@ -53,7 +53,7 @@ object AuthManager : PreferencesManager() {
                 if (saved != null) {
                     Timber.tag(TAG).i("Initializing with the saved user")
                     // The store updates the saved user when the document arrives
-                    AppDatastore.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
+                    AuthStores.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
                         override fun onItemLoaded(item: UserDto, fromCache: Boolean) = Unit
 
                         override fun onItemLoadingError(throwable: Throwable) {
@@ -65,7 +65,7 @@ object AuthManager : PreferencesManager() {
                 }
                 Timber.tag(TAG).i("Initializing with logged in user")
                 // Initialize the user session with the latest local account
-                AppDatastore.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
+                AuthStores.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
                     override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                         listener.onSuccess(item)
                     }
@@ -79,7 +79,7 @@ object AuthManager : PreferencesManager() {
                     }
                 })
             }
-            EverlogApplication.graph.realUserSettings.loggedIn() -> {
+            EverlogApplication.graph.loginState.loggedIn() -> {
                 handleAuthError(Exception("User previously logged in but not anymore => logging out"), object : AuthActionListener() {
                     override fun onError(throwable: Throwable) {
                         logout(listener)
@@ -104,7 +104,7 @@ object AuthManager : PreferencesManager() {
     }
 
     val isLoggedIn: Boolean
-        get() = EverlogApplication.graph.realUserSettings.loggedIn() && mAuth?.currentUser != null
+        get() = EverlogApplication.graph.loginState.loggedIn() && mAuth?.currentUser != null
 
     // Test Lab runs are redirected to this account on login
     val isFirebaseTestLabAccount: Boolean
@@ -177,7 +177,7 @@ object AuthManager : PreferencesManager() {
 
     fun logout(listener: AuthActionListener) {
         Timber.tag(TAG).i("Logging out")
-        EverlogApplication.graph.realUserSettings.setLoggedIn(false)
+        EverlogApplication.graph.loginState.setLoggedIn(false)
         EverlogApplication.graph.signOut.clearSignedInState()
         mAuth?.signOut()
         mClient?.signOut()?.addOnCompleteListener {
@@ -298,7 +298,7 @@ object AuthManager : PreferencesManager() {
          */
         val block = Runnable {
             saveUser(user)
-            EverlogApplication.graph.realUserSettings.setLoggedIn(true)
+            EverlogApplication.graph.loginState.setLoggedIn(true)
             mAuthListener?.onSuccess(user, justRegistered)
         }
         // This is required here for the refresh to work
@@ -323,12 +323,12 @@ object AuthManager : PreferencesManager() {
             Timber.tag(TAG).i("Saving user profile")
         }
         EverlogApplication.graph.userSession.updateUser(user)
-        AppDatastore.userStore().create(user, SetOptions.merge())
+        AuthStores.userStore().create(user, SetOptions.merge())
     }
 
     private fun refreshLocalUser(listener: OnStoreItemListener<UserDto>) {
         Timber.tag(TAG).i("Refreshing user profile")
-        AppDatastore.userStore().getItem(EverlogApplication.graph.userSession.user()?.id, object : OnStoreItemListener<UserDto> {
+        AuthStores.userStore().getItem(EverlogApplication.graph.userSession.user()?.id, object : OnStoreItemListener<UserDto> {
             override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                 if (BuildConfig.DEBUG) {
                     Timber.tag(TAG).i("User profile refreshed: user=%s", item)

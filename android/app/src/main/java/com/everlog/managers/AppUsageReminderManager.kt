@@ -117,7 +117,7 @@ class AppUsageReminderManager : PreferencesManager() {
         }
 
         private fun nextReminder(now: Long): AppUsageNotification.Reminder? {
-            if (!EverlogApplication.graph.realUserSettings.loggedIn()) {
+            if (!EverlogApplication.graph.loginState.loggedIn()) {
                 Timber.tag(TAG).i("No app usage reminder - logged out")
                 return null
             }

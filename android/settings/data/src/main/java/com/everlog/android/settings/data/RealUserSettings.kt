@@ -20,7 +20,6 @@ class RealUserSettings : PreferencesManager(), UserSettings {
         TIME_INCREASE,
         FIRST_DAY_OF_WEEK,
         WEEKLY_WORKOUTS_GOAL,
-        LOGGED_IN,
         UNIT_WEIGHT,
         MUSCLE_GOAL,
         KEEP_SCREEN_ON,
@@ -61,10 +60,6 @@ class RealUserSettings : PreferencesManager(), UserSettings {
     override fun weeklyWorkoutsGoal(): Int = getPreference(PreferenceKeys.WEEKLY_WORKOUTS_GOAL.name, 3)
 
     override fun setWeeklyWorkoutsGoal(value: Int) = savePreference(value, PreferenceKeys.WEEKLY_WORKOUTS_GOAL.name)
-
-    fun loggedIn(): Boolean = getPreference(PreferenceKeys.LOGGED_IN.name, false)
-
-    fun setLoggedIn(value: Boolean) = savePreference(value, PreferenceKeys.LOGGED_IN.name)
 
     // A new account that hasn't been through onboarding yet, e.g. because the app was closed during
     // it. Set and cleared by whichever screen opens onboarding.
