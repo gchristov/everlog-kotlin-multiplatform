@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    testImplementation(projects.android.settings.testFixtures)
     implementation(projects.android.auth.data)
     api(projects.android.common.persistence)
 }

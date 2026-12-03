@@ -1,5 +1,7 @@
 package com.everlog.application
 
+import com.everlog.android.auth.data.ProLostHook
+import com.everlog.android.auth.data.LoginState
 import com.everlog.android.auth.data.SignOut
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
@@ -39,6 +41,12 @@ interface AppGraph {
 
     // To clear what the modules keep of the signed-in user
     val signOut: SignOut
+
+    // Whether someone finished signing in
+    val loginState: LoginState
+
+    // For the user store, which comes from AuthStores
+    val proLostHooks: Set<ProLostHook>
 
     // To set up error reports at startup
     val realErrorReports: RealErrorReports

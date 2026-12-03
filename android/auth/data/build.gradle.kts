@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.localbroadcastmanager)
     api(libs.firebase.auth)
     // UserDto holds the Pro subscription
     api(projects.android.pro.data)

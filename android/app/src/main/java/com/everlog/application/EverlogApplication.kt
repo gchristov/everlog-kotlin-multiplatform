@@ -39,6 +39,7 @@ class EverlogApplication : Application(), GraphOwner {
         graph = createGraphFactory<AppGraph.Factory>().create(this)
         CommonData.dependencies = AppCommonDataDependencies()
         AuthStores.session = graph.userSession
+        AuthStores.proLostHooks = graph.proLostHooks
         RoutineDecorator.exerciseLookup = lazy {
             graph.exerciseLookup.apply {
                 onLateArrival {
