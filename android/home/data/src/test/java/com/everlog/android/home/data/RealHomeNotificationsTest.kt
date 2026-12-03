@@ -1,5 +1,6 @@
 package com.everlog.android.home.data
 
+import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.common.test.InMemorySharedPreferences
 import com.everlog.android.common.test.install
 import com.everlog.android.common.test.uninstall
@@ -11,7 +12,17 @@ import org.junit.Test
 
 class RealHomeNotificationsTest {
 
-    private val notifications = RealHomeNotifications()
+    private val notifications = RealHomeNotifications(NoRemoteConfig)
+
+    private object NoRemoteConfig : RemoteConfig {
+        override fun string(key: String): String? = null
+
+        override fun long(key: String): Long? = null
+
+        override fun refresh() = Unit
+
+        override fun ready(onReady: () -> Unit) = onReady()
+    }
     private val banner = HomeNotification(id = "survey", title = "Title", description = "Description")
     private lateinit var preferences: InMemorySharedPreferences
 

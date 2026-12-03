@@ -10,7 +10,6 @@ import androidx.compose.ui.unit.dp
 import com.everlog.android.common.compose.theme.Theme
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.kotlin.Load
-import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.home.data.model.HomeNotification
@@ -38,7 +37,6 @@ class WeekTabFeatureTest : FeatureTest() {
     private val settings = FakeUserSettings(workoutsGoal = 3)
     private val planProgress = FakePlanProgress()
     private val notifications = DeviceNotifications()
-    private val config = DeviceConfig()
 
     private val opened = mutableListOf<String>()
     private var tapped: HomeNotificationTap? = null
@@ -85,7 +83,7 @@ class WeekTabFeatureTest : FeatureTest() {
 
     @Test
     fun closingTheBanner() {
-        config.banner = Survey
+        notifications.banner = Survey
         show()
 
         compose.onNodeWithText("Tell us").assertExists()
@@ -98,7 +96,7 @@ class WeekTabFeatureTest : FeatureTest() {
 
     @Test
     fun tappingTheBanner() {
-        config.banner = Survey
+        notifications.banner = Survey
         show()
 
         compose.onNodeWithTag(WeekTabTags.Banner).performClick()
@@ -168,7 +166,7 @@ class WeekTabFeatureTest : FeatureTest() {
     }
 
     private fun show() {
-        val viewModel = WeekTabViewModel(Dispatchers.Main, workouts, settings, planProgress, notifications, config, FakeAnalytics()) { today }
+        val viewModel = WeekTabViewModel(Dispatchers.Main, workouts, settings, planProgress, notifications, Int.MAX_VALUE, FakeAnalytics()) { today }
         compose.setContent {
             Theme {
                 WeekTabScreen(
@@ -193,6 +191,9 @@ class WeekTabFeatureTest : FeatureTest() {
 
     private class DeviceNotifications : HomeNotifications {
         val dismissedIds = mutableListOf<String>()
+        var banner: HomeNotification? = null
+
+        override fun current() = banner
 
         override fun shouldShow(notification: HomeNotification?) =
             notification != null && notification.canShow() && notification.dismissalId() !in dismissedIds
@@ -204,13 +205,6 @@ class WeekTabFeatureTest : FeatureTest() {
         override fun clear() = dismissedIds.clear()
     }
 
-    private class DeviceConfig : HomeConfig {
-        var banner: HomeNotification? = null
-
-        override fun notification() = banner
-
-        override val appVersionCode = Int.MAX_VALUE
-    }
     private companion object {
         const val WaitMillis = 5_000L
 

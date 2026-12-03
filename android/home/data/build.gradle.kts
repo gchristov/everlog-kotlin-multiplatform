@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.common.remoteconfig)
     implementation(projects.android.auth.data)
     implementation(projects.android.common.persistence)
     implementation(projects.android.exercise.data)

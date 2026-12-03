@@ -1,5 +1,7 @@
 package com.everlog.android.home.data
 
+import com.everlog.android.common.remoteconfig.json
+import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.android.home.data.model.HomeNotification
 import dev.zacsweers.metro.AppScope
@@ -8,8 +10,10 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.binding
 
-// Whether Home shows its banner, remembering the one the user last dismissed
+// The banner Remote Config sets for Home, and whether it shows, remembering the one the user last dismissed
 interface HomeNotifications {
+    fun current(): HomeNotification?
+
     fun shouldShow(notification: HomeNotification?): Boolean
 
     fun dismissed(notification: HomeNotification)
@@ -21,7 +25,9 @@ interface HomeNotifications {
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class, binding = binding<HomeNotifications>())
 @Inject
-class RealHomeNotifications : PreferencesManager(), HomeNotifications {
+class RealHomeNotifications(private val remoteConfig: RemoteConfig) : PreferencesManager(), HomeNotifications {
+
+    override fun current(): HomeNotification? = remoteConfig.json("notification_home")
 
     override fun shouldShow(notification: HomeNotification?): Boolean =
         notification != null && notification.canShow() && notification.dismissalId() != getPreference(LAST_DISMISSED_ID, null as String?)

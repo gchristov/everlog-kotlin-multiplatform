@@ -1,5 +1,6 @@
 package com.everlog.android.home
 
+import com.everlog.android.common.kotlin.AppVersion
 import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.home.data.AppUpdateCooldown
 import com.everlog.android.common.analytics.Analytics
@@ -26,7 +27,7 @@ interface HomeGraph {
 
     val homeNotifications: HomeNotifications
 
-    val homeConfig: HomeConfig
+    val appVersion: AppVersion
 
     val analytics: Analytics
 
