@@ -9,4 +9,7 @@ interface Analytics {
     fun log(event: String, vararg params: Pair<String, Any?>)
 
     fun screenViewed(screen: String)
+
+    // The signed-in user the events are credited to, or null once signed out
+    fun identify(userId: String?)
 }

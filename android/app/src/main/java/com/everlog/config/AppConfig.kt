@@ -87,5 +87,7 @@ class AppConfig {
             enabled = BuildConfig.BUILD_TYPE == "release" && !BuildConfig.VERSION_NAME.contains("-nightly"),
             isTestLabRun = DeviceUtils::isFirebaseTestLabRun,
         )
+        // Whoever signed in before this launch; signing in and out later tell analytics themselves
+        EverlogApplication.graph.userSession.user()?.id?.let { EverlogApplication.graph.analytics.identify(it) }
     }
 }

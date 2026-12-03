@@ -5,6 +5,7 @@ import com.everlog.android.common.analytics.Analytics
 class FakeAnalytics : Analytics {
     val events = mutableListOf<LoggedEvent>()
     val screens = mutableListOf<String>()
+    val userIds = mutableListOf<String?>()
 
     override fun log(event: String, vararg params: Pair<String, Any?>) {
         events += LoggedEvent(event, params.toMap())
@@ -12,6 +13,10 @@ class FakeAnalytics : Analytics {
 
     override fun screenViewed(screen: String) {
         screens += screen
+    }
+
+    override fun identify(userId: String?) {
+        userIds += userId
     }
 
     fun names(): List<String> = events.map { it.name }

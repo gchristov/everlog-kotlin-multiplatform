@@ -38,7 +38,7 @@ interface AppGraph {
     // For the app's own code that can't have it passed in yet
     val analytics: Analytics
 
-    // The parts only the app has (initialize, identify)
+    // To turn analytics on at startup
     val realAnalytics: RealAnalytics
 
     @DependencyGraph.Factory
