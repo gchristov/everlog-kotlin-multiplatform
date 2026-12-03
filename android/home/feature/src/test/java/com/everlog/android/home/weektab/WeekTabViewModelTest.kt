@@ -4,7 +4,6 @@ import com.everlog.android.common.test.FakeAnalytics
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.exercise.data.model.ExerciseDto
-import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.home.data.model.HomeNotification
@@ -35,11 +34,10 @@ class WeekTabViewModelTest {
     private val workouts = FakeWorkoutRepository()
     private val settings = FakeUserSettings(workoutsGoal = 3)
     private val notifications = FakeHomeNotifications()
-    private val config = FakeHomeConfig()
     private val analytics = FakeAnalytics()
     private val planProgress = FakePlanProgress()
 
-    private fun viewModel() = WeekTabViewModel(FakeCoroutineDispatcher, workouts, settings, planProgress, notifications, config, analytics) { today }
+    private fun viewModel() = WeekTabViewModel(FakeCoroutineDispatcher, workouts, settings, planProgress, notifications, 2_240_000, analytics) { today }
 
     private fun finishedOn(day: LocalDate): WorkoutDto {
         val completed = day.atTime(18, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -144,7 +142,7 @@ class WeekTabViewModelTest {
 
     @Test
     fun `shows the banner Remote Config sets, counting it shown once`() {
-        config.banner = banner
+        notifications.banner = banner
 
         val viewModel = viewModel()
         viewModel.refresh()
@@ -155,7 +153,7 @@ class WeekTabViewModelTest {
 
     @Test
     fun `doesn't show a banner the user dismissed`() {
-        config.banner = banner
+        notifications.banner = banner
         notifications.dismissedIds += "survey"
 
         assertThat(viewModel().state.value.banner).isNull()
@@ -165,7 +163,7 @@ class WeekTabViewModelTest {
     fun `a new banner set while the app runs shows on the next refresh`() {
         val viewModel = viewModel()
 
-        config.banner = banner
+        notifications.banner = banner
         viewModel.refresh()
 
         assertThat(viewModel.state.value.banner).isNotNull()
@@ -173,7 +171,7 @@ class WeekTabViewModelTest {
 
     @Test
     fun `closing the banner dismisses it`() {
-        config.banner = banner
+        notifications.banner = banner
         val viewModel = viewModel()
 
         viewModel.onBannerClosed()
@@ -185,7 +183,7 @@ class WeekTabViewModelTest {
 
     @Test
     fun `tapping the banner opens it and dismisses it`() {
-        config.banner = banner
+        notifications.banner = banner
         val viewModel = viewModel()
 
         val tap = viewModel.onBannerTapped()
@@ -198,7 +196,7 @@ class WeekTabViewModelTest {
 
     @Test
     fun `a banner needing a newer version says so and stays after a tap`() {
-        config.banner = banner.copy(minRequiredVersion = Int.MAX_VALUE)
+        notifications.banner = banner.copy(minRequiredVersion = Int.MAX_VALUE)
         val viewModel = viewModel()
         assertThat(viewModel.state.value.banner!!.updateRequired).isTrue()
 
@@ -341,6 +339,9 @@ class WeekTabViewModelTest {
 
     private class FakeHomeNotifications : HomeNotifications {
         val dismissedIds = mutableListOf<String>()
+        var banner: HomeNotification? = null
+
+        override fun current() = banner
 
         override fun shouldShow(notification: HomeNotification?) =
             notification != null && notification.canShow() && notification.dismissalId() !in dismissedIds
@@ -352,11 +353,4 @@ class WeekTabViewModelTest {
         override fun clear() = dismissedIds.clear()
     }
 
-    private class FakeHomeConfig : HomeConfig {
-        var banner: HomeNotification? = null
-
-        override fun notification() = banner
-
-        override val appVersionCode = 2_240_000
-    }
 }

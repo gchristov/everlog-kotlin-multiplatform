@@ -5,7 +5,6 @@ import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.home.HomeScreenNames
-import com.everlog.android.home.HomeConfig
 import com.everlog.android.home.data.HomeNotificationTap
 import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.home.data.model.HomeNotification
@@ -36,7 +35,7 @@ class WeekTabViewModel(
     private val settings: UserSettings,
     private val planProgress: PlanProgress,
     private val notifications: HomeNotifications,
-    private val config: HomeConfig,
+    private val appVersionCode: Int,
     private val analytics: Analytics,
     private val today: () -> LocalDate,
 ) : CommonViewModel<WeekTabState>(dispatcher, initialState(settings, today())) {
@@ -119,7 +118,7 @@ class WeekTabViewModel(
     fun onBannerTapped(): HomeNotificationTap {
         val shown = notification ?: return HomeNotificationTap.Nothing
         analytics.log("notification_home_tapped", "title" to shown.title)
-        val tap = shown.tap(config.appVersionCode)
+        val tap = shown.tap(appVersionCode)
         // The user acted on it, or it had nothing to do, so it doesn't show again; one asking for an update stays
         if (tap != HomeNotificationTap.UpdateApp) hideBanner(shown)
         return tap
@@ -166,7 +165,7 @@ class WeekTabViewModel(
     }
 
     private fun refreshBanner() {
-        val current = config.notification()?.takeIf(notifications::shouldShow)
+        val current = notifications.current()?.takeIf(notifications::shouldShow)
         notification = current
         setState { copy(banner = current?.toBanner()) }
         // A refresh shows the same banner again, so only its first showing counts
@@ -186,7 +185,7 @@ class WeekTabViewModel(
         title = title.orEmpty(),
         description = description.orEmpty(),
         imageUrl = imageUrl?.takeIf { it.isNotBlank() },
-        updateRequired = appUpdateRequired(config.appVersionCode),
+        updateRequired = appUpdateRequired(appVersionCode),
     )
 
     private companion object {
