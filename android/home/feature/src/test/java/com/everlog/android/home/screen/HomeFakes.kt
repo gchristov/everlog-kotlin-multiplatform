@@ -34,7 +34,4 @@ internal class FakeHomeServices : HomeServices {
     }
 
     override fun onDestroyed() = Unit
-
-    override fun appUpdates(context: Context, launcher: ActivityResultLauncher<IntentSenderRequest>, onReady: () -> Unit) =
-        error("The activity asks for app updates, not the view-model or the screen")
 }

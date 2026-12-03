@@ -19,9 +19,6 @@ class AppConfig {
 
     val maxExerciseSets = WorkoutBuilderDefaults.MAX_EXERCISE_SETS
 
-
-    val appUpdateRepromptDelayDays = 7
-
     // All-time history is read from the cache, so nothing may be evicted: Firestore's default is 100 MB,
     // after which it drops the least recently used documents
     val firestoreCacheSizeBytes = 1024L * 1024 * 1024

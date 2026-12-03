@@ -1,4 +1,4 @@
-package com.everlog.managers.appupdate
+package com.everlog.android.home.update
 
 import android.app.Activity
 import com.google.android.play.core.install.model.InstallStatus

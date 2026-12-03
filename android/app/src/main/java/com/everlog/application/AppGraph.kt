@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.home.data.AppUpdateCooldown
 import com.everlog.android.rating.data.RatePromptManager
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
@@ -42,6 +43,9 @@ interface AppGraph {
 
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
+
+    // To clear the app update's cooldown on signing out
+    val appUpdateCooldown: AppUpdateCooldown
 
     // To clear the rating prompt's progress on signing out
     val ratePrompts: RatePromptManager

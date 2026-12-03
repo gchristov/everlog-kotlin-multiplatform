@@ -13,12 +13,7 @@ public class AppLaunchState extends PreferencesManager {
         LAST_LAUNCH_DATE,
         DAYS_SINCE_LAST_LAUNCH,
         LAUNCH_COUNT,
-        CONSECUTIVE_DAYS_LAUNCH_COUNT,
-
-        // App update
-
-        APP_UPDATE_DECLINED_VERSION_CODE,
-        APP_UPDATE_DECLINED_DATE
+        CONSECUTIVE_DAYS_LAUNCH_COUNT
     }
 
     public static final AppLaunchState state = new AppLaunchState();
@@ -75,17 +70,4 @@ public class AppLaunchState extends PreferencesManager {
     // Rate
 
     // App update
-
-    int appUpdateDeclinedVersionCode() {
-        return getPreference(PreferenceKeys.APP_UPDATE_DECLINED_VERSION_CODE.name(), -1);
-    }
-
-    long appUpdateDeclinedDate() {
-        return getPreference(PreferenceKeys.APP_UPDATE_DECLINED_DATE.name(), -1L);
-    }
-
-    void setAppUpdateDeclined(int versionCode, Date date) {
-        savePreference(versionCode, PreferenceKeys.APP_UPDATE_DECLINED_VERSION_CODE.name());
-        savePreference(date.getTime(), PreferenceKeys.APP_UPDATE_DECLINED_DATE.name());
-    }
 }

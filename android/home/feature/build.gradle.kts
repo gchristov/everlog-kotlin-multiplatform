@@ -10,6 +10,8 @@ android {
 }
 
 dependencies {
+    // Play's in-app updates
+    implementation(libs.play.app.update)
     implementation(libs.androidx.localbroadcastmanager)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(projects.android.home.data)

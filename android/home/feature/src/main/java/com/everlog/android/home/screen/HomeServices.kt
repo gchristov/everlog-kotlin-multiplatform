@@ -1,8 +1,5 @@
 package com.everlog.android.home.screen
 
-import android.content.Context
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.IntentSenderRequest
 import com.everlog.android.workout.data.domain.Workout
 
 // What the Compose Home needs from the app, which the app binds
@@ -12,8 +9,7 @@ interface HomeServices {
     // Ends the ongoing workout without saving it, and its notification
     fun discardOngoingWorkout()
 
-    // Once, when Home opens: who's signed in for analytics and crash reports, the push token, pending exercise
-    // image uploads, and the launch count the rating prompt goes by
+    // Once, when Home opens: the push token, pending exercise image uploads, and the launch count
     fun onStarted()
 
     // Each time Home comes to the front: no app use reminder while it's open, and fresh Remote Config
@@ -24,11 +20,9 @@ interface HomeServices {
 
     // Home closing: the old data stores' listeners go
     fun onDestroyed()
-
-    // Play's in-app updates for Home, which shows Play's flow through [launcher]; [onReady] once one has downloaded
-    fun appUpdates(context: Context, launcher: ActivityResultLauncher<IntentSenderRequest>, onReady: () -> Unit): HomeAppUpdates
 }
 
+// Play's in-app updates, which Home checks for as it comes to the front
 interface HomeAppUpdates {
     fun check()
 
