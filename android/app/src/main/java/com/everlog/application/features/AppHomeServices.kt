@@ -1,6 +1,5 @@
 package com.everlog.application.features
 
-import com.everlog.android.common.analytics.RealAnalytics
 import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
@@ -26,7 +25,7 @@ import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 @Inject
-class AppHomeServices(private val analytics: RealAnalytics) : HomeServices {
+class AppHomeServices : HomeServices {
 
     // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
     override fun ongoingWorkout(): Workout? = WorkoutManager.manager.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()
@@ -39,10 +38,7 @@ class AppHomeServices(private val analytics: RealAnalytics) : HomeServices {
     }
 
     override fun onStarted() {
-        EverlogApplication.graph.userSession.user()?.id?.let { id ->
-            analytics.identify(id)
-            ErrorManager.manager.userIdentify(id)
-        }
+        EverlogApplication.graph.userSession.user()?.id?.let { ErrorManager.manager.userIdentify(it) }
         FCMUtils.refreshFCMToken()
         Utils.runInBackground {
             EverlogApplication.graph.exerciseImageStorage.resumePendingUploads()

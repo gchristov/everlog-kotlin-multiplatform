@@ -52,12 +52,12 @@ class RealAnalytics(context: Context) : Analytics {
         firebase.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)
     }
 
-    fun identify(userId: String?) {
+    override fun identify(userId: String?) {
         Timber.tag(TAG).i("User identified: %s", userId)
         if (!canLog()) return
         firebase.setUserId(userId)
         firebase.setUserProperty(PROPERTY_USER_ID, userId)
-        firebase.logEvent("user_identify", Bundle().apply { putString(PROPERTY_USER_ID, userId) })
+        if (userId != null) firebase.logEvent("user_identify", Bundle().apply { putString(PROPERTY_USER_ID, userId) })
     }
 
     // Test Lab can set its flag after the app process has started (seen on Play pre-launch devices), so initialize()

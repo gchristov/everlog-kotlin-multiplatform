@@ -184,8 +184,9 @@ object AuthManager : PreferencesManager() {
         AppDataSync.instance.signOut()
         // Local state
         EverlogApplication.graph.realUserSettings.setLoggedIn(false)
-        EverlogApplication.graph.userSession.clearUser()
+        // Before the user is cleared, which stops analytics crediting events to them
         EverlogApplication.graph.analytics.log("user_logout")
+        EverlogApplication.graph.userSession.clearUser()
         AppLaunchManager.manager.clearAppUserData()
         EverlogApplication.graph.homeNotifications.clear()
         EverlogApplication.graph.realUserSettings.clearUserPreferences()
