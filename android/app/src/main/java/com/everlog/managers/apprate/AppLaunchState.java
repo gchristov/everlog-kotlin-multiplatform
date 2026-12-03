@@ -15,13 +15,6 @@ public class AppLaunchState extends PreferencesManager {
         LAUNCH_COUNT,
         CONSECUTIVE_DAYS_LAUNCH_COUNT,
 
-        // Rate
-
-        RATE_PROMPT_ACTIONS_SINCE_LAST,
-        RATE_PROMPT_LAST_ACTION_ID,
-        RATE_PROMPT_COUNT,
-        RATE_PROMPT_LAST_DATE,
-
         // App update
 
         APP_UPDATE_DECLINED_VERSION_CODE,
@@ -80,33 +73,6 @@ public class AppLaunchState extends PreferencesManager {
     }
 
     // Rate
-
-    int ratePromptActionsSinceLast() {
-        return getPreference(PreferenceKeys.RATE_PROMPT_ACTIONS_SINCE_LAST.name(), 0);
-    }
-
-    String ratePromptLastActionId() {
-        return getPreference(PreferenceKeys.RATE_PROMPT_LAST_ACTION_ID.name(), (String) null);
-    }
-
-    void setRatePromptActionRecorded(int actionsSinceLast, String actionId) {
-        savePreference(actionsSinceLast, PreferenceKeys.RATE_PROMPT_ACTIONS_SINCE_LAST.name());
-        savePreference(actionId, PreferenceKeys.RATE_PROMPT_LAST_ACTION_ID.name());
-    }
-
-    int ratePromptCount() {
-        return getPreference(PreferenceKeys.RATE_PROMPT_COUNT.name(), 0);
-    }
-
-    long ratePromptLastDate() {
-        return getPreference(PreferenceKeys.RATE_PROMPT_LAST_DATE.name(), -1L);
-    }
-
-    void setRatePromptLaunched(int count, long date) {
-        savePreference(count, PreferenceKeys.RATE_PROMPT_COUNT.name());
-        savePreference(date, PreferenceKeys.RATE_PROMPT_LAST_DATE.name());
-        savePreference(0, PreferenceKeys.RATE_PROMPT_ACTIONS_SINCE_LAST.name());
-    }
 
     // App update
 

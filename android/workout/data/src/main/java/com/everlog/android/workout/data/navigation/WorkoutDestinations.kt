@@ -24,6 +24,3 @@ data class WorkoutDetails(
 
 // The system share sheet with a summary of [workout]
 data class ShareWorkout(val workout: Workout) : WorkoutDestination
-
-// Asks for a rating after [workout], when the rating prompt's rules allow it, after [delayMillis]
-data class RatePrompt(val workout: Workout, val delayMillis: Long) : WorkoutDestination

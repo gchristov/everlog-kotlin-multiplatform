@@ -65,6 +65,8 @@ android {
 dependencies {
     implementation(projects.android.common.analytics)
     implementation(projects.android.common.logging)
+    implementation(projects.android.rating.data)
+    implementation(projects.android.rating.feature)
     implementation(projects.android.common.data)
     implementation(projects.android.datasync)
     implementation(projects.android.common.design)
@@ -128,7 +130,6 @@ dependencies {
     implementation(libs.androidx.cardview)
     implementation(libs.billing)
     implementation(libs.play.app.update)
-    implementation(libs.play.review)
     implementation(libs.androidx.core.splashscreen)
 
     implementation(platform(libs.androidx.compose.bom))

@@ -32,6 +32,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | `pro` | The Pro screen, `BillingManager` |  | The Pro models |
 | `settings` | No `feature` module | Home's Settings tab (`tab`, `SettingsTabRoute`) and what it needs from the app (`SettingsGraph` and its interfaces) | The user's settings (`UserSettings`, `RealUserSettings`) |
 | `showcase` | The design system showcase (debug builds only) |  | No `data` module |
+| `rating` | `RatePromptController`, Play's review dialog for a `RatePrompt` (`common:navigation`), which any screen can ask for through the `Navigator`; the caller decides whether its action qualifies |  | The prompt's pacing (`RatePromptManager`, `RatePromptPacing`) and its progress (`RatePromptState`) |
 
 Each `data` module gives its stores one entry point, e.g. `WorkoutStores` or `PlanStores`, which the app's `AppDatastore` hands out to the code still using it.
 
@@ -107,7 +108,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
-- **Managers on the app's services**: `AuthManager`, the rating prompt, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
+- **Managers on the app's services**: `AuthManager`, in-app updates, `BillingBridge`, `FirestorePathManager`, `UserStore` and `AppDatastore`.
 
 ## Convention plugins
 

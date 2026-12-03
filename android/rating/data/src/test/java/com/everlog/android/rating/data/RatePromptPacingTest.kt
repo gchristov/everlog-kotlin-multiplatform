@@ -1,6 +1,7 @@
-package com.everlog.managers.apprate
+package com.everlog.android.rating.data
 
-import com.everlog.android.workout.testfixtures.at
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZoneId
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
@@ -62,3 +63,7 @@ class RatePromptPacingTest {
         assertThat(pacing.isDue(actionsSinceLastPrompt = 3, promptsSoFar = 1, lastPromptDate = lastPrompt, now = now)).isTrue()
     }
 }
+
+// 9am on the day, in the device's time zone
+private fun at(year: Int, month: Int, day: Int): Long =
+    LocalDateTime.of(year, month, day, 9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()

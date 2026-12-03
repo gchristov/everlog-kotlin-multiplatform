@@ -1,9 +1,10 @@
-package com.everlog.managers.apprate
+package com.everlog.android.rating.data
 
 import com.everlog.android.common.test.InMemorySharedPreferences
 import com.everlog.android.common.test.install
 import com.everlog.android.common.test.uninstall
-import com.everlog.android.workout.testfixtures.at
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZoneId
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Before
@@ -11,7 +12,7 @@ import org.junit.Test
 
 class RatePromptManagerTest {
 
-    private val manager = RatePromptManager(RatePromptPacing(actionGoals = listOf(3, 3, 4), cooldownMillis = 30L * 24 * 60 * 60 * 1000))
+    private val manager = RatePromptManager(RatePromptState(), RatePromptPacing(actionGoals = listOf(3, 3, 4), cooldownMillis = 30L * 24 * 60 * 60 * 1000))
     private var nextActionId = 0
 
     private fun recordAction(now: Long) = manager.recordAction("action-${nextActionId++}", now)
@@ -76,7 +77,7 @@ class RatePromptManagerTest {
         repeat(3) { recordAction(at(2026, 9, 1)) }
         manager.promptLaunched(at(2026, 9, 1))
 
-        AppLaunchManager.manager.clearAppUserData()
+        manager.clear()
 
         assertThat(manager.promptLaunched(at(2026, 9, 1))).isEqualTo(1)
     }
@@ -102,3 +103,7 @@ class RatePromptManagerTest {
         assertThat(manager.recordAction("workout_completed:abc", now)).isTrue()
     }
 }
+
+// 9am on the day, in the device's time zone
+private fun at(year: Int, month: Int, day: Int): Long =
+    LocalDateTime.of(year, month, day, 9, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
