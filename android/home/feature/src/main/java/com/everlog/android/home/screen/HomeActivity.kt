@@ -32,6 +32,7 @@ class HomeActivity : SignedInComposeActivity() {
                     dispatcher = Dispatchers.Main,
                     savedState = createSavedStateHandle(),
                     services = graph.homeServices,
+                    exerciseImages = graph.exerciseImageStorage,
                     planProgress = graph.planProgress,
                     analytics = graph.analytics,
                 )
@@ -77,11 +78,6 @@ class HomeActivity : SignedInComposeActivity() {
             HomeResume.CheckForUpdate -> appUpdates?.check()
             HomeResume.Nothing -> Unit
         }
-    }
-
-    override fun onPause() {
-        if (isOpened) viewModel.onPaused()
-        super.onPause()
     }
 
     override fun onDestroy() {

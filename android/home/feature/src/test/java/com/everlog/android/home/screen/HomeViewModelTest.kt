@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.exercise.testfixtures.FakeExerciseImageStorage
 import com.everlog.android.common.test.FakeAnalytics
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.test.FakeCoroutineDispatcher
@@ -20,7 +21,9 @@ class HomeViewModelTest {
     private val analytics = FakeAnalytics()
     private var savedState = SavedStateHandle()
 
-    private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, planProgress, analytics)
+    private val exerciseImages = FakeExerciseImageStorage()
+
+    private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, exerciseImages, planProgress, analytics)
 
     private val bench = ExerciseDto(uuid = "bench")
     private fun doneSet() = SetDto(reps = 8, weight = 60f, completedDate = 1_000L)
@@ -44,6 +47,7 @@ class HomeViewModelTest {
 
         assertThat(viewModel.state.value.tab).isEqualTo(HomeTab.Week)
         assertThat(services.started).isEqualTo(1)
+        assertThat(exerciseImages.resumed).isEqualTo(1)
     }
 
     @Test
@@ -215,16 +219,5 @@ class HomeViewModelTest {
         viewModel.onUpdateReady()
 
         assertThat(viewModel.state.value.updateReady).isFalse()
-    }
-
-    @Test
-    fun `resuming and pausing pass on to the app`() {
-        val viewModel = viewModel()
-
-        viewModel.onResumed()
-        viewModel.onPaused()
-
-        assertThat(services.resumed).isEqualTo(1)
-        assertThat(services.paused).isEqualTo(1)
     }
 }

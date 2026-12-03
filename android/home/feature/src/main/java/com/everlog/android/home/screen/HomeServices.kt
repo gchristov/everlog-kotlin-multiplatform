@@ -9,14 +9,8 @@ interface HomeServices {
     // Ends the ongoing workout without saving it, and its notification
     fun discardOngoingWorkout()
 
-    // Once, when Home opens: the push token, pending exercise image uploads, and the launch count
+    // Once, when Home opens: the push token and the launch count
     fun onStarted()
-
-    // Each time Home comes to the front: no app use reminder while it's open, and fresh Remote Config
-    fun onResumed()
-
-    // Home going to the back: the app use reminder for if the user doesn't come back
-    fun onPaused()
 
     // Home closing: the old data stores' listeners go
     fun onDestroyed()

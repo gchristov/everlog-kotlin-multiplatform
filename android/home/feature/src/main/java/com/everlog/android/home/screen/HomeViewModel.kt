@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.common.analytics.Analytics
 import androidx.lifecycle.SavedStateHandle
 import com.everlog.android.common.mvvm.CommonViewModel
@@ -16,6 +17,7 @@ class HomeViewModel(
     dispatcher: CoroutineDispatcher,
     private val savedState: SavedStateHandle,
     private val services: HomeServices,
+    private val exerciseImages: ExerciseImageStorage,
     private val planProgress: PlanProgress,
     private val analytics: Analytics,
 ) : CommonViewModel<HomeState>(
@@ -27,6 +29,8 @@ class HomeViewModel(
 
     init {
         services.onStarted()
+        // Home opens after every launch and sign-in, so this picks up what a closed app left
+        exerciseImages.resumePendingUploads()
     }
 
     fun onTabSelected(tab: HomeTab) {
@@ -53,7 +57,6 @@ class HomeViewModel(
 
     fun onResumed(): HomeResume {
         analytics.screenViewed(HomeScreenNames.HOME)
-        services.onResumed()
         setState { copy(planOngoing = planProgress.hasOngoingPlan()) }
         val workout = services.ongoingWorkout()
         return when (reopen.onHomeShown(workout != null)) {
@@ -81,10 +84,6 @@ class HomeViewModel(
             // Not with a workout going, as the restart would end it
             OngoingWorkoutAction.None -> HomeResume.CheckForUpdate
         }
-    }
-
-    fun onPaused() {
-        services.onPaused()
     }
 
     // Whether there's a workout to open again
