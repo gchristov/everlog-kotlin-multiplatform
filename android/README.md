@@ -98,7 +98,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 
 - **Every feature** works like this:
   - Its data classes are `@Inject` in their `data` module and contribute their bindings, e.g. `RealExerciseRepository` and the library and guide use cases. They take dispatchers by qualifier (`@IoDispatcher`, `@DefaultDispatcher`, from `common:kotlin`'s `di` package).
-  - What only the app can do is a small interface in the feature, bound by an app class: `HomeConfig` (Remote Config), `ProPurchases` (billing). Analytics events go through `Analytics`. Other features' screens open through the `Navigator`.
+  - What only the app can do is a small interface in the feature, bound by an app class: `HomeConfig` (Remote Config), `AuthConfig` (Google's client id and the Test Lab setting). Analytics events go through `Analytics`. Other features' screens open through the `Navigator`.
   - The feature declares what its screens use in one `@ContributesTo(AppScope::class)` interface, `ExerciseGraph`, which the app's graph takes on. Activities and fragments read it with `appGraph<ExerciseGraph>()` (from Java, `appGraph(context, ExerciseGraph.class)`), through the application (`GraphOwner`), and hand presenters their parts in the constructor.
   - What it keeps of the signed-in user (stores, preferences, ongoing state) it clears in a `SignOutHook` contributed with `@ContributesIntoSet(AppScope::class)`, e.g. `PlanSignOutHook`. Signing out runs them all through auth:data's `SignOut`, in no set order, so each clears only its own.
   - `AppBindings` gives the graph what comes from outside it: `DataSync`, the app's settings like how many months of workouts to sync (`@WorkoutSyncMonths`), and the old workouts store. A data module provides its own store the same way, e.g. `TemplateStoreBindings`. The graph takes the application `Context` in its factory.
@@ -109,7 +109,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
-- **Managers on the app's services**: `BillingBridge`, `FirestorePathManager` (the migrations) and `AppDatastore`.
+- **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`.
 
 ## Convention plugins
 

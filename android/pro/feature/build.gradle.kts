@@ -11,6 +11,8 @@ android {
 
 dependencies {
     implementation(projects.android.pro.data)
+    implementation(projects.android.auth.data)
+    testImplementation(projects.android.auth.testFixtures)
     implementation(projects.android.common.mvp)
     implementation(libs.billing)
     implementation(libs.rxbinding)
