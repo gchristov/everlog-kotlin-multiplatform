@@ -12,7 +12,6 @@ import com.everlog.android.datasync.olderMaxAgeMillis
 import com.everlog.android.datasync.maxAgeMillis
 import com.everlog.android.common.kotlin.AppContext
 import com.everlog.config.AppConfig
-import com.everlog.managers.RemoteConfigManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -35,14 +34,17 @@ object AppDataSync {
         },
     )
 
+    // Named after the full history it used to be for, kept so the console's value still applies
+    private const val OLDER_MAX_AGE_DAYS_KEY = "data_sync_full_history_max_age_days"
+
     val instance: DataSync by lazy {
         val config = AppConfig.configuration
         DataSync(
             records = PreferencesSyncRecords(AppContext.getSharedPreferences(PreferencesSyncRecords.FILE, Context.MODE_PRIVATE)),
             settings = SyncSettings(
-                maxAgeMillis = { maxAgeMillis(BuildConfig.DEBUG, RemoteConfigManager.manager.dataSyncMaxAgeMinutes(), AppConfig.DATA_SYNC_MAX_AGE_MINUTES) },
+                maxAgeMillis = { maxAgeMillis(BuildConfig.DEBUG, EverlogApplication.graph.remoteConfig.long("data_sync_max_age_minutes"), AppConfig.DATA_SYNC_MAX_AGE_MINUTES) },
                 olderMaxAgeMillis = {
-                    olderMaxAgeMillis(RemoteConfigManager.manager.dataSyncOlderMaxAgeDays(), AppConfig.DATA_SYNC_OLDER_MAX_AGE_DAYS)
+                    olderMaxAgeMillis(EverlogApplication.graph.remoteConfig.long(OLDER_MAX_AGE_DAYS_KEY), AppConfig.DATA_SYNC_OLDER_MAX_AGE_DAYS)
                 },
                 timeoutMillis = TimeUnit.SECONDS.toMillis(config.dataSyncTimeoutSeconds),
                 chunkSize = config.dataSyncChunkSize,

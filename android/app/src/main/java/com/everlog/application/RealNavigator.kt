@@ -1,5 +1,8 @@
 package com.everlog.application
 
+import com.everlog.config.FeedbackForms
+import com.everlog.android.common.remoteconfig.json
+import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.rating.data.RatePromptManager
 import com.everlog.android.rating.RatePromptController
 import com.everlog.android.common.navigation.RatePrompt
@@ -92,7 +95,6 @@ import com.everlog.android.workoutbuilder.data.navigation.SetTypePicker
 import com.everlog.android.workoutbuilder.data.navigation.WorkoutBuilderDestination
 import com.everlog.constants.AppConstants
 import com.everlog.constants.AppRequestCodes
-import com.everlog.managers.RemoteConfigManager
 import com.everlog.android.workout.exercisegroups.DefaultCreateExerciseGroupsActivity
 import com.everlog.ui.activities.home.web.WebViewActivity
 import com.everlog.ui.share.shareWorkout
@@ -109,6 +111,7 @@ class RealNavigator(
     private val userSettings: UserSettings,
     private val analytics: Analytics,
     private val ratePrompts: RatePromptManager,
+    private val remoteConfig: RemoteConfig,
 ) : Navigator {
 
     override fun open(context: Context, destination: Destination) {
@@ -123,7 +126,7 @@ class RealNavigator(
     }
 
     override fun canOpen(destination: Destination): Boolean = when (destination) {
-        is FeedbackForm -> RemoteConfigManager.manager.feedbackFormUrl(destination.source) != null
+        is FeedbackForm -> feedbackFormUrl(destination.source) != null
         else -> true
     }
 
@@ -301,8 +304,12 @@ class RealNavigator(
         }
     }
 
+    // The form for a source, or null when there's none and the entry point is hidden
+    private fun feedbackFormUrl(source: FeedbackSource): String? =
+        remoteConfig.json<FeedbackForms>("feedback_forms")?.url(source, BuildConfig.VERSION_NAME)
+
     private fun openFeedbackForm(context: Context, source: FeedbackSource) {
-        val url = RemoteConfigManager.manager.feedbackFormUrl(source) ?: return
+        val url = feedbackFormUrl(source) ?: return
         analytics.log("feedback_opened", "source" to source.id)
         openUrl(context, url)
     }

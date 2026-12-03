@@ -1,5 +1,6 @@
 package com.everlog.config
 
+import com.everlog.android.common.remoteconfig.RemoteConfigJson
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
 import org.junit.Before
@@ -360,7 +361,7 @@ class AppUsageNotificationTest {
     fun `parses the original config`() {
         val json = """{"title":"T","description":"D","scheduleIntervalDays":4,"scheduleHourOfDay":10}"""
 
-        val notification = RemoteConfig.parse(json, AppUsageNotification::class.java)!!
+        val notification = RemoteConfigJson.parse(json, AppUsageNotification::class.java)!!
 
         assertThat(notification.isValid()).isTrue()
         assertThat(notification.backoffIntervalsDays).isNull()
@@ -375,7 +376,7 @@ class AppUsageNotificationTest {
             "backoffIntervalsDays":[7,14,30],"maxReminders":6,
             "messages":[{"title":"A","description":"B"},{"description":"C"}]}"""
 
-        val notification = RemoteConfig.parse(json, AppUsageNotification::class.java)!!
+        val notification = RemoteConfigJson.parse(json, AppUsageNotification::class.java)!!
 
         assertThat(notification.backoffIntervalsDays).containsExactly(7, 14, 30).inOrder()
         assertThat(notification.maxReminders).isEqualTo(6)
@@ -389,7 +390,7 @@ class AppUsageNotificationTest {
         val json = """{"title":"T","description":"D","scheduleIntervalDays":7,"scheduleHourOfDay":13,
             "backoffIntervalsDays":[7,null,30],"messages":[null,{"title":"A"}]}"""
 
-        val notification = RemoteConfig.parse(json, AppUsageNotification::class.java)!!
+        val notification = RemoteConfigJson.parse(json, AppUsageNotification::class.java)!!
 
         assertThat(notification.intervalDays(1)).isEqualTo(7)
         assertThat(notification.intervalDays(2)).isEqualTo(30)
@@ -402,6 +403,6 @@ class AppUsageNotificationTest {
     fun `drops a malformed config instead of crashing`() {
         val json = """{"title":"T","description":"D","scheduleIntervalDays":7,"maxReminders":"six"}"""
 
-        assertThat(RemoteConfig.parse(json, AppUsageNotification::class.java)).isNull()
+        assertThat(RemoteConfigJson.parse(json, AppUsageNotification::class.java)).isNull()
     }
 }

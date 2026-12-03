@@ -1,5 +1,6 @@
 package com.everlog.managers
 
+import com.everlog.android.common.remoteconfig.json
 import com.everlog.application.EverlogApplication
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -166,7 +167,7 @@ class AppUsageReminderManager : PreferencesManager() {
         }
 
         private fun getSchedule(): AppUsageNotification? {
-            return RemoteConfigManager.manager.notificationAppUsage()
+            return EverlogApplication.graph.remoteConfig.json<AppUsageNotification>("notification_app_usage")?.takeIf { it.isValid() }
         }
     }
 

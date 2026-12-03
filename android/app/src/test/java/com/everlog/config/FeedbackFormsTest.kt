@@ -1,13 +1,14 @@
 package com.everlog.config
 
+import com.everlog.android.common.remoteconfig.RemoteConfigJson
 import com.everlog.android.common.navigation.FeedbackSource
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class FeedbackFormsTest {
 
-    // RemoteConfig parses the `feedback_forms` string with RemoteConfig.parse, so test that exact path.
-    private fun parse(json: String) = RemoteConfig.parse(json, FeedbackForms::class.java)
+    // The navigator parses the `feedback_forms` string with RemoteConfigJson.parse, so test that exact path.
+    private fun parse(json: String) = RemoteConfigJson.parse(json, FeedbackForms::class.java)
 
     @Test
     fun `parses a url for every form`() {
