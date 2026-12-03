@@ -1,5 +1,6 @@
 package com.everlog.android.settings.ui.tab
 
+import com.everlog.android.auth.data.AuthActionListener
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import androidx.compose.runtime.Composable
@@ -65,7 +66,13 @@ fun SettingsTabRoute(shown: Boolean, bottomPadding: Dp) {
             reviewOnPlay = { navigate(PlayStoreListing) },
             share = { navigate(ShareApp) },
             openDesignSystem = { navigate(DesignSystem) },
-            logOut = { graph.settingsAccount.logout { navigate(Login) } },
+            logOut = {
+                graph.authentication.logout(object : AuthActionListener() {
+                    override fun onLogout() {
+                        navigate(Login)
+                    }
+                })
+            },
         ),
         describeSetSuggestion = { goal -> graph.settingsConfig.setSuggestionText(context, goal) },
     )

@@ -1,7 +1,7 @@
 package com.everlog.android.auth.resetpassword
 
+import com.everlog.android.auth.data.Authentication
 import android.text.TextUtils
-import com.everlog.android.auth.AuthService
 import com.everlog.android.auth.R
 import com.everlog.android.auth.data.AuthActionListener
 import com.everlog.android.auth.login.LoginActivity
@@ -12,7 +12,7 @@ import com.everlog.android.common.mvp.dialog.ToastBuilder
 import com.everlog.android.common.mvp.util.KeyboardUtils
 
 class PresenterResetPassword(
-    private val auth: AuthService,
+    private val auth: Authentication,
 ) : BaseActivityPresenter<MvpViewResetPassword>() {
 
     override fun onReady() {

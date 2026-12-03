@@ -10,7 +10,6 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.SkuDetails
 import com.everlog.android.pro.data.model.ProSkuDetails
 import com.everlog.android.pro.data.model.ProSubscriptionDto
-import com.everlog.managers.auth.AuthManager
 import com.everlog.android.pro.billing.BillingManager
 import timber.log.Timber
 
@@ -46,7 +45,7 @@ class BillingBridge {
             if (shouldSaveUser) {
                 // Only save if changes have happened to prevent accidental local overrides
                 user?.subscription = subscription
-                AuthManager.saveUser(user!!)
+                EverlogApplication.graph.authentication.saveUser(user!!)
             }
         }
 

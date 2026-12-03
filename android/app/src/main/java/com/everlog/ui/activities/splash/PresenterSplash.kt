@@ -1,12 +1,12 @@
 package com.everlog.ui.activities.splash
 
+import com.everlog.android.auth.data.Authentication
 import com.everlog.application.EverlogApplication
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import com.everlog.android.auth.data.model.UserDto
 import com.everlog.constants.AppRequestCodes
-import com.everlog.managers.auth.AuthManager
 import com.everlog.android.auth.data.AuthActionListener
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 import com.everlog.android.common.navigation.Destination
@@ -16,7 +16,10 @@ import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.common.navigation.Onboarding
 import com.everlog.android.common.kotlin.Utils
 
-class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<MvpViewSplash>() {
+class PresenterSplash(
+    private val navigator: Navigator,
+    private val authentication: Authentication,
+) : BaseActivityPresenter<MvpViewSplash>() {
 
     var isReady = false
         private set
@@ -67,7 +70,7 @@ class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<
     }
 
     private fun checkAccountStatus() {
-        AuthManager.initialize(object : AuthActionListener() {
+        authentication.initialize(object : AuthActionListener() {
             override fun onError(throwable: Throwable) {
                 isReady = true
                 checkAppStatus()
@@ -97,7 +100,7 @@ class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<
 
     private fun checkLoginStatus() {
         when {
-            !AuthManager.isLoggedIn -> open(Login)
+            !authentication.isLoggedIn -> open(Login)
             // A new account whose onboarding was interrupted, e.g. by closing the app, picks it up again
             EverlogApplication.graph.realUserSettings.onboardingPending() -> {
                 openedOnboarding = true
@@ -108,7 +111,7 @@ class PresenterSplash(private val navigator: Navigator) : BaseActivityPresenter<
     }
 
     private fun checkTutorialStatus() {
-        if (AuthManager.isLoggedIn) {
+        if (authentication.isLoggedIn) {
             // TODO: Apply actions needed for logged in users
         } else {
             // TODO: Apply actions needed for non-logged in users

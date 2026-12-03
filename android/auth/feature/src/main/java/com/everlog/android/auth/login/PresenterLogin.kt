@@ -1,11 +1,11 @@
 package com.everlog.android.auth.login
 
+import com.everlog.android.auth.data.Authentication
 import android.app.Activity
 import android.content.Intent
 import android.text.TextUtils
 import com.everlog.android.auth.AuthAppState
 import com.everlog.android.auth.AuthRequestCodes
-import com.everlog.android.auth.AuthService
 import com.everlog.android.auth.R
 import com.everlog.android.auth.data.AuthActionListener
 import com.everlog.android.auth.data.model.UserDto
@@ -24,7 +24,7 @@ import com.everlog.android.common.navigation.Terms
 import rx.Observable
 
 class PresenterLogin(
-    private val auth: AuthService,
+    private val auth: Authentication,
     private val navigator: Navigator,
     private val appState: AuthAppState,
 ) : BaseActivityPresenter<MvpViewLogin>() {
@@ -48,7 +48,9 @@ class PresenterLogin(
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        auth.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == AuthRequestCodes.GOOGLE_SIGN_IN) {
+            auth.loginWithGoogle(data, googleLoginListener())
+        }
         if (requestCode == AuthRequestCodes.ONBOARDING) {
             onOnboardingResult(resultCode)
         }
@@ -117,22 +119,24 @@ class PresenterLogin(
 
     private fun handleLoginGoogle() {
         mvpView?.showGoogleLoading(LoginActivity.LoadingState.LOADING)
-        auth.loginWithGoogle(mvpView.getActivity()!!, object : AuthActionListener() {
-            override fun onSuccess(user: UserDto, newUser: Boolean) {
-                saveOnboardingPending(newUser)
-                if (isAttachedToView) {
-                    mvpView?.showGoogleLoading(LoginActivity.LoadingState.DONE)
-                    Utils.runWithDelay({ continueAfterLogin(newUser) }, DELAY_SUCCESS)
-                }
-            }
+        mvpView.getActivity()!!.startActivityForResult(auth.googleSignInIntent(), AuthRequestCodes.GOOGLE_SIGN_IN)
+    }
 
-            override fun onError(throwable: Throwable) {
-                if (isAttachedToView) {
-                    mvpView?.showGoogleLoading(LoginActivity.LoadingState.DEFAULT)
-                    ToastBuilder.showToast(mvpView.context, throwable.message, true)
-                }
+    private fun googleLoginListener() = object : AuthActionListener() {
+        override fun onSuccess(user: UserDto, newUser: Boolean) {
+            saveOnboardingPending(newUser)
+            if (isAttachedToView) {
+                mvpView?.showGoogleLoading(LoginActivity.LoadingState.DONE)
+                Utils.runWithDelay({ continueAfterLogin(newUser) }, DELAY_SUCCESS)
             }
-        })
+        }
+
+        override fun onError(throwable: Throwable) {
+            if (isAttachedToView) {
+                mvpView?.showGoogleLoading(LoginActivity.LoadingState.DEFAULT)
+                ToastBuilder.showToast(mvpView.context, throwable.message, true)
+            }
+        }
     }
 
     private fun handleLogin() {

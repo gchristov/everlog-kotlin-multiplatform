@@ -10,6 +10,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.timber)
+    implementation(libs.play.services.auth)
     implementation(libs.androidx.localbroadcastmanager)
     api(libs.firebase.auth)
     // UserDto holds the Pro subscription
