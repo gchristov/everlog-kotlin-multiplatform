@@ -51,6 +51,7 @@ Common modules:
 | `common:mvp` | The XML/MVP bases: presenters and base activities, the generic prompts, EventBus, the views more than one feature uses, the image picker, the vendored adapter |
 | `common:firebase` | Firebase, the field names and `FirestorePaths` (each user's collections take the user id) |
 | `common:navigation` | The `Navigator` every feature opens other features' and the app's screens through, and `Destination`: one per screen opened from outside its feature, with what it's opened with and, for screens that hand something back, how to read their result. The destinations live in the opened feature's `data` module (package `navigation`), next to the models they carry, each module's as a sealed family (`TemplateDestination` and so on); those carrying only common things are here, as `CommonDestination`. The app's `RealNavigator` implements it |
+| `common:remoteconfig` | `RemoteConfig`, the values set in the Firebase console, which each feature reads and parses its own keys of (`json<T>(key)`, `long(key)`) from Firebase's own cache, there offline and in a process an alarm starts. Code that may run before startup, like an alarm, waits for it with `ready`. `RealRemoteConfig` fetches at startup and as the app comes to the front; the app binds `RemoteConfigSettings` (its defaults, debug builds) |
 | `common:persistence` | `PreferencesManager`, the app's key-value storage. The user's settings (`UserSettings`) go to `settings:data` |
 | `common:data` | `FirestoreDto`, the base of every Firestore-mapped model, and the store base classes with their EventBus events. The models live in the features' `data` modules, each with its own R8 keep rule, along a one-way chain: `exercise:data` (`ExerciseDto`) ← `workout-builder:data` (sets and exercise groups) ← `template:data` (`RoutineDto`) ← `workout:data` (`WorkoutDto`) |
 
@@ -108,7 +109,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
-- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig` and Remote Config, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
+- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
 - **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`.
 
 ## Convention plugins

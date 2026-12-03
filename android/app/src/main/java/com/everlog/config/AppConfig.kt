@@ -5,7 +5,6 @@ import com.everlog.BuildConfig
 import com.everlog.R
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
-import com.everlog.managers.RemoteConfigManager
 import com.everlog.utils.device.DeviceUtils
 import com.everlog.application.EverlogApplication
 import com.google.firebase.firestore.FirebaseFirestore
@@ -70,7 +69,7 @@ class AppConfig {
 
     // Screens opened before Home, like onboarding's, read the flags too, so they can't wait for Home's refresh
     private fun refreshRemoteConfig() {
-        RemoteConfigManager.manager.refreshAppConfig()
+        EverlogApplication.graph.remoteConfig.refresh()
     }
 
     private fun configureAnalytics() {

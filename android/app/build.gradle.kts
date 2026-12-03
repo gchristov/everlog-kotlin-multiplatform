@@ -117,7 +117,7 @@ dependencies {
     implementation(libs.firebase.perf)
     implementation(libs.firebase.inappmessaging.display)
     implementation(libs.firebase.messaging)
-    implementation(libs.firebase.config)
+    implementation(projects.android.common.remoteconfig)
     implementation(libs.firebase.storage)
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.ndk.crashlytics)

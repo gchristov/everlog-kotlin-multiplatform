@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.auth.data.Authentication
 import com.everlog.android.auth.data.ProLostHook
 import com.everlog.android.auth.data.LoginState
@@ -35,6 +36,9 @@ interface AppGraph {
 
     // For the app's own code that can't have it passed in yet
     val analytics: Analytics
+
+    // For the startup refresh, the usage reminder and DataSync's max ages
+    val remoteConfig: RemoteConfig
 
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
