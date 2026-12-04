@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.datasync.DataSync
 import com.everlog.android.onboarding.data.OnboardingState
 import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.common.remoteconfig.RemoteConfig
@@ -46,6 +47,9 @@ interface AppGraph {
 
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
+
+    // For the end-to-end tests' repositories
+    val dataSync: DataSync
 
     // Signing in and out, for the splash and the code that can't have it passed in yet
     val authentication: Authentication
