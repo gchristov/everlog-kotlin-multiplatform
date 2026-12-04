@@ -1,9 +1,9 @@
 package com.everlog.android.exercise.data
 
+import com.everlog.android.common.kotlin.di.TestLab
 import arrow.core.Either
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.CommonData
 import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.common.kotlin.Load
 import com.everlog.android.common.kotlin.di.IoDispatcher
@@ -105,6 +105,7 @@ class RealExerciseRepository(
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
     private val dataSync: DataSync,
     private val session: UserSession,
+    private val testLab: TestLab,
 ) : ExerciseRepository {
 
     private val librarySource = CollectionSource(
@@ -169,7 +170,7 @@ class RealExerciseRepository(
 
     override suspend fun deleteOwnExercise(uuid: String): Either<Throwable, Unit> = withContext(dispatcher) {
         Either.catch {
-            if (CommonData.dependencies.isTestLabRun()) {
+            if (testLab.isRun()) {
                 Timber.tag(TAG).w("Not deleting an exercise in a Firebase Test Lab run")
                 return@catch
             }
@@ -181,7 +182,7 @@ class RealExerciseRepository(
     }
 
     override fun saveOwnExercise(exercise: ExerciseDto): Either<Throwable, Unit> = Either.catch {
-        if (CommonData.dependencies.isTestLabRun()) {
+        if (testLab.isRun()) {
             Timber.tag(TAG).w("Not saving an exercise in a Firebase Test Lab run")
             return@catch
         }

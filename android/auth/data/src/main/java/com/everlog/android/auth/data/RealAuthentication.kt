@@ -67,7 +67,7 @@ class RealAuthentication(
         get() = auth.currentUser?.email == TEST_LAB_EMAIL
 
     private val isTestLabRun: Boolean
-        get() = config.isTestLabDevice() || isTestLabAccount
+        get() = isTestLabDevice(AppContext) || isTestLabAccount
 
     override fun initialize(listener: AuthActionListener) {
         when {

@@ -5,7 +5,6 @@ import com.everlog.BuildConfig
 import com.everlog.R
 import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
-import com.everlog.utils.device.DeviceUtils
 import com.everlog.application.EverlogApplication
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestoreSettings
@@ -49,7 +48,7 @@ class AppConfig {
     }
 
     private fun configureErrorReports() {
-        EverlogApplication.graph.realErrorReports.initialize(isTestLabRun = DeviceUtils::isFirebaseTestLabRun)
+        EverlogApplication.graph.realErrorReports.initialize(isTestLabRun = EverlogApplication.graph.testLab::isRun)
         // Whoever signed in before this launch; signing in and out later tell error reports themselves
         EverlogApplication.graph.userSession.user()?.id?.let { EverlogApplication.graph.realErrorReports.identify(it) }
     }
@@ -63,7 +62,7 @@ class AppConfig {
         // Only release builds send analytics, except nightlies
         EverlogApplication.graph.realAnalytics.initialize(
             enabled = BuildConfig.BUILD_TYPE == "release" && !BuildConfig.VERSION_NAME.contains("-nightly"),
-            isTestLabRun = DeviceUtils::isFirebaseTestLabRun,
+            isTestLabRun = EverlogApplication.graph.testLab::isRun,
         )
         // Whoever signed in before this launch; signing in and out later tell analytics themselves
         EverlogApplication.graph.userSession.user()?.id?.let { EverlogApplication.graph.analytics.identify(it) }

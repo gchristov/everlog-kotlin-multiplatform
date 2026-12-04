@@ -78,7 +78,7 @@ class TemplateEditorActivityTest {
     fun setUp() {
         E2EAccount.signIn()
         runBlocking {
-            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession) { AppDatastore.routineStore() }
+            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { AppDatastore.routineStore() }
                 .saveRoutines(listOf(routine.toRoutine()))
         }
         details = instrumentation.addMonitor(RoutineDetailsActivity::class.java.name, null, true)

@@ -1,7 +1,9 @@
 package com.everlog.android.plan.data.store
 
+import com.everlog.android.common.kotlin.AppContext
+import com.everlog.android.common.kotlin.di.appGraph
+import com.everlog.android.common.kotlin.di.CommonGraph
 import com.everlog.android.auth.data.UserSession
-import com.everlog.android.common.data.CommonData
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
 import com.everlog.android.plan.data.model.PlanDto
@@ -40,5 +42,5 @@ object PlanStores {
         plan = null
     }
 
-    private fun inMemory() = CommonData.dependencies.isTestLabRun()
+    private fun inMemory() = AppContext.appGraph<CommonGraph>().testLab.isRun()
 }

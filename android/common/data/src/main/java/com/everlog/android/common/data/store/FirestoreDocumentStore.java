@@ -1,6 +1,8 @@
 package com.everlog.android.common.data.store;
 
-import com.everlog.android.common.data.CommonData;
+import com.everlog.android.common.kotlin.di.GraphOwnerKt;
+import com.everlog.android.common.kotlin.di.CommonGraph;
+import com.everlog.android.common.kotlin.AppContext;
 import com.everlog.android.common.data.model.FirestoreDto;
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent;
 import com.everlog.android.common.kotlin.Utils;
@@ -86,7 +88,7 @@ public abstract class FirestoreDocumentStore<T extends FirestoreDto> implements 
     // CRUD
 
     public void create(T item, SetOptions options) {
-        if (CommonData.dependencies.isTestLabRun()) {
+        if (isTestLabRun()) {
             Timber.tag(getTag()).w("Ignoring CREATE operation for Firebase Test Lab run");
             return;
         }
@@ -98,7 +100,7 @@ public abstract class FirestoreDocumentStore<T extends FirestoreDto> implements 
     }
 
     public void delete(T item) {
-        if (CommonData.dependencies.isTestLabRun()) {
+        if (isTestLabRun()) {
             Timber.tag(getTag()).w("Ignoring DELETE operation for Firebase Test Lab run");
             return;
         }
@@ -269,5 +271,10 @@ public abstract class FirestoreDocumentStore<T extends FirestoreDto> implements 
         ItemNotFoundError(Class clazz) {
             super(String.format("Item not found: type=%s", clazz));
         }
+    }
+
+    // Test Lab and Play pre-launch runs don't write to Firestore
+    private static boolean isTestLabRun() {
+        return GraphOwnerKt.appGraph(AppContext.getAppContext(), CommonGraph.class).getTestLab().isRun();
     }
 }

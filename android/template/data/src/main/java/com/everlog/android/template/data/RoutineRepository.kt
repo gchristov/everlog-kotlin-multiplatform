@@ -1,9 +1,9 @@
 package com.everlog.android.template.data
 
+import com.everlog.android.common.kotlin.di.TestLab
 import arrow.core.Either
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
-import com.everlog.android.common.data.CommonData
 import com.everlog.android.common.data.store.DocumentStore
 import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.common.kotlin.Load
@@ -74,6 +74,7 @@ class RealRoutineRepository(
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
     private val dataSync: DataSync,
     private val session: UserSession,
+    private val testLab: TestLab,
     private val testLabRoutines: () -> DocumentStore<RoutineDto>,
 ) : RoutineRepository {
 
@@ -101,7 +102,7 @@ class RealRoutineRepository(
 
     override suspend fun saveRoutines(routines: List<Routine>): Either<Throwable, Unit> = withContext(dispatcher) {
         Either.catch {
-            if (CommonData.dependencies.isTestLabRun()) {
+            if (testLab.isRun()) {
                 routines.forEach { testLabRoutines().create(it.toDto(), SetOptions.merge()) }
                 return@catch
             }

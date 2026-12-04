@@ -1,11 +1,12 @@
 package com.everlog.android.workout.exercisegroups.tips
 
+import com.everlog.android.common.kotlin.di.CommonGraph
+import com.everlog.android.common.kotlin.di.appGraph
 import android.app.Activity
 import android.graphics.Point
 import android.graphics.Rect
 import android.view.View
 import com.everlog.android.common.kotlin.Utils
-import com.everlog.android.common.mvp.CommonMvp
 import com.everlog.android.common.mvp.util.ViewUtils
 import com.getkeepsafe.taptargetview.TapTarget
 import com.getkeepsafe.taptargetview.TapTargetSequence
@@ -33,7 +34,7 @@ abstract class BaseOnboardingController<T : Activity> constructor(context: T) {
 
     fun checkOnboarding() {
         // Tips overlay the screen outside the view hierarchy, which blocks Robo scripts
-        if (CommonMvp.dependencies.isTestLabRun()) {
+        if (getActivity().appGraph<CommonGraph>().testLab.isRun()) {
             return
         }
         Utils.runWithDelay({

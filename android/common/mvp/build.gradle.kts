@@ -10,6 +10,8 @@ android {
 }
 
 dependencies {
+    // Screen views
+    implementation(projects.android.common.analytics)
     api(projects.android.common.kotlin)
     api(projects.android.common.design)
     // SignedInComposeActivity is a CommonComposeActivity
