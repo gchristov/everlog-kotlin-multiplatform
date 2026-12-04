@@ -1,4 +1,4 @@
-package com.everlog.config
+package com.everlog.android.reminder.data.model
 
 import com.everlog.android.common.remoteconfig.RemoteConfigJson
 import com.google.common.truth.Truth.assertThat

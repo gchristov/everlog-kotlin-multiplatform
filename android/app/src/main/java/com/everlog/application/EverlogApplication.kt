@@ -1,6 +1,5 @@
 package com.everlog.application
 
-import com.everlog.managers.AppUsageReminderManager
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.everlog.application.features.AppCommonComposeDependencies
 import com.everlog.android.common.compose.CommonCompose
@@ -59,8 +58,8 @@ class EverlogApplication : Application(), GraphOwner {
             AppVisibilityHooks(
                 isSignedIn = { graph.userSession.user() != null },
                 refreshRemoteConfig = graph.remoteConfig::refresh,
-                cancelUsageReminder = AppUsageReminderManager::cancel,
-                scheduleUsageReminder = { AppUsageReminderManager.schedule() },
+                cancelUsageReminder = graph.usageReminders::cancel,
+                scheduleUsageReminder = { graph.usageReminders.schedule() },
             )
         )
     }

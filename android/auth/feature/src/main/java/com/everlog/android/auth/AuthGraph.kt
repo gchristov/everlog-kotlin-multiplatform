@@ -1,5 +1,6 @@
 package com.everlog.android.auth
 
+import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.auth.data.Authentication
 import com.everlog.android.common.navigation.Navigator
 import dev.zacsweers.metro.AppScope
@@ -13,4 +14,6 @@ interface AuthGraph {
     val navigator: Navigator
 
     val authAppState: AuthAppState
+
+    val usageReminders: UsageReminders
 }

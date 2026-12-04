@@ -1,5 +1,6 @@
 package com.everlog.android.auth.login
 
+import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.auth.data.Authentication
 import android.app.Activity
 import android.content.Intent
@@ -27,6 +28,7 @@ class PresenterLogin(
     private val auth: Authentication,
     private val navigator: Navigator,
     private val appState: AuthAppState,
+    private val reminders: UsageReminders,
 ) : BaseActivityPresenter<MvpViewLogin>() {
 
     private val DELAY_SUCCESS = 300
@@ -42,7 +44,7 @@ class PresenterLogin(
         // APP STARTUP: Delay to not block
         Utils.runWithDelay({
             // Make sure to cancel the app use notification if we're not logged in
-            mvpView?.context?.let(appState::cancelAppUseReminder)
+            reminders.cancel()
         }, 10)
     }
 

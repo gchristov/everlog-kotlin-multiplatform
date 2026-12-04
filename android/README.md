@@ -33,6 +33,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | `settings` | No `feature` module | Home's Settings tab (`tab`, `SettingsTabRoute`) and what it needs from the app (`SettingsGraph` and its interfaces) | The user's settings (`UserSettings`, `RealUserSettings`) |
 | `showcase` | The design system showcase (debug builds only) |  | No `data` module |
 | `rating` | `RatePromptController`, Play's review dialog for a `RatePrompt` (`common:navigation`), which any screen can ask for through the `Navigator`; the caller decides whether its action qualifies |  | The prompt's pacing (`RatePromptManager`, `RatePromptPacing`) and its progress (`RatePromptState`) |
+| `reminder` | The alarm's receiver, which keeps its class name (`com.everlog.receivers.AppUsageReceiver`) as alarms installed versions set point at it, and the reminder's notification (`RealReminderNotifier`) |  | The usage reminder: `UsageReminders` (set as the app goes to the back, cancelled as it comes to the front), its rules and schedule from Remote Config (`model/AppUsageNotification`), its progress (`ReminderState`) and alarm (`RealReminderAlarm`). The last-active date comes from the app's launch counters (`LastActive`) |
 
 Each `data` module gives its stores one entry point, e.g. `WorkoutStores` or `PlanStores`, which the app's `AppDatastore` hands out to the code still using it.
 
@@ -109,7 +110,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
-- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync`, FCM, the alarm receivers and their notifications, and the web view.
+- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync`, FCM and the web view.
 - **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`.
 
 ## Convention plugins

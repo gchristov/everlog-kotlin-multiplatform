@@ -1,4 +1,4 @@
-package com.everlog.config
+package com.everlog.android.reminder.data.model
 
 import java.io.Serializable
 import java.util.*

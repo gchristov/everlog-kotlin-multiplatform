@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.reminder.data)
     implementation(projects.android.auth.data)
     implementation(projects.android.common.mvp)
     implementation(libs.rxbinding)
