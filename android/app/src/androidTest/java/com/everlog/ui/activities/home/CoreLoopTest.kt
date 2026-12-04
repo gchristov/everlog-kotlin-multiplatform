@@ -169,7 +169,13 @@ class CoreLoopTest {
         return texts.firstNotNullOfOrNull { it.text.toIntOrNull() } ?: 0
     }
 
-    private fun exists(matcher: SemanticsMatcher) = compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
+    // While one screen hands over to another there's briefly no Compose screen to look in, which counts as not there yet
+    private fun exists(matcher: SemanticsMatcher) = try {
+        compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
+    } catch (e: IllegalStateException) {
+        if (e.message?.startsWith("No compose hierarchies found") != true) throw e
+        false
+    }
 
     private companion object {
         // In the dev library, which the debug build reads
