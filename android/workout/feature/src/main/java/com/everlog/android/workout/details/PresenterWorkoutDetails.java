@@ -52,6 +52,8 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     private final Navigator navigator;
     private final WorkoutStats stats;
     private final OngoingPlanRepository ongoingPlan;
+    private final WorkoutStores workoutStores;
+    private final TemplateStores templateStores;
 
     // From the workout loading. Lets the congrats banner, shown about 0.5s in, play before Play's rating
     // dialog covers the screen.
@@ -60,12 +62,15 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     private WorkoutDto toEdit;
     private boolean mLoadedItemOnce;
 
-    public PresenterWorkoutDetails(UserSettings settings, Analytics analytics, Navigator navigator, WorkoutStats stats, OngoingPlanRepository ongoingPlan) {
+    public PresenterWorkoutDetails(UserSettings settings, Analytics analytics, Navigator navigator, WorkoutStats stats, OngoingPlanRepository ongoingPlan,
+                                   WorkoutStores workoutStores, TemplateStores templateStores) {
         this.settings = settings;
         this.analytics = analytics;
         this.navigator = navigator;
         this.stats = stats;
         this.ongoingPlan = ongoingPlan;
+        this.workoutStores = workoutStores;
+        this.templateStores = templateStores;
     }
     private boolean mBackPressed;
     private boolean mChangesMade;
@@ -89,7 +94,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
 
     @Override
     public void detachView() {
-        WorkoutStores.workoutStore().destroy();
+        workoutStores.workoutStore().destroy();
         super.detachView();
     }
 
@@ -232,7 +237,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     private void loadWorkout() {
         loadViewData();
         // Listen for item changes
-        WorkoutStores.workoutStore().getItem(toEdit.getUuid());
+        workoutStores.workoutStore().getItem(toEdit.getUuid());
     }
 
     private void loadViewData() {
@@ -248,7 +253,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
     // Saving
 
     private void deleteWorkout(WorkoutDto workout) {
-        WorkoutStores.workoutStore().delete(workout);
+        workoutStores.workoutStore().delete(workout);
         getMvpView().closeScreen();
     }
 
@@ -257,7 +262,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
             getMvpView().showToast(com.everlog.android.common.design.R.string.create_routine_error_no_title);
         } else {
             if (mChangesMade) {
-                WorkoutStores.workoutStore().create(toEdit, SetOptions.merge());
+                workoutStores.workoutStore().create(toEdit, SetOptions.merge());
                 getMvpView().showToast(com.everlog.android.common.design.R.string.create_routine_saved);
             }
         }
@@ -277,7 +282,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
         // Save routine
         RoutineDto toSave = SerializationUtils.clone(toEdit).getRoutine();
         RoutineChangesKt.convertPerformedStats(toSave);
-        TemplateStores.routineStore().create(toSave, SetOptions.merge());
+        templateStores.routineStore().create(toSave, SetOptions.merge());
         // Replace routine for ongoing plan
         ongoingPlan.replaceRoutine(toSave);
         getMvpView().showToast(R.string.workout_details_save_success);
@@ -293,7 +298,7 @@ public class PresenterWorkoutDetails extends BaseActivityPresenter<MvpViewWorkou
 
     private void handleCheckWeeklyGoalComplete() {
         // Fetch all workouts.
-        WorkoutStores.workoutsStore().getItems(new OnStoreItemsListener<WorkoutDto>() {
+        workoutStores.workoutsStore().getItems(new OnStoreItemsListener<WorkoutDto>() {
 
             @Override
             public void onItemsLoaded(List<WorkoutDto> items, boolean fromCache) {

@@ -13,7 +13,7 @@ import com.everlog.android.template.data.store.RoutineDecorator
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.google.firebase.firestore.Query
 
-class UserWorkoutsStore(private val session: UserSession) : FirestoreCollectionStore<WorkoutDto>() {
+class UserWorkoutsStore(private val session: UserSession, private val decorator: RoutineDecorator) : FirestoreCollectionStore<WorkoutDto>() {
 
     override fun getType(): Class<WorkoutDto> {
         return WorkoutDto::class.java
@@ -29,7 +29,7 @@ class UserWorkoutsStore(private val session: UserSession) : FirestoreCollectionS
     }
 
     override fun decorateItem(item: WorkoutDto) {
-        item.routine?.let { RoutineDecorator().decorate(it) }
+        item.routine?.let { decorator.decorate(it) }
     }
 
     // Events

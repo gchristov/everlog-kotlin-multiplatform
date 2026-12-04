@@ -8,8 +8,8 @@ import dev.zacsweers.metro.Inject
 // The template stores stop listening
 @ContributesIntoSet(AppScope::class)
 @Inject
-class TemplateSignOutHook : SignOutHook {
+class TemplateSignOutHook(private val stores: TemplateStores) : SignOutHook {
     override fun onSignedOut() {
-        TemplateStores.destroy()
+        stores.destroy()
     }
 }

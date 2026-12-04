@@ -99,7 +99,7 @@ class RoutinePickerActivity : BaseActivity(), MvpViewRoutinePicker {
     // Setup
 
     public override fun setupPresenter() {
-        mPresenter = PresenterRoutinePicker(appGraph<TemplateGraph>().navigator)
+        mPresenter = appGraph<TemplateGraph>().let { PresenterRoutinePicker(it.navigator, it.templateStores) }
     }
 
     private fun setupTopBar() {

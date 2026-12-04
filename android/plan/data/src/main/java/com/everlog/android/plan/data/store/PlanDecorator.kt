@@ -17,7 +17,7 @@ import timber.log.Timber
 /**
  * Class used to decorate a plan. Plans contain routine UUIDs which have to be resolved before the plan is displayed on the UI
  */
-class PlanDecorator(private val session: UserSession) {
+class PlanDecorator(private val session: UserSession, private val decorator: RoutineDecorator) {
 
     private val TAG = "PlanDecorator"
 
@@ -32,7 +32,7 @@ class PlanDecorator(private val session: UserSession) {
 
     private fun buildResolvedRoutines(routinesToResolve: Set<String>): Map<String, RoutineDto> {
         val resolvedRoutines = HashMap<String, RoutineDto>()
-        val routineDecorator = RoutineDecorator()
+        val routineDecorator = decorator
         routinesToResolve.forEach {
             // Check local routines cache first
             val cachedRoutine = resolveRoutine(it, Source.CACHE)

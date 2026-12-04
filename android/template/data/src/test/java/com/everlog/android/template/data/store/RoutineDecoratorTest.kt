@@ -21,7 +21,7 @@ class RoutineDecoratorTest {
 
         override fun onLateArrival(action: () -> Unit) = Unit
     }
-    private val decorator = RoutineDecorator(lookup)
+    private val decorator = RoutineDecorator(lazyOf(lookup))
 
     @Test
     fun `a routine shows its exercises as they are now`() {

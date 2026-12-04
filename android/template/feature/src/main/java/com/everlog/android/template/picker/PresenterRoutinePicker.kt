@@ -24,6 +24,7 @@ import java.util.*
 
 class PresenterRoutinePicker(
     private val navigator: Navigator,
+    private val stores: TemplateStores,
 ) : BaseActivityPresenter<MvpViewRoutinePicker>() {
 
     private var listAdapter: RecyclerAdapter? = null
@@ -94,7 +95,7 @@ class PresenterRoutinePicker(
             mvpView?.toggleLoadingOverlay(true)
         }
         // Load initial items
-        TemplateStores.routinesStore().getItems()
+        stores.routinesStore().getItems()
     }
 
     // Handlers

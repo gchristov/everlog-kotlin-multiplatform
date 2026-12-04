@@ -32,6 +32,6 @@ class PerformRoutineActivity : RoutineDetailsActivity(), MvpViewPerformRoutine {
 
     public override fun setupPresenter() {
         val graph = appGraph<TemplateGraph>()
-        mPresenter = PresenterPerformRoutine(graph.userSettings, graph.analytics, graph.navigator, graph.ongoingPlanRepository)
+        mPresenter = PresenterPerformRoutine(graph.userSettings, graph.analytics, graph.navigator, graph.ongoingPlanRepository, graph.templateStores)
     }
 }

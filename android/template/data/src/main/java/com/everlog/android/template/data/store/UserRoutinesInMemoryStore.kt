@@ -7,7 +7,7 @@ import com.everlog.android.template.data.model.RoutineDto
 /**
  * [UserRoutinesStore] for Firebase Test Lab runs, kept in memory.
  */
-class UserRoutinesInMemoryStore : InMemoryCollectionStore<RoutineDto>() {
+class UserRoutinesInMemoryStore(private val decorator: RoutineDecorator) : InMemoryCollectionStore<RoutineDto>() {
 
     companion object {
         const val COLLECTION = "routines"
@@ -22,7 +22,7 @@ class UserRoutinesInMemoryStore : InMemoryCollectionStore<RoutineDto>() {
     }
 
     override fun decorateItem(item: RoutineDto) {
-        RoutineDecorator().decorate(item)
+        decorator.decorate(item)
     }
 
     override fun getCollectionStoreItemLoadedEvent(items: List<RoutineDto>?,

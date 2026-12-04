@@ -1,39 +1,38 @@
 package com.everlog.android.template.data.store
 
-import com.everlog.android.common.kotlin.AppContext
-import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.kotlin.di.CommonGraph
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
+import com.everlog.android.common.kotlin.di.TestLab
 import com.everlog.android.template.data.model.RoutineDto
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 // The routine stores, one of each until destroy(). Test Lab runs keep routines in memory, so robots don't create data.
-object TemplateStores {
-
-    // Set by the app at startup, until the app's graph builds the stores
-    lateinit var session: UserSession
-
+@SingleIn(AppScope::class)
+@Inject
+class TemplateStores(
+    private val session: UserSession,
+    private val testLab: TestLab,
+    private val decorator: RoutineDecorator,
+) {
     private var routines: CollectionStore<RoutineDto>? = null
     private var routine: DocumentStore<RoutineDto>? = null
 
-    @JvmStatic
     @Synchronized
-    fun routinesStore(): CollectionStore<RoutineDto> =
-        routines ?: (if (inMemory()) UserRoutinesInMemoryStore() else UserRoutinesStore(session)).also { routines = it }
-
-    @JvmStatic
-    @Synchronized
-    fun routineStore(): DocumentStore<RoutineDto> =
-        routine ?: (if (inMemory()) UserRoutineInMemoryStore() else UserRoutineStore(session)).also { routine = it }
-
-    // The list it holds shows its exercises as they are now, e.g. once they've loaded late
-    @Synchronized
-    fun redecorate() {
-        routines?.redecorate()
+    fun routinesStore(): CollectionStore<RoutineDto> = routines ?: (
+        if (testLab.isRun()) UserRoutinesInMemoryStore(decorator) else UserRoutinesStore(session, decorator)
+    ).also {
+        routines = it
+        // The list it holds shows its exercises as they are now, e.g. once they've loaded late
+        decorator.onLateArrival { redecorate() }
     }
 
-    @JvmStatic
+    @Synchronized
+    fun routineStore(): DocumentStore<RoutineDto> =
+        routine ?: (if (testLab.isRun()) UserRoutineInMemoryStore(decorator) else UserRoutineStore(session, decorator)).also { routine = it }
+
     @Synchronized
     fun destroy() {
         routines?.destroy()
@@ -42,5 +41,8 @@ object TemplateStores {
         routine = null
     }
 
-    private fun inMemory() = AppContext.appGraph<CommonGraph>().testLab.isRun()
+    @Synchronized
+    private fun redecorate() {
+        routines?.redecorate()
+    }
 }

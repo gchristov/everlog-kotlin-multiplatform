@@ -14,9 +14,10 @@ import dev.zacsweers.metro.Inject
 @Inject
 class RealTestLab(
     private val context: Context,
-    private val authentication: Authentication,
+    // Lazily: signing out, which Authentication does, tears down stores that ask whether this is a Test Lab run
+    private val authentication: Lazy<Authentication>,
 ) : TestLab {
-    override fun isRun(): Boolean = isTestLabDevice(context) || authentication.isTestLabAccount
+    override fun isRun(): Boolean = isTestLabDevice(context) || authentication.value.isTestLabAccount
 }
 
 // The system setting Firebase Test Lab sets on its devices

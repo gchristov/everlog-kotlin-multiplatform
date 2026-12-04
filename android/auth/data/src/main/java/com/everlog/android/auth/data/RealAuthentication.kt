@@ -36,6 +36,7 @@ class RealAuthentication(
     private val analytics: Analytics,
     // Debug builds log the user's profile in full
     private val build: AppBuild,
+    private val stores: AuthStores,
 ) : Authentication {
 
     private companion object {
@@ -77,7 +78,7 @@ class RealAuthentication(
                 if (saved != null) {
                     Timber.tag(TAG).i("Initializing with the saved user")
                     // The store updates the saved user when the document arrives
-                    AuthStores.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
+                    stores.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
                         override fun onItemLoaded(item: UserDto, fromCache: Boolean) = Unit
 
                         override fun onItemLoadingError(throwable: Throwable) {
@@ -89,7 +90,7 @@ class RealAuthentication(
                 }
                 Timber.tag(TAG).i("Initializing with logged in user")
                 // Initialize the user session with the latest local account
-                AuthStores.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
+                stores.userStore().getItem(uid, object : OnStoreItemListener<UserDto> {
                     override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                         listener.onSuccess(item)
                     }
@@ -219,7 +220,7 @@ class RealAuthentication(
             Timber.tag(TAG).i("Saving user profile")
         }
         session.updateUser(user)
-        AuthStores.userStore().create(user, SetOptions.merge())
+        stores.userStore().create(user, SetOptions.merge())
     }
 
     private fun handleAuthError(throwable: Throwable, listener: AuthActionListener) {
@@ -287,7 +288,7 @@ class RealAuthentication(
 
     private fun refreshLocalUser(listener: OnStoreItemListener<UserDto>) {
         Timber.tag(TAG).i("Refreshing user profile")
-        AuthStores.userStore().getItem(session.user()?.id, object : OnStoreItemListener<UserDto> {
+        stores.userStore().getItem(session.user()?.id, object : OnStoreItemListener<UserDto> {
             override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
                 if (build.isDebug) {
                     Timber.tag(TAG).i("User profile refreshed: user=%s", item)

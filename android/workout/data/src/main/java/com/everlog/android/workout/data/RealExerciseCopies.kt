@@ -20,14 +20,17 @@ import timber.log.Timber
  */
 @ContributesBinding(AppScope::class)
 @Inject
-class RealExerciseCopies : ExerciseCopies {
+class RealExerciseCopies(
+    private val templates: TemplateStores,
+    private val workouts: WorkoutStores,
+) : ExerciseCopies {
 
     override fun update(exercise: ExerciseDto) {
         previous?.cancel()
         previous = CopyThread(exercise).also { it.start() }
     }
 
-    private class CopyThread(private val changedExercise: ExerciseDto) : Thread() {
+    private inner class CopyThread(private val changedExercise: ExerciseDto) : Thread() {
         @Volatile
         private var cancelled = false
 
@@ -43,7 +46,7 @@ class RealExerciseCopies : ExerciseCopies {
 
         private fun copyIntoRoutines() {
             Timber.tag(TAG).i("Running routines migration")
-            TemplateStores.routinesStore().getItems(object : OnStoreItemsListener<RoutineDto> {
+            templates.routinesStore().getItems(object : OnStoreItemsListener<RoutineDto> {
                 override fun onItemsLoaded(items: List<RoutineDto>, fromCache: Boolean) {
                     for (routine in items) {
                         if (cancelled) {
@@ -52,7 +55,7 @@ class RealExerciseCopies : ExerciseCopies {
                         }
                         if (routine.updateExercise(changedExercise)) {
                             Timber.tag(TAG).d("Found matching routine, saving")
-                            TemplateStores.routineStore().create(routine, SetOptions.merge())
+                            templates.routineStore().create(routine, SetOptions.merge())
                         }
                     }
                     Timber.tag(TAG).i("Finished routines migration")
@@ -66,7 +69,7 @@ class RealExerciseCopies : ExerciseCopies {
 
         private fun copyIntoHistory() {
             Timber.tag(TAG).i("Running history migration")
-            WorkoutStores.workoutsStore().getItems(object : OnStoreItemsListener<WorkoutDto> {
+            workouts.workoutsStore().getItems(object : OnStoreItemsListener<WorkoutDto> {
                 override fun onItemsLoaded(items: List<WorkoutDto>, fromCache: Boolean) {
                     for (workout in items) {
                         if (cancelled) {
@@ -75,7 +78,7 @@ class RealExerciseCopies : ExerciseCopies {
                         }
                         if (workout.updateExercise(changedExercise)) {
                             Timber.tag(TAG).d("Found matching history item, saving")
-                            WorkoutStores.workoutStore().create(workout, SetOptions.merge())
+                            workouts.workoutStore().create(workout, SetOptions.merge())
                         }
                     }
                     Timber.tag(TAG).i("Finished history migration")

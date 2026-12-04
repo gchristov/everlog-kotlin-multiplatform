@@ -203,7 +203,8 @@ public class WorkoutDetailsActivity extends BaseActivity implements MvpViewWorko
     @Override
     public void setupPresenter() {
         WorkoutGraph graph = graph();
-        mPresenter = new PresenterWorkoutDetails(graph.getUserSettings(), graph.getAnalytics(), graph.getNavigator(), graph.getWorkoutStats(), graph.getOngoingPlanRepository());
+        mPresenter = new PresenterWorkoutDetails(graph.getUserSettings(), graph.getAnalytics(), graph.getNavigator(), graph.getWorkoutStats(), graph.getOngoingPlanRepository(),
+                graph.getWorkoutStores(), graph.getTemplateStores());
     }
 
     private WorkoutGraph graph() {

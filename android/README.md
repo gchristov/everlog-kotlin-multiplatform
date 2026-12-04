@@ -35,7 +35,7 @@ A feature has only the modules it has code for: a `data` module once it has data
 | `rating` | `RatePromptController`, Play's review dialog for a `RatePrompt` (`common:navigation`), which any screen can ask for through the `Navigator`; the caller decides whether its action qualifies |  | The prompt's pacing (`RatePromptManager`, `RatePromptPacing`) and its progress (`RatePromptState`) |
 | `reminder` | The alarm's receiver, which keeps its class name (`com.everlog.receivers.AppUsageReceiver`) as alarms installed versions set point at it, and the reminder's notification (`RealReminderNotifier`) |  | The usage reminder: `UsageReminders` (set as the app goes to the back, cancelled as it comes to the front), its rules and schedule from Remote Config (`model/AppUsageNotification`), its progress (`ReminderState`) and alarm (`RealReminderAlarm`). How the app is used (`AppLaunches`: first and last launch, launch count, days in a row), whose last-active date the reminder goes by |
 
-Each `data` module gives its stores one entry point, e.g. `WorkoutStores` or `PlanStores`, which the app's `AppDatastore` hands out to the code still using it.
+Each `data` module gives its stores one injected entry point, e.g. `WorkoutStores` or `PlanStores` (`@SingleIn`), which the presenters still using them get from their feature's graph and which the module's sign-out hook tears down.
 
 Common modules:
 
@@ -56,7 +56,7 @@ Common modules:
 | `common:persistence` | `PreferencesManager`, the app's key-value storage. The user's settings (`UserSettings`) go to `settings:data` |
 | `common:data` | `FirestoreDto`, the base of every Firestore-mapped model, and the store base classes with their EventBus events. The models live in the features' `data` modules, each with its own R8 keep rule, along a one-way chain: `exercise:data` (`ExerciseDto`) ← `workout-builder:data` (sets and exercise groups) ← `template:data` (`RoutineDto`) ← `workout:data` (`WorkoutDto`) |
 
-`datasync` is a module of its own: `DataSync`, the cache-first sync layer, and how the data modules that read Firestore through it (`exercise:data`, `template:data`, `workout:data`) keep the cache in step with the server. The app wires its instance in `AppDataSync`. Its `README.md` explains how it works.
+`datasync` is a module of its own: `DataSync`, the cache-first sync layer, and how the data modules that read Firestore through it (`exercise:data`, `template:data`, `workout:data`) keep the cache in step with the server. The graph's one instance comes from `DataSyncBindings`, in the module. Its `README.md` explains how it works.
 
 ## Dependency rules
 
@@ -87,7 +87,7 @@ A feature module can't see the app, but some of what it needs lives there: servi
 
 Services the app shares, like the user's settings, are an interface with a `Real…` implementation and a `Fake…` in the feature's `test-fixtures` (`UserSettings`, `RealUserSettings`, `FakeUserSettings`; `UserSession` for the signed-in user). The graph creates one instance of each. Code that only needs a value, like an adapter showing weights, takes the value; one that lives on while the setting changes, like a Home tab, takes the interface and reads it when it draws.
 
-The common modules' bases read what they need from the graph too: `CommonGraph` (`common:kotlin`: `TestLab` for Test Lab and pre-launch runs, `SignedIn`, both bound by auth:data) and `CommonMvpGraph` (screen views), through `appGraph()`. The `…Stores` objects still get the session from the app at startup, until the graph builds them.
+The common modules' bases read what they need from the graph too: `CommonGraph` (`common:kotlin`: `TestLab` for Test Lab and pre-launch runs, `SignedIn`, both bound by auth:data) and `CommonMvpGraph` (screen views), through `appGraph()`.
 
 ## Dependency injection
 
@@ -100,18 +100,17 @@ The common modules' bases read what they need from the graph too: `CommonGraph` 
 
 - **Every feature** works like this:
   - Its data classes are `@Inject` in their `data` module and contribute their bindings, e.g. `RealExerciseRepository` and the library and guide use cases. They take dispatchers by qualifier (`@IoDispatcher`, `@DefaultDispatcher`, from `common:kotlin`'s `di` package).
-  - What only the app can do is a small interface in the feature, bound by an app class: `AuthConfig` (Google's client id and the Test Lab setting), `RemoteConfigSettings`, `AppVersion` (`common:kotlin`). Remote Config values a feature reads itself, through `RemoteConfig` (`common:remoteconfig`). Analytics events go through `Analytics`. Other features' screens open through the `Navigator`.
+  - What only the app can do is a small interface in the feature, bound by an app class: `AuthConfig` (Google's client id), `RemoteConfigSettings` (its defaults), `AppBuild` (`common:kotlin`: version and whether it's a debug build). Remote Config values a feature reads itself, through `RemoteConfig` (`common:remoteconfig`). Analytics events go through `Analytics`. Other features' screens open through the `Navigator`.
   - The feature declares what its screens use in one `@ContributesTo(AppScope::class)` interface, `ExerciseGraph`, which the app's graph takes on. Activities and fragments read it with `appGraph<ExerciseGraph>()` (from Java, `appGraph(context, ExerciseGraph.class)`), through the application (`GraphOwner`), and hand presenters their parts in the constructor.
   - What it keeps of the signed-in user (stores, preferences, ongoing state) it clears in a `SignOutHook` contributed with `@ContributesIntoSet(AppScope::class)`, e.g. `PlanSignOutHook`. Signing out runs them all through auth:data's `SignOut`, in no set order, so each clears only its own.
-  - `AppBindings` gives the graph what comes from outside it: `DataSync`, the app's settings like how many months of workouts to sync (`@WorkoutSyncMonths`), and the old workouts store. A data module provides its own store the same way, e.g. `TemplateStoreBindings`. The graph takes the application `Context` in its factory.
-- **Next**: the stores, which still come from the `…Stores` objects.
+  - What isn't an `@Inject` class comes from a `@BindingContainer` in the module that owns it: `DataSyncBindings` (datasync), `WorkoutSyncBindings` (`@WorkoutSyncMonths`, workout:data) and `TemplateStoreBindings` (the routine store for Test Lab runs). The graph takes the application `Context` in its factory.
 
 ## What stays in the app
 
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
 - **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync` and FCM.
-- **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`.
+- **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`, which only hands the push code its device store.
 
 ## Convention plugins
 
