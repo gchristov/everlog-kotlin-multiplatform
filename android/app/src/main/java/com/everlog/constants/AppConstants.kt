@@ -20,8 +20,6 @@ object AppConstants {
     // The exercise just created, in the create screen's result
     const val EXTRA_EXERCISE_UUID = ExerciseExtras.EXERCISE_UUID
     const val EXTRA_EXERCISE_GROUPS = ExercisePickerActivity.EXTRA_EXERCISE_GROUPS
-    const val EXTRA_WEB_URL = "EXTRA_WEB_URL"
-    const val EXTRA_WEB_TITLE = "EXTRA_WEB_TITLE"
     const val EXTRA_SET_TYPE = "EXTRA_SET_TYPE"
     const val EXTRA_COVER_IMAGE = "EXTRA_COVER_IMAGE"
     const val EXTRA_VIEW_ONLY = "EXTRA_VIEW_ONLY"

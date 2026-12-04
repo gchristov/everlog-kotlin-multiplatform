@@ -1,4 +1,4 @@
-package com.everlog.ui.activities.home.web
+package com.everlog.android.common.mvp.web
 
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 
