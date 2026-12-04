@@ -90,13 +90,8 @@ class PresenterSplash(
     }
 
     private fun checkAppStatus() {
-        // TODO: Implement migrations
-//        if (!DataMigrationManager.manager.checkMigrations()) {
-            checkTutorialStatus()
-            checkLoginStatus()
-//        } else {
-//
-//        }
+        checkTutorialStatus()
+        checkLoginStatus()
     }
 
     private fun checkLoginStatus() {

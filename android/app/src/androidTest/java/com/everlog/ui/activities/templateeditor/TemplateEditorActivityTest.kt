@@ -1,5 +1,6 @@
 package com.everlog.ui.activities.templateeditor
 
+import com.everlog.android.common.firebase.FirestorePaths
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Context
@@ -25,7 +26,6 @@ import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.application.EverlogApplication
 import com.everlog.constants.AppConstants
-import com.everlog.managers.firebase.FirestorePathManager
 import com.everlog.testutil.E2EAccount
 import com.google.android.gms.tasks.Tasks
 import com.google.common.truth.Truth.assertThat
@@ -118,7 +118,7 @@ class TemplateEditorActivityTest {
 
     // As saved, from the cache, which a save updates straight away
     private fun stored(): RoutineDto =
-        Tasks.await(FirestorePathManager.routinesCollection.document(routine.uuid!!).get(), 10, TimeUnit.SECONDS).toObject(RoutineDto::class.java)!!
+        Tasks.await(FirestorePaths.routines(EverlogApplication.graph.userSession.user()!!.id!!).document(routine.uuid!!).get(), 10, TimeUnit.SECONDS).toObject(RoutineDto::class.java)!!
 
     private companion object {
         const val TIMEOUT = 15_000L
