@@ -1,5 +1,9 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.workout.data.domain.toWorkout
+import com.everlog.android.workout.data.domain.Workout
+import com.everlog.android.workout.data.notification.OngoingWorkoutNotification
+import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.common.analytics.Analytics
@@ -17,7 +21,8 @@ import kotlinx.coroutines.CoroutineDispatcher
 class HomeViewModel(
     dispatcher: CoroutineDispatcher,
     private val savedState: SavedStateHandle,
-    private val services: HomeServices,
+    private val ongoingWorkouts: OngoingWorkoutRepository,
+    private val workoutNotification: OngoingWorkoutNotification,
     private val exerciseImages: ExerciseImageStorage,
     private val planProgress: PlanProgress,
     private val launches: AppLaunches,
@@ -30,7 +35,6 @@ class HomeViewModel(
     private val reopen = OngoingWorkoutReopen()
 
     init {
-        services.refreshPushToken()
         launches.launch()
         // Home opens after every launch and sign-in, so this picks up what a closed app left
         exerciseImages.resumePendingUploads()
@@ -61,7 +65,7 @@ class HomeViewModel(
     fun onResumed(): HomeResume {
         analytics.screenViewed(HomeScreenNames.HOME)
         setState { copy(planOngoing = planProgress.hasOngoingPlan()) }
-        val workout = services.ongoingWorkout()
+        val workout = ongoingWorkout()
         return when (reopen.onHomeShown(workout != null)) {
             OngoingWorkoutAction.Reopen -> {
                 // The workout left going, opened again as Home came back
@@ -100,7 +104,8 @@ class HomeViewModel(
     }
 
     fun onDiscardWorkout() {
-        services.discardOngoingWorkout()
+        ongoingWorkouts.clearOngoing()
+        workoutNotification.stop()
         analytics.log("workout_stopped")
         setState { copy(prompt = null) }
     }
@@ -135,13 +140,16 @@ class HomeViewModel(
 
     fun onUpdateReady() {
         // Not with a workout going, as the restart would end it
-        if (services.ongoingWorkout() != null) return
+        if (ongoingWorkout() != null) return
         setState { copy(updateReady = true) }
     }
 
     fun onUpdateShown() {
         setState { copy(updateReady = false) }
     }
+
+    // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
+    private fun ongoingWorkout(): Workout? = ongoingWorkouts.ongoing()?.takeIf { it.uuid != null }?.toWorkout()
 
     private companion object {
         const val TabKey = "tab"

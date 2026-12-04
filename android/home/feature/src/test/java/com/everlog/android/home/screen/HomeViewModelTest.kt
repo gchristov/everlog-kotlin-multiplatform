@@ -1,5 +1,7 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.workout.testfixtures.FakeOngoingWorkoutNotification
+import com.everlog.android.workout.testfixtures.FakeOngoingWorkoutRepository
 import org.junit.Before
 import org.junit.After
 import com.everlog.android.common.test.uninstall
@@ -22,7 +24,8 @@ import org.junit.Test
 
 class HomeViewModelTest {
 
-    private val services = FakeHomeServices()
+    private val ongoingWorkouts = FakeOngoingWorkoutRepository()
+    private val workoutNotification = FakeOngoingWorkoutNotification()
     private val planProgress = FakePlanProgress()
     private val analytics = FakeAnalytics()
     private var savedState = SavedStateHandle()
@@ -42,7 +45,7 @@ class HomeViewModelTest {
         InMemorySharedPreferences.uninstall()
     }
 
-    private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, exerciseImages, planProgress, launches, analytics)
+    private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, ongoingWorkouts, workoutNotification, exerciseImages, planProgress, launches, analytics)
 
     private val bench = ExerciseDto(uuid = "bench")
     private fun doneSet() = SetDto(reps = 8, weight = 60f, completedDate = 1_000L)
@@ -65,7 +68,6 @@ class HomeViewModelTest {
         val viewModel = viewModel()
 
         assertThat(viewModel.state.value.tab).isEqualTo(HomeTab.Week)
-        assertThat(services.pushTokenRefreshes).isEqualTo(1)
         assertThat(launches.launchCount()).isEqualTo(1)
         assertThat(exerciseImages.resumed).isEqualTo(1)
     }
@@ -157,7 +159,7 @@ class HomeViewModelTest {
 
     @Test
     fun `a workout left going opens again the first time Home comes back`() {
-        services.ongoing = twoSetsDone
+        ongoingWorkouts.ongoing = twoSetsDone
         val viewModel = viewModel()
 
         assertThat(viewModel.onResumed()).isEqualTo(HomeResume.Reopen)
@@ -165,8 +167,19 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun `a saved workout without a uuid can't be resumed, so Home leaves it`() {
+        ongoingWorkouts.ongoing = workout(1_000L, bench to listOf(doneSet()))
+        val viewModel = viewModel()
+
+        assertThat(viewModel.onResumed()).isNotEqualTo(HomeResume.Reopen)
+        viewModel.onResumed()
+
+        assertThat(viewModel.state.value.prompt).isNull()
+    }
+
+    @Test
     fun `after that, Home asks to resume or discard it, once`() {
-        services.ongoing = twoSetsDone
+        ongoingWorkouts.ongoing = twoSetsDone
         val viewModel = viewModel()
         viewModel.onResumed()
 
@@ -180,7 +193,7 @@ class HomeViewModelTest {
 
     @Test
     fun `resuming opens the workout again`() {
-        services.ongoing = twoSetsDone
+        ongoingWorkouts.ongoing = twoSetsDone
         val viewModel = viewModel()
         viewModel.onResumed()
         viewModel.onResumed()
@@ -192,28 +205,30 @@ class HomeViewModelTest {
 
     @Test
     fun `discarding ends the workout`() {
-        services.ongoing = twoSetsDone
+        ongoingWorkouts.ongoing = twoSetsDone
         val viewModel = viewModel()
         viewModel.onResumed()
         viewModel.onResumed()
 
         viewModel.onDiscardWorkout()
 
-        assertThat(services.discarded).isEqualTo(1)
+        assertThat(ongoingWorkouts.ongoing).isNull()
+        assertThat(workoutNotification.stops).isEqualTo(1)
         assertThat(analytics.names()).contains("workout_stopped")
         assertThat(viewModel.state.value.prompt).isNull()
     }
 
     @Test
     fun `closing the prompt keeps the workout for next time`() {
-        services.ongoing = twoSetsDone
+        ongoingWorkouts.ongoing = twoSetsDone
         val viewModel = viewModel()
         viewModel.onResumed()
         viewModel.onResumed()
 
         viewModel.onPromptDismissed()
 
-        assertThat(services.discarded).isEqualTo(0)
+        assertThat(ongoingWorkouts.ongoing).isNotNull()
+        assertThat(workoutNotification.stops).isEqualTo(0)
         assertThat(analytics.logged()).contains("workout_discard_prompt_cancelled source=home")
     }
 
@@ -234,7 +249,7 @@ class HomeViewModelTest {
     @Test
     fun `no restart is offered with a workout going, as it would end it`() {
         val viewModel = viewModel()
-        services.ongoing = twoSetsDone
+        ongoingWorkouts.ongoing = twoSetsDone
 
         viewModel.onUpdateReady()
 

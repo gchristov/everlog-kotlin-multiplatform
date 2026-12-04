@@ -1,5 +1,7 @@
 package com.everlog.android.home
 
+import com.everlog.android.workout.data.notification.OngoingWorkoutNotification
+import com.everlog.android.workout.data.OngoingWorkoutRepository
 import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.android.plan.data.store.PlanStores
 import com.everlog.android.template.data.store.TemplateStores
@@ -15,7 +17,6 @@ import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.home.data.HomeNotifications
 import com.everlog.android.home.data.workouts.LoadTemplateHistoryUseCase
 import com.everlog.android.home.data.workouts.LoadWorkoutsTabListsUseCase
-import com.everlog.android.home.screen.HomeServices
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.settings.data.UserSettings
 import com.everlog.android.workout.data.WorkoutRepository
@@ -49,7 +50,9 @@ interface HomeGraph {
 
     val loadTemplateHistory: LoadTemplateHistoryUseCase
 
-    val homeServices: HomeServices
+    val ongoingWorkoutRepository: OngoingWorkoutRepository
+
+    val ongoingWorkoutNotification: OngoingWorkoutNotification
 
     val appLaunches: AppLaunches
 
