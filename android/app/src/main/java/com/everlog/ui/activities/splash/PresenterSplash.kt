@@ -1,7 +1,7 @@
 package com.everlog.ui.activities.splash
 
+import com.everlog.android.onboarding.data.OnboardingState
 import com.everlog.android.auth.data.Authentication
-import com.everlog.application.EverlogApplication
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -19,6 +19,7 @@ import com.everlog.android.common.kotlin.Utils
 class PresenterSplash(
     private val navigator: Navigator,
     private val authentication: Authentication,
+    private val onboarding: OnboardingState,
 ) : BaseActivityPresenter<MvpViewSplash>() {
 
     var isReady = false
@@ -59,11 +60,11 @@ class PresenterSplash(
             // RESULT_OK whether the user set up or skipped. Anything else means onboarding was closed
             // without finishing, e.g. the system removed it after the app died, so it's still to do,
             // unless it was finished from another screen in the meantime (see PresenterLogin).
-            if (resultCode != Activity.RESULT_OK && EverlogApplication.graph.realUserSettings.onboardingPending()) {
+            if (resultCode != Activity.RESULT_OK && onboarding.onboardingPending()) {
                 open(Onboarding)
             } else {
                 openedOnboarding = false
-                EverlogApplication.graph.realUserSettings.setOnboardingPending(false)
+                onboarding.setOnboardingPending(false)
                 open(Home)
             }
         }
@@ -102,7 +103,7 @@ class PresenterSplash(
         when {
             !authentication.isLoggedIn -> open(Login)
             // A new account whose onboarding was interrupted, e.g. by closing the app, picks it up again
-            EverlogApplication.graph.realUserSettings.onboardingPending() -> {
+            onboarding.onboardingPending() -> {
                 openedOnboarding = true
                 open(Onboarding)
             }

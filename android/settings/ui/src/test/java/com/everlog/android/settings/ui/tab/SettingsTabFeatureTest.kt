@@ -1,7 +1,6 @@
 package com.everlog.android.settings.ui.tab
 
 import com.everlog.android.common.test.FakeAnalytics
-import android.content.Context
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -13,10 +12,8 @@ import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.testfixtures.FakeUserSession
 import com.everlog.android.common.composetest.FeatureTest
 import com.everlog.android.common.kotlin.WeightUnit
-import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
 import com.everlog.android.settings.ui.SetSuggestionText
-import com.everlog.android.settings.ui.SettingsConfig
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import org.junit.Test
@@ -143,7 +140,7 @@ class SettingsTabFeatureTest : FeatureTest() {
             dispatcher = Dispatchers.Main,
             settings = settings,
             session = session,
-            config = Config,
+            appInfo = "everlog 2.24.0",
             analytics = FakeAnalytics(),
             canSendFeedback = { true },
             showDeveloper = false,
@@ -176,10 +173,6 @@ class SettingsTabFeatureTest : FeatureTest() {
 
     private fun exists(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private object Config : SettingsConfig {
-        override fun setSuggestionText(context: Context, goal: MuscleGoal): SetSuggestionText? = null
-        override fun appInfo() = "everlog 2.24.0"
-    }
     private companion object {
         const val WaitMillis = 5_000L
     }

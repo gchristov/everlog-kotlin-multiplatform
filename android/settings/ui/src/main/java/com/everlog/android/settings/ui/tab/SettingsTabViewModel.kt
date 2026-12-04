@@ -8,7 +8,6 @@ import com.everlog.android.auth.data.isAnonymous
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.mvvm.CommonViewModel
 import com.everlog.android.settings.data.UserSettings
-import com.everlog.android.settings.ui.SettingsConfig
 import kotlinx.coroutines.CoroutineDispatcher
 import org.threeten.bp.DayOfWeek
 
@@ -24,12 +23,13 @@ class SettingsTabViewModel(
     dispatcher: CoroutineDispatcher,
     private val settings: UserSettings,
     private val session: UserSession,
-    private val config: SettingsConfig,
+    // The app's name, version and build, for the bottom of Settings
+    private val appInfo: String,
     private val analytics: Analytics,
     private val canSendFeedback: () -> Boolean,
     private val showDeveloper: Boolean,
     private val onSettingsChanged: () -> Unit,
-) : CommonViewModel<SettingsTabState>(dispatcher, read(settings, session, config, canSendFeedback(), showDeveloper)) {
+) : CommonViewModel<SettingsTabState>(dispatcher, read(settings, session, appInfo, canSendFeedback(), showDeveloper)) {
 
     fun onShown() {
         refresh()
@@ -37,7 +37,7 @@ class SettingsTabViewModel(
     }
 
     fun refresh() {
-        setState { read(settings, session, config, canSendFeedback(), showDeveloper).copy(sheet = sheet) }
+        setState { read(settings, session, appInfo, canSendFeedback(), showDeveloper).copy(sheet = sheet) }
     }
 
     fun onFirstDayOfWeekTapped() = show(SettingsTabSheet.FirstDayOfWeek)
@@ -106,14 +106,14 @@ class SettingsTabViewModel(
     }
 
     private fun dismissAndRead() {
-        setState { read(settings, session, config, canSendFeedback(), showDeveloper) }
+        setState { read(settings, session, appInfo, canSendFeedback(), showDeveloper) }
     }
 }
 
 private fun read(
     settings: UserSettings,
     session: UserSession,
-    config: SettingsConfig,
+    appInfo: String,
     showFeedback: Boolean,
     showDeveloper: Boolean,
 ): SettingsTabState {
@@ -128,7 +128,7 @@ private fun read(
         keepScreenOn = settings.keepScreenOn(),
         showFeedback = showFeedback,
         showDeveloper = showDeveloper,
-        appInfo = config.appInfo(),
+        appInfo = appInfo,
     )
 }
 

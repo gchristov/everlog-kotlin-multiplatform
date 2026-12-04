@@ -23,7 +23,6 @@ class RealUserSettings : PreferencesManager(), UserSettings {
         UNIT_WEIGHT,
         MUSCLE_GOAL,
         KEEP_SCREEN_ON,
-        ONBOARDING_PENDING,
     }
 
     fun clearUserPreferences() {
@@ -36,7 +35,6 @@ class RealUserSettings : PreferencesManager(), UserSettings {
             .remove(PreferenceKeys.UNIT_WEIGHT.name)
             .remove(PreferenceKeys.MUSCLE_GOAL.name)
             .remove(PreferenceKeys.KEEP_SCREEN_ON.name)
-            .remove(PreferenceKeys.ONBOARDING_PENDING.name)
             .apply()
     }
 
@@ -61,11 +59,6 @@ class RealUserSettings : PreferencesManager(), UserSettings {
 
     override fun setWeeklyWorkoutsGoal(value: Int) = savePreference(value, PreferenceKeys.WEEKLY_WORKOUTS_GOAL.name)
 
-    // A new account that hasn't been through onboarding yet, e.g. because the app was closed during
-    // it. Set and cleared by whichever screen opens onboarding.
-    fun onboardingPending(): Boolean = getPreference(PreferenceKeys.ONBOARDING_PENDING.name, false)
-
-    fun setOnboardingPending(value: Boolean) = savePreference(value, PreferenceKeys.ONBOARDING_PENDING.name)
 
     override fun weightUnit(): WeightUnit =
         WeightUnit.valueOf(getPreference(PreferenceKeys.UNIT_WEIGHT.name, WeightUnit.KILOGRAM.name))

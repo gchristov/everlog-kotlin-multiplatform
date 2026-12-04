@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.onboarding.data.OnboardingState
 import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.auth.data.Authentication
@@ -13,7 +14,6 @@ import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.exercise.data.ExerciseLookup
 import com.everlog.android.plan.data.PlanProgress
-import com.everlog.android.settings.data.RealUserSettings
 import com.everlog.android.settings.data.UserSettings
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
@@ -24,8 +24,8 @@ import dev.zacsweers.metro.Provides
 interface AppGraph {
     val userSettings: UserSettings
 
-    // The same instance, for the session flags only the class has
-    val realUserSettings: RealUserSettings
+    // Whether a new account still has onboarding to do, for the splash
+    val onboardingState: OnboardingState
 
     val userSession: UserSession
 

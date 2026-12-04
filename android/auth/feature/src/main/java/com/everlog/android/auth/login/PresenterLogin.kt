@@ -1,11 +1,11 @@
 package com.everlog.android.auth.login
 
+import com.everlog.android.onboarding.data.OnboardingState
 import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.auth.data.Authentication
 import android.app.Activity
 import android.content.Intent
 import android.text.TextUtils
-import com.everlog.android.auth.AuthAppState
 import com.everlog.android.auth.AuthRequestCodes
 import com.everlog.android.auth.R
 import com.everlog.android.auth.data.AuthActionListener
@@ -27,7 +27,7 @@ import rx.Observable
 class PresenterLogin(
     private val auth: Authentication,
     private val navigator: Navigator,
-    private val appState: AuthAppState,
+    private val onboarding: OnboardingState,
     private val reminders: UsageReminders,
 ) : BaseActivityPresenter<MvpViewLogin>() {
 
@@ -231,7 +231,7 @@ class PresenterLogin(
     // Saved even if the screen has gone, so the next launch still opens onboarding (see PresenterSplash)
     private fun saveOnboardingPending(newUser: Boolean) {
         if (newUser) {
-            appState.setOnboardingPending(true)
+            onboarding.setOnboardingPending(true)
         }
     }
 
@@ -239,10 +239,10 @@ class PresenterLogin(
     // finishing, e.g. the system removed it after the app died, so it's still to do, unless it was
     // finished from another screen in the meantime (see PresenterSplash).
     private fun onOnboardingResult(resultCode: Int) {
-        if (resultCode != Activity.RESULT_OK && appState.onboardingPending()) {
+        if (resultCode != Activity.RESULT_OK && onboarding.onboardingPending()) {
             mvpView?.getActivity()?.let { navigator.open(it, Onboarding) }
         } else {
-            appState.setOnboardingPending(false)
+            onboarding.setOnboardingPending(false)
             mvpView?.getActivity()?.let { navigator.open(it, Home) }
         }
     }

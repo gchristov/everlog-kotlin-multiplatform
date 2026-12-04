@@ -59,6 +59,6 @@ class SplashActivity : BaseActivity(), MvpViewSplash {
     // Setup
 
     public override fun setupPresenter() {
-        mPresenter = PresenterSplash(EverlogApplication.graph.navigator, EverlogApplication.graph.authentication)
+        mPresenter = PresenterSplash(EverlogApplication.graph.navigator, EverlogApplication.graph.authentication, EverlogApplication.graph.onboardingState)
     }
 }
