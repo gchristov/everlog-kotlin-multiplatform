@@ -17,7 +17,7 @@ import java.util.Date
 @Inject
 class RealUsageReminders(
     private val state: ReminderState,
-    private val lastActive: LastActive,
+    private val launches: AppLaunches,
     private val loginState: LoginState,
     private val remoteConfig: RemoteConfig,
     private val alarm: ReminderAlarm,
@@ -31,7 +31,7 @@ class RealUsageReminders(
     }
 
     override fun schedule(now: Long) {
-        lastActive.record(now)
+        launches.recordActivity(now)
         scheduleNext(now)
     }
 
@@ -85,7 +85,7 @@ class RealUsageReminders(
             // Versions before the tracking started only moved the last launch date on when the home screen was
             // created, not when the user came back to it, so it can be days old for someone who uses the app daily.
             // Don't trust it before the tracking started.
-            lastActiveAt = maxOf(lastActive.at(), state.trackedSince(now)),
+            lastActiveAt = maxOf(launches.lastActiveAt(), state.trackedSince(now)),
             lastShownAt = state.lastShownAt(),
             shownCount = state.shownCount(),
             now = now,

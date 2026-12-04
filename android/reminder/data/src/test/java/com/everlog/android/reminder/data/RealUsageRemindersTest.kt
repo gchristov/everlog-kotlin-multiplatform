@@ -25,16 +25,8 @@ class RealUsageRemindersTest {
     private val posted = mutableListOf<AppUsageNotification.Reminder>()
     private var notificationCancelled = false
     private val analytics = FakeAnalytics()
-    private val lastActive = object : LastActive {
-        var value = 0L
-
-        override fun at() = value
-
-        override fun record(now: Long) {
-            value = now
-        }
-    }
     private lateinit var loginState: LoginState
+    private lateinit var launches: AppLaunches
     private lateinit var defaultTimeZone: TimeZone
 
     private val remoteConfig = object : RemoteConfig {
@@ -78,7 +70,8 @@ class RealUsageRemindersTest {
         TimeZone.setDefault(TimeZone.getTimeZone("Europe/London"))
         InMemorySharedPreferences.install()
         loginState = LoginState().apply { setLoggedIn(true) }
-        reminders = RealUsageReminders(ReminderState(), lastActive, loginState, remoteConfig, alarm, notifier, analytics)
+        launches = AppLaunches()
+        reminders = RealUsageReminders(ReminderState(), launches, loginState, remoteConfig, alarm, notifier, analytics)
     }
 
     @After
@@ -96,7 +89,7 @@ class RealUsageRemindersTest {
     fun `leaving the app records the visit and sets the alarm for a week later at the schedule's hour`() {
         reminders.schedule(now = at(1, 9))
 
-        assertThat(lastActive.value).isEqualTo(at(1, 9))
+        assertThat(launches.lastActiveAt()).isEqualTo(at(1, 9))
         assertThat(alarms).containsExactly(null, at(8, 13)).inOrder()
     }
 
@@ -165,11 +158,11 @@ class RealUsageRemindersTest {
 
     @Test
     fun `after an update the alarm is set again without counting a visit`() {
-        lastActive.value = at(1, 9)
+        launches.recordActivity(at(1, 9))
 
         reminders.reschedule(now = at(3, 20))
 
-        assertThat(lastActive.value).isEqualTo(at(1, 9))
+        assertThat(launches.lastActiveAt()).isEqualTo(at(1, 9))
         assertThat(alarms.last()).isNotNull()
     }
 }
