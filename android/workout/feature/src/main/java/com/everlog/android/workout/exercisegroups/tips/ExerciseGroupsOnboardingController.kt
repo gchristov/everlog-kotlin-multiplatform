@@ -1,5 +1,6 @@
 package com.everlog.android.workout.exercisegroups.tips
 
+import com.everlog.android.common.kotlin.di.TestLab
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.everlog.android.workout.R
@@ -13,7 +14,7 @@ import kotlin.math.max
 private const val SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE = "SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE"
 private const val SEEN_ONBOARD_GROUPS_OPTIONS_SET = "SEEN_ONBOARD_GROUPS_OPTIONS_SET"
 
-open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> constructor(context: T, private val tips: OnboardManager): BaseOnboardingController<T>(context) {
+open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> constructor(context: T, private val tips: OnboardManager, testLab: TestLab): BaseOnboardingController<T>(context, testLab) {
 
     protected var mAtTop = true
 

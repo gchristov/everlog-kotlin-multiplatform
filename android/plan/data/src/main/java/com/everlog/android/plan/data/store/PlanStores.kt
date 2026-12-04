@@ -32,7 +32,7 @@ class PlanStores(
 
     @Synchronized
     fun planStore(): DocumentStore<PlanDto> =
-        plan ?: (if (testLab.isRun()) UserPlanInMemoryStore(decorator) else UserPlanStore(session, decorator)).also { plan = it }
+        plan ?: (if (testLab.isRun()) UserPlanInMemoryStore(decorator) else UserPlanStore(session, decorator, testLab)).also { plan = it }
 
     @Synchronized
     fun destroy() {

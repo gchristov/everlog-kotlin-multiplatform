@@ -1,7 +1,6 @@
 package com.everlog.android.workout.exercisegroups.tips
 
-import com.everlog.android.common.kotlin.di.CommonGraph
-import com.everlog.android.common.kotlin.di.appGraph
+import com.everlog.android.common.kotlin.di.TestLab
 import android.app.Activity
 import android.graphics.Point
 import android.graphics.Rect
@@ -15,7 +14,7 @@ import com.everlog.android.common.design.R as DesignR
 import java.lang.ref.WeakReference
 import java.util.*
 
-abstract class BaseOnboardingController<T : Activity> constructor(context: T) {
+abstract class BaseOnboardingController<T : Activity> constructor(context: T, private val testLab: TestLab) {
 
     private var mActivity: WeakReference<T>? = null
 
@@ -34,7 +33,7 @@ abstract class BaseOnboardingController<T : Activity> constructor(context: T) {
 
     fun checkOnboarding() {
         // Tips overlay the screen outside the view hierarchy, which blocks Robo scripts
-        if (getActivity().appGraph<CommonGraph>().testLab.isRun()) {
+        if (testLab.isRun()) {
             return
         }
         Utils.runWithDelay({

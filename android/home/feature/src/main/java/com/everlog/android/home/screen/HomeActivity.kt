@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.home.update.AppUpdateController
 import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -24,6 +25,8 @@ import kotlinx.coroutines.Dispatchers
 // Home (HomeScreen), which the navigator opens for Home
 class HomeActivity : SignedInComposeActivity() {
     private val graph by lazy { appGraph<HomeGraph>() }
+
+    override val signedIn: SignedIn get() = graph.signedIn
 
     private val viewModel by viewModels<HomeViewModel> {
         viewModelFactory {

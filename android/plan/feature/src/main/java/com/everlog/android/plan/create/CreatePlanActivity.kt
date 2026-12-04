@@ -1,5 +1,6 @@
 package com.everlog.android.plan.create
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import android.content.Context
 import android.content.Intent
 import android.view.View
@@ -91,9 +92,7 @@ class CreatePlanActivity : BaseActivity(), MvpViewCreatePlan {
         return binding.root
     }
 
-    override fun requiresUser(): Boolean {
-        return true
-    }
+    override fun signedIn(): SignedIn = graph.signedIn
 
     override fun getAnalyticsScreenName(): String {
         return PlanScreenNames.CREATE

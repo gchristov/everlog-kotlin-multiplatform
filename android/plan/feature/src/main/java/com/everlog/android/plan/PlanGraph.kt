@@ -1,5 +1,6 @@
 package com.everlog.android.plan
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.plan.data.store.PlanStores
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
@@ -20,4 +21,6 @@ interface PlanGraph {
     val navigator: Navigator
 
     val planStores: PlanStores
+
+    val signedIn: SignedIn
 }

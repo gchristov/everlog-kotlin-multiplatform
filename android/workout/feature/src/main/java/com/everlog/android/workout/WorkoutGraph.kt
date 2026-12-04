@@ -1,5 +1,7 @@
 package com.everlog.android.workout
 
+import com.everlog.android.common.kotlin.di.TestLab
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.workout.exercisegroups.tips.OnboardManager
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.workout.data.store.WorkoutStores
@@ -50,4 +52,8 @@ interface WorkoutGraph {
     val templateStores: TemplateStores
 
     val onboardManager: OnboardManager
+
+    val signedIn: SignedIn
+
+    val testLab: TestLab
 }

@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.create;
 
+import com.everlog.android.common.kotlin.di.SignedIn;
 import com.everlog.android.common.kotlin.di.GraphOwnerKt;
 import com.everlog.android.exercise.ExerciseGraph;
 import android.content.Context;
@@ -72,8 +73,8 @@ public class CreateExerciseActivity extends BaseActivity implements MvpViewCreat
     }
 
     @Override
-    public boolean requiresUser() {
-        return true;
+    public SignedIn signedIn() {
+        return GraphOwnerKt.appGraph(this, ExerciseGraph.class).getSignedIn();
     }
 
     @NotNull

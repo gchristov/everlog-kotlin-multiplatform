@@ -32,7 +32,7 @@ class WorkoutStores(
 
     @Synchronized
     fun workoutStore(): DocumentStore<WorkoutDto> =
-        workout ?: (if (testLab.isRun()) UserWorkoutInMemoryStore(decorator) else UserWorkoutStore(session, decorator)).also { workout = it }
+        workout ?: (if (testLab.isRun()) UserWorkoutInMemoryStore(decorator) else UserWorkoutStore(session, decorator, testLab)).also { workout = it }
 
     @Synchronized
     fun destroy() {

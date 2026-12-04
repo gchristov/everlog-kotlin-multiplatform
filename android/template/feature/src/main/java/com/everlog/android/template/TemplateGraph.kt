@@ -1,5 +1,6 @@
 package com.everlog.android.template
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
@@ -31,4 +32,6 @@ interface TemplateGraph {
     val navigator: Navigator
 
     val templateStores: TemplateStores
+
+    val signedIn: SignedIn
 }

@@ -1,5 +1,6 @@
 package com.everlog.android.exercise.page
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import android.content.Context
 import android.content.Intent
 import androidx.activity.viewModels
@@ -21,6 +22,8 @@ import org.threeten.bp.LocalDate
 // An exercise's page: its Info, Statistics and History tabs
 class ExercisePageActivity : SignedInComposeActivity() {
     private val graph by lazy { appGraph<ExerciseGraph>() }
+
+    override val signedIn: SignedIn get() = graph.signedIn
 
     override val requiredExtras = listOf(ExerciseExtras.EXERCISE)
 
