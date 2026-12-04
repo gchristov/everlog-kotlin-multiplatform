@@ -1,5 +1,10 @@
 package com.everlog.android.home
 
+import com.everlog.android.auth.data.store.AuthStores
+import com.everlog.android.plan.data.store.PlanStores
+import com.everlog.android.template.data.store.TemplateStores
+import com.everlog.android.workout.data.store.WorkoutStores
+import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.common.kotlin.AppBuild
 import com.everlog.android.exercise.data.ExerciseImageStorage
@@ -45,6 +50,16 @@ interface HomeGraph {
     val loadTemplateHistory: LoadTemplateHistoryUseCase
 
     val homeServices: HomeServices
+
+    val appLaunches: AppLaunches
+
+    val workoutStores: WorkoutStores
+
+    val templateStores: TemplateStores
+
+    val planStores: PlanStores
+
+    val authStores: AuthStores
 
     val signedIn: SignedIn
 }

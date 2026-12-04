@@ -21,6 +21,7 @@ dependencies {
     implementation(projects.android.statistics.ui)
     implementation(projects.android.plan.data)
     implementation(projects.android.plan.ui)
+    implementation(projects.android.reminder.data)
     implementation(projects.android.auth.data)
     implementation(projects.android.settings.data)
     implementation(projects.android.settings.ui)

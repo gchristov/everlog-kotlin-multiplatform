@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.common.analytics.Analytics
 import androidx.lifecycle.SavedStateHandle
@@ -19,6 +20,7 @@ class HomeViewModel(
     private val services: HomeServices,
     private val exerciseImages: ExerciseImageStorage,
     private val planProgress: PlanProgress,
+    private val launches: AppLaunches,
     private val analytics: Analytics,
 ) : CommonViewModel<HomeState>(
     dispatcher,
@@ -28,7 +30,8 @@ class HomeViewModel(
     private val reopen = OngoingWorkoutReopen()
 
     init {
-        services.onStarted()
+        services.refreshPushToken()
+        launches.launch()
         // Home opens after every launch and sign-in, so this picks up what a closed app left
         exerciseImages.resumePendingUploads()
     }
@@ -138,11 +141,6 @@ class HomeViewModel(
 
     fun onUpdateShown() {
         setState { copy(updateReady = false) }
-    }
-
-    override fun onCleared() {
-        services.onDestroyed()
-        super.onCleared()
     }
 
     private companion object {

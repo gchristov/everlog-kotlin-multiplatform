@@ -1,5 +1,11 @@
 package com.everlog.android.home.screen
 
+import org.junit.Before
+import org.junit.After
+import com.everlog.android.common.test.uninstall
+import com.everlog.android.common.test.install
+import com.everlog.android.common.test.InMemorySharedPreferences
+import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.exercise.testfixtures.FakeExerciseImageStorage
 import com.everlog.android.common.test.FakeAnalytics
 import androidx.lifecycle.SavedStateHandle
@@ -23,7 +29,20 @@ class HomeViewModelTest {
 
     private val exerciseImages = FakeExerciseImageStorage()
 
-    private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, exerciseImages, planProgress, analytics)
+    private lateinit var launches: AppLaunches
+
+    @Before
+    fun setUp() {
+        InMemorySharedPreferences.install()
+        launches = AppLaunches()
+    }
+
+    @After
+    fun tearDown() {
+        InMemorySharedPreferences.uninstall()
+    }
+
+    private fun viewModel() = HomeViewModel(FakeCoroutineDispatcher, savedState, services, exerciseImages, planProgress, launches, analytics)
 
     private val bench = ExerciseDto(uuid = "bench")
     private fun doneSet() = SetDto(reps = 8, weight = 60f, completedDate = 1_000L)
@@ -46,7 +65,8 @@ class HomeViewModelTest {
         val viewModel = viewModel()
 
         assertThat(viewModel.state.value.tab).isEqualTo(HomeTab.Week)
-        assertThat(services.started).isEqualTo(1)
+        assertThat(services.pushTokenRefreshes).isEqualTo(1)
+        assertThat(launches.launchCount()).isEqualTo(1)
         assertThat(exerciseImages.resumed).isEqualTo(1)
     }
 

@@ -1,12 +1,6 @@
 package com.everlog.application.features
 
-import com.everlog.android.auth.data.store.AuthStores
-import com.everlog.android.plan.data.store.PlanStores
-import com.everlog.android.template.data.store.TemplateStores
-import com.everlog.android.workout.data.store.WorkoutStores
-import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.common.kotlin.AppContext
-import com.everlog.android.common.kotlin.Utils
 import com.everlog.android.home.screen.HomeServices
 import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.domain.Workout
@@ -19,14 +13,7 @@ import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 @Inject
-class AppHomeServices(
-    private val launches: AppLaunches,
-    private val workouts: WorkoutManager,
-    private val workoutStores: WorkoutStores,
-    private val templateStores: TemplateStores,
-    private val planStores: PlanStores,
-    private val authStores: AuthStores,
-) : HomeServices {
+class AppHomeServices(private val workouts: WorkoutManager) : HomeServices {
 
     // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
     override fun ongoingWorkout(): Workout? = workouts.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()
@@ -38,18 +25,7 @@ class AppHomeServices(
         WorkoutService.stop(AppContext)
     }
 
-    override fun onStarted() {
+    override fun refreshPushToken() {
         FCMUtils.refreshFCMToken()
-        Utils.runInBackground {
-            launches.launch()
-        }
     }
-
-    override fun onDestroyed() {
-        workoutStores.destroy()
-        templateStores.destroy()
-        planStores.destroy()
-        authStores.destroy()
-    }
-
 }
