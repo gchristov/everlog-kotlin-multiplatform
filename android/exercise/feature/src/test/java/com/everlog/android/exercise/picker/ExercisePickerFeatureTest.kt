@@ -68,6 +68,7 @@ class ExercisePickerFeatureTest : FeatureTest() {
 
         // Picked one by one, then added on its own
         compose.onNodeWithText("Dumbbell Bench Press").performClick()
+        waitUntil(WaitMillis) { exists("Add 1 exercise") }
         compose.onNodeWithText("Add 1 exercise").performClick()
         waitUntil(WaitMillis) { result != null }
         assertThat(result).isEqualTo(PickerResult(listOf(DumbbellBench), SetType.SINGLE))
@@ -77,6 +78,7 @@ class ExercisePickerFeatureTest : FeatureTest() {
         compose.onNodeWithText("Clear all").performClick()
         waitUntil(WaitMillis) { exists("Barbell Row") }
         compose.onNodeWithText("Barbell Row").performClick()
+        waitUntil(WaitMillis) { exists("Add as a superset") }
         compose.onNodeWithText("Add as a superset").performClick()
         assertThat(setTypeFor).isEqualTo(2)
         viewModel.onAdd(SetType.SUPER)
