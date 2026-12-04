@@ -1,5 +1,6 @@
 package com.everlog.ui.activities.home
 
+import com.everlog.testutil.exists
 import android.Manifest
 import android.os.Build
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -169,13 +170,7 @@ class CoreLoopTest {
         return texts.firstNotNullOfOrNull { it.text.toIntOrNull() } ?: 0
     }
 
-    // While one screen hands over to another there's briefly no Compose screen to look in, which counts as not there yet
-    private fun exists(matcher: SemanticsMatcher) = try {
-        compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
-    } catch (e: IllegalStateException) {
-        if (e.message?.startsWith("No compose hierarchies found") != true) throw e
-        false
-    }
+    private fun exists(matcher: SemanticsMatcher) = compose.exists(matcher)
 
     private companion object {
         // In the dev library, which the debug build reads

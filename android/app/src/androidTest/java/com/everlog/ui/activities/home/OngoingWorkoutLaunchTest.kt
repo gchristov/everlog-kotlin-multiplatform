@@ -1,5 +1,6 @@
 package com.everlog.ui.activities.home
 
+import com.everlog.testutil.exists
 import com.everlog.application.EverlogApplication
 import android.Manifest
 import android.app.Activity
@@ -12,7 +13,6 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.Lifecycle
 import androidx.test.espresso.Espresso
@@ -90,7 +90,7 @@ class OngoingWorkoutLaunchTest {
         // It opens on the saved workout, which it keeps saving as it goes
         assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
         assertThat(home.hits).isEqualTo(1)
-        compose.onNodeWithText("Bench press").assertExists()
+        compose.waitUntil(TIMEOUT) { compose.exists(hasText("Bench press")) }
         compose.waitUntil(TIMEOUT) { workoutNotificationShows() }
         assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
 
@@ -117,7 +117,7 @@ class OngoingWorkoutLaunchTest {
         val opened = awaitOpened(workoutScreen)
         // It opens on the saved workout, which it keeps saving as it goes
         assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
-        compose.onNodeWithText("Bench press").assertExists()
+        compose.waitUntil(TIMEOUT) { compose.exists(hasText("Bench press")) }
         assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
     }
 
@@ -142,7 +142,7 @@ class OngoingWorkoutLaunchTest {
         instrumentation.runOnMainSync { opened.finish() }
 
         compose.waitUntil(TIMEOUT) { homeShows() }
-        compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("Resume Workout") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(TIMEOUT) { compose.exists(hasText("Resume Workout") and hasAnyAncestor(isDialog())) }
         assertThat(workoutScreen.hits).isEqualTo(1)
         assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()).isNotNull()
     }
