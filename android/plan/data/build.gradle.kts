@@ -10,6 +10,8 @@ android {
 }
 
 dependencies {
+    testImplementation(projects.android.plan.testFixtures)
+    implementation(projects.android.common.analytics)
     implementation(projects.android.auth.data)
     implementation(projects.android.datasync)
     // A plan's days hold their templates

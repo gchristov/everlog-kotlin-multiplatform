@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.workout.data)
     testImplementation(projects.android.auth.testFixtures)
     // Whether someone is signed in
     implementation(projects.android.auth.data)
