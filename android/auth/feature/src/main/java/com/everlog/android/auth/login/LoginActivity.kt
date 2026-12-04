@@ -283,7 +283,7 @@ class LoginActivity : BaseActivity(), MvpViewLogin {
 
     override fun setupPresenter() {
         val graph = appGraph<AuthGraph>()
-        mPresenter = PresenterLogin(graph.authentication, graph.navigator, graph.authAppState, graph.usageReminders)
+        mPresenter = PresenterLogin(graph.authentication, graph.navigator, graph.onboardingState, graph.usageReminders)
     }
 
     private fun setupTopBar() {

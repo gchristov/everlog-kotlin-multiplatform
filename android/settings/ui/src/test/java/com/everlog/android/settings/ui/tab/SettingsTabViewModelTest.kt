@@ -1,15 +1,12 @@
 package com.everlog.android.settings.ui.tab
 
 import com.everlog.android.common.test.FakeAnalytics
-import android.content.Context
 import com.everlog.android.auth.data.model.UserDto
 import com.everlog.android.auth.testfixtures.FakeUserSession
 import com.everlog.android.common.kotlin.WeightUnit
 import com.everlog.android.common.test.FakeCoroutineDispatcher
 import com.everlog.android.settings.data.MuscleGoal
 import com.everlog.android.settings.testfixtures.FakeUserSettings
-import com.everlog.android.settings.ui.SetSuggestionText
-import com.everlog.android.settings.ui.SettingsConfig
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.threeten.bp.DayOfWeek
@@ -18,7 +15,6 @@ class SettingsTabViewModelTest {
 
     private val settings = FakeUserSettings(workoutsGoal = 3, weightStep = 2.5f, screenOn = true)
     private val session = FakeUserSession(UserDto(id = "user", displayName = "Alex Smith", email = "alex@example.com", photoUrl = "https://example.com/alex.jpg"))
-    private val config = FakeSettingsConfig()
     private val analytics = FakeAnalytics()
     private var feedback = true
     private var changes = 0
@@ -27,7 +23,7 @@ class SettingsTabViewModelTest {
         dispatcher = FakeCoroutineDispatcher,
         settings = settings,
         session = session,
-        config = config,
+        appInfo = "everlog 2.24.0",
         analytics = analytics,
         canSendFeedback = { feedback },
         showDeveloper = showDeveloper,
@@ -259,7 +255,3 @@ class SettingsTabViewModelTest {
     }
 }
 
-private class FakeSettingsConfig : SettingsConfig {
-    override fun setSuggestionText(context: Context, goal: MuscleGoal): SetSuggestionText? = null
-    override fun appInfo() = "everlog 2.24.0"
-}

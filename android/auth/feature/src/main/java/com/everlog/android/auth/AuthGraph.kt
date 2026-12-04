@@ -1,5 +1,6 @@
 package com.everlog.android.auth
 
+import com.everlog.android.onboarding.data.OnboardingState
 import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.auth.data.Authentication
 import com.everlog.android.common.navigation.Navigator
@@ -13,7 +14,7 @@ interface AuthGraph {
 
     val navigator: Navigator
 
-    val authAppState: AuthAppState
+    val onboardingState: OnboardingState
 
     val usageReminders: UsageReminders
 }

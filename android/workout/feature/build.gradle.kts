@@ -10,6 +10,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.statistics.ui)
     implementation(projects.android.workout.data)
     implementation(projects.android.exercise.data)
     implementation(projects.android.settings.data)

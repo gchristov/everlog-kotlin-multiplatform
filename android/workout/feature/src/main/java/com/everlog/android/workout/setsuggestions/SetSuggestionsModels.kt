@@ -1,5 +1,6 @@
 package com.everlog.android.workout.setsuggestions
 
+import com.everlog.android.common.design.R as DesignR
 import android.content.Context
 import androidx.annotation.StringRes
 import com.everlog.android.common.kotlin.WeightUnit
@@ -15,20 +16,20 @@ import kotlin.math.roundToInt
  * versions read the same setting.
  */
 enum class SetSuggestion(val goal: MuscleGoal, @StringRes val title: Int) {
-    Off(MuscleGoal.NONE, R.string.set_suggestions_off),
-    LastTime(MuscleGoal.HISTORY, R.string.set_suggestions_last_time),
-    BuildMuscle(MuscleGoal.GROWTH, R.string.set_suggestions_build_muscle),
-    GetStronger(MuscleGoal.POWER, R.string.set_suggestions_get_stronger),
-    SpeedAndPower(MuscleGoal.EXPLOSIVENESS, R.string.set_suggestions_speed_power);
+    Off(MuscleGoal.NONE, DesignR.string.set_suggestions_off),
+    LastTime(MuscleGoal.HISTORY, DesignR.string.set_suggestions_last_time),
+    BuildMuscle(MuscleGoal.GROWTH, DesignR.string.set_suggestions_build_muscle),
+    GetStronger(MuscleGoal.POWER, DesignR.string.set_suggestions_get_stronger),
+    SpeedAndPower(MuscleGoal.EXPLOSIVENESS, DesignR.string.set_suggestions_speed_power);
 
     val forGoal: Boolean get() = goal.is1RMBased()
 
     val percent: Int get() = (goal.percent1RM() * 100).roundToInt()
 
     fun subtitle(context: Context): String = when (this) {
-        Off -> context.getString(R.string.set_suggestions_off_subtitle)
-        LastTime -> context.getString(R.string.set_suggestions_last_time_subtitle)
-        else -> context.getString(R.string.set_suggestions_goal_subtitle, percent)
+        Off -> context.getString(DesignR.string.set_suggestions_off_subtitle)
+        LastTime -> context.getString(DesignR.string.set_suggestions_last_time_subtitle)
+        else -> context.getString(DesignR.string.set_suggestions_goal_subtitle, percent)
     }
 
     companion object {
