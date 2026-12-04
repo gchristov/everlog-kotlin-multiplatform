@@ -1,5 +1,6 @@
 package com.everlog.android.auth.data.store
 
+import com.everlog.android.common.kotlin.di.TestLab
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.auth.data.model.DeviceDto
@@ -10,7 +11,7 @@ import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.Query
 
-class UserDeviceStore(private val session: UserSession) : FirestoreDocumentStore<DeviceDto>() {
+class UserDeviceStore(private val session: UserSession, testLab: TestLab) : FirestoreDocumentStore<DeviceDto>(testLab) {
 
     override fun getType(): Class<DeviceDto> {
         return DeviceDto::class.java

@@ -1,5 +1,6 @@
 package com.everlog.android.exercise
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.exercise.data.DeleteExerciseUseCase
 import com.everlog.android.exercise.data.ExerciseRepository
@@ -42,4 +43,6 @@ interface ExerciseGraph {
     val exerciseStatsPreferences: ExerciseStatsPreferences
 
     val analytics: Analytics
+
+    val signedIn: SignedIn
 }

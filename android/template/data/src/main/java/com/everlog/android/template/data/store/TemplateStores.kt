@@ -31,7 +31,7 @@ class TemplateStores(
 
     @Synchronized
     fun routineStore(): DocumentStore<RoutineDto> =
-        routine ?: (if (testLab.isRun()) UserRoutineInMemoryStore(decorator) else UserRoutineStore(session, decorator)).also { routine = it }
+        routine ?: (if (testLab.isRun()) UserRoutineInMemoryStore(decorator) else UserRoutineStore(session, decorator, testLab)).also { routine = it }
 
     @Synchronized
     fun destroy() {

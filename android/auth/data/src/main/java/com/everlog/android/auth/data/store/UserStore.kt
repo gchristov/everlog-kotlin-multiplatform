@@ -1,5 +1,6 @@
 package com.everlog.android.auth.data.store
 
+import com.everlog.android.common.kotlin.di.TestLab
 import android.content.Intent
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.everlog.android.auth.data.ProLostHook
@@ -19,7 +20,8 @@ import com.google.firebase.firestore.Query
 class UserStore(
     private val session: UserSession,
     private val proLostHooks: Set<ProLostHook>,
-) : FirestoreDocumentStore<UserDto>() {
+    testLab: TestLab,
+) : FirestoreDocumentStore<UserDto>(testLab) {
 
     override fun getType(): Class<UserDto> {
         return UserDto::class.java

@@ -87,7 +87,7 @@ A feature module can't see the app, but some of what it needs lives there: servi
 
 Services the app shares, like the user's settings, are an interface with a `Real…` implementation and a `Fake…` in the feature's `test-fixtures` (`UserSettings`, `RealUserSettings`, `FakeUserSettings`; `UserSession` for the signed-in user). The graph creates one instance of each. Code that only needs a value, like an adapter showing weights, takes the value; one that lives on while the setting changes, like a Home tab, takes the interface and reads it when it draws.
 
-The common modules' bases read what they need from the graph too: `CommonGraph` (`common:kotlin`: `TestLab` for Test Lab and pre-launch runs, `SignedIn`, both bound by auth:data) and `CommonMvpGraph` (screen views), through `appGraph()`.
+The common modules don't read the graph for what a screen or store can be handed: `TestLab` (Test Lab and pre-launch runs) and `SignedIn` (`common:kotlin`, both bound by auth:data) are passed in by whoever builds the store or screen. A screen that needs a user hands its feature graph's `SignedIn` to its base class (`SignedInComposeActivity.signedIn`, `BaseActivity.signedIn()`). Only `BaseActivity`'s screen views read `CommonMvpGraph` through `appGraph()`.
 
 ## Dependency injection
 

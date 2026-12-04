@@ -1,5 +1,6 @@
 package com.everlog.android.template.picker
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import android.view.View
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
@@ -62,9 +63,7 @@ class RoutinePickerActivity : BaseActivity(), MvpViewRoutinePicker {
         return binding.root
     }
 
-    override fun requiresUser(): Boolean {
-        return true
-    }
+    override fun signedIn(): SignedIn = appGraph<TemplateGraph>().signedIn
 
     public override fun getAnalyticsScreenName(): String {
         return TemplateScreenNames.PICKER

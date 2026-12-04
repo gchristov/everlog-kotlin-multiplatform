@@ -1,5 +1,6 @@
 package com.everlog.android.template.editor
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import android.content.Context
 import android.content.Intent
 import androidx.activity.viewModels
@@ -24,6 +25,8 @@ import kotlinx.coroutines.Dispatchers
  */
 class TemplateEditorActivity : SignedInComposeActivity() {
     private val graph by lazy { appGraph<TemplateGraph>() }
+
+    override val signedIn: SignedIn get() = graph.signedIn
     private val navigator by lazy { graph.navigator }
 
     private val viewModel by viewModels<TemplateEditorViewModel> {

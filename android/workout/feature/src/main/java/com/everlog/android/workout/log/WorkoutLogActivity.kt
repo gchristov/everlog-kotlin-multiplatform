@@ -1,5 +1,6 @@
 package com.everlog.android.workout.log
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -35,6 +36,8 @@ import kotlinx.coroutines.Dispatchers
 
 class WorkoutLogActivity : SignedInComposeActivity() {
     private val graph by lazy { appGraph<WorkoutGraph>() }
+
+    override val signedIn: SignedIn get() = graph.signedIn
     private val navigator by lazy { graph.navigator }
 
     private val viewModel by viewModels<WorkoutLogViewModel> {

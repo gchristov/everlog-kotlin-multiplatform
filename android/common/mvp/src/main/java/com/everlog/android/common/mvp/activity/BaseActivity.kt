@@ -1,5 +1,6 @@
 package com.everlog.android.common.mvp.activity
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.common.mvp.CommonMvpGraph
 import com.everlog.android.common.kotlin.di.appGraph
 import android.content.Context
@@ -44,10 +45,10 @@ abstract class BaseActivity : AppCompatActivity(), BaseActivityMvpView {
     protected open fun getRequiredExtras(): List<String> = emptyList()
 
     /**
-     * Whether the screen needs a logged in user. The app only opens these screens after login, so
-     * one opened without a user closes instead of crashing (see [com.everlog.android.common.mvp.activity.canOpen]).
+     * For a screen that needs a logged in user, the check from its feature graph. The app only opens these screens
+     * after login, so one opened without a user closes instead of crashing (see [com.everlog.android.common.mvp.activity.canOpen]).
      */
-    protected open fun requiresUser(): Boolean = false
+    protected open fun signedIn(): SignedIn? = null
 
     companion object {
 
@@ -92,7 +93,7 @@ abstract class BaseActivity : AppCompatActivity(), BaseActivityMvpView {
         )
         // Do NOT use activity instance state because that messes up with the ViewPager on the home screen
         super.onCreate(null)
-        if (!canOpen(getRequiredExtras(), requiresUser())) {
+        if (!canOpen(getRequiredExtras(), signedIn())) {
             finish()
             return
         }

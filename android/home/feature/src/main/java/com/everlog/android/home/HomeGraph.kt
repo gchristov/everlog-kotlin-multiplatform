@@ -1,5 +1,6 @@
 package com.everlog.android.home
 
+import com.everlog.android.common.kotlin.di.SignedIn
 import com.everlog.android.common.kotlin.AppBuild
 import com.everlog.android.exercise.data.ExerciseImageStorage
 import com.everlog.android.home.data.AppUpdateCooldown
@@ -44,4 +45,6 @@ interface HomeGraph {
     val loadTemplateHistory: LoadTemplateHistoryUseCase
 
     val homeServices: HomeServices
+
+    val signedIn: SignedIn
 }
