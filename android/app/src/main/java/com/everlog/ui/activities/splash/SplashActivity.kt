@@ -1,11 +1,11 @@
 package com.everlog.ui.activities.splash
 
+import com.everlog.android.reminder.data.UsageReminderExtras
 import android.content.Intent
 import android.os.Bundle
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.everlog.R
 import com.everlog.application.EverlogApplication
-import com.everlog.managers.AppUsageReminderManager
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
@@ -26,12 +26,12 @@ class SplashActivity : BaseActivity(), MvpViewSplash {
     }
 
     private fun trackAppUsageReminderOpened() {
-        val attempt = intent?.getIntExtra(AppUsageReminderManager.EXTRA_REMINDER_ATTEMPT, 0) ?: 0
+        val attempt = intent?.getIntExtra(UsageReminderExtras.ATTEMPT, 0) ?: 0
         if (attempt > 0) {
             EverlogApplication.graph.analytics.log(
                 "app_usage_reminder_opened",
                 "attempt" to attempt,
-                "title" to intent?.getStringExtra(AppUsageReminderManager.EXTRA_REMINDER_TITLE),
+                "title" to intent?.getStringExtra(UsageReminderExtras.TITLE),
             )
         }
     }

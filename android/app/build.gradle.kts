@@ -67,6 +67,8 @@ dependencies {
     implementation(projects.android.common.logging)
     implementation(projects.android.rating.data)
     implementation(projects.android.rating.feature)
+    implementation(projects.android.reminder.data)
+    implementation(projects.android.reminder.feature)
     implementation(projects.android.common.data)
     implementation(projects.android.datasync)
     implementation(projects.android.common.design)

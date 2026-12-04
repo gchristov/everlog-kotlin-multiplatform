@@ -15,6 +15,10 @@ class AppNotifications {
 
         private const val TAG = "AppNotifications"
 
+        // The channel for general notifications: the usage reminder, and pushes, whose default the manifest sets from
+        // the app's notification_channel_normal string, which must match
+        const val GENERAL_CHANNEL_ID = "my_channel_id_02"
+
         @JvmStatic
         fun startForeground(service: Service,
                             notificationId: Int,
