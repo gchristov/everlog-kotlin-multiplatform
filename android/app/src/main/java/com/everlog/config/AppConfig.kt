@@ -1,21 +1,12 @@
 package com.everlog.config
 
-import androidx.core.content.ContextCompat
 import com.everlog.BuildConfig
-import com.everlog.R
-import com.everlog.android.workoutbuilder.data.WorkoutBuilderDefaults
-import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.application.EverlogApplication
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestoreSettings
 import com.google.firebase.firestore.persistentCacheSettings
 
 class AppConfig {
-
-    val defaultRestTimeSeconds = ExerciseGroupDto.DEFAULT_REST_TIME_SECONDS
-    val defaultExerciseTimeSeconds = WorkoutBuilderDefaults.EXERCISE_TIME_SECONDS
-
-    val maxExerciseSets = WorkoutBuilderDefaults.MAX_EXERCISE_SETS
 
     // All-time history is read from the cache, so nothing may be evicted: Firestore's default is 100 MB,
     // after which it drops the least recently used documents
