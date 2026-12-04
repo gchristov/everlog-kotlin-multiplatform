@@ -36,7 +36,4 @@ interface Authentication {
 interface AuthConfig {
     // Google's web client id, which the google-services plugin generates into the app's resources
     val googleWebClientId: String
-
-    // A Firebase Test Lab device, by its system setting
-    fun isTestLabDevice(): Boolean
 }

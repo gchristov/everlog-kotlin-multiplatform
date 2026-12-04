@@ -1,6 +1,5 @@
 package com.everlog.utils.device;
 
-import com.everlog.application.EverlogApplication;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Point;
@@ -93,14 +92,4 @@ public class DeviceUtils {
         }
     }
 
-    // On Play pre-launch devices the Test Lab flag can read false even after the run was logged in
-    // to the Test Lab account (see RealAuthentication), so the account identifies those runs too
-    public static boolean isFirebaseTestLabRun() {
-        return isFirebaseTestLabFlagSet() || EverlogApplication.getGraph().getAuthentication().isTestLabAccount();
-    }
-
-    public static boolean isFirebaseTestLabFlagSet() {
-        String testLabSetting = Settings.System.getString(AppContext.getAppContext().getContentResolver(), "firebase.test.lab");
-        return "true".equals(testLabSetting);
-    }
 }

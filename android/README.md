@@ -87,7 +87,7 @@ A feature module can't see the app, but some of what it needs lives there: servi
 
 Services the app shares, like the user's settings, are an interface with a `Real…` implementation and a `Fake…` in the feature's `test-fixtures` (`UserSettings`, `RealUserSettings`, `FakeUserSettings`; `UserSession` for the signed-in user). The graph creates one instance of each. Code that only needs a value, like an adapter showing weights, takes the value; one that lives on while the setting changes, like a Home tab, takes the interface and reads it when it draws.
 
-`common:mvp`, `common:compose` and `common:data` still get what their bases need (the old screens' views, the signed-in user check, Test Lab runs) through holders the app registers in `EverlogApplication.onCreate`, `CommonMvpDependencies`, `CommonComposeDependencies` and `CommonDataDependencies`, and the `…Stores` objects get the session the same way, until the graph builds them.
+The common modules' bases read what they need from the graph too: `CommonGraph` (`common:kotlin`: `TestLab` for Test Lab and pre-launch runs, `SignedIn`, both bound by auth:data) and `CommonMvpGraph` (screen views), through `appGraph()`. The `…Stores` objects still get the session from the app at startup, until the graph builds them.
 
 ## Dependency injection
 
@@ -104,7 +104,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
   - The feature declares what its screens use in one `@ContributesTo(AppScope::class)` interface, `ExerciseGraph`, which the app's graph takes on. Activities and fragments read it with `appGraph<ExerciseGraph>()` (from Java, `appGraph(context, ExerciseGraph.class)`), through the application (`GraphOwner`), and hand presenters their parts in the constructor.
   - What it keeps of the signed-in user (stores, preferences, ongoing state) it clears in a `SignOutHook` contributed with `@ContributesIntoSet(AppScope::class)`, e.g. `PlanSignOutHook`. Signing out runs them all through auth:data's `SignOut`, in no set order, so each clears only its own.
   - `AppBindings` gives the graph what comes from outside it: `DataSync`, the app's settings like how many months of workouts to sync (`@WorkoutSyncMonths`), and the old workouts store. A data module provides its own store the same way, e.g. `TemplateStoreBindings`. The graph takes the application `Context` in its factory.
-- **Next**: the `common:mvp`, `common:compose` and `common:data` holders, then the stores, which still come from the `…Stores` objects.
+- **Next**: the stores, which still come from the `…Stores` objects.
 
 ## What stays in the app
 

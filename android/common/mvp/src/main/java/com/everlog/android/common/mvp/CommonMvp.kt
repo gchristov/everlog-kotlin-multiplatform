@@ -1,15 +1,11 @@
 package com.everlog.android.common.mvp
 
-/**
- * What the MVP bases need from the app. The app implements it and registers it in `EverlogApplication.onCreate`,
- * as with the features' dependencies (see `android/README.md`).
- */
-interface CommonMvpDependencies {
-    fun screenViewed(name: String)
-    // Test Lab and Play pre-launch runs skip screen tips, which block Robo scripts
-    fun isTestLabRun(): Boolean
-}
+import com.everlog.android.common.analytics.Analytics
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
 
-object CommonMvp {
-    lateinit var dependencies: CommonMvpDependencies
+// What the MVP bases read from the app's graph, through appGraph<CommonMvpGraph>()
+@ContributesTo(AppScope::class)
+interface CommonMvpGraph {
+    val analytics: Analytics
 }

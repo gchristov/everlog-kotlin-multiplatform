@@ -1,5 +1,7 @@
 package com.everlog.android.common.mvp.activity
 
+import com.everlog.android.common.mvp.CommonMvpGraph
+import com.everlog.android.common.kotlin.di.appGraph
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -12,7 +14,6 @@ import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.everlog.android.common.mvp.CommonMvp
 import com.everlog.android.common.mvp.dialog.DialogBuilder
 import com.everlog.android.common.mvp.dialog.TaskDialog
 import com.everlog.android.common.mvp.dialog.ToastBuilder
@@ -164,7 +165,7 @@ abstract class BaseActivity : AppCompatActivity(), BaseActivityMvpView {
 
     override fun onResume() {
         super.onResume()
-        CommonMvp.dependencies.screenViewed(getAnalyticsScreenName())
+        appGraph<CommonMvpGraph>().analytics.screenViewed(getAnalyticsScreenName())
         getPresenter<BaseActivityMvpView>()?.onActivityResumed()
     }
 

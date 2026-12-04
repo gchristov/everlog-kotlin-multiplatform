@@ -98,7 +98,7 @@ class CoreLoopTest {
         E2EAccount.signIn()
         WorkoutManager.manager.clearOngoingWorkout()
         runBlocking {
-            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession) { AppDatastore.routineStore() }
+            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { AppDatastore.routineStore() }
                 .saveRoutines(listOf(template.toRoutine()))
         }
     }
