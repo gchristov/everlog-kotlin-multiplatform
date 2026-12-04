@@ -26,13 +26,6 @@ class EverlogApplication : Application(), GraphOwner {
         graph = createGraphFactory<AppGraph.Factory>().create(this)
         AndroidThreeTen.init(this)
         AppConfig.configuration.configureApp()
-        ProcessLifecycleOwner.get().lifecycle.addObserver(
-            AppVisibilityHooks(
-                isSignedIn = { graph.userSession.user() != null },
-                refreshRemoteConfig = graph.remoteConfig::refresh,
-                cancelUsageReminder = graph.usageReminders::cancel,
-                scheduleUsageReminder = { graph.usageReminders.schedule() },
-            )
-        )
+        ProcessLifecycleOwner.get().lifecycle.addObserver(graph.appVisibility)
     }
 }

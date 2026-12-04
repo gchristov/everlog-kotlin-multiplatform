@@ -4,7 +4,6 @@ import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.android.datasync.DataSync
 import com.everlog.android.onboarding.data.OnboardingState
-import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.auth.data.Authentication
 import com.everlog.android.auth.data.LoginState
@@ -41,8 +40,8 @@ interface AppGraph {
     // For the startup refresh and DataSync's max ages
     val remoteConfig: RemoteConfig
 
-    // Set as the app goes to the back, cancelled as it comes to the front
-    val usageReminders: UsageReminders
+    // Runs every module's hooks as the app comes to the front and goes to the back
+    val appVisibility: AppVisibility
 
     // To turn analytics on at startup
     val realAnalytics: RealAnalytics
