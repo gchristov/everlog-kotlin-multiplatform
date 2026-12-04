@@ -1,5 +1,7 @@
-package com.everlog.ui.activities.home.web
+package com.everlog.android.common.mvp.web
 
+import android.content.Intent
+import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import android.view.View
@@ -7,14 +9,24 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ProgressBar
-import com.everlog.R
-import com.everlog.constants.AppConstants
-import com.everlog.databinding.ActivityWebviewBinding
+import com.everlog.android.common.mvp.R
+import com.everlog.android.common.mvp.databinding.ActivityWebviewBinding
 import com.everlog.android.common.mvp.activity.BaseActivity
 import com.everlog.android.common.mvp.activity.BaseActivityMvpView
 import com.everlog.android.common.mvp.activity.BaseActivityPresenter
 
+// A web page in the app, with its title in the top bar
 class WebViewActivity : BaseActivity(), MvpViewWeb {
+
+    companion object {
+        private const val EXTRA_URL = "EXTRA_WEB_URL"
+        private const val EXTRA_TITLE = "EXTRA_WEB_TITLE"
+
+        fun intent(context: Context, url: String, title: String): Intent =
+            Intent(context, WebViewActivity::class.java)
+                .putExtra(EXTRA_URL, url)
+                .putExtra(EXTRA_TITLE, title)
+    }
 
     private var mPresenter: PresenterWebView? = null
     private lateinit var binding: ActivityWebviewBinding
@@ -41,7 +53,7 @@ class WebViewActivity : BaseActivity(), MvpViewWeb {
     }
 
     override fun getRequiredExtras(): List<String> {
-        return listOf(AppConstants.EXTRA_WEB_URL, AppConstants.EXTRA_WEB_TITLE)
+        return listOf(EXTRA_URL, EXTRA_TITLE)
     }
 
     override fun getAnalyticsScreenName(): String {
@@ -62,11 +74,11 @@ class WebViewActivity : BaseActivity(), MvpViewWeb {
     }
 
     override fun getWebUrl(): String {
-        return intent.getStringExtra(AppConstants.EXTRA_WEB_URL)!!
+        return intent.getStringExtra(EXTRA_URL)!!
     }
 
     override fun getWebTitle(): String {
-        return intent.getStringExtra(AppConstants.EXTRA_WEB_TITLE)!!
+        return intent.getStringExtra(EXTRA_TITLE)!!
     }
 
     override fun loadWebsite(url: String) {

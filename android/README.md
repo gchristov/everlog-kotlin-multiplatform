@@ -49,7 +49,7 @@ Common modules:
 | `common:compose` | The design system (theme and elements), `CommonComposeActivity`, `SignedInComposeActivity` for screens with the user's data, and shared components |
 | `common:compose-test` | Compose UI test dependencies, test manifest and finders, and `FeatureTest` with Robolectric for feature tests on the JVM (every Compose module's unit tests get it from the Compose convention plugin) |
 | `common:mvvm` | `CommonViewModel`, `ViewModelFactory` |
-| `common:mvp` | The XML/MVP bases: presenters and base activities, the generic prompts, EventBus, the views more than one feature uses, the image picker, the vendored adapter |
+| `common:mvp` | The XML/MVP bases: presenters and base activities, the generic prompts, EventBus, the views more than one feature uses, the image picker, the web view (`web`, which the `Navigator` opens for Terms and Privacy), the vendored adapter |
 | `common:firebase` | Firebase, the field names and `FirestorePaths` (each user's collections take the user id) |
 | `common:navigation` | The `Navigator` every feature opens other features' and the app's screens through, and `Destination`: one per screen opened from outside its feature, with what it's opened with and, for screens that hand something back, how to read their result. The destinations live in the opened feature's `data` module (package `navigation`), next to the models they carry, each module's as a sealed family (`TemplateDestination` and so on); those carrying only common things are here, as `CommonDestination`. The app's `RealNavigator` implements it |
 | `common:remoteconfig` | `RemoteConfig`, the values set in the Firebase console, which each feature reads and parses its own keys of (`json<T>(key)`, `long(key)`) from Firebase's own cache, there offline and in a process an alarm starts. Code that may run before startup, like an alarm, waits for it with `ready`. `RealRemoteConfig` fetches at startup and as the app comes to the front; the app binds `RemoteConfigSettings` (its defaults, debug builds) |
@@ -110,7 +110,7 @@ Services the app shares, like the user's settings, are an interface with a `Real
 
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
-- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync`, FCM and the web view.
+- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync` and FCM.
 - **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`.
 
 ## Convention plugins

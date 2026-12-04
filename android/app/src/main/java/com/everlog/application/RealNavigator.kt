@@ -97,7 +97,7 @@ import com.everlog.android.workoutbuilder.data.navigation.WorkoutBuilderDestinat
 import com.everlog.constants.AppConstants
 import com.everlog.constants.AppRequestCodes
 import com.everlog.android.workout.exercisegroups.DefaultCreateExerciseGroupsActivity
-import com.everlog.ui.activities.home.web.WebViewActivity
+import com.everlog.android.common.mvp.web.WebViewActivity
 import com.everlog.ui.share.shareWorkout
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -248,11 +248,7 @@ class RealNavigator(
     }
 
     private fun openWebView(context: Context, url: String, title: String) {
-        context.startActivity(
-            Intent(context, WebViewActivity::class.java)
-                .putExtra(AppConstants.EXTRA_WEB_URL, url)
-                .putExtra(AppConstants.EXTRA_WEB_TITLE, title),
-        )
+        context.startActivity(WebViewActivity.intent(context, url, title))
     }
 
     private fun openUrl(context: Context, url: String) {
