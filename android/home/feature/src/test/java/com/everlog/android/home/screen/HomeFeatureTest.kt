@@ -1,5 +1,7 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.workout.testfixtures.FakeOngoingWorkoutNotification
+import com.everlog.android.workout.testfixtures.FakeOngoingWorkoutRepository
 import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.exercise.testfixtures.FakeExerciseImageStorage
 import com.everlog.android.common.test.FakeAnalytics
@@ -41,7 +43,8 @@ import org.junit.Test
  */
 class HomeFeatureTest : FeatureTest() {
 
-    private val services = FakeHomeServices()
+    private val ongoingWorkouts = FakeOngoingWorkoutRepository()
+    private val workoutNotification = FakeOngoingWorkoutNotification()
     private val planProgress = FakePlanProgress()
     private val analytics = FakeAnalytics()
     private val opened = mutableListOf<String>()
@@ -150,7 +153,7 @@ class HomeFeatureTest : FeatureTest() {
 
     @Test
     fun aWorkoutLeftGoingIsResumedFromThePrompt() {
-        services.ongoing = leftGoing
+        ongoingWorkouts.ongoing = leftGoing
         show()
         compose.runOnIdle {
             viewModel.onResumed()
@@ -161,12 +164,12 @@ class HomeFeatureTest : FeatureTest() {
         compose.onNodeWithTag(HomeTags.Resume).performClick()
 
         waitUntil(WaitMillis) { opened == listOf("resume") }
-        assertThat(services.ongoing).isNotNull()
+        assertThat(ongoingWorkouts.ongoing).isNotNull()
     }
 
     @Test
     fun aWorkoutLeftGoingIsDiscardedFromThePrompt() {
-        services.ongoing = leftGoing
+        ongoingWorkouts.ongoing = leftGoing
         show()
         compose.runOnIdle {
             viewModel.onResumed()
@@ -176,7 +179,8 @@ class HomeFeatureTest : FeatureTest() {
         waitUntil(WaitMillis) { shows("Resume Workout") }
         compose.onNodeWithTag(HomeTags.Discard).performClick()
 
-        waitUntil(WaitMillis) { services.ongoing == null }
+        waitUntil(WaitMillis) { ongoingWorkouts.ongoing == null }
+        assertThat(workoutNotification.stops).isEqualTo(1)
         waitUntil(WaitMillis) { !shows("Resume Workout") }
         assertThat(opened).isEmpty()
     }
@@ -195,7 +199,8 @@ class HomeFeatureTest : FeatureTest() {
         viewModel = HomeViewModel(
             dispatcher = Dispatchers.Main,
             savedState = SavedStateHandle(mapOf("tab" to startOn.name)),
-            services = services,
+            ongoingWorkouts = ongoingWorkouts,
+            workoutNotification = workoutNotification,
             exerciseImages = FakeExerciseImageStorage(),
             planProgress = planProgress,
             launches = AppLaunches(),

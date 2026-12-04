@@ -34,7 +34,8 @@ class HomeActivity : SignedInComposeActivity() {
                 HomeViewModel(
                     dispatcher = Dispatchers.Main,
                     savedState = createSavedStateHandle(),
-                    services = graph.homeServices,
+                    ongoingWorkouts = graph.ongoingWorkoutRepository,
+                    workoutNotification = graph.ongoingWorkoutNotification,
                     exerciseImages = graph.exerciseImageStorage,
                     planProgress = graph.planProgress,
                     launches = graph.appLaunches,
