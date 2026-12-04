@@ -108,12 +108,12 @@ class WorkoutLogFeatureTest : FeatureTest() {
 
     @Before
     fun setUp() {
-        WorkoutManager.manager.clearOngoingWorkout()
+        WorkoutManager().clearOngoingWorkout()
     }
 
     @After
     fun tearDown() {
-        WorkoutManager.manager.clearOngoingWorkout()
+        WorkoutManager().clearOngoingWorkout()
     }
 
     @Test
@@ -352,7 +352,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         assertThat(bench[0].getCompletedDate()).isEqualTo(now)
         assertThat(bench[1].getTimeSeconds()).isEqualTo(110)
         assertThat(finished.getExerciseGroups().map { it.exercises.first().exercise?.name }).containsExactly("Cable fly", "Bench press").inOrder()
-        assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
+        assertThat(WorkoutManager().ongoingWorkout()).isNull()
         assertThat((exit as WorkoutLogExit.Finished).workout.toDto().asMap()).isEqualTo(finished.asMap())
         assertThat(analytics.logged().last()).isEqualTo("workout_completed")
     }
@@ -461,7 +461,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         compose.onNode(hasText("Discard") and hasAnyAncestor(isDialog())).performClick()
         compose.waitForIdle()
         assertThat(exit).isEqualTo(WorkoutLogExit.Discarded)
-        assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
+        assertThat(WorkoutManager().ongoingWorkout()).isNull()
         assertThat(analytics.logged()).contains("workout_stopped")
 
         // A set done: Keep going leaves the workout as it was, and Finish saves it without asking again
@@ -504,7 +504,7 @@ class WorkoutLogFeatureTest : FeatureTest() {
         compose.waitForIdle()
         assertThat(exit).isEqualTo(WorkoutLogExit.Discarded)
         assertThat(store.finished).isNull()
-        assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
+        assertThat(WorkoutManager().ongoingWorkout()).isNull()
     }
 
     private fun viewModel(launched: WorkoutDto): WorkoutLogViewModel {
@@ -590,13 +590,13 @@ class WorkoutLogFeatureTest : FeatureTest() {
         var finished: WorkoutDto? = null
 
         override fun savedCopyOf(uuid: String, ids: WorkoutBuilderIds): WorkoutDraft? =
-            WorkoutManager.manager.ongoingSnapshot()?.takeIf { it.uuid == uuid }?.toDraft(ids)
+            WorkoutManager().ongoingSnapshot()?.takeIf { it.uuid == uuid }?.toDraft(ids)
 
-        override fun ongoing(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
+        override fun ongoing(): WorkoutDto? = WorkoutManager().ongoingWorkout()
 
-        override fun saveOngoing(draft: WorkoutDraft) = WorkoutManager.manager.setOngoingSnapshot(draft.toSnapshot())
+        override fun saveOngoing(draft: WorkoutDraft) = WorkoutManager().setOngoingSnapshot(draft.toSnapshot())
 
-        override fun clearOngoing() = WorkoutManager.manager.clearOngoingWorkout()
+        override fun clearOngoing() = WorkoutManager().clearOngoingWorkout()
 
         override fun saveFinished(workout: Workout, fromPlan: Boolean) {
             finished = workout.toDto()

@@ -36,7 +36,6 @@ import com.everlog.android.home.workoutstab.WorkoutsTabTags
 import com.everlog.android.template.data.RealRoutineRepository
 import com.everlog.android.template.data.model.RoutineDto
 import com.everlog.android.template.data.toRoutine
-import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.log.WorkoutLogTags
 import com.everlog.android.workoutbuilder.data.model.ExerciseGroupDto
 import com.everlog.android.workoutbuilder.data.model.RoutineExerciseDto
@@ -95,7 +94,7 @@ class CoreLoopTest {
     @Before
     fun setUp() {
         E2EAccount.signIn()
-        WorkoutManager.manager.clearOngoingWorkout()
+        EverlogApplication.graph.workoutManager.clearOngoingWorkout()
         runBlocking {
             RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { EverlogApplication.graph.templateStores.routineStore() }
                 .saveRoutines(listOf(template.toRoutine()))
@@ -104,7 +103,7 @@ class CoreLoopTest {
 
     @After
     fun tearDown() {
-        WorkoutManager.manager.clearOngoingWorkout()
+        EverlogApplication.graph.workoutManager.clearOngoingWorkout()
         E2EAccount.deleteTemplate(templateId)
         E2EAccount.deleteWorkoutsFrom(templateId)
     }
@@ -138,11 +137,11 @@ class CoreLoopTest {
         // A set logged, then finished, which asks first as the other sets aren't ticked
         compose.onNodeWithTag(ExerciseTableTags.Table).performScrollToNode(hasTestTag(ExerciseTableTags.tick(ExerciseTableTags.set(0, 0, 0))))
         compose.onNodeWithTag(ExerciseTableTags.tick(ExerciseTableTags.set(0, 0, 0))).performClick()
-        compose.waitUntil(WaitMillis) { WorkoutManager.manager.ongoingWorkout() != null }
+        compose.waitUntil(WaitMillis) { EverlogApplication.graph.workoutManager.ongoingWorkout() != null }
         compose.onNode(hasText("Finish") and !hasAnyAncestor(isDialog())).performClick()
         compose.waitUntil(WaitMillis) { exists(hasText("Finish") and hasAnyAncestor(isDialog())) }
         compose.onNode(hasText("Finish") and hasAnyAncestor(isDialog())).performClick()
-        compose.waitUntil(WaitMillis) { WorkoutManager.manager.ongoingWorkout() == null }
+        compose.waitUntil(WaitMillis) { EverlogApplication.graph.workoutManager.ongoingWorkout() == null }
 
         // Its details, then back on Home
         Espresso.pressBack()

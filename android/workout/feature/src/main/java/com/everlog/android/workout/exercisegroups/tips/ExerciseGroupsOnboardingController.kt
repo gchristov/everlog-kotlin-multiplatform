@@ -13,7 +13,7 @@ import kotlin.math.max
 private const val SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE = "SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE"
 private const val SEEN_ONBOARD_GROUPS_OPTIONS_SET = "SEEN_ONBOARD_GROUPS_OPTIONS_SET"
 
-open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> constructor(context: T): BaseOnboardingController<T>(context) {
+open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> constructor(context: T, private val tips: OnboardManager): BaseOnboardingController<T>(context) {
 
     protected var mAtTop = true
 
@@ -27,7 +27,7 @@ open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> 
         }
         val targetOptionsExercise = getExerciseOptionsView()
         val targetOptionsSet = getSetOptionsView()
-        if (!OnboardManager.manager.seenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE) && targetOptionsExercise != null) {
+        if (!tips.seenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE) && targetOptionsExercise != null) {
             val target = buildTapTarget(targetOptionsExercise,
                     "Combine Exercises",
                     "Tap to combine two or more exercises into super-sets or to reorder",
@@ -38,9 +38,9 @@ open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> 
                     targetOptionsExercise.performClick()
                 }
             })) {
-                OnboardManager.manager.setSeenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE, true)
+                tips.setSeenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_EXERCISE, true)
             }
-        } else if (!OnboardManager.manager.seenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_SET) && targetOptionsSet != null) {
+        } else if (!tips.seenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_SET) && targetOptionsSet != null) {
             val target = buildTapTarget(targetOptionsSet,
                     "Manage Sets",
                     "Tap to duplicate or delete sets",
@@ -51,7 +51,7 @@ open class ExerciseGroupsOnboardingController<T : CreateExerciseGroupsActivity> 
                     targetOptionsSet.performClick()
                 }
             })) {
-                OnboardManager.manager.setSeenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_SET, true)
+                tips.setSeenOnboard(SEEN_ONBOARD_GROUPS_OPTIONS_SET, true)
             }
         }
     }

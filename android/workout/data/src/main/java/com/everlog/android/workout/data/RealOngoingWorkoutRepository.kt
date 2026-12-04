@@ -18,16 +18,17 @@ import dev.zacsweers.metro.Inject
 class RealOngoingWorkoutRepository(
     private val finishedHooks: Set<WorkoutFinishedHook>,
     private val stores: WorkoutStores,
+    private val manager: WorkoutManager,
 ) : OngoingWorkoutRepository {
 
     override fun savedCopyOf(uuid: String, ids: WorkoutBuilderIds): WorkoutDraft? =
-        WorkoutManager.manager.ongoingSnapshot()?.takeIf { it.uuid == uuid }?.toDraft(ids)
+        manager.ongoingSnapshot()?.takeIf { it.uuid == uuid }?.toDraft(ids)
 
-    override fun ongoing(): WorkoutDto? = WorkoutManager.manager.ongoingWorkout()
+    override fun ongoing(): WorkoutDto? = manager.ongoingWorkout()
 
-    override fun saveOngoing(draft: WorkoutDraft) = WorkoutManager.manager.setOngoingSnapshot(draft.toSnapshot())
+    override fun saveOngoing(draft: WorkoutDraft) = manager.setOngoingSnapshot(draft.toSnapshot())
 
-    override fun clearOngoing() = WorkoutManager.manager.clearOngoingWorkout()
+    override fun clearOngoing() = manager.clearOngoingWorkout()
 
     override fun saveFinished(workout: Workout, fromPlan: Boolean) {
         val dto = workout.toDto()

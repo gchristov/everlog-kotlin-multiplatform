@@ -175,7 +175,7 @@ abstract class CreateExerciseGroupsActivity : BaseActivity(), MvpViewCreateExerc
     }
 
     internal open fun setupOnboarding() {
-        mOnboardingController = ExerciseGroupsOnboardingController(this)
+        mOnboardingController = ExerciseGroupsOnboardingController(this, appGraph<WorkoutGraph>().onboardManager)
     }
 }
 
