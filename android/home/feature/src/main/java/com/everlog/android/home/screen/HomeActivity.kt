@@ -37,6 +37,7 @@ class HomeActivity : SignedInComposeActivity() {
                     services = graph.homeServices,
                     exerciseImages = graph.exerciseImageStorage,
                     planProgress = graph.planProgress,
+                    launches = graph.appLaunches,
                     analytics = graph.analytics,
                 )
             }
@@ -85,6 +86,13 @@ class HomeActivity : SignedInComposeActivity() {
 
     override fun onDestroy() {
         appUpdates?.release()
+        // Home closing rather than turning: the old data stores' listeners go
+        if (!isChangingConfigurations) {
+            graph.workoutStores.destroy()
+            graph.templateStores.destroy()
+            graph.planStores.destroy()
+            graph.authStores.destroy()
+        }
         super.onDestroy()
     }
 

@@ -9,11 +9,8 @@ interface HomeServices {
     // Ends the ongoing workout without saving it, and its notification
     fun discardOngoingWorkout()
 
-    // Once, when Home opens: the push token and the launch count
-    fun onStarted()
-
-    // Home closing: the old data stores' listeners go
-    fun onDestroyed()
+    // Once, when Home opens
+    fun refreshPushToken()
 }
 
 // Play's in-app updates, which Home checks for as it comes to the front

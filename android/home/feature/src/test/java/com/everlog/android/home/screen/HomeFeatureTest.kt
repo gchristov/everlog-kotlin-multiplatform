@@ -1,5 +1,6 @@
 package com.everlog.android.home.screen
 
+import com.everlog.android.reminder.data.AppLaunches
 import com.everlog.android.exercise.testfixtures.FakeExerciseImageStorage
 import com.everlog.android.common.test.FakeAnalytics
 import android.content.Intent
@@ -197,6 +198,7 @@ class HomeFeatureTest : FeatureTest() {
             services = services,
             exerciseImages = FakeExerciseImageStorage(),
             planProgress = planProgress,
+            launches = AppLaunches(),
             analytics = analytics,
         )
         setContent {
