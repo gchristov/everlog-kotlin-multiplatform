@@ -109,8 +109,8 @@ The common modules don't read the graph for what a screen or store can be handed
 
 `:android:app` keeps what ties the features together or belongs to no single one, and what's due to be deleted rather than moved:
 
-- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the data migrations, `AppDataSync` and FCM.
-- **Managers on the app's services**: `FirestorePathManager` (the migrations) and `AppDatastore`, which only hands the push code its device store.
+- **The shell**: `EverlogApplication` with each feature's dependencies (`application/features`), `SplashActivity` (the launcher, which keeps its class name), the `Navigator`, `AppConfig`, the visibility hooks' observer and FCM.
+- **Push**: `AppDatastore`, which only hands the push code its device store.
 
 ## Convention plugins
 
