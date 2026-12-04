@@ -1,5 +1,9 @@
 package com.everlog.android.common.remoteconfig
 
+import com.everlog.android.common.kotlin.AppBroadcasts
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import android.content.Intent
+import android.content.Context
 import com.everlog.android.common.kotlin.AppBuild
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.persistence.PreferencesManager
@@ -18,6 +22,7 @@ import java.util.concurrent.TimeUnit
 @ContributesBinding(AppScope::class, binding = binding<RemoteConfig>())
 @Inject
 class RealRemoteConfig(
+    private val context: Context,
     settings: RemoteConfigSettings,
     build: AppBuild,
     private val analytics: Analytics,
@@ -53,7 +58,11 @@ class RealRemoteConfig(
             if (fetch.isSuccessful) {
                 analytics.log("remote_config_fetched")
                 // Fetched values only apply once activated
-                firebase.activate().addOnCompleteListener { Timber.tag(TAG).d("Remote config refreshed") }
+                firebase.activate().addOnCompleteListener {
+                    Timber.tag(TAG).d("Remote config refreshed")
+                    // Screens showing what the values decide, like the feedback entry, read them again
+                    LocalBroadcastManager.getInstance(context).sendBroadcast(Intent(AppBroadcasts.REMOTE_CONFIG_REFRESHED))
+                }
             } else {
                 Timber.tag(TAG).w("Remote config fetch failed: %s", fetch.exception?.message)
             }

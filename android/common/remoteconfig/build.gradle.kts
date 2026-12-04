@@ -7,6 +7,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.localbroadcastmanager)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.config)
     implementation(libs.gson)
