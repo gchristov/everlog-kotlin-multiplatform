@@ -10,7 +10,7 @@ import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.Query
 
-class UserRoutineStore(private val session: UserSession) : FirestoreDocumentStore<RoutineDto>() {
+class UserRoutineStore(private val session: UserSession, private val decorator: RoutineDecorator) : FirestoreDocumentStore<RoutineDto>() {
 
     override fun getType(): Class<RoutineDto> {
         return RoutineDto::class.java
@@ -30,7 +30,7 @@ class UserRoutineStore(private val session: UserSession) : FirestoreDocumentStor
     }
 
     override fun decorateItem(item: RoutineDto) {
-        RoutineDecorator().decorate(item)
+        decorator.decorate(item)
     }
 
     // Events

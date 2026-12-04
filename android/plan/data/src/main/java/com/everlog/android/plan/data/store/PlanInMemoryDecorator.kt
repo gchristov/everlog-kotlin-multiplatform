@@ -12,14 +12,14 @@ import com.everlog.android.template.data.store.UserRoutinesInMemoryStore
  * [PlanDecorator] for the in-memory stores, which resolves a plan's routines from memory instead
  * of Firestore.
  */
-class PlanInMemoryDecorator {
+class PlanInMemoryDecorator(private val decorator: RoutineDecorator) {
 
     fun decoratePlan(plan: PlanDto) {
         val routineUuids = plan.getRoutinesToResolve()
         if (routineUuids.isEmpty()) {
             return
         }
-        val routineDecorator = RoutineDecorator()
+        val routineDecorator = decorator
         val routines = routineUuids.mapNotNull { uuid ->
             (InMemoryDatabase.get(UserRoutinesInMemoryStore.COLLECTION, uuid) as? RoutineDto)?.let { routine ->
                 routineDecorator.decorate(routine)

@@ -12,7 +12,7 @@ import com.everlog.android.common.firebase.FirestorePaths
 import com.everlog.android.template.data.model.RoutineDto
 import com.google.firebase.firestore.Query
 
-class UserRoutinesStore(private val session: UserSession) : FirestoreCollectionStore<RoutineDto>() {
+class UserRoutinesStore(private val session: UserSession, private val decorator: RoutineDecorator) : FirestoreCollectionStore<RoutineDto>() {
 
     override fun getType(): Class<RoutineDto> {
         return RoutineDto::class.java
@@ -28,7 +28,7 @@ class UserRoutinesStore(private val session: UserSession) : FirestoreCollectionS
     }
 
     override fun decorateItem(item: RoutineDto) {
-        RoutineDecorator().decorate(item)
+        decorator.decorate(item)
     }
 
     // Events

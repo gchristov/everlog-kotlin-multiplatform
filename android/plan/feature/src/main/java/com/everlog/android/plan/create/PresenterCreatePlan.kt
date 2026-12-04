@@ -49,6 +49,7 @@ class PresenterCreatePlan(
     private val session: UserSession,
     private val analytics: Analytics,
     private val navigator: Navigator,
+    private val stores: PlanStores,
 ) : BaseActivityPresenter<MvpViewCreatePlan>() {
 
 
@@ -114,7 +115,7 @@ class PresenterCreatePlan(
     }
 
     override fun detachView() {
-        PlanStores.planStore().destroy()
+        stores.planStore().destroy()
         super.detachView()
     }
 
@@ -238,7 +239,7 @@ class PresenterCreatePlan(
         if (mEditMode) {
             mvpView?.toggleLoadingOverlay(true)
             // Listen for item changes
-            PlanStores.planStore().getItem(getPlanUuid())
+            stores.planStore().getItem(getPlanUuid())
         } else {
             // New plan is already created in firebase, so refresh UI
             mvpView?.toggleLoadingOverlay(false)
@@ -285,7 +286,7 @@ class PresenterCreatePlan(
         if (mChangesMade) {
             // Save plan.
             val toSave = buildChangedItem()
-            PlanStores.planStore().create(toSave, SetOptions.merge())
+            stores.planStore().create(toSave, SetOptions.merge())
             mvpView?.showToast(R.string.create_plan_saved)
             // Update local plan
             if (planProgress.isOngoing(toEdit)) {
@@ -380,7 +381,7 @@ class PresenterCreatePlan(
 
     private fun checkShouldDiscard() {
         if (!mSavePressed && !mEditMode) {
-            PlanStores.planStore().delete(toEdit!!)
+            stores.planStore().delete(toEdit!!)
             Utils.runWithDelay({
                 closeScreen()
             }, 300)
@@ -466,7 +467,7 @@ class PresenterCreatePlan(
             */
             if (toEdit == null) {
                 toEdit = PlanDto.newPlan(session.requireUserId())
-                PlanStores.planStore().create(toEdit!!, SetOptions.merge())
+                stores.planStore().create(toEdit!!, SetOptions.merge())
             }
         }
     }

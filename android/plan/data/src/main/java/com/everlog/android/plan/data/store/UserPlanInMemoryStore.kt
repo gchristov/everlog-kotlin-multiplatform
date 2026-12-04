@@ -1,5 +1,6 @@
 package com.everlog.android.plan.data.store
 
+import com.everlog.android.template.data.store.RoutineDecorator
 import com.everlog.android.plan.data.model.PlanDto
 import com.everlog.android.common.data.store.InMemoryDocumentStore
 import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
@@ -7,7 +8,7 @@ import com.everlog.android.common.data.store.events.DocStoreItemLoadedEvent
 /**
  * [UserPlanStore] for Firebase Test Lab runs, kept in memory.
  */
-class UserPlanInMemoryStore : InMemoryDocumentStore<PlanDto>() {
+class UserPlanInMemoryStore(private val decorator: RoutineDecorator) : InMemoryDocumentStore<PlanDto>() {
 
     override fun getType(): Class<PlanDto> {
         return PlanDto::class.java
@@ -18,7 +19,7 @@ class UserPlanInMemoryStore : InMemoryDocumentStore<PlanDto>() {
     }
 
     override fun decorateItem(item: PlanDto) {
-        PlanInMemoryDecorator().decoratePlan(item)
+        PlanInMemoryDecorator(decorator).decoratePlan(item)
     }
 
     override fun getDocumentStoreItemLoadedEvent(item: PlanDto?,

@@ -8,8 +8,8 @@ import dev.zacsweers.metro.Inject
 // The workout stores stop listening
 @ContributesIntoSet(AppScope::class)
 @Inject
-class WorkoutSignOutHook : SignOutHook {
+class WorkoutSignOutHook(private val stores: WorkoutStores) : SignOutHook {
     override fun onSignedOut() {
-        WorkoutStores.destroy()
+        stores.destroy()
     }
 }

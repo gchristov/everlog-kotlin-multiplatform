@@ -168,7 +168,7 @@ can stop asking for the rest. `ExerciseLookup` uses it for the old stores' routi
   a time (`prefillHistory`), and the picker's Recently done.
 - `RoutineRepository` (`template:data`): one routine for the template editor, and the routines for the picker's
   Most used.
-- The app wires the one `DataSync` in `AppDataSync`.
+- The graph's one `DataSync` comes from `DataSyncBindings`, built from Remote Config's max ages, `Analytics` and `AppBuild`.
 
 The other screens still read through the old stores, which share the same Firestore cache. Home's old workouts
 store still follows the whole history, which is most of the memory a long history costs today, until Home moves

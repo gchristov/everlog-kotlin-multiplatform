@@ -8,7 +8,7 @@ import com.everlog.android.workout.data.model.WorkoutDto
 /**
  * [UserWorkoutsStore] for Firebase Test Lab runs, kept in memory.
  */
-class UserWorkoutsInMemoryStore : InMemoryCollectionStore<WorkoutDto>() {
+class UserWorkoutsInMemoryStore(private val decorator: RoutineDecorator) : InMemoryCollectionStore<WorkoutDto>() {
 
     companion object {
         const val COLLECTION = "workouts"
@@ -23,7 +23,7 @@ class UserWorkoutsInMemoryStore : InMemoryCollectionStore<WorkoutDto>() {
     }
 
     override fun decorateItem(item: WorkoutDto) {
-        item.routine?.let { RoutineDecorator().decorate(it) }
+        item.routine?.let { decorator.decorate(it) }
     }
 
     override fun getCollectionStoreItemLoadedEvent(items: List<WorkoutDto>?,

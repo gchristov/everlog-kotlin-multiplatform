@@ -145,7 +145,7 @@ class PlanDetailsActivity : BaseActivity(), MvpViewPlanDetails {
     // Setup
 
     override fun setupPresenter() {
-        mPresenter = PresenterPlanDetails(graph.planProgress, graph.analytics, graph.navigator)
+        mPresenter = PresenterPlanDetails(graph.planProgress, graph.analytics, graph.navigator, graph.planStores)
     }
 
     override fun getRequiredExtras(): List<String> {

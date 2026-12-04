@@ -1,5 +1,6 @@
 package com.everlog.android.template.perform
 
+import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.settings.data.UserSettings
@@ -13,7 +14,8 @@ class PresenterPerformRoutine(
     analytics: Analytics,
     navigator: Navigator,
     ongoingPlan: OngoingPlanRepository,
-) : PresenterRoutineDetails<MvpViewPerformRoutine>(settings, analytics, navigator, ongoingPlan) {
+    stores: TemplateStores,
+) : PresenterRoutineDetails<MvpViewPerformRoutine>(settings, analytics, navigator, ongoingPlan, stores) {
 
     override fun loadViewData() {
         super.loadViewData()

@@ -1,11 +1,11 @@
 package com.everlog.application
 
+import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.android.datasync.DataSync
 import com.everlog.android.onboarding.data.OnboardingState
 import com.everlog.android.reminder.data.UsageReminders
 import com.everlog.android.common.remoteconfig.RemoteConfig
 import com.everlog.android.auth.data.Authentication
-import com.everlog.android.auth.data.ProLostHook
 import com.everlog.android.auth.data.LoginState
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.analytics.RealAnalytics
@@ -13,7 +13,6 @@ import com.everlog.android.common.logging.RealErrorReports
 import android.content.Context
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
-import com.everlog.android.exercise.data.ExerciseLookup
 import com.everlog.android.plan.data.PlanProgress
 import com.everlog.android.settings.data.UserSettings
 import dev.zacsweers.metro.AppScope
@@ -32,7 +31,6 @@ interface AppGraph {
 
     val planProgress: PlanProgress
 
-    val exerciseLookup: ExerciseLookup
 
     val navigator: Navigator
 
@@ -57,8 +55,8 @@ interface AppGraph {
     // Whether someone finished signing in
     val loginState: LoginState
 
-    // For the user store, which comes from AuthStores
-    val proLostHooks: Set<ProLostHook>
+    // The device store, for the push code
+    val authStores: AuthStores
 
     // To set up error reports at startup
     val realErrorReports: RealErrorReports

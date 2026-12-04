@@ -44,7 +44,6 @@ import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.android.workoutbuilder.ui.exercisetable.ExerciseTableTags
 import com.everlog.application.EverlogApplication
-import com.everlog.data.datastores.AppDatastore
 import com.everlog.testutil.E2EAccount
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
@@ -98,7 +97,7 @@ class CoreLoopTest {
         E2EAccount.signIn()
         WorkoutManager.manager.clearOngoingWorkout()
         runBlocking {
-            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { AppDatastore.routineStore() }
+            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { EverlogApplication.graph.templateStores.routineStore() }
                 .saveRoutines(listOf(template.toRoutine()))
         }
     }

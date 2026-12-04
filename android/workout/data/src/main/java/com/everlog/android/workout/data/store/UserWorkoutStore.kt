@@ -11,7 +11,7 @@ import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FieldPath
 import com.google.firebase.firestore.Query
 
-class UserWorkoutStore(private val session: UserSession) : FirestoreDocumentStore<WorkoutDto>() {
+class UserWorkoutStore(private val session: UserSession, private val decorator: RoutineDecorator) : FirestoreDocumentStore<WorkoutDto>() {
 
     override fun getType(): Class<WorkoutDto> {
         return WorkoutDto::class.java
@@ -31,7 +31,7 @@ class UserWorkoutStore(private val session: UserSession) : FirestoreDocumentStor
     }
 
     override fun decorateItem(item: WorkoutDto) {
-        item.routine?.let { RoutineDecorator().decorate(it) }
+        item.routine?.let { decorator.decorate(it) }
     }
 
     // Events

@@ -17,6 +17,7 @@ import dev.zacsweers.metro.Inject
 @Inject
 class RealOngoingWorkoutRepository(
     private val finishedHooks: Set<WorkoutFinishedHook>,
+    private val stores: WorkoutStores,
 ) : OngoingWorkoutRepository {
 
     override fun savedCopyOf(uuid: String, ids: WorkoutBuilderIds): WorkoutDraft? =
@@ -30,7 +31,7 @@ class RealOngoingWorkoutRepository(
 
     override fun saveFinished(workout: Workout, fromPlan: Boolean) {
         val dto = workout.toDto()
-        WorkoutStores.workoutStore().create(dto, SetOptions.merge())
+        stores.workoutStore().create(dto, SetOptions.merge())
         val now = System.currentTimeMillis()
         finishedHooks.forEach { it.onWorkoutFinished(dto, fromPlan, now) }
     }

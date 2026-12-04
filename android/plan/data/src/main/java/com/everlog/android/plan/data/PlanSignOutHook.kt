@@ -9,9 +9,12 @@ import dev.zacsweers.metro.Inject
 // The plan stores stop listening, and the ongoing plan goes
 @ContributesIntoSet(AppScope::class)
 @Inject
-class PlanSignOutHook(private val progress: PlanProgress) : SignOutHook {
+class PlanSignOutHook(
+    private val progress: PlanProgress,
+    private val stores: PlanStores,
+) : SignOutHook {
     override fun onSignedOut() {
-        PlanStores.destroy()
+        stores.destroy()
         progress.clearOngoingPlan()
     }
 }

@@ -1,5 +1,6 @@
 package com.everlog.android.plan.data.store
 
+import com.everlog.android.template.data.store.RoutineDecorator
 import com.everlog.android.auth.data.requireUserId
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.firebase.FirestoreFields
@@ -12,7 +13,7 @@ import com.everlog.android.common.data.store.events.ColStoreItemsLoadedEvent
 import com.everlog.android.common.firebase.FirestorePaths
 import com.google.firebase.firestore.Query
 
-class UserPlansStore(private val session: UserSession) : FirestoreCollectionStore<PlanDto>() {
+class UserPlansStore(private val session: UserSession, private val decorator: RoutineDecorator) : FirestoreCollectionStore<PlanDto>() {
 
     override fun getType(): Class<PlanDto> {
         return PlanDto::class.java
@@ -29,7 +30,7 @@ class UserPlansStore(private val session: UserSession) : FirestoreCollectionStor
     }
 
     override fun decorateItem(item: PlanDto) {
-        PlanDecorator(session).decoratePlan(item)
+        PlanDecorator(session, decorator).decoratePlan(item)
     }
 
     // Events

@@ -1,5 +1,6 @@
 package com.everlog.android.template
 
+import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import com.everlog.android.exercise.data.ExerciseRepository
@@ -28,4 +29,6 @@ interface TemplateGraph {
 
 
     val navigator: Navigator
+
+    val templateStores: TemplateStores
 }

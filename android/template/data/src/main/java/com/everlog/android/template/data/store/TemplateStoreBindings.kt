@@ -7,10 +7,10 @@ import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 
-// The routine store for the graph, until the graph builds the stores
+// The routine store the routine repository keeps Test Lab runs' routines in
 @ContributesTo(AppScope::class)
 @BindingContainer
 object TemplateStoreBindings {
     @Provides
-    fun routineStore(): DocumentStore<RoutineDto> = TemplateStores.routineStore()
+    fun routineStore(stores: TemplateStores): DocumentStore<RoutineDto> = stores.routineStore()
 }

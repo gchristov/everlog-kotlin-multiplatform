@@ -29,6 +29,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     private val analytics: Analytics,
     private val navigator: Navigator,
     private val ongoingPlan: OngoingPlanRepository,
+    private val stores: TemplateStores,
 ) : BaseActivityPresenter<T>() {
 
     private var toEdit: RoutineDto? = null
@@ -56,7 +57,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     }
 
     override fun detachView() {
-        TemplateStores.routineStore().destroy()
+        stores.routineStore().destroy()
         super.detachView()
     }
 
@@ -126,7 +127,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     private fun loadRoutine() {
         loadViewData()
         // Listen for item changes
-        TemplateStores.routineStore().getItem(toEdit!!.uuid)
+        stores.routineStore().getItem(toEdit!!.uuid)
     }
 
     protected open fun loadViewData() {
@@ -145,7 +146,7 @@ open class PresenterRoutineDetails<T : MvpViewRoutineDetails>(
     }
 
     private fun handleDeleteRoutine(routine: RoutineDto) {
-        TemplateStores.routineStore().delete(routine)
+        stores.routineStore().delete(routine)
         analytics.log("routine_deleted")
         // Replace routine for ongoing plan
         ongoingPlan.removeRoutine(routine)

@@ -24,6 +24,7 @@ class PresenterPlanDetails(
     private val planProgress: PlanProgress,
     private val analytics: Analytics,
     private val navigator: Navigator,
+    private val stores: PlanStores,
 ) : BaseActivityPresenter<MvpViewPlanDetails>() {
 
 
@@ -39,7 +40,7 @@ class PresenterPlanDetails(
     }
 
     override fun detachView() {
-        PlanStores.planStore().destroy()
+        stores.planStore().destroy()
         super.detachView()
     }
 
@@ -168,7 +169,7 @@ class PresenterPlanDetails(
     private fun loadPlan() {
         mvpView?.toggleLoadingOverlay(true)
         // Listen for item changes.
-        PlanStores.planStore().getItem(mvpView.getItemToEditUuid())
+        stores.planStore().getItem(mvpView.getItemToEditUuid())
     }
 
     private fun loadViewData() {
@@ -212,7 +213,7 @@ class PresenterPlanDetails(
 
     private fun handleDeletePlan(plan: PlanDto) {
         // Delete plan from database
-        PlanStores.planStore().delete(plan)
+        stores.planStore().delete(plan)
         analytics.log("plan_deleted")
         // If local plan is the same, clear it too
         if (planProgress.isOngoing(plan)) {

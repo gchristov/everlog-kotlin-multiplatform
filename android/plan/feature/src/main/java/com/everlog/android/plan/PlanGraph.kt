@@ -1,5 +1,6 @@
 package com.everlog.android.plan
 
+import com.everlog.android.plan.data.store.PlanStores
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.navigation.Navigator
@@ -17,4 +18,6 @@ interface PlanGraph {
     val analytics: Analytics
 
     val navigator: Navigator
+
+    val planStores: PlanStores
 }

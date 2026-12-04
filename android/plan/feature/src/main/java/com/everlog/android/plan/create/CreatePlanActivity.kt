@@ -194,7 +194,7 @@ class CreatePlanActivity : BaseActivity(), MvpViewCreatePlan {
     // Setup
 
     override fun setupPresenter() {
-        mPresenter = PresenterCreatePlan(graph.planProgress, graph.userSession, graph.analytics, graph.navigator)
+        mPresenter = PresenterCreatePlan(graph.planProgress, graph.userSession, graph.analytics, graph.navigator, graph.planStores)
     }
 
     private fun setupTopBar() {

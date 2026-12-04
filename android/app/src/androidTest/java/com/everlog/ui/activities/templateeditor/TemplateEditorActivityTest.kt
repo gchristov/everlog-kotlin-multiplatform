@@ -25,7 +25,6 @@ import com.everlog.android.workoutbuilder.data.model.SetDto
 import com.everlog.android.workoutbuilder.data.model.SetType
 import com.everlog.application.EverlogApplication
 import com.everlog.constants.AppConstants
-import com.everlog.data.datastores.AppDatastore
 import com.everlog.managers.firebase.FirestorePathManager
 import com.everlog.testutil.E2EAccount
 import com.google.android.gms.tasks.Tasks
@@ -78,7 +77,7 @@ class TemplateEditorActivityTest {
     fun setUp() {
         E2EAccount.signIn()
         runBlocking {
-            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { AppDatastore.routineStore() }
+            RealRoutineRepository(Dispatchers.IO, EverlogApplication.graph.dataSync, EverlogApplication.graph.userSession, EverlogApplication.graph.testLab) { EverlogApplication.graph.templateStores.routineStore() }
                 .saveRoutines(listOf(routine.toRoutine()))
         }
         details = instrumentation.addMonitor(RoutineDetailsActivity::class.java.name, null, true)

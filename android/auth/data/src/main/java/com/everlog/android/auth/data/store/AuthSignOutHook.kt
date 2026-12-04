@@ -8,8 +8,8 @@ import dev.zacsweers.metro.Inject
 // The device store stops listening
 @ContributesIntoSet(AppScope::class)
 @Inject
-class AuthSignOutHook : SignOutHook {
+class AuthSignOutHook(private val stores: AuthStores) : SignOutHook {
     override fun onSignedOut() {
-        AuthStores.destroy()
+        stores.destroy()
     }
 }

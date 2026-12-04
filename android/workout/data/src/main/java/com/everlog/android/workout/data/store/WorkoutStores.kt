@@ -1,39 +1,39 @@
 package com.everlog.android.workout.data.store
 
-import com.everlog.android.common.kotlin.AppContext
-import com.everlog.android.common.kotlin.di.appGraph
-import com.everlog.android.common.kotlin.di.CommonGraph
 import com.everlog.android.auth.data.UserSession
 import com.everlog.android.common.data.store.CollectionStore
 import com.everlog.android.common.data.store.DocumentStore
+import com.everlog.android.common.kotlin.di.TestLab
+import com.everlog.android.template.data.store.RoutineDecorator
 import com.everlog.android.workout.data.model.WorkoutDto
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
 // The workout stores, one of each until destroy(). Test Lab runs keep workouts in memory, so robots don't create data.
-object WorkoutStores {
-
-    // Set by the app at startup, until the app's graph builds the stores
-    lateinit var session: UserSession
-
+@SingleIn(AppScope::class)
+@Inject
+class WorkoutStores(
+    private val session: UserSession,
+    private val testLab: TestLab,
+    private val decorator: RoutineDecorator,
+) {
     private var workouts: CollectionStore<WorkoutDto>? = null
     private var workout: DocumentStore<WorkoutDto>? = null
 
-    @JvmStatic
     @Synchronized
-    fun workoutsStore(): CollectionStore<WorkoutDto> =
-        workouts ?: (if (inMemory()) UserWorkoutsInMemoryStore() else UserWorkoutsStore(session)).also { workouts = it }
-
-    @JvmStatic
-    @Synchronized
-    fun workoutStore(): DocumentStore<WorkoutDto> =
-        workout ?: (if (inMemory()) UserWorkoutInMemoryStore() else UserWorkoutStore(session)).also { workout = it }
-
-    // The list it holds shows its exercises as they are now, e.g. once they've loaded late
-    @Synchronized
-    fun redecorate() {
-        workouts?.redecorate()
+    fun workoutsStore(): CollectionStore<WorkoutDto> = workouts ?: (
+        if (testLab.isRun()) UserWorkoutsInMemoryStore(decorator) else UserWorkoutsStore(session, decorator)
+    ).also {
+        workouts = it
+        // The list it holds shows its exercises as they are now, e.g. once they've loaded late
+        decorator.onLateArrival { redecorate() }
     }
 
-    @JvmStatic
+    @Synchronized
+    fun workoutStore(): DocumentStore<WorkoutDto> =
+        workout ?: (if (testLab.isRun()) UserWorkoutInMemoryStore(decorator) else UserWorkoutStore(session, decorator)).also { workout = it }
+
     @Synchronized
     fun destroy() {
         workouts?.destroy()
@@ -42,5 +42,8 @@ object WorkoutStores {
         workout = null
     }
 
-    private fun inMemory() = AppContext.appGraph<CommonGraph>().testLab.isRun()
+    @Synchronized
+    private fun redecorate() {
+        workouts?.redecorate()
+    }
 }
