@@ -57,7 +57,7 @@ fun WeekTabRoute(shown: Boolean, home: WeekTabHomeActions, bottomPadding: Dp) {
                     settings = graph.userSettings,
                     planProgress = graph.planProgress,
                     notifications = graph.homeNotifications,
-                    appVersionCode = graph.appVersion.code,
+                    appVersionCode = graph.appBuild.versionCode,
                     analytics = graph.analytics,
                     today = { LocalDate.now() },
                 )

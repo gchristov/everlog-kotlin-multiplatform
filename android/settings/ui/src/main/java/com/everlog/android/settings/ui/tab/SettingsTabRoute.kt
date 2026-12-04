@@ -1,8 +1,8 @@
 package com.everlog.android.settings.ui.tab
 
+import com.everlog.android.common.kotlin.AppBuild
 import android.content.Context
 import java.util.Locale
-import com.everlog.android.common.kotlin.AppVersion
 import com.everlog.android.auth.data.AuthActionListener
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -46,7 +46,7 @@ fun SettingsTabRoute(shown: Boolean, bottomPadding: Dp) {
                     dispatcher = Dispatchers.Main,
                     settings = graph.userSettings,
                     session = graph.userSession,
-                    appInfo = appInfo(appContext, graph.appVersion),
+                    appInfo = appInfo(appContext, graph.appBuild),
                     analytics = graph.analytics,
                     canSendFeedback = { graph.navigator.canOpen(FeedbackForm(FeedbackSource.SETTINGS)) },
                     showDeveloper = appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0,
@@ -82,5 +82,5 @@ fun SettingsTabRoute(shown: Boolean, bottomPadding: Dp) {
 }
 
 // The app's name as the launcher shows it, then its version and build
-private fun appInfo(context: Context, version: AppVersion): String =
-    String.format(Locale.getDefault(), "%s %s (%d)", context.applicationInfo.loadLabel(context.packageManager), version.name, version.code)
+private fun appInfo(context: Context, build: AppBuild): String =
+    String.format(Locale.getDefault(), "%s %s (%d)", context.applicationInfo.loadLabel(context.packageManager), build.versionName, build.versionCode)

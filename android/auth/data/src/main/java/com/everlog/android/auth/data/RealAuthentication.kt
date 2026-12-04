@@ -1,5 +1,6 @@
 package com.everlog.android.auth.data
 
+import com.everlog.android.common.kotlin.AppBuild
 import android.content.Intent
 import android.text.TextUtils
 import com.everlog.android.auth.data.model.UserDto
@@ -33,6 +34,8 @@ class RealAuthentication(
     private val loginState: LoginState,
     private val signOut: SignOut,
     private val analytics: Analytics,
+    // Debug builds log the user's profile in full
+    private val build: AppBuild,
 ) : Authentication {
 
     private companion object {
@@ -210,7 +213,7 @@ class RealAuthentication(
     }
 
     override fun saveUser(user: UserDto) {
-        if (config.isDebugBuild) {
+        if (build.isDebug) {
             Timber.tag(TAG).i("Saving user profile: user=%s", user)
         } else {
             Timber.tag(TAG).i("Saving user profile")
@@ -286,7 +289,7 @@ class RealAuthentication(
         Timber.tag(TAG).i("Refreshing user profile")
         AuthStores.userStore().getItem(session.user()?.id, object : OnStoreItemListener<UserDto> {
             override fun onItemLoaded(item: UserDto, fromCache: Boolean) {
-                if (config.isDebugBuild) {
+                if (build.isDebug) {
                     Timber.tag(TAG).i("User profile refreshed: user=%s", item)
                 } else {
                     Timber.tag(TAG).i("User profile refreshed")

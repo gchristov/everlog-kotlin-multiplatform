@@ -1,8 +1,10 @@
 package com.everlog.android.common.kotlin
 
-// The installed app's version, which the app binds from its build
-interface AppVersion {
-    val name: String
+// The installed app's build, which the app binds from its BuildConfig
+interface AppBuild {
+    val versionName: String
 
-    val code: Int
+    val versionCode: Int
+
+    val isDebug: Boolean
 }

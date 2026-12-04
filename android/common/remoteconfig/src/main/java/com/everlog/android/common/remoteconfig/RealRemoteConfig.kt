@@ -1,5 +1,6 @@
 package com.everlog.android.common.remoteconfig
 
+import com.everlog.android.common.kotlin.AppBuild
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.persistence.PreferencesManager
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -18,6 +19,7 @@ import java.util.concurrent.TimeUnit
 @Inject
 class RealRemoteConfig(
     settings: RemoteConfigSettings,
+    build: AppBuild,
     private val analytics: Analytics,
 ) : PreferencesManager(), RemoteConfig {
 
@@ -31,7 +33,8 @@ class RealRemoteConfig(
     private val firebase = FirebaseRemoteConfig.getInstance()
 
     init {
-        val fetchInterval = if (settings.isDebugBuild) 0L else TimeUnit.HOURS.toSeconds(1)
+        // Debug builds fetch every time rather than at most hourly
+        val fetchInterval = if (build.isDebug) 0L else TimeUnit.HOURS.toSeconds(1)
         firebase.setConfigSettingsAsync(
             FirebaseRemoteConfigSettings.Builder().setMinimumFetchIntervalInSeconds(fetchInterval).build()
         )

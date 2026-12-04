@@ -1,6 +1,6 @@
 package com.everlog.application
 
-import com.everlog.android.common.kotlin.AppVersion
+import com.everlog.android.common.kotlin.AppBuild
 import com.everlog.config.FeedbackForms
 import com.everlog.android.common.remoteconfig.json
 import com.everlog.android.common.remoteconfig.RemoteConfig
@@ -113,7 +113,7 @@ class RealNavigator(
     private val analytics: Analytics,
     private val ratePrompts: RatePromptManager,
     private val remoteConfig: RemoteConfig,
-    private val appVersion: AppVersion,
+    private val appBuild: AppBuild,
 ) : Navigator {
 
     override fun open(context: Context, destination: Destination) {
@@ -304,7 +304,7 @@ class RealNavigator(
 
     // The form for a source, or null when there's none and the entry point is hidden
     private fun feedbackFormUrl(source: FeedbackSource): String? =
-        remoteConfig.json<FeedbackForms>("feedback_forms")?.url(source, appVersion.name)
+        remoteConfig.json<FeedbackForms>("feedback_forms")?.url(source, appBuild.versionName)
 
     private fun openFeedbackForm(context: Context, source: FeedbackSource) {
         val url = feedbackFormUrl(source) ?: return

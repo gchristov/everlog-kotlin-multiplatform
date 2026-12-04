@@ -7,6 +7,8 @@ android {
 }
 
 dependencies {
+    implementation(projects.android.common.remoteconfig)
+    implementation(projects.android.common.analytics)
     api(projects.android.common.kotlin)
     api(projects.android.common.firebase)
     implementation(libs.kotlinx.coroutines.play.services)

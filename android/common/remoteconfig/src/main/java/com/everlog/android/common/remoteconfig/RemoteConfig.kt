@@ -37,7 +37,4 @@ object RemoteConfigJson {
 interface RemoteConfigSettings {
     // The app's defaults, used until the first fetch
     val defaultsResId: Int
-
-    // Debug builds fetch every time rather than at most hourly
-    val isDebugBuild: Boolean
 }
