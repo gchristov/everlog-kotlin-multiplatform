@@ -27,7 +27,4 @@ object AppConstants {
     const val EXTRA_SHOW_DETAILS_ON_SUCCESS = "EXTRA_SHOW_DETAILS_ON_SUCCESS"
     const val EXTRA_NUMBER_OF_ITEMS = "EXTRA_NUMBER_OF_ITEMS"
     const val EXTRA_TITLE = "EXTRA_TITLE"
-
-
-    const val ALPHA_PRO_FEATURE_DISABLED = 0.4f
 }

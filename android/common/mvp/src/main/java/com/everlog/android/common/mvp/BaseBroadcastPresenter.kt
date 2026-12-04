@@ -16,9 +16,6 @@ abstract class BaseBroadcastPresenter<T : BaseMvpView> : BasePresenter<T>() {
                     AppBroadcasts.PREFERENCES_CHANGED == intent.action -> {
                         onPreferencesChanged()
                     }
-                    AppBroadcasts.REMOTE_CONFIG_REFRESHED == intent.action -> {
-                        onRemoteConfigChanged()
-                    }
                     AppBroadcasts.PRO_CHANGED == intent.action -> {
                         onProChanged()
                     }
@@ -42,10 +39,6 @@ abstract class BaseBroadcastPresenter<T : BaseMvpView> : BasePresenter<T>() {
         // No-op
     }
 
-    protected open fun onRemoteConfigChanged() {
-        // No-op
-    }
-
     protected open fun onProChanged() {
         // No-op
     }
@@ -55,7 +48,6 @@ abstract class BaseBroadcastPresenter<T : BaseMvpView> : BasePresenter<T>() {
     private fun setupBroadcastReceivers() {
         val filter = IntentFilter()
         filter.addAction(AppBroadcasts.PREFERENCES_CHANGED)
-        filter.addAction(AppBroadcasts.REMOTE_CONFIG_REFRESHED)
         filter.addAction(AppBroadcasts.PRO_CHANGED)
         LocalBroadcastManager.getInstance(mvpView.context).registerReceiver(mBroadcastReceiver!!, filter)
     }
