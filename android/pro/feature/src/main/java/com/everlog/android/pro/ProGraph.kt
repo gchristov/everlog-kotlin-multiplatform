@@ -1,5 +1,6 @@
 package com.everlog.android.pro
 
+import com.everlog.android.pro.billing.BillingManager
 import com.everlog.android.common.analytics.Analytics
 import com.everlog.android.common.navigation.Navigator
 import dev.zacsweers.metro.AppScope
@@ -13,4 +14,6 @@ interface ProGraph {
     val analytics: Analytics
 
     val navigator: Navigator
+
+    val billingManager: BillingManager
 }

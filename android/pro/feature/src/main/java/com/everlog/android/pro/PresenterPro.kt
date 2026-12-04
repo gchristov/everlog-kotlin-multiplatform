@@ -26,6 +26,7 @@ class PresenterPro(
     private val proPurchases: ProPurchases,
     private val analytics: Analytics,
     private val navigator: Navigator,
+    private val billing: BillingManager,
 ) : BaseActivityPresenter<MvpViewPro>() {
 
     private val TAG = "PresenterPro"
@@ -70,12 +71,12 @@ class PresenterPro(
     // Observers
 
     private fun observePurchasesCompletedOrAlreadyOwned() {
-        subscriptions.add(BillingManager.manager.onPurchasesCompleted()
+        subscriptions.add(billing.onPurchasesCompleted()
                 .compose(applyUISchedulers())
                 .subscribe({purchases ->
                     handlePurchasesCompleted(purchases)
                 }, { throwable -> handleError(throwable) }))
-        subscriptions.add(BillingManager.manager.onPurchaseAlreadyOwned()
+        subscriptions.add(billing.onPurchaseAlreadyOwned()
                 .compose(applyUISchedulers())
                 .subscribe({
                     handlePurchaseAlreadyOwned()
@@ -83,7 +84,7 @@ class PresenterPro(
     }
 
     private fun observePurchaseCancelled() {
-        subscriptions.add(BillingManager.manager.onPurchaseCancelled()
+        subscriptions.add(billing.onPurchaseCancelled()
                 .compose(applyUISchedulers())
                 .subscribe({
                     analytics.log("pro_buy_cancelled")
@@ -91,7 +92,7 @@ class PresenterPro(
     }
 
     private fun observePurchaseError() {
-        subscriptions.add(BillingManager.manager.onPurchaseError()
+        subscriptions.add(billing.onPurchaseError()
                 .compose(applyUISchedulers())
                 .subscribe({
                     handlePurchaseError()
@@ -184,8 +185,8 @@ class PresenterPro(
     }
 
     private fun loadProducts() {
-        BillingManager.manager.querySkuDetails(BillingClient.SkuType.SUBS,
-                BillingManager.manager.skus,
+        billing.querySkuDetails(BillingClient.SkuType.SUBS,
+                billing.skus,
                 object : BillingManager.SkuDetailsResponseListener() {
             override fun onSkuDetailsResponse(result: BillingResult, skus: List<SkuDetails>) {
                 handlePurchasesLoaded(result, skus)
@@ -246,7 +247,7 @@ class PresenterPro(
 
     private fun handleStartPurchaseFlow(sku : ProSkuDetails) {
         mSelectedSku = sku
-        BillingManager.manager.launchPurchaseFlow(mvpView.getActivity()!!, sku.skuDetails)
+        billing.launchPurchaseFlow(mvpView.getActivity()!!, sku.skuDetails)
     }
 
     private fun handlePurchaseError() {

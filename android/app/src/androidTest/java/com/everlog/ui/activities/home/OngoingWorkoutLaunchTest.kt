@@ -1,5 +1,6 @@
 package com.everlog.ui.activities.home
 
+import com.everlog.application.EverlogApplication
 import android.Manifest
 import android.app.Activity
 import android.app.Instrumentation
@@ -23,7 +24,6 @@ import androidx.test.runner.lifecycle.Stage
 import com.everlog.android.exercise.data.model.ExerciseDto
 import com.everlog.android.home.screen.HomeActivity
 import com.everlog.android.template.data.model.RoutineDto
-import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.workout.data.domain.getCompletedSetsCount
 import com.everlog.android.workout.data.domain.toWorkout
 import com.everlog.android.workout.data.model.WorkoutDto
@@ -68,12 +68,12 @@ class OngoingWorkoutLaunchTest {
     @Before
     fun setUp() {
         E2EAccount.signIn()
-        WorkoutManager.manager.clearOngoingWorkout()
+        EverlogApplication.graph.workoutManager.clearOngoingWorkout()
     }
 
     @After
     fun tearDown() {
-        WorkoutManager.manager.clearOngoingWorkout()
+        EverlogApplication.graph.workoutManager.clearOngoingWorkout()
         instrumentation.runOnMainSync { resumedActivities().forEach(Activity::finish) }
         monitors.forEach(instrumentation::removeMonitor)
     }
@@ -81,25 +81,25 @@ class OngoingWorkoutLaunchTest {
     @Test
     fun theOngoingWorkoutOpensWithItsSetsAndNotification() {
         val workout = workout()
-        WorkoutManager.manager.setOngoingWorkout(workout)
+        EverlogApplication.graph.workoutManager.setOngoingWorkout(workout)
         val workoutScreen = watch(WorkoutLogActivity::class.java)
 
         launchFromLauncher()
 
         val opened = awaitOpened(workoutScreen)
         // It opens on the saved workout, which it keeps saving as it goes
-        assertThat(WorkoutManager.manager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
+        assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
         assertThat(home.hits).isEqualTo(1)
         compose.onNodeWithText("Bench press").assertExists()
         compose.waitUntil(TIMEOUT) { workoutNotificationShows() }
-        assertThat(WorkoutManager.manager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
+        assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
 
         // Discarding goes back to home, which doesn't open the workout again
         Espresso.pressBack()
         compose.onNode(hasText("Discard") and hasAnyAncestor(isDialog())).performClick()
         compose.waitUntil(TIMEOUT) { opened.isDestroyed }
         compose.waitUntil(TIMEOUT) { homeShows() }
-        assertThat(WorkoutManager.manager.ongoingWorkout()).isNull()
+        assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()).isNull()
         assertThat(workoutScreen.hits).isEqualTo(1)
         compose.waitUntil(TIMEOUT) { !workoutNotificationShows() }
     }
@@ -116,9 +116,9 @@ class OngoingWorkoutLaunchTest {
 
         val opened = awaitOpened(workoutScreen)
         // It opens on the saved workout, which it keeps saving as it goes
-        assertThat(WorkoutManager.manager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
+        assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.uuid).isEqualTo(workout.uuid)
         compose.onNodeWithText("Bench press").assertExists()
-        assertThat(WorkoutManager.manager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
+        assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()?.toWorkout()?.getCompletedSetsCount()).isEqualTo(1)
     }
 
     @Test
@@ -134,7 +134,7 @@ class OngoingWorkoutLaunchTest {
     @Test
     fun homeShownAgainWithTheWorkoutOngoingPromptsInsteadOfLooping() {
         // The workout screen opened from home closing without ending the workout, e.g. if it ever couldn't load
-        WorkoutManager.manager.setOngoingWorkout(workout())
+        EverlogApplication.graph.workoutManager.setOngoingWorkout(workout())
         val workoutScreen = watch(WorkoutLogActivity::class.java)
         launchFromLauncher()
         val opened = awaitOpened(workoutScreen)
@@ -144,7 +144,7 @@ class OngoingWorkoutLaunchTest {
         compose.waitUntil(TIMEOUT) { homeShows() }
         compose.waitUntil(TIMEOUT) { compose.onAllNodes(hasText("Resume Workout") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isNotEmpty() }
         assertThat(workoutScreen.hits).isEqualTo(1)
-        assertThat(WorkoutManager.manager.ongoingWorkout()).isNotNull()
+        assertThat(EverlogApplication.graph.workoutManager.ongoingWorkout()).isNotNull()
     }
 
     // As the launcher does, in a task of its own

@@ -1,5 +1,8 @@
 package com.everlog.android.pro.billing
 
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.AppScope
 import android.app.Activity
 import android.content.Context
 import com.android.billingclient.api.*
@@ -22,7 +25,9 @@ import java.lang.ref.WeakReference
  * Error codes - https://developer.android.com/google/play/billing/billing_reference.html
  * Testing - https://developer.android.com/google/play/billing/billing_testing
  */
-class BillingManager private constructor(context: Context) : PurchasesUpdatedListener {
+@SingleIn(AppScope::class)
+@Inject
+class BillingManager(context: Context) : PurchasesUpdatedListener {
 
     private val CONNECTION_RETRY_TIMES = 3
 
@@ -42,8 +47,6 @@ class BillingManager private constructor(context: Context) : PurchasesUpdatedLis
         }
 
         const val TAG = "BillingManager"
-
-        val manager = BillingManager(AppContext)
     }
 
     private val mContextRef = WeakReference(context)

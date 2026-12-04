@@ -1,10 +1,15 @@
 package com.everlog.android.workout.data
 
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.AppScope
 import com.everlog.android.common.persistence.PreferencesManager
 import com.everlog.android.workout.data.model.WorkoutDto
 import com.everlog.android.workout.data.model.ongoing.OngoingWorkoutJson
 import com.google.gson.Gson
 
+@SingleIn(AppScope::class)
+@Inject
 class WorkoutManager : PreferencesManager() {
 
     private enum class PreferenceKeys {
@@ -15,8 +20,6 @@ class WorkoutManager : PreferencesManager() {
 
         private const val TAG = "WorkoutManager"
 
-        @JvmField
-        val manager = WorkoutManager()
     }
 
     fun hasOngoingWorkout(): Boolean {

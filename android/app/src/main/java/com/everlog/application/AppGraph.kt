@@ -1,5 +1,6 @@
 package com.everlog.application
 
+import com.everlog.android.workout.data.WorkoutManager
 import com.everlog.android.auth.data.store.AuthStores
 import com.everlog.android.datasync.DataSync
 import com.everlog.android.onboarding.data.OnboardingState
@@ -48,6 +49,9 @@ interface AppGraph {
 
     // For the end-to-end tests' repositories
     val dataSync: DataSync
+
+    // For the end-to-end tests, which set and check the ongoing workout
+    val workoutManager: WorkoutManager
 
     // Signing in and out, for the splash and the code that can't have it passed in yet
     val authentication: Authentication

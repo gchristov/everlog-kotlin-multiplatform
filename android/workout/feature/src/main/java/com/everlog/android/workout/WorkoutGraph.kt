@@ -1,5 +1,6 @@
 package com.everlog.android.workout
 
+import com.everlog.android.workout.exercisegroups.tips.OnboardManager
 import com.everlog.android.template.data.store.TemplateStores
 import com.everlog.android.workout.data.store.WorkoutStores
 import com.everlog.android.common.analytics.Analytics
@@ -47,4 +48,6 @@ interface WorkoutGraph {
     val workoutStores: WorkoutStores
 
     val templateStores: TemplateStores
+
+    val onboardManager: OnboardManager
 }

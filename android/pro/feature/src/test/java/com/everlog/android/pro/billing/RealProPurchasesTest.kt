@@ -31,7 +31,7 @@ class RealProPurchasesTest {
     }
 
     private fun purchases(subscription: ProSubscriptionDto?) =
-        RealProPurchases(FakeUserSession(UserDto(id = "user", subscription = subscription)), authentication)
+        RealProPurchases(FakeUserSession(UserDto(id = "user", subscription = subscription)), authentication, lazy { error("Restoring purchases needs Play") })
 
     @Test
     fun `no purchases end an active subscription and save the user`() {

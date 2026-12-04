@@ -21,6 +21,7 @@ import dev.zacsweers.metro.Inject
 @Inject
 class AppHomeServices(
     private val launches: AppLaunches,
+    private val workouts: WorkoutManager,
     private val workoutStores: WorkoutStores,
     private val templateStores: TemplateStores,
     private val planStores: PlanStores,
@@ -28,10 +29,10 @@ class AppHomeServices(
 ) : HomeServices {
 
     // Every workout gets a uuid as it starts; a saved copy without one can't be resumed
-    override fun ongoingWorkout(): Workout? = WorkoutManager.manager.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()
+    override fun ongoingWorkout(): Workout? = workouts.ongoingWorkout()?.takeIf { it.uuid != null }?.toWorkout()
 
     override fun discardOngoingWorkout() {
-        WorkoutManager.manager.clearOngoingWorkout()
+        workouts.clearOngoingWorkout()
         // Removes the notification if the process was killed mid-workout and Android hasn't restarted the service
         // yet, which removes it too
         WorkoutService.stop(AppContext)

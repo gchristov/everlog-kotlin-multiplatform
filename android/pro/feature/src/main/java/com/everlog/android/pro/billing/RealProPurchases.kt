@@ -21,6 +21,8 @@ import timber.log.Timber
 class RealProPurchases(
     private val session: UserSession,
     private val authentication: Authentication,
+    // Only restoring purchases talks to Play
+    private val billing: Lazy<BillingManager>,
 ) : ProPurchases {
 
     override fun isUserPro(): Boolean = session.user()?.isPro() == true
@@ -58,7 +60,7 @@ class RealProPurchases(
 
     override fun restorePurchases(listener: BillingManager.OnPurchasesRestoredListener?) {
         Timber.tag(BillingManager.TAG).i("Restoring purchases")
-        BillingManager.manager.getPurchaseHistory(object : BillingManager.OnPurchaseHistoryListener() {
+        billing.value.getPurchaseHistory(object : BillingManager.OnPurchaseHistoryListener() {
             override fun onPurchasesLoaded(purchases: List<Purchase>) {
                 Timber.tag(BillingManager.TAG).i("Purchases restored")
                 processPurchaseCompleted(purchases, null)
