@@ -31,13 +31,6 @@ object UsageReminderExtras {
     const val TITLE = "EXTRA_APP_USAGE_REMINDER_TITLE"
 }
 
-// When the user was last in the app, which the app keeps with its launch counters and binds
-interface LastActive {
-    fun at(): Long
-
-    fun record(now: Long)
-}
-
 // Posts the reminder, which reminder:feature binds
 interface ReminderNotifier {
     // False when notifications, or the channel the reminder is posted to, are turned off
