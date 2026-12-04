@@ -182,13 +182,6 @@
         <item name="android:layout_marginRight">@dimen/activity_margin_half_half_half</item>
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="SettingsSubtitle">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:textColor">@color/gray_1</item>
-        <item name="android:textSize">@dimen/settings_row_subtitle_text_size</item>
-        <item name="android:layout_marginTop">@dimen/activity_margin_half_half</item>
-    </style>
     <!-- Workout notification. Text uses the notification text appearances so it follows the system
          notification theme (light/dark) on every Android version. -->
 
@@ -203,12 +196,6 @@
     <!-- View width styling -->
     <style name="LoginContentWidth">
         <item name="android:layout_width">match_parent</item>
-    </style>
-    <style name="CoverText">
-        <item name="android:shadowColor">#000</item>
-        <item name="android:shadowDx">@integer/cover_text_shadow_d</item>
-        <item name="android:shadowDy">@integer/cover_text_shadow_d</item>
-        <item name="android:shadowRadius">@integer/cover_text_shadow_radius</item>
     </style>
     <style name="Toolbar.HomeSubtitle.Expanded.Invisible">
         <item name="android:textColor">@android:color/transparent</item>

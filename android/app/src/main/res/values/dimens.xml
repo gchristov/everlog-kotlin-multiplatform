@@ -4,20 +4,4 @@
 
 
 
-
-
-
-
-
-
-
-    <dimen name="exercise_categories_row_size">100dp</dimen>
-    <dimen name="exercise_categories_title_text_size">32sp</dimen>
-    <dimen name="exercise_categories_title_large_text_size">90sp</dimen>
-    <dimen name="exercise_categories_title_large_margin_top">45dp</dimen>
-
-
-
-
-
 </resources>

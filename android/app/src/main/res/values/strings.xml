@@ -4,54 +4,16 @@
     <string name="notification_channel_normal">my_channel_id_02</string>
 
     <string name="sets">Sets</string>
-    <string name="start">Start</string>
-    <string name="edit">Edit</string>
 
 
 
 
 
     <string name="error_play_store">Unable to find Play Store app</string>
-
-
-
-    <string name="home_workouts">Workouts</string>
     <string name="home_start_workout">Start workout</string>
     <string name="home_week_weight_lifted_no_spaces">Volume Lifted</string>
 
-
-
-
-
-
-
-    <string name="create_routine_add_exercises">Add Exercises</string>
-
-
-
-
-
-
-
-
-
-    <string name="workout_exercises">Session Exercises</string>
-
     <string name="settings_permission_grant">Grant permission</string>
-
-
-
-
-
-
-    <string name="muscle_goal_benefits">Goals</string>
-    <string name="muscle_goal_footer">Need more goals?</string>
-    <string name="muscle_goal_prompt">Training goals give you history-based weight suggestions during workouts to ensure your muscles are working in the most effective way.</string>
-    <string name="muscle_goal_1rm">1RM goals suggest a percentage of your 1RM - the max weight you can lift for one repetition - estimated from your recent sets of up to 10 reps. If you haven\'t done an exercise in 3 months, your last session\'s weights are used instead.</string>
-
-
-
-    <string name="error_image_intent_null">Image picker option is missing!</string>
 
 
 
